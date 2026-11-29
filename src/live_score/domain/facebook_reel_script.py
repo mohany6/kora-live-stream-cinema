@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import asyncio
+import json
 import re
 from pathlib import Path
 from typing import Any, Mapping, Sequence
@@ -13,6 +14,7 @@ import requests
 from src.live_score.domain.facebook_caption import (
     DEFAULT_BLOGGER_URL,
     build_match_hashtags,
+    build_utm_url,
     format_cairo_mecca_times,
 )
 
@@ -101,14 +103,66 @@ def fetch_club_star_player(team_name: str, *, team_name_en: str = "") -> dict[st
 
 
 def _sanitize_tts_text(text: str) -> str:
-    """Normalize text for Edge-TTS Arabic voices (avoid colons/English acronyms that cause NoAudioReceived)."""
+    """Normalize text for Edge-TTS Arabic voices while preserving match scores/digits."""
     cleaned = text
     cleaned = re.sub(r"beIN\s*SPORTS(?:\s*HD|\s*Xtra\s*\d*)?", "بي إن سبورتس", cleaned, flags=re.IGNORECASE)
     cleaned = re.sub(r"\bSSC(?:\s*\d*)?\b", "إس إس سي", cleaned, flags=re.IGNORECASE)
-    cleaned = re.sub(r"[A-Za-z0-9_]+", " ", cleaned)
+    cleaned = re.sub(r"[A-Za-z_]+", " ", cleaned)
     cleaned = cleaned.replace("؟", "، ").replace("!", "، ").replace(":", " ")
     cleaned = re.sub(r"\s+", " ", cleaned).strip()
     return cleaned
+
+
+def group_word_boundaries_to_captions(
+    word_events: Sequence[Mapping[str, Any]],
+    *,
+    max_words: int = 4,
+    max_duration_ms: int = 1800,
+) -> list[dict[str, Any]]:
+    """Group Edge-TTS WordBoundary events (100ns ticks) into readable RTL caption chunks."""
+    words: list[dict[str, Any]] = []
+    for ev in word_events:
+        if not isinstance(ev, Mapping):
+            continue
+        token = str(ev.get("text") or "").strip()
+        if not token:
+            continue
+        offset_ticks = int(ev.get("offset") or 0)
+        duration_ticks = max(int(ev.get("duration") or 0), 100_000)
+        start_ms = offset_ticks // 10_000
+        end_ms = (offset_ticks + duration_ticks) // 10_000
+        words.append({"text": token, "startMs": start_ms, "endMs": max(end_ms, start_ms + 50)})
+
+    if not words:
+        return []
+
+    chunks: list[dict[str, Any]] = []
+    current: list[dict[str, Any]] = []
+    for word in words:
+        if current:
+            projected_span = word["endMs"] - current[0]["startMs"]
+            if len(current) >= max_words or projected_span > max_duration_ms:
+                chunks.append(
+                    {
+                        "text": " ".join(w["text"] for w in current),
+                        "startMs": current[0]["startMs"],
+                        "endMs": current[-1]["endMs"],
+                        "words": list(current),
+                    }
+                )
+                current = []
+        current.append(word)
+
+    if current:
+        chunks.append(
+            {
+                "text": " ".join(w["text"] for w in current),
+                "startMs": current[0]["startMs"],
+                "endMs": current[-1]["endMs"],
+                "words": list(current),
+            }
+        )
+    return chunks
 
 
 def _extract_goal_events(events: Any, *, limit: int = 6) -> list[dict[str, str]]:
@@ -168,6 +222,14 @@ def build_reel_script(
     stat_bars = _extract_stat_bars(match.get("stats"))
     hashtags = " ".join(build_match_hashtags(match, stage=stage))
 
+    match_id = str(match.get("id") or "featured").strip() or "featured"
+    utm_blogger_url = build_utm_url(
+        blogger_url or DEFAULT_BLOGGER_URL,
+        medium="reel_comment",
+        campaign=f"match_{match_id}",
+        content=stage,
+    )
+
     if stage == "post_match":
         hook_text = f"ملخص قمة {home} و{away}.. من كان نجم اللقاء؟"
         info_primary = f"{home} {h_score} - {a_score} {away}"
@@ -204,7 +266,7 @@ def build_reel_script(
                 hashtags,
             ]
         )
-        first_comment = f"🎥 ملخص وأهداف {home} ضد {away} وإحصائيات اللقاء كاملة:\n{blogger_url}"
+        first_comment = f"🎥 ملخص وأهداف {home} ضد {away} وإحصائيات اللقاء كاملة:\n{utm_blogger_url}"
     else:
         hook_text = f"من يحسم قمة {home} ضد {away} اليوم؟"
         info_primary = f"{times['cairo']} القاهرة  |  {times['mecca']} مكة"
@@ -229,7 +291,7 @@ def build_reel_script(
                 hashtags,
             ]
         )
-        first_comment = f"🔗 التشكيلة الرسمية والنتيجة المباشرة لمباراة {home} ضد {away}:\n{blogger_url}"
+        first_comment = f"🔗 التشكيلة الرسمية والنتيجة المباشرة لمباراة {home} ضد {away}:\n{utm_blogger_url}"
 
     return {
         "stage": stage,
@@ -260,11 +322,37 @@ def build_reel_script(
     }
 
 
-async def _synthesize_async(text: str, out_path: Path, voice: str) -> None:
+async def _synthesize_async(
+    text: str,
+    out_path: Path,
+    voice: str,
+    captions_out_path: Path | None = None,
+) -> None:
     import edge_tts
 
-    communicate = edge_tts.Communicate(text=text, voice=voice)
-    await communicate.save(str(out_path))
+    communicate = edge_tts.Communicate(text=text, voice=voice, boundary="WordBoundary")
+    word_events: list[dict[str, Any]] = []
+    with open(out_path, "wb") as audio_file:
+        async for chunk in communicate.stream():
+            ctype = chunk.get("type")
+            if ctype == "audio":
+                audio_file.write(chunk["data"])
+            elif ctype == "WordBoundary":
+                word_events.append(
+                    {
+                        "text": chunk.get("text", ""),
+                        "offset": chunk.get("offset", 0),
+                        "duration": chunk.get("duration", 0),
+                    }
+                )
+
+    if captions_out_path is not None and word_events:
+        chunks = group_word_boundaries_to_captions(word_events)
+        if chunks:
+            captions_out_path.write_text(
+                json.dumps(chunks, ensure_ascii=False, indent=2),
+                encoding="utf-8",
+            )
 
 
 def synthesize_reel_voiceover(
@@ -272,14 +360,16 @@ def synthesize_reel_voiceover(
     out_mp3_path: Path,
     *,
     voice: str = DEFAULT_REEL_VOICE,
+    captions_out_path: Path | None = None,
 ) -> Path | None:
-    """Generate Arabic MP3 voiceover via edge-tts with clean fallback; removes 0-byte files."""
+    """Generate Arabic MP3 voiceover + WordBoundary captions sidecar via edge-tts."""
     out_mp3_path.parent.mkdir(parents=True, exist_ok=True)
     clean_text = _sanitize_tts_text(text) or "قمة كروية منتظرة اليوم على كورة لايف."
+    sidecar = captions_out_path or out_mp3_path.with_suffix(".captions.json")
 
     for candidate_voice in (voice, FALLBACK_REEL_VOICE):
         try:
-            asyncio.run(_synthesize_async(clean_text, out_mp3_path, candidate_voice))
+            asyncio.run(_synthesize_async(clean_text, out_mp3_path, candidate_voice, sidecar))
             if out_mp3_path.exists() and out_mp3_path.stat().st_size > 0:
                 return out_mp3_path
         except Exception:

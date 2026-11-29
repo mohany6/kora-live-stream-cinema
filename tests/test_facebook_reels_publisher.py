@@ -155,3 +155,48 @@ def test_auto_reels_publisher_respects_30m_window_and_dedup(tmp_path: Path, monk
     assert res_pre["posted_count"] == 1
     assert len(published) == 2
     assert "401879225_pre_match" in published[1]
+
+
+def test_sanitize_tts_text_preserves_scores_and_transliterates_channels():
+    from src.live_score.domain.facebook_reel_script import _sanitize_tts_text
+
+    cleaned = _sanitize_tts_text("انتهت المباراة بنتيجة 3 مقابل 1 على قناة beIN SPORTS HD.")
+    assert "3" in cleaned
+    assert "1" in cleaned
+    assert "بي إن سبورتس" in cleaned
+
+
+def test_group_word_boundaries_to_captions_chunks_rtl_phrases():
+    from src.live_score.domain.facebook_reel_script import group_word_boundaries_to_captions
+
+    events = [
+        {"text": "من", "offset": 1_000_000, "duration": 2_000_000},
+        {"text": "يحسم", "offset": 3_000_000, "duration": 3_000_000},
+        {"text": "قمة", "offset": 6_000_000, "duration": 3_000_000},
+        {"text": "اليوم", "offset": 9_000_000, "duration": 4_000_000},
+        {"text": "بين", "offset": 14_000_000, "duration": 2_000_000},
+        {"text": "الفريقين", "offset": 16_000_000, "duration": 4_000_000},
+    ]
+    chunks = group_word_boundaries_to_captions(events, max_words=4)
+    assert len(chunks) == 2
+    assert chunks[0]["text"] == "من يحسم قمة اليوم"
+    assert chunks[0]["startMs"] == 100
+    assert chunks[0]["endMs"] == 1300
+    assert len(chunks[0]["words"]) == 4
+    assert chunks[1]["text"] == "بين الفريقين"
+
+
+def test_reel_script_preserves_digits_in_voiceover_and_tags_utm_first_comment():
+    detailed_post = dict(
+        SAMPLE_MATCHES[1],
+        events=[{"type": "goal", "player": "كريم بنزيما", "minute": "24'", "team_side": "home"}],
+    )
+    post = build_reel_script(
+        detailed_post,
+        stage="post_match",
+        blogger_url="https://kora-live-to.blogspot.com/2026/11/ittihad-neom.html",
+    )
+    assert "3" in post["voiceover_text"] and "1" in post["voiceover_text"]
+    assert "utm_source=facebook" in post["first_comment"]
+    assert "utm_medium=reel_comment" in post["first_comment"]
+    assert "utm_campaign=match_401900873" in post["first_comment"]

@@ -344,3 +344,89 @@ def test_pre_match_poster_and_caption_include_live_squads():
     assert "Chris Wood" in html
     assert "Cole Palmer" in html
     assert "4-2-3-1" in html
+
+
+def test_build_utm_url_preserves_query_and_appends_utm_tags():
+    from src.live_score.domain.facebook_caption import build_utm_url
+
+    tagged = build_utm_url(
+        "https://kora-live-to.blogspot.com/2026/11/match.html?m=1",
+        medium="photo_comment",
+        campaign="match_401879225",
+        content="pre_match",
+    )
+    assert "m=1" in tagged
+    assert "utm_source=facebook" in tagged
+    assert "utm_medium=photo_comment" in tagged
+    assert "utm_campaign=match_401879225" in tagged
+    assert "utm_content=pre_match" in tagged
+    assert tagged.count("?") == 1
+
+
+def test_facebook_copies_tag_first_comment_with_utm_and_keep_caption_url_free():
+    daily = build_daily_schedule_copy(SAMPLE_MATCHES)
+    assert "utm_source=facebook" in daily["first_comment"]
+    assert "utm_medium=photo_comment" in daily["first_comment"]
+    assert "http://" not in daily["caption"] and "https://" not in daily["caption"]
+
+    pre = build_match_copy(
+        SAMPLE_MATCHES[0],
+        stage="pre_match",
+        blogger_url="https://kora-live-to.blogspot.com/2026/11/forest.html",
+    )
+    assert "utm_campaign=match_401879225" in pre["first_comment"]
+    assert "utm_content=pre_match" in pre["first_comment"]
+    assert "http://" not in pre["caption"] and "https://" not in pre["caption"]
+
+    results = build_daily_results_copy(SAMPLE_MATCHES)
+    assert "utm_source=facebook" in results["first_comment"]
+    assert "utm_campaign=daily_results" in results["first_comment"]
+    assert "http://" not in results["caption"] and "https://" not in results["caption"]
+
+
+def test_run_facebook_publisher_backfills_blogger_urls_from_feed(tmp_path: Path, monkeypatch):
+    import json
+    from datetime import datetime, timezone
+    from scripts.auto_facebook_publisher import run_facebook_publisher
+
+    b_cache = tmp_path / "b_cache.json"
+    b_cache.write_text(
+        json.dumps(
+            {
+                "articles": {
+                    "401879225:pre_match": {
+                        "match_id": "401879225",
+                        "stage": "pre_match",
+                        "title": "نوتنغهام فورست وتشيلسي",
+                        "method": "email",
+                    }
+                }
+            },
+            ensure_ascii=False,
+        ),
+        encoding="utf-8",
+    )
+
+    def fake_resolve(cache_data, **kw):
+        cache_data["articles"]["401879225:pre_match"]["url"] = (
+            "https://kora-live-to.blogspot.com/2026/11/forest-chelsea.html"
+        )
+        return 1
+
+    monkeypatch.setattr("scripts.auto_facebook_publisher.resolve_blogger_post_urls_from_feed", fake_resolve)
+    monkeypatch.setattr("scripts.auto_facebook_publisher.get_top_trending_matches", lambda **kw: [SAMPLE_MATCHES[0]])
+    monkeypatch.setattr("scripts.auto_facebook_publisher.render_poster_png", lambda h, p: Path(p).write_bytes(b"PNG") or Path(p))
+    monkeypatch.setattr("scripts.auto_facebook_publisher.fetch_club_star_player", lambda *a, **kw: {"name": "", "image_url": ""})
+
+    res = run_facebook_publisher(
+        mode="match",
+        match_id="401879225",
+        dry_run=True,
+        out_dir=tmp_path / "fb_out",
+        fb_cache_path=tmp_path / "fb_cache.json",
+        blogger_cache_path=b_cache,
+        now=datetime(2026, 11, 27, 19, 30, tzinfo=timezone.utc),
+    )
+    assert "https://kora-live-to.blogspot.com/2026/11/forest-chelsea.html" in res["first_comment"]
+    saved = json.loads(b_cache.read_text(encoding="utf-8"))
+    assert saved["articles"]["401879225:pre_match"]["url"] == "https://kora-live-to.blogspot.com/2026/11/forest-chelsea.html"

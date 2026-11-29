@@ -26,6 +26,8 @@ from scripts.auto_blogger_publisher import (
     get_top_trending_matches,
     load_env_vars,
     load_published_articles,
+    resolve_blogger_post_urls_from_feed,
+    save_published_articles,
 )
 from src.live_score.domain.facebook_caption import (
     DEFAULT_BLOGGER_URL,
@@ -402,6 +404,8 @@ def run_facebook_publisher(
         return {"ok": False, "posted": False, "status_message": "لم يتم العثور على مباريات اليوم.", "matches": []}
 
     blogger_cache = load_published_articles(blogger_cache_path)
+    if resolve_blogger_post_urls_from_feed(blogger_cache) > 0:
+        save_published_articles(blogger_cache, blogger_cache_path)
     fb_cache = load_fb_cache(fb_cache_path)
     out_dir.mkdir(parents=True, exist_ok=True)
     env_vars = load_env_vars()

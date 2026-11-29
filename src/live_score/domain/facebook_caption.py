@@ -6,9 +6,31 @@ from __future__ import annotations
 from datetime import datetime, timezone
 import re
 from typing import Any, Mapping, Sequence
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 from zoneinfo import ZoneInfo
 
 DEFAULT_BLOGGER_URL = "https://kora-live-to.blogspot.com/"
+
+
+def build_utm_url(
+    base_url: str,
+    *,
+    source: str = "facebook",
+    medium: str,
+    campaign: str,
+    content: str | None = None,
+) -> str:
+    """Append or update UTM parameters on ``base_url`` without losing existing query args."""
+    clean = (base_url or DEFAULT_BLOGGER_URL).strip() or DEFAULT_BLOGGER_URL
+    parts = urlsplit(clean)
+    params = dict(parse_qsl(parts.query, keep_blank_values=True))
+    params["utm_source"] = source
+    params["utm_medium"] = medium
+    params["utm_campaign"] = campaign
+    if content:
+        params["utm_content"] = content
+    new_query = urlencode(params)
+    return urlunsplit((parts.scheme, parts.netloc, parts.path, new_query, parts.fragment))
 
 _CAIRO_TZ = ZoneInfo("Africa/Cairo")
 _MECCA_TZ = ZoneInfo("Asia/Riyadh")
@@ -115,7 +137,11 @@ def build_daily_schedule_copy(
     lines.append("#كورة_لايف #مباريات_اليوم #نتائج_مباشرة #كرة_القدم")
 
     caption = _strip_urls("\n".join(lines))
-    target_url = (blogger_url or DEFAULT_BLOGGER_URL).strip()
+    target_url = build_utm_url(
+        (blogger_url or DEFAULT_BLOGGER_URL).strip(),
+        medium="photo_comment",
+        campaign="daily_slate",
+    )
     first_comment = (
         "🔗 لمتابعة النتائج الحية لحظة بلحظة، التشكيلات الرسمية، وملخصات الأهداف فور انتهاء كل مباراة:\n"
         f"{target_url}"
@@ -247,7 +273,13 @@ def build_match_copy(
         ]
         comment_prefix = "🔗 لمتابعة التشكيلة الرسمية والنتيجة المباشرة لحظة بلحظة:"
 
-    target_url = (blogger_url or DEFAULT_BLOGGER_URL).strip()
+    match_id = str(match.get("id") or "featured").strip() or "featured"
+    target_url = build_utm_url(
+        (blogger_url or DEFAULT_BLOGGER_URL).strip(),
+        medium="photo_comment",
+        campaign=f"match_{match_id}",
+        content=stage,
+    )
     return {
         "caption": _strip_urls("\n".join(caption_lines)),
         "first_comment": f"{comment_prefix}\n{target_url}",
@@ -280,7 +312,11 @@ def build_daily_results_copy(
     lines.append("")
     lines.append("#كورة_لايف #نتائج_مباريات_اليوم #أهداف_اليوم #كرة_القدم")
 
-    target_url = (blogger_url or DEFAULT_BLOGGER_URL).strip()
+    target_url = build_utm_url(
+        (blogger_url or DEFAULT_BLOGGER_URL).strip(),
+        medium="photo_comment",
+        campaign="daily_results",
+    )
     first_comment = (
         "🎥 لمتابعة ملخصات وأهداف مباريات اليوم وجداول الترتيب المحدّثة:\n"
         f"{target_url}"

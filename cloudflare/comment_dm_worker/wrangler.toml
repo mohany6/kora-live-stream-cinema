@@ -1,0 +1,11 @@
+name = "kora-comment-dm-worker"
+main = "src/index.mjs"
+compatibility_date = "2026-11-29"
+
+[vars]
+FB_PAGE_ID = "1392473260626895"
+FB_PRIVATE_REPLIES_ENABLED = "false" # Feature-flagged gate: keep "false" until Meta App Review approves pages_messaging
+
+# [[kv_namespaces]]
+# binding = "COMMENT_DM_DEDUP"
+# id = "<YOUR_KV_NAMESPACE_ID>"

@@ -28,6 +28,7 @@ from scripts.extract_tunnel_url import copy_to_clipboard
 
 MAX_DAILY_MATCHES = 5
 PUBLISHED_CACHE_PATH = ROOT / "data" / "published_articles.json"
+DEFAULT_BLOGGER_FEED_URL = "https://kora-live-to.blogspot.com/feeds/posts/default?alt=json&max-results=50"
 
 # League prestige scores for automated trend detection
 LEAGUE_WEIGHTS = {
@@ -321,6 +322,75 @@ def record_published_article(
         entry["url"] = post_url
     articles[key] = entry
     return cache_data
+
+
+def _normalize_feed_title(title: str) -> str:
+    """Normalize Blogger post title for resilient feed-to-cache matching."""
+    return re.sub(r"\s+", " ", (title or "").strip()).casefold()
+
+
+def resolve_blogger_post_urls_from_feed(
+    cache_data: dict[str, Any],
+    *,
+    feed_url: str = DEFAULT_BLOGGER_FEED_URL,
+    session: Any = None,
+    timeout: int = 15,
+) -> int:
+    """Backfill missing article URLs in ``cache_data`` from Blogger's public JSON feed."""
+    articles = cache_data.get("articles")
+    if not isinstance(articles, dict) or not articles:
+        return 0
+
+    missing_entries = [
+        entry
+        for entry in articles.values()
+        if isinstance(entry, dict) and not str(entry.get("url") or "").strip() and entry.get("title")
+    ]
+    if not missing_entries:
+        return 0
+
+    client = session or requests
+    try:
+        resp = client.get(feed_url, timeout=timeout)
+        if getattr(resp, "status_code", 0) != 200:
+            return 0
+        payload = resp.json()
+    except Exception:
+        return 0
+
+    entries = (payload.get("feed") or {}).get("entry") if isinstance(payload, dict) else None
+    if not isinstance(entries, list):
+        return 0
+
+    title_to_url: dict[str, str] = {}
+    for item in entries:
+        if not isinstance(item, Mapping):
+            continue
+        raw_title = ((item.get("title") or {}).get("$t") if isinstance(item.get("title"), Mapping) else "") or ""
+        norm_title = _normalize_feed_title(str(raw_title))
+        if not norm_title:
+            continue
+        links = item.get("link") or []
+        if not isinstance(links, list):
+            continue
+        alt_url = next(
+            (
+                str(link.get("href")).strip()
+                for link in links
+                if isinstance(link, Mapping) and link.get("rel") == "alternate" and link.get("href")
+            ),
+            "",
+        )
+        if alt_url and norm_title not in title_to_url:
+            title_to_url[norm_title] = alt_url
+
+    updated = 0
+    for entry in missing_entries:
+        matched_url = title_to_url.get(_normalize_feed_title(str(entry["title"])))
+        if matched_url:
+            entry["url"] = matched_url
+            updated += 1
+    return updated
 
 
 def load_env_vars() -> dict[str, str]:
@@ -639,6 +709,9 @@ def run_auto_publisher(
                 webbrowser.open("https://www.blogger.com/go/create-post")
             except Exception:
                 pass
+
+    if resolve_blogger_post_urls_from_feed(cache_data) > 0:
+        save_published_articles(cache_data, cache_path)
 
     return processed
 

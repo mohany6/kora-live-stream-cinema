@@ -200,3 +200,120 @@ def test_reel_script_preserves_digits_in_voiceover_and_tags_utm_first_comment():
     assert "utm_source=facebook" in post["first_comment"]
     assert "utm_medium=reel_comment" in post["first_comment"]
     assert "utm_campaign=match_401900873" in post["first_comment"]
+
+
+def test_resolve_reel_post_id_polls_graph_api_when_finish_response_lacks_post_id():
+    from scripts.auto_facebook_reels_publisher import _resolve_reel_post_id
+
+    # Case 1: Post ID already present in finish response
+    p1 = _resolve_reel_post_id("vid_100", "page_999", "tok", {"post_id": "page_999_post_100"})
+    assert p1 == "page_999_post_100"
+
+    # Case 2: Post ID missing in finish response -> poll GET /{video_id}
+    calls = []
+
+    class MockResponse:
+        def __init__(self, data, status_code=200):
+            self._data = data
+            self.status_code = status_code
+
+        def json(self):
+            return self._data
+
+    def mock_get(url, params=None, timeout=None):
+        calls.append(url)
+        if len(calls) == 1:
+            return MockResponse({"status": {"video_status": "processing"}})
+        return MockResponse({"status": {"video_status": "ready"}, "post_id": "post_777"})
+
+    p2 = _resolve_reel_post_id(
+        "vid_200",
+        "page_999",
+        "tok",
+        {"success": True},
+        max_attempts=3,
+        sleep_fn=lambda _: None,
+        get_fn=mock_get,
+    )
+    assert p2 == "page_999_post_777"
+    assert len(calls) == 2
+
+
+def test_post_first_comment_with_fallback_tries_prefixed_post_id_and_video_id():
+    from scripts.auto_facebook_reels_publisher import _post_first_comment_with_fallback
+
+    posted_urls = []
+
+    class MockResponse:
+        def __init__(self, data, status_code):
+            self._data = data
+            self.status_code = status_code
+
+        def json(self):
+            return self._data
+
+    def mock_post(url, data=None, timeout=None):
+        posted_urls.append(url)
+        # First attempt on raw post_id fails with 400
+        if "page_999_post_1" in url:
+            return MockResponse({"id": "comment_abc_123"}, 200)
+        return MockResponse({"error": {"message": "Invalid object ID"}}, 400)
+
+    comment_id = _post_first_comment_with_fallback(
+        post_id="post_1",
+        page_id="page_999",
+        access_token="tok",
+        comment_text="🔗 تابع المباراة هنا",
+        video_id="vid_1",
+        post_fn=mock_post,
+    )
+    assert comment_id == "comment_abc_123"
+    assert len(posted_urls) == 2
+    assert posted_urls[0] == "https://graph.facebook.com/v25.0/post_1/comments"
+    assert posted_urls[1] == "https://graph.facebook.com/v25.0/page_999_post_1/comments"
+
+
+def test_backfill_missing_reel_comments_updates_cache(tmp_path: Path):
+    from scripts.auto_facebook_reels_publisher import backfill_missing_reel_comments
+
+    cache_file = tmp_path / "reels_cache.json"
+    cache_data = {
+        "posts": {
+            "m1_pre": {
+                "video_id": "vid_11",
+                "post_id": "post_11",
+                "comment_id": "",
+                "published_at": "2026-11-28T10:00:00Z",
+            },
+            "m2_post": {
+                "video_id": "vid_22",
+                "post_id": "post_22",
+                "comment_id": "already_commented",
+                "published_at": "2026-11-28T11:00:00Z",
+            },
+        }
+    }
+    blogger_cache = {
+        "articles": {
+            "m1": {"url": "https://kora-live-to.blogspot.com/2026/11/match1.html"}
+        }
+    }
+
+    posted = []
+
+    def fake_post_comment(**kw):
+        posted.append(kw)
+        return f"comment_new_{len(posted)}"
+
+    backfilled_count = backfill_missing_reel_comments(
+        cache_data,
+        page_id="999",
+        access_token="tok",
+        blogger_cache=blogger_cache,
+        post_comment_fn=fake_post_comment,
+    )
+
+    assert backfilled_count == 1
+    assert cache_data["posts"]["m1_pre"]["comment_id"] == "comment_new_1"
+    assert cache_data["posts"]["m2_post"]["comment_id"] == "already_commented"
+

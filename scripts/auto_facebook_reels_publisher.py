@@ -9,9 +9,10 @@ import os
 import shutil
 import subprocess
 import sys
+import time
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Mapping, Sequence
+from typing import Any, Callable, Mapping, Sequence
 
 import requests
 
@@ -34,6 +35,10 @@ from scripts.auto_facebook_publisher import (
     _resolve_blogger_link,
     load_fb_cache,
     save_fb_cache,
+)
+from src.live_score.domain.facebook_caption import (
+    DEFAULT_BLOGGER_URL,
+    build_utm_url,
 )
 from src.live_score.domain.facebook_reel_script import (
     build_reel_script,
@@ -129,6 +134,155 @@ def render_match_reel_mp4(
     return out_mp4_path
 
 
+def _resolve_reel_post_id(
+    video_id: str,
+    page_id: str,
+    access_token: str,
+    fin_data: Mapping[str, Any] | None = None,
+    *,
+    api_version: str = "v25.0",
+    max_attempts: int = 4,
+    sleep_fn: Callable[[float], None] = time.sleep,
+    get_fn: Callable[..., Any] | None = None,
+) -> str:
+    """Resolve the Facebook feed post_id corresponding to the uploaded video Reel."""
+    if fin_data and fin_data.get("post_id"):
+        raw_post_id = str(fin_data["post_id"]).strip()
+        if raw_post_id:
+            return raw_post_id if page_id and raw_post_id.startswith(f"{page_id}_") else (f"{page_id}_{raw_post_id}" if page_id else raw_post_id)
+
+    getter = get_fn or requests.get
+    url = f"https://graph.facebook.com/{api_version}/{video_id}"
+    params = {"fields": "status,post_id,permalink_url", "access_token": access_token}
+
+    for attempt in range(max_attempts):
+        if attempt > 0:
+            sleep_fn(min(2.0 * attempt, 5.0))
+        try:
+            resp = getter(url, params=params, timeout=20)
+            data = resp.json() if hasattr(resp, "json") else {}
+            candidate = str(data.get("post_id") or "").strip()
+            if candidate:
+                return candidate if page_id and candidate.startswith(f"{page_id}_") else (f"{page_id}_{candidate}" if page_id else candidate)
+        except Exception:
+            pass
+
+    return f"{page_id}_{video_id}" if page_id and not video_id.startswith(f"{page_id}_") else video_id
+
+
+def _post_first_comment_with_fallback(
+    *,
+    post_id: str,
+    page_id: str,
+    access_token: str,
+    comment_text: str,
+    api_version: str = "v25.0",
+    video_id: str | None = None,
+    post_fn: Callable[..., Any] | None = None,
+) -> str:
+    """Post first comment with multi-target fallback (post_id -> page_id_post_id -> video_id)."""
+    if not comment_text.strip():
+        return ""
+
+    poster = post_fn or requests.post
+    targets: list[str] = []
+
+    if post_id:
+        targets.append(post_id)
+        if page_id and not post_id.startswith(f"{page_id}_"):
+            targets.append(f"{page_id}_{post_id}")
+    elif video_id:
+        targets.append(video_id)
+
+    if video_id and video_id not in targets:
+        targets.append(video_id)
+
+    for target in targets:
+        url = f"https://graph.facebook.com/{api_version}/{target}/comments"
+        try:
+            resp = poster(url, data={"message": comment_text, "access_token": access_token}, timeout=30)
+            data = resp.json() if hasattr(resp, "json") else {}
+            if getattr(resp, "status_code", 0) in (200, 201) and data.get("id"):
+                return str(data["id"])
+        except Exception:
+            pass
+
+    return ""
+
+
+def backfill_missing_reel_comments(
+    reels_cache: dict[str, Any],
+    page_id: str,
+    access_token: str,
+    blogger_cache: Mapping[str, Any] | None = None,
+    *,
+    api_version: str = "v25.0",
+    post_comment_fn: Callable[..., str] | None = None,
+) -> int:
+    """Iterate reels cache to find any published reels missing first-comment and backfill them."""
+    posts = reels_cache.get("posts", {})
+    if not posts:
+        return 0
+
+    backfilled_count = 0
+    for cache_key, info in posts.items():
+        if not isinstance(info, dict):
+            continue
+        if info.get("comment_id"):
+            continue
+
+        post_id = str(info.get("post_id") or "")
+        video_id = str(info.get("video_id") or "")
+        if not post_id and not video_id:
+            continue
+
+        parts = cache_key.split("_")
+        mid = parts[0] if parts else ""
+        stage = parts[1] if len(parts) > 1 else "reel"
+
+        blogger_url = DEFAULT_BLOGGER_URL
+        if blogger_cache:
+            articles = blogger_cache.get("articles", {})
+            for art_key, art_val in articles.items():
+                if mid in str(art_key) and isinstance(art_val, Mapping) and art_val.get("url"):
+                    blogger_url = str(art_val["url"])
+                    break
+
+        utm_url = build_utm_url(
+            blogger_url,
+            source="facebook",
+            medium="reel_comment",
+            campaign=f"match_{mid}" if mid else "reel_backfill",
+            content=stage,
+        )
+        comment_text = f"🔗 لمتابعة البث المباشر والتشكيلة الرسمية عبر كورة لايف:\n{utm_url}"
+
+        if post_comment_fn:
+            cid = post_comment_fn(
+                post_id=post_id,
+                page_id=page_id,
+                access_token=access_token,
+                comment_text=comment_text,
+                api_version=api_version,
+                video_id=video_id,
+            )
+        else:
+            cid = _post_first_comment_with_fallback(
+                post_id=post_id,
+                page_id=page_id,
+                access_token=access_token,
+                comment_text=comment_text,
+                api_version=api_version,
+                video_id=video_id,
+            )
+
+        if cid:
+            info["comment_id"] = cid
+            backfilled_count += 1
+
+    return backfilled_count
+
+
 def publish_reel_with_first_comment(
     *,
     page_id: str,
@@ -190,17 +344,15 @@ def publish_reel_with_first_comment(
         err_msg = fin_data.get("error", {}).get("message") or f"HTTP {fin_resp.status_code}"
         raise RuntimeError(f"Facebook Reel finish phase failed: {err_msg}")
 
-    post_id = str(fin_data.get("post_id") or video_id)
-    comment_id = ""
-    if post_id and first_comment.strip():
-        c_resp = requests.post(
-            f"https://graph.facebook.com/{api_version}/{post_id}/comments",
-            data={"message": first_comment, "access_token": access_token},
-            timeout=30,
-        )
-        c_data = c_resp.json() if c_resp.content else {}
-        if c_resp.status_code == 200:
-            comment_id = str(c_data.get("id") or "")
+    post_id = _resolve_reel_post_id(video_id, page_id, access_token, fin_data, api_version=api_version)
+    comment_id = _post_first_comment_with_fallback(
+        post_id=post_id,
+        page_id=page_id,
+        access_token=access_token,
+        comment_text=first_comment,
+        api_version=api_version,
+        video_id=video_id,
+    )
 
     return {"video_id": video_id, "post_id": post_id, "comment_id": comment_id}
 
@@ -253,6 +405,16 @@ def run_facebook_reels_publisher(
     env_vars = load_env_vars()
     page_id = _get_setting("FB_PAGE_ID", env_vars)
     access_token = _get_setting("FB_PAGE_ACCESS_TOKEN", env_vars)
+
+    if page_id and access_token and not dry_run:
+        backfilled = backfill_missing_reel_comments(
+            reels_cache,
+            page_id=page_id,
+            access_token=access_token,
+            blogger_cache=blogger_cache,
+        )
+        if backfilled:
+            save_fb_cache(reels_cache, reels_cache_path)
 
     results: list[dict[str, Any]] = []
     for match in selected:

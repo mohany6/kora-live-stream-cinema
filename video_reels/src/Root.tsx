@@ -27,11 +27,12 @@ const defaultProps: MatchReelProps = {
   cta_text: "رابط التشكيلة الرسمية والمتابعة المباشرة في أول تعليق 👇",
   audio_file: "",
   duration_seconds: 18,
+  captions: [],
 };
 
 export const RemotionRoot: React.FC = () => {
   return (
-    <Composition
+    <Composition<any, MatchReelProps>
       id="MatchReel"
       component={MatchReel}
       durationInFrames={540}
@@ -40,7 +41,7 @@ export const RemotionRoot: React.FC = () => {
       height={1920}
       defaultProps={defaultProps}
       calculateMetadata={({ props }) => {
-        const secs = Math.max(15, Math.min(25, Math.round(props.duration_seconds || 18)));
+        const secs = Math.max(15, Math.min(25, Math.round(Number(props?.duration_seconds) || 18)));
         return {
           durationInFrames: secs * 30,
           fps: 30,

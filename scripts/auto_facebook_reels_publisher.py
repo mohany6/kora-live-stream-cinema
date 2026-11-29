@@ -97,6 +97,18 @@ def render_match_reel_mp4(
         "audio_file": audio_file_name,
         "duration_seconds": duration_seconds,
     }
+    captions_data: list[Any] = []
+    if audio_path:
+        captions_file = audio_path.with_suffix(".captions.json")
+        if captions_file.exists():
+            try:
+                captions_data = json.loads(captions_file.read_text(encoding="utf-8"))
+            except Exception:
+                captions_data = []
+    if not captions_data and "captions" in script_payload:
+        captions_data = list(script_payload.get("captions") or [])
+    props["captions"] = captions_data
+
     props_path = out_mp4_path.with_suffix(".props.json")
     props_path.write_text(json.dumps(props, ensure_ascii=False, indent=2), encoding="utf-8")
 

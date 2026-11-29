@@ -11,6 +11,7 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
+import { CaptionChunk, findActiveCaption } from "./captions";
 
 export interface GoalEventItem {
   player: string;
@@ -25,6 +26,7 @@ export interface StatBarItem {
 }
 
 export interface MatchReelProps {
+  [key: string]: unknown;
   stage: string;
   home_team: string;
   away_team: string;
@@ -49,6 +51,7 @@ export interface MatchReelProps {
   cta_text: string;
   audio_file?: string;
   duration_seconds?: number;
+  captions?: CaptionChunk[];
 }
 
 const PARTICLES = Array.from({ length: 34 }, (_, i) => ({
@@ -251,6 +254,12 @@ export const MatchReel: React.FC<MatchReelProps> = (props) => {
     extrapolateRight: "clamp",
   });
   const watermarkX = interpolate(frame, [0, durationInFrames], [120, -240]);
+
+  const currentMs = (frame / fps) * 1000;
+  const { chunk: activeChunk, wordIndex: activeWordIdx } = findActiveCaption(
+    props.captions,
+    currentMs
+  );
 
   return (
     <AbsoluteFill
@@ -708,6 +717,61 @@ export const MatchReel: React.FC<MatchReelProps> = (props) => {
       {/* Flash Frame Burst */}
       {flashOpacity > 0 ? (
         <AbsoluteFill style={{ backgroundColor: "#FFFFFF", opacity: flashOpacity, pointerEvents: "none" }} />
+      ) : null}
+
+      {/* Synced Arabic Captions Overlay */}
+      {activeChunk ? (
+        <div
+          style={{
+            position: "absolute",
+            bottom: 112,
+            left: 48,
+            right: 48,
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+            zIndex: 40,
+            pointerEvents: "none",
+          }}
+        >
+          <div
+            style={{
+              background: "rgba(8, 13, 26, 0.88)",
+              border: "1px solid rgba(255, 179, 0, 0.35)",
+              borderRadius: 22,
+              padding: "12px 28px",
+              boxShadow: "0 12px 36px rgba(0,0,0,0.85), 0 0 20px rgba(255,179,0,0.15)",
+              display: "flex",
+              flexWrap: "wrap",
+              justifyContent: "center",
+              alignItems: "center",
+              gap: 12,
+              maxWidth: "92%",
+            }}
+          >
+            {activeChunk.words.map((w, idx) => {
+              const isHighlight = idx === activeWordIdx;
+              return (
+                <span
+                  key={idx}
+                  style={{
+                    fontSize: 44,
+                    fontWeight: 900,
+                    lineHeight: 1.3,
+                    color: isHighlight ? "#FFB300" : "rgba(255, 255, 255, 0.9)",
+                    textShadow: isHighlight
+                      ? "0 0 20px rgba(255,179,0,0.8), 0 4px 12px rgba(0,0,0,0.9)"
+                      : "0 4px 12px rgba(0,0,0,0.9)",
+                    transform: isHighlight ? "scale(1.08)" : "scale(1)",
+                    display: "inline-block",
+                  }}
+                >
+                  {w.text}
+                </span>
+              );
+            })}
+          </div>
+        </div>
       ) : null}
 
       {/* Bottom Broadcast Progress Bar */}

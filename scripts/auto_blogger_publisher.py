@@ -3,10 +3,12 @@
 
 from __future__ import annotations
 
+import html as _html
 import json
 import os
 import re
 import sys
+import time
 import webbrowser
 from datetime import datetime, timezone
 from pathlib import Path
@@ -197,8 +199,13 @@ def get_top_trending_matches(
         current_now = current_now.replace(tzinfo=timezone.utc)
     target_date_str = current_now.astimezone(timezone.utc).strftime("%Y-%m-%d")
 
-    cat = create_catalog(current_now, sync_refresh=True)
+    cat = create_catalog(current_now)
     if cat is not None:
+        if hasattr(cat, "refresh"):
+            try:
+                cat.refresh(current_now, force=True)
+            except TypeError:
+                cat.refresh(current_now)
         fixture_map = cat.fixture_map(current_now)
     else:
         fixture_map = {d.match.id: d for d in load_fixtures(current_now)}
@@ -516,11 +523,50 @@ def _email_is_configured(env_vars: Mapping[str, str]) -> bool:
     )
 
 
+_EMAIL_STRIP_SCRIPT_RE = re.compile(r"<script\b[^>]*>[\s\S]*?</script>", re.I)
+_EMAIL_STRIP_COMMENT_RE = re.compile(r"<!--[\s\S]*?-->")
+_EMAIL_STRIP_HIDDEN_DIV_RE = re.compile(
+    r'<div\b[^>]*\bstyle=["\'][^"\']*display\s*:\s*none[^"\']*["\'][^>]*>[\s\S]*?</div>',
+    re.I,
+)
+_EMAIL_AD_LINK_BLOCK_RE = re.compile(
+    r'<div\b[^>]*>(?:(?!</div>).)*?(?:budgetezy\.org|asiafilm\.org|czernik\.org)(?:(?!</div>).)*?</div>',
+    re.I | re.S,
+)
+_EMAIL_AD_ANCHOR_RE = re.compile(
+    r'<a\b[^>]*href=["\'][^"\']*(?:budgetezy\.org|asiafilm\.org|czernik\.org)[^"\']*["\'][^>]*>[\s\S]*?</a>',
+    re.I,
+)
+
+
+def _sanitize_html_for_blogger_email(html_content: str) -> str:
+    """Strip scripts, hidden divs, and external ad-network URLs that trigger @blogger.com blocks."""
+    cleaned = _EMAIL_STRIP_SCRIPT_RE.sub("", html_content or "")
+    cleaned = _EMAIL_STRIP_HIDDEN_DIV_RE.sub("", cleaned)
+    cleaned = _EMAIL_AD_LINK_BLOCK_RE.sub("", cleaned)
+    cleaned = _EMAIL_AD_ANCHOR_RE.sub("", cleaned)
+    cleaned = _EMAIL_STRIP_COMMENT_RE.sub("", cleaned)
+    # Remove any empty banner wrappers and "Adsterra Direct Link" captions left behind
+    cleaned = re.sub(r"<div\b[^>]*>\s*خادم بديل[^<]*</div>", "", cleaned, flags=re.I)
+    cleaned = re.sub(r"<div\b[^>]*>\s*</div>", "", cleaned, flags=re.I)
+    return re.sub(r"\n{3,}", "\n\n", cleaned).strip()
+
+
+def _html_to_plain_text(html_content: str) -> str:
+    """Produce a readable plain-text alternative for multipart MIME delivery."""
+    text = re.sub(r"<(?:br|/p|/div|/h[1-6]|/li|/tr)\b[^>]*>", "\n", html_content, flags=re.I)
+    text = re.sub(r"<[^>]+>", " ", text)
+    text = _html.unescape(text)
+    lines = [re.sub(r"[ \t]+", " ", ln).strip() for ln in text.splitlines()]
+    return "\n".join(ln for ln in lines if ln)
+
+
 def publish_article_via_email(title: str, html_content: str) -> bool:
     """Send generated article to Blogger via Mail-to-Blogger secret email address."""
     import smtplib
     from email.mime.multipart import MIMEMultipart
     from email.mime.text import MIMEText
+    from email.utils import formatdate, make_msgid
 
     env_vars = load_env_vars()
     smtp_user = _get_setting("SMTP_USER", env_vars)
@@ -532,12 +578,18 @@ def publish_article_via_email(title: str, html_content: str) -> bool:
     if not (smtp_user and smtp_pwd and to_email):
         return False
 
+    clean_html = _sanitize_html_for_blogger_email(html_content)
+    plain_body = _html_to_plain_text(clean_html) or title
+
     print(f"\n[*] جاري إرسال ونشر المقال تلقائياً إلى بلوجر ({to_email})...")
     msg = MIMEMultipart("alternative")
     msg["Subject"] = title
     msg["From"] = smtp_user
     msg["To"] = to_email
-    msg.attach(MIMEText(html_content, "html", "utf-8"))
+    msg["Date"] = formatdate(localtime=True)
+    msg["Message-ID"] = make_msgid(domain=smtp_user.split("@")[-1] if "@" in smtp_user else "kora.local")
+    msg.attach(MIMEText(plain_body, "plain", "utf-8"))
+    msg.attach(MIMEText(clean_html, "html", "utf-8"))
 
     try:
         with smtplib.SMTP(smtp_host, smtp_port, timeout=15) as server:
@@ -617,6 +669,7 @@ def run_auto_publisher(
     first_unpublished_article: dict[str, Any] | None = None
     first_unpublished_file: Path | None = None
 
+    email_sent_count = 0
     for match in trending:
         match_id = str(match["id"])
         stage = match.get("stage") or (
@@ -657,9 +710,17 @@ def run_auto_publisher(
             method = "blogger_api"
         elif api_result is None:
             if _email_is_configured(env_vars):
+                if email_sent_count > 0 and not os.environ.get("PYTEST_CURRENT_TEST"):
+                    try:
+                        delay = float(_get_setting("BLOGGER_EMAIL_DELAY_SECONDS", env_vars) or "10")
+                    except ValueError:
+                        delay = 10.0
+                    if delay > 0:
+                        time.sleep(delay)
                 if publish_article_via_email(article["title"], article["content"]):
                     published = True
                     method = "email"
+                    email_sent_count += 1
             elif record_unconfigured:
                 published = True
                 method = "local_archive"

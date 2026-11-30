@@ -45,7 +45,9 @@ except Exception as e:
     print(f"Error fetching from ESPN: {e}")
 
 print("\n--- 2. Testing LiveFixturesCatalog ---")
-cat = create_catalog(now, sync_refresh=True)
+cat = create_catalog(now)
+if cat and hasattr(cat, "refresh"):
+    cat.refresh(now, force=True)
 if cat:
     fix_map = cat.fixture_map(now)
     print(f"Catalog fixture count: {len(fix_map)}")

@@ -199,8 +199,10 @@ def export_static_matches_json(
     current_now = _ensure_utc(now or datetime.now(timezone.utc))
     zone, timezone_label = resolve_timezone(timezone_name)
 
-    catalog = create_catalog(current_now, sync_refresh=force_refresh)
+    catalog = create_catalog(current_now)
     if catalog is not None:
+        if force_refresh and isinstance(catalog, LiveFixturesCatalog):
+            catalog.refresh(current_now, force=True)
         fixture_map = catalog.fixture_map(current_now)
         if hydrate_details and isinstance(catalog, LiveFixturesCatalog):
             fixture_map = _hydrate_catalog_details(catalog, fixture_map, current_now)

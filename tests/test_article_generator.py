@@ -524,3 +524,76 @@ def test_article_localizes_english_team_names_to_arabic():
     assert "Liverpool" not in article["title"]
 
 
+def test_publish_article_via_email_sanitizes_scripts_and_ad_urls(monkeypatch):
+    import smtplib
+
+    captured: dict = {}
+
+    class _FakeSMTP:
+        def __init__(self, host, port, timeout=None):
+            captured["host"] = host
+            captured["port"] = port
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return False
+
+        def ehlo(self):
+            pass
+
+        def starttls(self):
+            pass
+
+        def login(self, user, pwd):
+            captured["user"] = user
+
+        def sendmail(self, sender, recipients, raw_msg):
+            captured["sender"] = sender
+            captured["recipients"] = recipients
+            captured["raw_msg"] = raw_msg
+
+    monkeypatch.setattr(
+        publisher,
+        "load_env_vars",
+        lambda: {
+            "SMTP_USER": "sender@gmail.com",
+            "SMTP_PASSWORD": "app-password",
+            "BLOGGER_PUBLISH_EMAIL": "user.secret@blogger.com",
+        },
+    )
+    monkeypatch.setattr(smtplib, "SMTP", _FakeSMTP)
+
+    article = generate_blogger_article(
+        {
+            "id": "m_mail_clean",
+            "home_team": "ليفربول",
+            "away_team": "ريال مدريد",
+            "competition": "دوري أبطال أوروبا",
+            "kickoff_time": "2026-11-30T20:00:00Z",
+        },
+        platform_base_url="https://kora-stream-cinema.pages.dev",
+        stage="pre_match",
+    )
+
+    ok = publisher.publish_article_via_email(article["title"], article["content"])
+    assert ok is True
+    import email as _email
+    parsed = _email.message_from_string(captured["raw_msg"])
+    assert parsed["Message-ID"]
+    parts = {
+        part.get_content_type(): part.get_payload(decode=True).decode("utf-8")
+        for part in parsed.walk()
+        if part.get_content_maintype() == "text"
+    }
+    assert "text/plain" in parts
+    assert "text/html" in parts
+    decoded_html = parts["text/html"]
+    assert "budgetezy.org" not in decoded_html
+    assert "czernik.org" not in decoded_html
+    assert "<script" not in decoded_html.lower()
+    assert "display:none" not in decoded_html.lower()
+    assert "https://kora-stream-cinema.pages.dev/match/m_mail_clean" in decoded_html
+
+

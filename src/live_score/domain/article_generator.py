@@ -210,6 +210,57 @@ def _normalize_highlight_embed_url(raw_url: Any) -> tuple[str | None, str]:
     return url, url
 
 
+_EN_TO_AR_CLUB_MAP: dict[str, str] = {
+    "real madrid": "ريال مدريد",
+    "barcelona": "برشلونة",
+    "fc barcelona": "برشلونة",
+    "atletico madrid": "أتلتيكو مدريد",
+    "liverpool": "ليفربول",
+    "manchester city": "مانشستر سيتي",
+    "manchester united": "مانشستر يونايتد",
+    "arsenal": "أرسنال",
+    "chelsea": "تشيلسي",
+    "tottenham": "توتنهام",
+    "tottenham hotspur": "توتنهام",
+    "newcastle united": "نيوكاسل يونايتد",
+    "aston villa": "أستون فيلا",
+    "nottingham forest": "نوتنغهام فورست",
+    "bayern munich": "بايرن ميونخ",
+    "borussia dortmund": "بوروسيا دورتموند",
+    "bayer leverkusen": "باير ليفركوزن",
+    "paris saint-germain": "باريس سان جيرمان",
+    "psg": "باريس سان جيرمان",
+    "inter": "إنتر ميلان",
+    "inter milan": "إنتر ميلان",
+    "ac milan": "ميلان",
+    "milan": "ميلان",
+    "juventus": "يوفنتوس",
+    "napoli": "نابولي",
+    "as roma": "روما",
+    "roma": "روما",
+    "al ahly": "الأهلي",
+    "zamalek": "الزمالك",
+    "pyramids": "بيراميدز",
+    "al hilal": "الهلال",
+    "al-hilal": "الهلال",
+    "al nassr": "النصر",
+    "al-nassr": "النصر",
+    "al ittihad": "الاتحاد",
+    "al-ittihad": "الاتحاد",
+    "al ahli": "الأهلي السعودي",
+    "al-ahli": "الأهلي السعودي",
+    "al shabab": "الشباب",
+}
+
+
+def _localize_team_name(name: str) -> str:
+    """Transliterate known English club names to Arabic to prevent mixed-script SEO titles."""
+    cleaned = str(name or "").strip()
+    if not cleaned:
+        return cleaned
+    return _EN_TO_AR_CLUB_MAP.get(cleaned.lower(), cleaned)
+
+
 def _build_schema_json(
     *,
     home: str,
@@ -221,8 +272,10 @@ def _build_schema_json(
     stage: str,
     home_score: int,
     away_score: int,
+    channel: str = "",
+    highlight_embed_url: str = "",
 ) -> str:
-    """Build Schema.org SportsEvent JSON-LD safely escaped against script breakout."""
+    """Build Schema.org @graph JSON-LD (SportsEvent + NewsArticle + BroadcastEvent/VideoObject)."""
     if stage == "post_match":
         name = f"أهداف وملخص مباراة {home} ({home_score} - {away_score}) {away} - {competition}"
         description = (
@@ -238,8 +291,7 @@ def _build_schema_json(
         )
         event_status = "https://schema.org/EventScheduled"
 
-    schema_data: dict[str, Any] = {
-        "@context": "https://schema.org",
+    sports_event: dict[str, Any] = {
         "@type": "SportsEvent",
         "name": name,
         "startDate": kickoff_iso,
@@ -260,6 +312,46 @@ def _build_schema_json(
             "price": "0",
             "priceCurrency": "USD",
         },
+    }
+
+    news_article: dict[str, Any] = {
+        "@type": "NewsArticle",
+        "headline": name,
+        "description": description,
+        "datePublished": kickoff_iso,
+        "dateModified": kickoff_iso,
+        "inLanguage": "ar",
+        "author": {"@type": "Organization", "name": "كورة لايف"},
+        "publisher": {"@type": "Organization", "name": "كورة لايف"},
+    }
+
+    graph: list[dict[str, Any]] = [sports_event, news_article]
+
+    if stage == "pre_match":
+        broadcast_event: dict[str, Any] = {
+            "@type": "BroadcastEvent",
+            "name": f"البث المباشر لمباراة {home} ضد {away}",
+            "isLiveBroadcast": True,
+            "startDate": kickoff_iso,
+            "broadcastOfEvent": {"@type": "SportsEvent", "name": name},
+        }
+        if channel:
+            broadcast_event["videoFormat"] = "HD"
+        graph.append(broadcast_event)
+    elif highlight_embed_url and highlight_embed_url.strip().lower().startswith(("https://", "http://")):
+        graph.append(
+            {
+                "@type": "VideoObject",
+                "name": name,
+                "description": description,
+                "uploadDate": kickoff_iso,
+                "embedUrl": highlight_embed_url.strip(),
+            }
+        )
+
+    schema_data: dict[str, Any] = {
+        "@context": "https://schema.org",
+        "@graph": graph,
     }
     return json.dumps(schema_data, ensure_ascii=False, indent=2).replace("</", "<\\/")
 
@@ -806,8 +898,8 @@ def generate_blogger_article(
     if normalized_stage not in {"pre_match", "post_match"}:
         raise ValueError(f"Unsupported article stage: {stage}")
 
-    home = str(match.get("home_team") or match.get("home_name") or "الفريق المضيف")
-    away = str(match.get("away_team") or match.get("away_name") or "الفريق الضيف")
+    home = _localize_team_name(str(match.get("home_team") or match.get("home_name") or "الفريق المضيف"))
+    away = _localize_team_name(str(match.get("away_team") or match.get("away_name") or "الفريق الضيف"))
     competition = str(match.get("competition") or match.get("league") or "مباراة ودية / دوري كرة القدم")
     raw_kickoff = match.get("kickoff_time") or match.get("start_time") or datetime.now(timezone.utc)
     venue = str(match.get("venue") or match.get("stadium") or "ملعب المباراة")
@@ -852,6 +944,8 @@ def generate_blogger_article(
         stage=normalized_stage,
         home_score=home_score,
         away_score=away_score,
+        channel=channel,
+        highlight_embed_url=str(match.get("highlight_embed_url") or ""),
     )
 
     lineups_dict = match.get("lineups") if isinstance(match.get("lineups"), Mapping) else {}
@@ -921,12 +1015,6 @@ def generate_blogger_article(
     في حين يسعى نادي <strong>{away_esc}</strong> لتقديم أداء قوي واستغلال الفرص الهجومية للخروج بنتيجة إيجابية تسعد جماهيره.
     يمكنكم متابعة التشكيل الرسمي لكلا الفريقين فور اعتماده، بجانب رصد مباشر للإنذارات والأهداف عبر منصة البث المباشر.
   </p>
-
-  <!-- كلمات البحث المفتاحية الرائجة في جوجل -->
-  <div style="background: #f1f5f9; padding: 14px; border-radius: 8px; margin-top: 25px; font-size: 12px; color: #64748b;">
-    <strong>الكلمات الدلالية الرائجة:</strong>
-    مشاهدة مباراة {home_esc} و{away_esc} بث مباشر، يلا شوت مباراة {home_esc} اليوم، كورة لايف {away_esc}، القنوات الناقلة لمباراة {home_esc}، معلق مباراة {home_esc} و{away_esc}، بث مباشر {competition_esc} بدون تقطيع، أهداف وملخص مباراة {home_esc}.
-  </div>
 
 {_build_adsterra_footer_blocks()}
 </div>"""
@@ -1034,12 +1122,6 @@ def generate_blogger_article(
        style="display: inline-block; background: #0f172a; color: #ffffff; text-decoration: none; padding: 14px 28px; font-size: 15px; font-weight: bold; border-radius: 10px;">
       📊 استعراض الإحصائيات والتشكيل الكامل في مركز المباراة
     </a>
-  </div>
-
-  <!-- كلمات البحث المفتاحية الرائجة في جوجل -->
-  <div style="background: #f1f5f9; padding: 14px; border-radius: 8px; margin-top: 25px; font-size: 12px; color: #64748b;">
-    <strong>الكلمات الدلالية الرائجة:</strong>
-    أهداف وملخص مباراة {home_esc} و{away_esc}، نتيجة مباراة {home_esc} اليوم، ملخص {home_esc} ضد {away_esc}، أهداف {competition_esc} اليوم، تحليل مباراة {home_esc} و{away_esc}.
   </div>
 
 {_build_adsterra_footer_blocks()}

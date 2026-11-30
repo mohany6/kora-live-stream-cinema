@@ -466,3 +466,61 @@ def test_resolve_blogger_access_token_prioritizes_refresh_token(monkeypatch):
     )
     assert tok == "fresh-refreshed-token"
 
+
+def test_article_schema_includes_news_article_and_broadcast_or_video_object():
+    pre_match = {
+        "id": "m_seo_1",
+        "home_team": "ريال مدريد",
+        "away_team": "ليفربول",
+        "competition": "دوري أبطال أوروبا",
+        "kickoff_time": "2026-11-30T20:00:00Z",
+        "venue": "سانتياغو برنابيو",
+        "channel": "beIN Sports 1 HD",
+    }
+    pre = generate_blogger_article(pre_match, stage="pre_match")
+    assert '"@type": "SportsEvent"' in pre["content"]
+    assert '"@type": "NewsArticle"' in pre["content"]
+    assert '"@type": "BroadcastEvent"' in pre["content"]
+
+    post_match = dict(
+        pre_match,
+        home_score=2,
+        away_score=1,
+        status="FINISHED",
+        highlight_embed_url="https://www.youtube.com/embed/dQw4w9WgXcQ",
+    )
+    post = generate_blogger_article(post_match, stage="post_match")
+    assert '"@type": "SportsEvent"' in post["content"]
+    assert '"@type": "NewsArticle"' in post["content"]
+    assert '"@type": "VideoObject"' in post["content"]
+
+
+def test_article_has_no_keyword_stuffing_block():
+    match = {
+        "id": "m_seo_2",
+        "home_team": "الأهلي",
+        "away_team": "الزمالك",
+        "competition": "الدوري المصري",
+        "kickoff_time": "2026-11-30T19:00:00Z",
+    }
+    pre = generate_blogger_article(match, stage="pre_match")
+    post = generate_blogger_article(dict(match, home_score=2, away_score=0), stage="post_match")
+    assert "الكلمات الدلالية الرائجة" not in pre["content"]
+    assert "الكلمات الدلالية الرائجة" not in post["content"]
+
+
+def test_article_localizes_english_team_names_to_arabic():
+    match = {
+        "id": "m_seo_3",
+        "home_team": "Real Madrid",
+        "away_team": "Liverpool",
+        "competition": "دوري أبطال أوروبا",
+        "kickoff_time": "2026-11-30T20:00:00Z",
+    }
+    article = generate_blogger_article(match, stage="pre_match")
+    assert "ريال مدريد" in article["title"]
+    assert "ليفربول" in article["title"]
+    assert "Real Madrid" not in article["title"]
+    assert "Liverpool" not in article["title"]
+
+

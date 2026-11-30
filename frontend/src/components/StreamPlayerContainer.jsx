@@ -47,6 +47,8 @@ export default function StreamPlayerContainer({ servers = [], channel, commentat
   const [retryKey, setRetryKey] = useState(0);
   const [qualityLevels, setQualityLevels] = useState([]);
   const [selectedQuality, setSelectedQuality] = useState(-1);
+  const [embedOpen, setEmbedOpen] = useState(false);
+  const [copiedEmbed, setCopiedEmbed] = useState(false);
 
   const iframeLoaded = useRef(false);
   const videoRef = useRef(null);
@@ -192,6 +194,28 @@ export default function StreamPlayerContainer({ servers = [], channel, commentat
     setRetryKey((value) => value + 1);
   }
 
+  function reloadCurrentServer() {
+    setFailedAll(false);
+    setRetryKey((value) => value + 1);
+  }
+
+  const embedPageUrl =
+    typeof window !== "undefined" ? window.location.href : cleanStreamUrl(current?.url);
+  const embedSnippet = `<iframe src="${embedPageUrl}" width="100%" height="500px" frameborder="0" allowfullscreen="true" scrolling="no"></iframe>`;
+
+  async function copyEmbedCode() {
+    try {
+      if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(embedSnippet);
+      }
+      setCopiedEmbed(true);
+      setTimeout(() => setCopiedEmbed(false), 2000);
+    } catch {
+      setCopiedEmbed(true);
+      setTimeout(() => setCopiedEmbed(false), 2000);
+    }
+  }
+
   if (!activeServers.length) {
     return (
       <section className="mx-auto w-full max-w-2xl space-y-3 sm:max-w-3xl" aria-label="مشغل البث المباشر">
@@ -233,9 +257,42 @@ export default function StreamPlayerContainer({ servers = [], channel, commentat
 
   return (
     <section className="mx-auto w-full max-w-2xl space-y-3 sm:max-w-3xl" aria-label="مشغل البث المباشر">
+      {/* Top Watch Action Bar (inspired by AlbaPlayer / pinkshooters refresh & embed bar) */}
+      <div
+        dir="rtl"
+        className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 bg-slate-100/90 px-3 py-2 dark:border-slate-800 dark:bg-slate-900/90"
+      >
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            data-testid="stream-refresh-btn"
+            onClick={reloadCurrentServer}
+            className="inline-flex items-center gap-1.5 rounded-lg bg-rose-700 px-3 py-1.5 text-xs font-extrabold text-white shadow-sm transition hover:bg-rose-600"
+          >
+            <span>🔄</span>
+            <span>تحديث البث</span>
+          </button>
+          <span className="hidden text-[11px] font-bold text-slate-500 dark:text-slate-400 sm:inline">
+            {current?.server_name || "البث المباشر"}
+          </span>
+        </div>
+        <button
+          type="button"
+          data-testid="stream-embed-btn"
+          onClick={() => {
+            setCopiedEmbed(false);
+            setEmbedOpen(true);
+          }}
+          className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold text-slate-700 transition hover:border-brand hover:text-brand dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+        >
+          <span>&lt;/&gt;</span>
+          <span>كود التضمين</span>
+        </button>
+      </div>
+
       <div
         className="relative mx-auto flex w-full items-center justify-center overflow-hidden rounded-2xl border border-slate-800/60 bg-slate-950 shadow-player"
-        style={{ aspectRatio: "16 / 9", maxHeight: "380px" }}
+        style={{ aspectRatio: "16 / 9", maxHeight: "480px" }}
       >
         {failedAll ? (
           <div
@@ -365,6 +422,61 @@ export default function StreamPlayerContainer({ servers = [], channel, commentat
               المعلق: {commentator}
             </span>
           )}
+        </div>
+      )}
+
+      {/* Troubleshooting Notice Banner */}
+      <div
+        dir="rtl"
+        data-testid="stream-troubleshoot-notice"
+        className="rounded-xl border border-rose-500/30 bg-rose-950/75 px-3.5 py-2 text-center text-[11px] font-bold leading-relaxed text-rose-100 shadow-sm sm:text-xs"
+      >
+        تنبيه: إذا توقف البث قم بالضغط على زر <span className="text-amber-300">تحديث البث</span> أو اختر سيرفراً آخر من الأعلى لمشاهدة البث المباشر بدون تقطيع.
+      </div>
+
+      {/* Embed Code Modal */}
+      {embedOpen && (
+        <div
+          data-testid="embed-code-modal"
+          role="dialog"
+          aria-modal="true"
+          aria-label="كود التضمين"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4"
+        >
+          <div
+            dir="rtl"
+            className="w-full max-w-lg rounded-2xl border border-slate-700 bg-slate-900 p-5 text-white shadow-2xl"
+          >
+            <div className="mb-3 flex items-center justify-between">
+              <h3 className="text-sm font-black sm:text-base">كود التضمين (Embed)</h3>
+              <button
+                type="button"
+                data-testid="embed-modal-close"
+                onClick={() => setEmbedOpen(false)}
+                className="rounded-full bg-slate-800 px-2.5 py-1 text-xs font-bold text-slate-300 hover:bg-slate-700 hover:text-white"
+              >
+                ✕
+              </button>
+            </div>
+            <textarea
+              readOnly
+              dir="ltr"
+              data-testid="embed-code-textarea"
+              value={embedSnippet}
+              rows={3}
+              className="w-full rounded-xl border border-slate-700 bg-slate-950 p-3 font-mono text-xs text-sky-300 focus:outline-none"
+            />
+            <div className="mt-3 flex justify-end gap-2">
+              <button
+                type="button"
+                data-testid="embed-copy-btn"
+                onClick={copyEmbedCode}
+                className="rounded-full bg-sky-500 px-4 py-1.5 text-xs font-extrabold text-slate-950 transition hover:bg-sky-400"
+              >
+                {copiedEmbed ? "تم النسخ ✓" : "نسخ الكود"}
+              </button>
+            </div>
+          </div>
         </div>
       )}
     </section>

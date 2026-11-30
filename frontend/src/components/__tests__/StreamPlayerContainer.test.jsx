@@ -258,4 +258,36 @@ describe("StreamPlayerContainer", () => {
     fireEvent.click(fhdBtn);
     expect(fhdBtn).toHaveClass("bg-brand");
   });
+
+  it("renders refresh button, troubleshooting notice, and working embed modal without extra tabs", () => {
+    render(<StreamPlayerContainer servers={iframeServers} channel="beIN Sports 2" />);
+
+    expect(screen.getAllByRole("tab")).toHaveLength(2);
+    expect(screen.getByTestId("stream-troubleshoot-notice")).toHaveTextContent("إذا توقف البث");
+
+    // Clicking refresh reloads current server while staying on active tab
+    fireEvent.click(screen.getByTestId("server-pill-1"));
+    expect(screen.getByTestId("server-pill-1")).toHaveAttribute("aria-selected", "true");
+    fireEvent.click(screen.getByTestId("stream-refresh-btn"));
+    expect(screen.getByTestId("server-pill-1")).toHaveAttribute("aria-selected", "true");
+
+    // Embed modal opens, displays iframe code, copies, and closes
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, "clipboard", {
+      value: { writeText },
+      configurable: true,
+    });
+
+    fireEvent.click(screen.getByTestId("stream-embed-btn"));
+    expect(screen.getByTestId("embed-code-modal")).toBeInTheDocument();
+    expect(screen.getByTestId("embed-code-textarea").value).toContain("<iframe");
+
+    await act(async () => {
+      fireEvent.click(screen.getByTestId("embed-copy-btn"));
+    });
+    expect(writeText).toHaveBeenCalledTimes(1);
+
+    fireEvent.click(screen.getByTestId("embed-modal-close"));
+    expect(screen.queryByTestId("embed-code-modal")).not.toBeInTheDocument();
+  });
 });

@@ -629,4 +629,18 @@ def test_priority_resolver_timing_gate_and_hydration(sample_teams, sample_league
     assert len(res_admin.stream_servers) == 0
 
 
+def test_channel_stream_mapper_supports_extended_xtra_and_starzplay_slugs():
+    from live_score.domain.resolver import ChannelStreamMapper
+
+    assert ChannelStreamMapper.normalize_slug("beIN SPORTS XTRA 7") == "bein-sports-xtra-7"
+    assert ChannelStreamMapper.normalize_slug("بي ان سبورت اكسترا 9") == "bein-sports-xtra-9"
+    assert ChannelStreamMapper.normalize_slug("Starzplay") == "starzplay-1"
+    assert ChannelStreamMapper.normalize_slug("ستارز بلاي 2") == "starzplay-2"
+
+    servers = ChannelStreamMapper.get_servers("Starzplay 2")
+    assert len(servers) == 2
+    assert servers[0].url == "/api/v1/stream/player/starzplay-2"
+    assert len(ChannelStreamMapper.ALBA_MIRROR_URLS) >= 3
+
+
 

@@ -835,6 +835,11 @@ class ChannelStreamMapper:
     """
 
     ALBA_BASE_URL: str = "https://24.shootinggames1.com/albaplayer"
+    ALBA_MIRROR_URLS: tuple[str, ...] = (
+        "https://24.shootinggames1.com/albaplayer",
+        "https://23.shootinggames1.com/albaplayer",
+        "https://1.shootinggames1.com/albaplayer",
+    )
     SANDBOX_CONFIG: str = "allow-forms allow-same-origin allow-scripts allow-presentation"
 
     KNOWN_M3U8: dict[str, str] = {
@@ -856,23 +861,28 @@ class ChannelStreamMapper:
         for ar_d, en_d in cls._ARABIC_DIGITS.items():
             clean = clean.replace(ar_d, en_d)
 
-        # 1. beIN SPORTS XTRA 1 & 2
+        # 1. beIN SPORTS XTRA 1 to 9
         if any(k in clean for k in ["xtra", "extra", "اكسترا", "إكسترا"]):
-            if "1" in clean:
-                return "bein-sports-xtra-1"
-            if "2" in clean:
-                return "bein-sports-xtra-2"
+            match = re.search(r"([1-9])", clean)
+            if match:
+                return f"bein-sports-xtra-{match.group(1)}"
 
-        # 2. beIN SPORTS English
+        # 2. Starzplay 1 & 2
+        if any(k in clean for k in ["starzplay", "starz play", "ستارز بلاي", "ستارزبلاي"]):
+            if "2" in clean:
+                return "starzplay-2"
+            return "starzplay-1"
+
+        # 3. beIN SPORTS English
         if "english" in clean or "إنجليزية" in clean or "انجليزية" in clean:
             if "1" in clean:
                 return "bein-sports-english-1"
 
-        # 3. beIN SPORTS News / الإخبارية
+        # 4. beIN SPORTS News / الإخبارية
         if "news" in clean or "إخبارية" in clean or "اخبارية" in clean:
             return "bein-sports-news"
 
-        # 4. beIN SPORTS HD 1 to 9
+        # 5. beIN SPORTS HD 1 to 9
         is_bein = any(k in clean for k in ["bein", "بي ان", "بين", "سبورت"])
         if is_bein:
             # Look for channel numbers 1-9

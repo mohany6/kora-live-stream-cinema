@@ -158,9 +158,10 @@ class LiveFixturesCatalog:
         self._refresh_now(now, force)
 
     def _refresh_now(self, now: datetime, force: bool) -> None:
-        # Only one thread refreshes; everyone else immediately reads whatever
-        # is already cached rather than queueing behind a slow upstream.
-        if not self._refresh_lock.acquire(blocking=False):
+        # Non-forced refreshes skip if another refresh is already in flight so
+        # web readers never queue; forced/synchronous refreshes wait for the lock
+        # so CLI exporters never observe unreplaced seeded demo fixtures.
+        if not self._refresh_lock.acquire(blocking=force):
             return
         try:
             if not self._needs_refresh(now, force):

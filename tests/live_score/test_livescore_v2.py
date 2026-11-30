@@ -1468,3 +1468,66 @@ def test_build_live_client_defaults_to_espn_primary_and_honors_explicit_url() ->
     assert custom_client.primary.base_url == "https://custom-sports.example/api"
     assert isinstance(custom_client.secondary, EspnSoccerClient)
 
+
+def test_force_refresh_waits_for_inflight_background_refresh_and_replaces_demo() -> None:
+    import threading
+    import time
+
+    live_match = _match("live-999")
+    demo_match = _match("demo-1")
+    started = threading.Event()
+    release = threading.Event()
+
+    class BlockingSlowClient:
+        def fetch_window(self, start, end, leagues=None):
+            started.set()
+            release.wait(timeout=2.0)
+            return [live_match]
+
+        def fetch_detail(self, league_slug, event_id, match=None):
+            return _detail(live_match)
+
+    catalog = LiveFixturesCatalog(
+        BlockingSlowClient(),
+        ["eng.1"],
+        background_refresh=True,
+        demo_loader=lambda now: [MatchDetail(match=demo_match)],
+    )
+    catalog.seed_demo(NOW)
+    catalog.refresh(NOW)  # launches background thread while demo is seeded
+    assert started.wait(timeout=1.0)
+
+    def _unblock():
+        time.sleep(0.05)
+        release.set()
+
+    threading.Thread(target=_unblock, daemon=True).start()
+    catalog.refresh(NOW + timedelta(seconds=1), force=True)
+
+    assert catalog.status()["data_source"] == "live"
+    assert [m.match.id for m in catalog.fixture_map(NOW).values()] == ["live-999"]
+
+
+def test_create_catalog_sync_refresh_fetches_live_without_demo_seed(tmp_path: Path, monkeypatch) -> None:
+    import time
+    from live_score.api import fixtures as fixtures_mod
+
+    live_match = _match("live-777")
+
+    class DelayedClient:
+        def fetch_window(self, start, end, leagues=None):
+            time.sleep(0.05)
+            return [live_match]
+
+        def fetch_detail(self, league_slug, event_id, match=None):
+            return _detail(live_match)
+
+    monkeypatch.setenv("LIVE_SCORE_SNAPSHOT_PATH", str(tmp_path / "snap.json"))
+    monkeypatch.setenv("LIVE_SCORE_API_URL", "")
+    monkeypatch.setattr(fixtures_mod, "_build_live_client", lambda url: DelayedClient())
+
+    cat = fixtures_mod.create_catalog(NOW, sync_refresh=True)
+    assert cat is not None
+    assert cat.status()["data_source"] == "live"
+    assert list(cat.fixture_map(NOW).keys()) == ["live-777"]
+

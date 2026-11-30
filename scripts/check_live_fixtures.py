@@ -45,7 +45,7 @@ except Exception as e:
     print(f"Error fetching from ESPN: {e}")
 
 print("\n--- 2. Testing LiveFixturesCatalog ---")
-cat = create_catalog(now)
+cat = create_catalog(now, sync_refresh=True)
 if cat:
     fix_map = cat.fixture_map(now)
     print(f"Catalog fixture count: {len(fix_map)}")

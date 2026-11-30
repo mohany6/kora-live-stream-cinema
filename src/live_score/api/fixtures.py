@@ -361,8 +361,16 @@ def _build_live_client(base_url: str):
     return primary
 
 
-def create_catalog(now: datetime | None = None) -> Optional[LiveFixturesCatalog]:
-    """Build the live catalog, or ``None`` when demo mode is forced."""
+def create_catalog(
+    now: datetime | None = None,
+    *,
+    sync_refresh: bool = False,
+) -> Optional[LiveFixturesCatalog]:
+    """Build the live catalog, or ``None`` when demo mode is forced.
+
+    Set ``sync_refresh=True`` for CLI/workflow exporters so real upstream
+    fixtures are fetched synchronously without returning temporary demo seeds.
+    """
     now = now or datetime.now(timezone.utc)
     configured = os.getenv("LIVE_SCORE_API_URL", "").strip()
     if configured.lower() == "demo":
@@ -396,21 +404,25 @@ def create_catalog(now: datetime | None = None) -> Optional[LiveFixturesCatalog]
         _build_live_client(configured),
         leagues,
         demo_loader=build_demo_fixtures,
+        background_refresh=not sync_refresh,
         snapshot_path=snapshot_path,
         snapshot_max_age_hours=snapshot_max_age,
         scraper=scraper,
     )
-    # Never block startup on the upstream: publish the demo slate immediately,
-    # then swap in live fixtures as soon as the background refresh lands.
-    catalog.seed_demo(now)
-    catalog.refresh(now)
+    if sync_refresh:
+        catalog.refresh(now, force=True)
+    else:
+        # Never block web server startup on the upstream: publish the demo slate
+        # immediately, then swap in live fixtures once the background refresh lands.
+        catalog.seed_demo(now)
+        catalog.refresh(now)
     return catalog
 
 
 def load_fixtures(now: datetime | None = None) -> list[MatchDetail]:
     """Load the current slate, falling back to the demo matchday when needed."""
     now = now or datetime.now(timezone.utc)
-    catalog = create_catalog(now)
+    catalog = create_catalog(now, sync_refresh=True)
     if catalog is None:
         return build_demo_fixtures(now)
     return catalog.fixtures(now)

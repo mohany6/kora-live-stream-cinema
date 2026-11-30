@@ -197,7 +197,7 @@ def get_top_trending_matches(
         current_now = current_now.replace(tzinfo=timezone.utc)
     target_date_str = current_now.astimezone(timezone.utc).strftime("%Y-%m-%d")
 
-    cat = create_catalog(current_now)
+    cat = create_catalog(current_now, sync_refresh=True)
     if cat is not None:
         fixture_map = cat.fixture_map(current_now)
     else:

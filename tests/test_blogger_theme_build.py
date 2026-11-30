@@ -37,3 +37,14 @@ def test_blogger_theme_javascript_syntax_validity():
     assert result.returncode == 0, f"JS Syntax Errors found:\n{result.stderr}\n{result.stdout}"
 
 
+def test_blogger_theme_uses_h1_for_post_title_and_supports_bing_verification(monkeypatch):
+    from scripts.build_modern_blogger_theme import build_blogger_xml
+
+    monkeypatch.setenv("BING_MSVALIDATE_TOKEN", "BING_VERIFY_12345")
+    xml = build_blogger_xml()
+    assert "<h1" in xml and "<data:post.title/></h1>" in xml
+    assert "name='msvalidate.01'" in xml
+    assert "BING_VERIFY_12345" in xml
+
+
+

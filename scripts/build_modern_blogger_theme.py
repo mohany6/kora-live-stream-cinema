@@ -1821,8 +1821,17 @@ def build_blogger_xml() -> str:
     """Build strictly valid Blogger XML Theme with layout parity and deep links to /match/{id}."""
     platform_url = get_platform_url()
     today_cards = "\n".join(render_match_card(m, platform_url) for m in MULTI_DAY_DATA["today"])
+    import html as _html
+    import os as _os
+
     sky_left = ADSTERRA_SKYSCRAPER_SCRIPT.replace("__CONTAINER_ID__", "adsterra-skyscraper-left")
     sky_right = ADSTERRA_SKYSCRAPER_SCRIPT.replace("__CONTAINER_ID__", "adsterra-skyscraper-right")
+    bing_token = _os.environ.get("BING_MSVALIDATE_TOKEN", "").strip()
+    bing_meta_tag = (
+        f"  <meta content='{_html.escape(bing_token, quote=True)}' name='msvalidate.01'/>\n"
+        if bing_token
+        else ""
+    )
 
     xml_content = f"""<?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE html>
@@ -1831,7 +1840,7 @@ def build_blogger_xml() -> str:
   <meta content='width=device-width, initial-scale=1.0' name='viewport'/>
   <title><data:blog.pageTitle/></title>
   <b:include data='blog' name='all-head-content'/>
-  <meta content='index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1' name='robots'/>
+{bing_meta_tag}  <meta content='index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1' name='robots'/>
   <b:if cond='data:view.isHomepage'>
     <meta content='كورة لايف - جدول مباريات اليوم وبث مباشر لمتابعة أهم المباريات ونتائج الدوريات العالمية والعربية بدون تقطيع.' name='description'/>
   </b:if>
@@ -2028,7 +2037,7 @@ def build_blogger_xml() -> str:
                 <span>📺</span>
                 مشاهدة البث المباشر الآن في مشغل كورة لايف ↗
               </a>
-              <h2 style='font-size:22px; font-weight:900; margin-bottom:12px;'><data:post.title/></h2>
+              <h1 class='post-title' style='font-size:24px; font-weight:900; margin-bottom:12px;'><data:post.title/></h1>
               <div style='color:var(--text-silver); line-height:1.8;'><data:post.body/></div>
             </article>
           </b:loop>

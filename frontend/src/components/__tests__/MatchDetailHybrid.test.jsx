@@ -150,4 +150,24 @@ describe("MatchDetailHybrid", () => {
     expect(wa).toHaveAttribute("target", "_blank");
     expect(wa).toHaveAttribute("rel", "noopener noreferrer");
   });
+
+  it("synthesizes live fallback stream servers when a live match has empty static servers", () => {
+    const liveWithEmptyServers = {
+      ...detailFixture,
+      match: {
+        ...detailFixture.match,
+        status: "IN_PLAY",
+        channel: "beIN CONNECT",
+      },
+      servers: [],
+    };
+
+    render(<MatchDetailHybrid detail={liveWithEmptyServers} onBack={vi.fn()} />);
+
+    expect(screen.queryByTestId("stream-empty")).not.toBeInTheDocument();
+    expect(screen.getByTestId("stream-iframe")).toHaveAttribute(
+      "src",
+      "https://24.shootinggames1.com/albaplayer/bein-sports-xtra-1/?serv=1",
+    );
+  });
 });

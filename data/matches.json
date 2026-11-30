@@ -2294,12 +2294,31 @@
       "countdown_seconds": null,
       "competition_subtitle": "سوبر ليغ التركي",
       "is_admin_override": false,
-      "channel": "beIN CONNECT",
-      "commentator": null,
+      "channel": "Bein Sports HD2",
+      "commentator": "عامر الخوذيري",
       "stadium": "Göztepe Gürsel Aksel Stadi",
       "referee": null,
-      "has_stream": false,
-      "servers": [],
+      "has_stream": true,
+      "servers": [
+        {
+          "id": "alba_bein-sports-hd-2_0",
+          "server_name": "سيرفر 1 - مشغل AlbaPlayer البديل",
+          "url": "https://24.shootinggames1.com/albaplayer/bein-sports-hd-2/",
+          "type": "iframe",
+          "is_active": true,
+          "quality": "multi",
+          "sandbox": "allow-forms allow-same-origin allow-scripts allow-presentation"
+        },
+        {
+          "id": "alba_bein-sports-hd-2_1",
+          "server_name": "سيرفر 2 - مشغل AlbaPlayer (احتياطي)",
+          "url": "https://24.shootinggames1.com/albaplayer/bein-sports-hd-2/?serv=1",
+          "type": "iframe",
+          "is_active": true,
+          "quality": "multi",
+          "sandbox": "allow-forms allow-same-origin allow-scripts allow-presentation"
+        }
+      ],
       "home_lineup": [
         {
           "id": "284251",
@@ -2490,6 +2509,22 @@
           "player_name": "Alex Matos",
           "team_id": "789",
           "description_ar": "تبديل • خروج Novatus Miroshi"
+        },
+        {
+          "id": "55928283",
+          "minute": 34,
+          "type": "yellow_card",
+          "player_name": "Stefan Savic",
+          "team_id": "997",
+          "description_ar": "بطاقة صفراء"
+        },
+        {
+          "id": "55928285",
+          "minute": 38,
+          "type": "yellow_card",
+          "player_name": "Alex Matos",
+          "team_id": "789",
+          "description_ar": "بطاقة صفراء"
         }
       ],
       "stats": [
@@ -2510,15 +2545,15 @@
         {
           "key": "shotsOnTarget",
           "label_ar": "على المرمى",
-          "home": 2.0,
-          "away": 2.0,
+          "home": 3.0,
+          "away": 3.0,
           "unit": ""
         },
         {
           "key": "wonCorners",
           "label_ar": "الركنيات",
-          "home": 2.0,
-          "away": 2.0,
+          "home": 4.0,
+          "away": 3.0,
           "unit": ""
         },
         {
@@ -2805,10 +2840,188 @@
       "referee": null,
       "has_stream": false,
       "servers": [],
-      "home_lineup": [],
-      "away_lineup": [],
-      "home_formation": null,
-      "away_formation": null,
+      "home_lineup": [
+        {
+          "id": "330550",
+          "name": "Amar Ahmed",
+          "number": 7,
+          "position": "DF",
+          "is_starter": true,
+          "grid_position": "1:1"
+        },
+        {
+          "id": "344844",
+          "name": "Danilo Veiga",
+          "number": 17,
+          "position": "DF",
+          "is_starter": true,
+          "grid_position": "1:2"
+        },
+        {
+          "id": "307893",
+          "name": "Joel Monteiro",
+          "number": 99,
+          "position": "DF",
+          "is_starter": true,
+          "grid_position": "1:3"
+        },
+        {
+          "id": "177812",
+          "name": "Wladimiro Falcone",
+          "number": 30,
+          "position": "DF",
+          "is_starter": true,
+          "grid_position": "1:4"
+        },
+        {
+          "id": "277441",
+          "name": "Antonino Gallo",
+          "number": 25,
+          "position": "DF",
+          "is_starter": true,
+          "grid_position": "2:1"
+        },
+        {
+          "id": "318604",
+          "name": "Kialonda Gaspar",
+          "number": 4,
+          "position": "DF",
+          "is_starter": true,
+          "grid_position": "2:2"
+        },
+        {
+          "id": "223947",
+          "name": "Lassana Coulibaly",
+          "number": 29,
+          "position": "DF",
+          "is_starter": true,
+          "grid_position": "2:3"
+        },
+        {
+          "id": "307391",
+          "name": "Jamil Siebert",
+          "number": 5,
+          "position": "DF",
+          "is_starter": true,
+          "grid_position": "3:1"
+        },
+        {
+          "id": "341756",
+          "name": "Medon Berisha",
+          "number": 10,
+          "position": "DF",
+          "is_starter": true,
+          "grid_position": "3:2"
+        },
+        {
+          "id": "334793",
+          "name": "Oumar Ngom",
+          "number": 79,
+          "position": "DF",
+          "is_starter": true,
+          "grid_position": "3:3"
+        },
+        {
+          "id": "259744",
+          "name": "Willem Geubbels",
+          "number": 69,
+          "position": "DF",
+          "is_starter": true,
+          "grid_position": "3:4"
+        }
+      ],
+      "away_lineup": [
+        {
+          "id": "174915",
+          "name": "Marco Sportiello",
+          "number": 57,
+          "position": "GK",
+          "is_starter": true,
+          "grid_position": "1:1"
+        },
+        {
+          "id": "182627",
+          "name": "Davide Zappacosta",
+          "number": 77,
+          "position": "DF",
+          "is_starter": true,
+          "grid_position": "2:1"
+        },
+        {
+          "id": "309812",
+          "name": "Giorgio Scalvini",
+          "number": 42,
+          "position": "DF",
+          "is_starter": true,
+          "grid_position": "2:2"
+        },
+        {
+          "id": "268452",
+          "name": "Raoul Bellanova",
+          "number": 16,
+          "position": "DF",
+          "is_starter": true,
+          "grid_position": "2:3"
+        },
+        {
+          "id": "99909",
+          "name": "Thomas Kristensen",
+          "number": 31,
+          "position": "DF",
+          "is_starter": true,
+          "grid_position": "2:4"
+        },
+        {
+          "id": "237435",
+          "name": "Eljif Elmas",
+          "number": 99,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "3:1"
+        },
+        {
+          "id": "288488",
+          "name": "Nicola Zalewski",
+          "number": 59,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "3:2"
+        },
+        {
+          "id": "296319",
+          "name": "Charles De Ketelaere",
+          "number": 17,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "4:1"
+        },
+        {
+          "id": "194711",
+          "name": "Franck Kessié",
+          "number": 19,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "4:2"
+        },
+        {
+          "id": "189668",
+          "name": "Mario Pasalic",
+          "number": 8,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "4:3"
+        },
+        {
+          "id": "258158",
+          "name": "Nikola Krstovic",
+          "number": 90,
+          "position": "FW",
+          "is_starter": true,
+          "grid_position": "5:1"
+        }
+      ],
+      "home_formation": "4-3-3",
+      "away_formation": "4-2-3-1",
       "events": [],
       "stats": [
         {
@@ -3115,8 +3328,8 @@
       "countdown_seconds": 5467,
       "competition_subtitle": "سوبر ليغ التركي",
       "is_admin_override": false,
-      "channel": "beIN SPORTS 4 HD",
-      "commentator": null,
+      "channel": "beIN SPORTS HD 1",
+      "commentator": "جواد بدة",
       "stadium": "Vodafone Park",
       "referee": null,
       "has_stream": false,

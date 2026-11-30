@@ -21,7 +21,7 @@ from urllib.parse import quote, urljoin
 import requests
 
 from live_score.domain.models import StreamServer
-from live_score.domain.resolver import TeamAliasMatcher
+from live_score.domain.resolver import ChannelStreamMapper, TeamAliasMatcher
 
 logger = logging.getLogger(__name__)
 
@@ -266,15 +266,23 @@ class PortalScraperAdapter:
     _koora_cache: dict[tuple[str, str], dict[str, str]] = {}
     _koora_lock: threading.Lock = threading.Lock()
 
+    @staticmethod
+    def _canonical_meta_key(name: str) -> str:
+        resolved = TeamAliasMatcher.match_team(name) or name
+        eng = TeamAliasMatcher.normalize_english_name(resolved)
+        if eng:
+            return eng
+        return TeamAliasMatcher.normalize_text(resolved) or resolved.strip().lower()
+
     @classmethod
     def fetch_broadcast_meta(
         cls,
         home_name: str,
         away_name: str,
         now: Optional[datetime] = None,
-    ) -> Optional[dict[str, str]]:
+    ) -> Optional[dict[str, Any]]:
         """
-        Fetches live channel and commentator metadata from kooralive.la
+        Fetches live channel, commentator, and verified channel slug metadata from kooralive.la
         with a thread-safe 60-second in-memory cache.
         """
         now = now or datetime.now(timezone.utc)
@@ -301,7 +309,7 @@ class PortalScraperAdapter:
                         html_text = resp.read().decode("utf-8", errors="ignore")
 
                     blocks = html_text.split('<div class="AY_Match ')
-                    fresh_cache: dict[tuple[str, str], dict[str, str]] = {}
+                    fresh_cache: dict[tuple[str, str], dict[str, Any]] = {}
                     for b in blocks[1:]:
                         tms = re.findall(r"<div class=['\"]TM_Name['\"]>([^<]+)</div>", b)
                         if len(tms) < 2:
@@ -312,29 +320,32 @@ class PortalScraperAdapter:
                         comm = info_items[1].strip() if len(info_items) > 1 else None
                         link_m = re.search(r'<a\s+href=["\'](https?://[^"\']+)["\']', b)
                         link = link_m.group(1) if link_m else None
+                        slug = ChannelStreamMapper.extract_slug_from_url(link)
 
-                        h_std = TeamAliasMatcher.match_team(h_ar) or h_ar
-                        a_std = TeamAliasMatcher.match_team(a_ar) or a_ar
+                        payload = {"channel": ch, "commentator": comm, "link": link, "slug": slug}
 
-                        # Store under standardized English names
-                        key_std = tuple(sorted([h_std.lower(), a_std.lower()]))
-                        fresh_cache[key_std] = {"channel": ch, "commentator": comm, "link": link}
-                        # Also store under raw Arabic names
-                        key_ar = tuple(sorted([h_ar.lower(), a_ar.lower()]))
-                        fresh_cache[key_ar] = {"channel": ch, "commentator": comm, "link": link}
+                        # Store under diacritic-folded canonical English / normalized key
+                        key_std = tuple(sorted([cls._canonical_meta_key(h_ar), cls._canonical_meta_key(a_ar)]))
+                        fresh_cache[key_std] = payload
+                        # Also store under normalized Arabic names
+                        key_ar = tuple(sorted([
+                            TeamAliasMatcher.normalize_text(h_ar) or h_ar.lower(),
+                            TeamAliasMatcher.normalize_text(a_ar) or a_ar.lower(),
+                        ]))
+                        fresh_cache[key_ar] = payload
 
                     cls._koora_cache = fresh_cache
                     cls._koora_last_fetched = now
                 except Exception as exc:
                     logger.warning("Failed to refresh KooraLive broadcast metadata: %s", exc)
 
-        # Lookup
-        h_norm = (TeamAliasMatcher.match_team(home_name) or home_name).lower()
-        a_norm = (TeamAliasMatcher.match_team(away_name) or away_name).lower()
-
-        key = tuple(sorted([h_norm, a_norm]))
+        # Lookup with same canonical folding so "Goztepe" matches "Göztepe" and "غوز تبة"
+        key = tuple(sorted([cls._canonical_meta_key(home_name), cls._canonical_meta_key(away_name)]))
         if key in cls._koora_cache:
             return cls._koora_cache[key]
 
-        raw_key = tuple(sorted([home_name.lower(), away_name.lower()]))
+        raw_key = tuple(sorted([
+            TeamAliasMatcher.normalize_text(home_name) or home_name.lower(),
+            TeamAliasMatcher.normalize_text(away_name) or away_name.lower(),
+        ]))
         return cls._koora_cache.get(raw_key)

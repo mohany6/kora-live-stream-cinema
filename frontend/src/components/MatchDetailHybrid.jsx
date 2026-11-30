@@ -58,6 +58,53 @@ function buildChannelOverrideServers(channelItem) {
   ];
 }
 
+function resolveFallbackChannelItem(channelName) {
+  if (!channelName || typeof channelName !== "string") return null;
+  const clean = channelName.trim().toLowerCase();
+  if (!clean) return null;
+
+  if (/(xtra|extra|اكسترا|إكسترا)/.test(clean)) {
+    const m = clean.match(/([1-9])/);
+    const num = m ? m[1] : "1";
+    return { slug: `bein-sports-xtra-${num}`, label: `beIN XTRA ${num}` };
+  }
+  if (/(connect|كونكت)/.test(clean)) {
+    return { slug: "bein-sports-xtra-1", label: "beIN XTRA 1" };
+  }
+  if (/(starzplay|starz play|ستارز)/.test(clean)) {
+    return { slug: "bein-sports-hd-3", label: "beIN HD 3" };
+  }
+  if (/(bein|بي ان|بين|سبورت)/.test(clean)) {
+    const m = clean.match(/(?:^|[^0-9])([1-9])(?:[^0-9]|$)/);
+    if (m) {
+      return { slug: `bein-sports-hd-${m[1]}`, label: `beIN HD ${m[1]}` };
+    }
+  }
+  return { slug: "bein-sports-hd-1", label: channelName.trim() };
+}
+
+function resolveClientFallbackServers(match) {
+  if (!match || match.status === "FINISHED" || match.status === "POSTPONED") {
+    return [];
+  }
+  const inLiveState = isLiveStatus(match.status);
+  let inWindow = inLiveState;
+  if (!inWindow) {
+    if (typeof match.countdown_seconds === "number") {
+      inWindow = match.countdown_seconds <= 1800;
+    } else if (match.kickoff_time_utc) {
+      const kickoffMs = Date.parse(match.kickoff_time_utc);
+      if (!Number.isNaN(kickoffMs)) {
+        inWindow = Date.now() >= kickoffMs - 30 * 60 * 1000;
+      }
+    }
+  }
+  if (!inWindow) return [];
+
+  const chItem = resolveFallbackChannelItem(match.channel);
+  return chItem ? buildChannelOverrideServers(chItem) : [];
+}
+
 function ChannelZapBar({ selectedChannel, onSelectChannel, onReset, matchChannel }) {
   return (
     <section
@@ -766,7 +813,13 @@ export default function MatchDetailHybrid({
       />
 
       <StreamPlayerContainer
-        servers={selectedChannel ? buildChannelOverrideServers(selectedChannel) : servers}
+        servers={
+          selectedChannel
+            ? buildChannelOverrideServers(selectedChannel)
+            : servers && servers.length > 0
+              ? servers
+              : resolveClientFallbackServers(match)
+        }
         channel={selectedChannel ? selectedChannel.label : match.channel}
         commentator={match.commentator}
       />

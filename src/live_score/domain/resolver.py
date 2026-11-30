@@ -179,6 +179,13 @@ class TeamAliasMatcher:
         "صباح": "Sabah FK",
         "صباح إف كيه": "Sabah FK",
         "روما": "AS Roma",
+        # Turkish Super Lig variants
+        "غوزتبه": "Göztepe",
+        "غوز تبة": "Göztepe",
+        "غوز تبه": "Göztepe",
+        "جلطة سراي": "Galatasaray",
+        "طرابزون سبور": "Trabzonspor",
+        "بشكتاش": "Besiktas",
     }
 
     @staticmethod
@@ -882,20 +889,38 @@ class ChannelStreamMapper:
         if "news" in clean or "إخبارية" in clean or "اخبارية" in clean:
             return "bein-sports-news"
 
-        # 5. beIN SPORTS HD 1 to 9
+        # 5. beIN CONNECT (mapped to active beIN Xtra AlbaPlayer feed)
+        if any(k in clean for k in ["connect", "كونكت"]) and any(
+            b in clean for b in ["bein", "بي ان", "بين"]
+        ):
+            return "bein-sports-xtra-1"
+
+        # 6. beIN SPORTS HD 1 to 9 (supports both "beIN 2" and compact "HD2")
         is_bein = any(k in clean for k in ["bein", "بي ان", "بين", "سبورت"])
         if is_bein:
-            # Look for channel numbers 1-9
-            match = re.search(r"\b([1-9])\b", clean)
+            match = re.search(r"(?<![0-9])([1-9])(?![0-9])", clean)
             if match:
                 num = match.group(1)
                 return f"bein-sports-hd-{num}"
 
         return None
 
+    _VALID_SLUG_RE = re.compile(
+        r"(bein-sports-(?:hd-[1-9]|xtra-[1-9]|english-[1-9]|news)|starzplay-[12])",
+        re.IGNORECASE,
+    )
+
     @classmethod
-    def get_servers(cls, channel_name: Optional[str]) -> list[StreamServer]:
-        slug = cls.normalize_slug(channel_name)
+    def extract_slug_from_url(cls, url: Optional[str]) -> Optional[str]:
+        """Extracts a verified AlbaPlayer channel slug from a portal or player URL."""
+        if not url or not isinstance(url, str):
+            return None
+        match = cls._VALID_SLUG_RE.search(url.strip())
+        return match.group(1).lower() if match else None
+
+    @classmethod
+    def get_servers_for_slug(cls, slug: Optional[str]) -> list[StreamServer]:
+        """Builds StreamServer entries directly for a verified AlbaPlayer channel slug."""
         if not slug:
             return []
 
@@ -933,6 +958,10 @@ class ChannelStreamMapper:
             ),
         ])
         return servers
+
+    @classmethod
+    def get_servers(cls, channel_name: Optional[str]) -> list[StreamServer]:
+        return cls.get_servers_for_slug(cls.normalize_slug(channel_name))
 
 
 __all__ = [

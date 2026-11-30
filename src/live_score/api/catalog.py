@@ -203,12 +203,16 @@ class LiveFixturesCatalog:
             h = match.home_team.name_en or match.home_team.name_ar or ""
             a = match.away_team.name_en or match.away_team.name_ar or ""
             meta = PortalScraperAdapter.fetch_broadcast_meta(h, a, now=now)
-            if meta and meta.get("channel"):
-                match.channel = meta["channel"]
+            if meta and (meta.get("channel") or meta.get("slug")):
+                if meta.get("channel"):
+                    match.channel = meta["channel"]
                 if meta.get("commentator"):
                     match.commentator = meta["commentator"]
                 if not match.stream_servers and should_hydrate_channel_stream(match, now=now):
-                    match.stream_servers = ChannelStreamMapper.get_servers(meta["channel"])
+                    if meta.get("slug"):
+                        match.stream_servers = ChannelStreamMapper.get_servers_for_slug(meta["slug"])
+                    else:
+                        match.stream_servers = ChannelStreamMapper.get_servers(meta["channel"])
         except Exception:
             pass
 

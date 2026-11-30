@@ -643,4 +643,25 @@ def test_channel_stream_mapper_supports_extended_xtra_and_starzplay_slugs():
     assert len(ChannelStreamMapper.ALBA_MIRROR_URLS) >= 3
 
 
+def test_channel_mapper_and_kooralive_diacritics_regression():
+    from live_score.adapters.scraper_adapter import PortalScraperAdapter
+    from live_score.domain.resolver import ChannelStreamMapper, TeamAliasMatcher
+
+    # Compact HD2 spelling ("Bein Sports HD2") and "beIN CONNECT" must resolve cleanly
+    assert ChannelStreamMapper.normalize_slug("Bein Sports HD2") == "bein-sports-hd-2"
+    assert ChannelStreamMapper.normalize_slug("beIN CONNECT") == "bein-sports-xtra-1"
+    assert (
+        ChannelStreamMapper.extract_slug_from_url("https://25.pinkshooters.com/bein-sports-hd-2")
+        == "bein-sports-hd-2"
+    )
+
+    # KooraLive team spellings & English diacritic folding ("Goztepe" <-> "Göztepe" <-> "غوز تبة")
+    assert TeamAliasMatcher.match_team("غوز تبة") == "Göztepe"
+    assert TeamAliasMatcher.match_team("جلطة سراي") == "Galatasaray"
+    assert (
+        PortalScraperAdapter._canonical_meta_key("Goztepe")
+        == PortalScraperAdapter._canonical_meta_key("غوز تبة")
+    )
+
+
 

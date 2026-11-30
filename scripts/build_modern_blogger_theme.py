@@ -5,7 +5,7 @@ from pathlib import Path
 import json
 import xml.etree.ElementTree as ET
 
-ROOT = Path(r"C:\Users\Mohany\Desktop\football-live-score-platform")
+ROOT = Path(__file__).resolve().parents[1]
 OUT_HTML = ROOT / "blogger_theme" / "theme_preview.html"
 OUT_XML = ROOT / "blogger_theme" / "kora_pro_blogger_theme.xml"
 
@@ -1627,6 +1627,14 @@ def build_preview_html() -> str:
           localStorage.removeItem("kora_active_tunnel");
           localStorage.removeItem("kora_tunnel_time");
         }}
+        var bridge = document.getElementById("kora-stream-bridge");
+        if (bridge) {{
+          var tunnelUrl = bridge.getAttribute("data-tunnel");
+          if (tunnelUrl && tunnelUrl.indexOf("https://") === 0 && tunnelUrl.indexOf("localhost") === -1) {{
+            localStorage.setItem("kora_active_tunnel", tunnelUrl);
+            localStorage.setItem("kora_tunnel_time", String(Date.now()));
+          }}
+        }}
       }} catch(e) {{}}
     }}
 
@@ -2163,6 +2171,14 @@ def build_blogger_xml() -> str:
         if (cached && (cached.indexOf("trycloudflare") !== -1 || cached.indexOf("127.0.0.1") !== -1 || cached.indexOf("localhost") !== -1)) {{
           localStorage.removeItem("kora_active_tunnel");
           localStorage.removeItem("kora_tunnel_time");
+        }}
+        var bridge = document.getElementById("kora-stream-bridge");
+        if (bridge) {{
+          var tunnelUrl = bridge.getAttribute("data-tunnel");
+          if (tunnelUrl && tunnelUrl.indexOf("https://") === 0 && tunnelUrl.indexOf("localhost") === -1) {{
+            localStorage.setItem("kora_active_tunnel", tunnelUrl);
+            localStorage.setItem("kora_tunnel_time", String(Date.now()));
+          }}
         }}
       }} catch(e) {{}}
     }}

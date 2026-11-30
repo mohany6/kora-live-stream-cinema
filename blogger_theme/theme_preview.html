@@ -1469,6 +1469,14 @@
           localStorage.removeItem("kora_active_tunnel");
           localStorage.removeItem("kora_tunnel_time");
         }
+        var bridge = document.getElementById("kora-stream-bridge");
+        if (bridge) {
+          var tunnelUrl = bridge.getAttribute("data-tunnel");
+          if (tunnelUrl && tunnelUrl.indexOf("https://") === 0 && tunnelUrl.indexOf("localhost") === -1) {
+            localStorage.setItem("kora_active_tunnel", tunnelUrl);
+            localStorage.setItem("kora_tunnel_time", String(Date.now()));
+          }
+        }
       } catch(e) {}
     }
 

@@ -24,14 +24,16 @@ def test_blogger_theme_javascript_syntax_validity():
     import subprocess
     import shutil
 
-    node_bin = Path(r"C:\Users\Mohany\Desktop\football-live-score-platform\.tools\node-v22.14.0-win-x64\node.exe")
-    if not node_bin.exists():
-        node_bin = shutil.which("node")
+    repo_root = Path(__file__).resolve().parents[1]
+    generate_theme_preview()
+    generate_blogger_xml()
+
+    node_bin = shutil.which("node")
     if not node_bin:
         pytest.skip("Node.js not available for syntax check")
 
-    check_script = Path(r"C:\Users\Mohany\Desktop\football-live-score-platform\test_theme_js_syntax.js")
-    result = subprocess.run([str(node_bin), str(check_script)], capture_output=True, text=True)
+    check_script = repo_root / "test_theme_js_syntax.js"
+    result = subprocess.run([str(node_bin), str(check_script)], cwd=str(repo_root), capture_output=True, text=True)
     assert result.returncode == 0, f"JS Syntax Errors found:\n{result.stderr}\n{result.stdout}"
 
 

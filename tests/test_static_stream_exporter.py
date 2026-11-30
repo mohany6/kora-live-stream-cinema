@@ -308,6 +308,7 @@ def test_export_hydrates_channel_streams_with_absolute_urls(tmp_path, monkeypatc
     for srv in exported["servers"]:
         assert srv["url"].startswith("https://")
         assert "/api/v1/" not in srv["url"]
+        assert "?serv=" not in srv["url"]
 
 
 def test_export_falls_back_to_demo_when_catalog_is_none(tmp_path, monkeypatch):

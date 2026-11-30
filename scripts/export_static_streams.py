@@ -56,14 +56,18 @@ def _utc_iso(value: datetime) -> str:
 
 
 def _normalize_static_stream_url(url: str) -> str:
-    """Rewrite relative FastAPI proxy URLs to direct upstream player URLs for static hosting."""
+    """Rewrite relative FastAPI proxy URLs to unblocked upstream mirror URLs for static hosting."""
     clean = url.strip()
     if clean.startswith(PLAYER_PROXY_PREFIX):
         rest = clean[len(PLAYER_PROXY_PREFIX) :]
         slug, sep, query = rest.partition("?")
         slug = slug.strip("/")
-        base = f"{ChannelStreamMapper.ALBA_BASE_URL}/{slug}/"
-        return f"{base}?{query}" if sep and query else base
+        if sep and query:
+            # Query-parameter ?serv=N sets restrictive CSP frame-ancestors on shootinggames1.com;
+            # route the backup slot to the clean unblocked mirror host instead.
+            mirror_host = ChannelStreamMapper.ALBA_MIRROR_URLS[1]
+            return f"{mirror_host}/{slug}/"
+        return f"{ChannelStreamMapper.ALBA_BASE_URL}/{slug}/"
     return clean
 
 

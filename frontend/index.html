@@ -3,19 +3,40 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow, noarchive" />
     <meta name="theme-color" content="#0b1120" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <link rel="manifest" href="/manifest.webmanifest" />
-    <title>كورة لايف | نتائج وبث مباشر</title>
+    <title>كورة لايف | سينما البث المباشر</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <!-- Adsterra SocialBar -->
-    <script data-cfasync="false" src="https://czernik.org/14/4d85a8908516d9c268b82f4a5df10c8a"></script>
+    <!-- Adsterra SocialBar (kora-stream-cinema.pages.dev) -->
+    <script data-cfasync="false" src="https://czernik.org/14/ad45cfd257d4c60c926bcc6fb4db7f25"></script>
+    <!-- Adsterra Popunder with 15-minute frequency cap for clean UX + high RPM -->
+    <script>
+      (function () {
+        var POP_CAP_MS = 15 * 60 * 1000;
+        var STORAGE_KEY = "kora_cinema_pop_last";
+        function loadPopunderOnce() {
+          try {
+            var last = parseInt(localStorage.getItem(STORAGE_KEY) || "0", 10);
+            if (Date.now() - last < POP_CAP_MS) return;
+            localStorage.setItem(STORAGE_KEY, String(Date.now()));
+          } catch (e) {}
+          var s = document.createElement("script");
+          s.setAttribute("data-cfasync", "false");
+          s.src = "https://capitalhospitals.org/1/4380b6c129d4da9cbc6b6e9231d7fdf1";
+          document.head.appendChild(s);
+          document.removeEventListener("click", loadPopunderOnce);
+        }
+        document.addEventListener("click", loadPopunderOnce, { passive: true });
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

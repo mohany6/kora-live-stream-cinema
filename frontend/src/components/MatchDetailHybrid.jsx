@@ -5,6 +5,11 @@ import { useCountdown } from "../lib/useCountdown";
 import { fetchTodayMatches, localDateForOffset } from "../lib/api";
 import StreamPlayerContainer from "./StreamPlayerContainer";
 import TacticalPitchView from "./TacticalPitchView";
+import {
+  MediumRectBanner,
+  NativeBannerSlot,
+  SmartlinkVipButton,
+} from "./AdsterraCinemaAds";
 
 const TABS = [
   { id: "summary", label: "الملخص" },
@@ -602,6 +607,10 @@ export default function MatchDetailHybrid({
         commentator={match.commentator}
       />
 
+      {/* High-RPM Non-Intrusive Monetization Below Player */}
+      <SmartlinkVipButton />
+      <NativeBannerSlot />
+
       {/* 5. Match Description & Broadcast Details */}
       <MatchDescriptionCard match={match} />
 
@@ -619,6 +628,8 @@ export default function MatchDetailHybrid({
           )}
         </div>
       )}
+
+      <MediumRectBanner />
 
       {/* 6. Center Tabs Section */}
       <section id="match-tabs-section" className="glass-card overflow-hidden rounded-3xl">

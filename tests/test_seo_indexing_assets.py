@@ -79,20 +79,42 @@ def test_generate_sitemap_xml_creates_valid_urlset(tmp_path: Path):
 
 def test_frontend_public_seo_assets_exist_and_are_valid():
     robots = PUBLIC_DIR / "robots.txt"
-    sitemap = PUBLIC_DIR / "sitemap.xml"
+    headers = PUBLIC_DIR / "_headers"
     ads_txt = PUBLIC_DIR / "ads.txt"
+    index_html = REPO_ROOT / "frontend" / "index.html"
+    cinema_ads = REPO_ROOT / "frontend" / "src" / "components" / "AdsterraCinemaAds.jsx"
 
+    # Anti-takedown triple noindex shield for streaming-only pages.dev
     assert robots.exists()
     robots_text = robots.read_text(encoding="utf-8")
     assert "User-agent: *" in robots_text
-    assert "Sitemap: https://kora-stream-cinema.pages.dev/sitemap.xml" in robots_text
+    assert "Disallow: /" in robots_text
 
-    assert sitemap.exists()
-    tree = ET.parse(sitemap)
-    assert tree.getroot().tag.endswith("urlset")
+    assert headers.exists()
+    headers_text = headers.read_text(encoding="utf-8")
+    assert "X-Robots-Tag: noindex, nofollow" in headers_text
 
+    html_text = index_html.read_text(encoding="utf-8")
+    assert 'name="robots" content="noindex, nofollow' in html_text
+    assert "ad45cfd257d4c60c926bcc6fb4db7f25" in html_text  # SocialBar
+    assert "4380b6c129d4da9cbc6b6e9231d7fdf1" in html_text  # Popunder
+
+    # IAB-compliant ads.txt with publisher ID 3562839
     assert ads_txt.exists()
     ads_content = ads_txt.read_text(encoding="utf-8")
     assert "<script" not in ads_content.lower()
-    assert "adsterra.com" in ads_content.lower()
-    assert "DIRECT" in ads_content
+    assert "adsterra.com, 3562839, DIRECT" in ads_content
+
+    # All 8 in-page Adsterra units mounted in AdsterraCinemaAds.jsx
+    ads_jsx = cinema_ads.read_text(encoding="utf-8")
+    for unit_key in (
+        "afe112f7261d84594814c43048d77082",
+        "de8d99155898f835951bc3067c4645db",
+        "dbeda2ede69b7607aa4c6629cc26253b",
+        "575806130fcce56bed34dd9fc88b4543",
+        "d0ff1775a86df3f2aec6ec4fb7cd2f8c",
+        "4c9417da7d5cb7ca587d52f75456a247",
+        "4bebde0fd244becd6c12b116b5e307cc",
+        "650d3c460151fee926ac4c54a92c2f8a",
+    ):
+        assert unit_key in ads_jsx

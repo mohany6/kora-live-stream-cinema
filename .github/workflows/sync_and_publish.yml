@@ -129,12 +129,6 @@ jobs:
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: pages deploy frontend/dist --project-name=${{ secrets.CLOUDFLARE_PROJECT_NAME || 'kora-stream-cinema' }}
 
-      - name: Ping IndexNow for instant search indexing
-        if: env.HAS_CLOUDFLARE_PAGES == 'true' && secrets.INDEXNOW_KEY != ''
-        env:
-          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
-        run: python scripts/indexnow_ping.py || true
-
       - name: Upload frontend deployment artifact
         if: env.HAS_CLOUDFLARE_PAGES != 'true'
         uses: actions/upload-artifact@v4

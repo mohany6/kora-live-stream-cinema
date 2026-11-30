@@ -89,11 +89,17 @@ jobs:
           LIVE_SCORE_LEAGUES: ${{ secrets.LIVE_SCORE_LEAGUES }}
         run: python scripts/auto_facebook_reels_publisher.py --mode auto
 
+      - name: Collect Facebook Reels video insights
+        if: secrets.FB_PAGE_ACCESS_TOKEN != ''
+        env:
+          FB_PAGE_ACCESS_TOKEN: ${{ secrets.FB_PAGE_ACCESS_TOKEN }}
+        run: python scripts/fetch_facebook_insights.py || true
+
       - name: Commit and push updated data files
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for file in frontend/public/data/matches.json data/matches.json data/published_articles.json data/published_facebook.json data/published_facebook_reels.json; do
+          for file in frontend/public/data/matches.json data/matches.json data/published_articles.json data/published_facebook.json data/published_facebook_reels.json data/facebook_insights.json; do
             if [ -f "$file" ]; then
               git add "$file"
             fi
@@ -122,6 +128,12 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: pages deploy frontend/dist --project-name=${{ secrets.CLOUDFLARE_PROJECT_NAME || 'kora-stream-cinema' }}
+
+      - name: Ping IndexNow for instant search indexing
+        if: env.HAS_CLOUDFLARE_PAGES == 'true' && secrets.INDEXNOW_KEY != ''
+        env:
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+        run: python scripts/indexnow_ping.py || true
 
       - name: Upload frontend deployment artifact
         if: env.HAS_CLOUDFLARE_PAGES != 'true'

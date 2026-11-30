@@ -1833,6 +1833,45 @@ def build_blogger_xml() -> str:
         else ""
     )
 
+    ga4_id = _os.environ.get("GA4_MEASUREMENT_ID", "").strip()
+    clarity_id = _os.environ.get("CLARITY_PROJECT_ID", "").strip()
+    analytics_parts: list[str] = []
+    if ga4_id:
+        ga4_js = json.dumps(ga4_id)
+        analytics_parts.append(
+            f"      var gScript = document.createElement('script');\n"
+            f"      gScript.async = true;\n"
+            f"      gScript.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent({ga4_js});\n"
+            f"      document.head.appendChild(gScript);\n"
+            f"      window.dataLayer = window.dataLayer || [];\n"
+            f"      function gtag(){{window.dataLayer.push(arguments);}}\n"
+            f"      window.gtag = gtag;\n"
+            f"      gtag('js', new Date());\n"
+            f"      gtag('config', {ga4_js}, {{ anonymize_ip: true }});"
+        )
+    if clarity_id:
+        clarity_js = json.dumps(clarity_id)
+        analytics_parts.append(
+            f"      (function(c,l,a,r,i,t,y){{\n"
+            f"        c[a]=c[a]||function(){{(c[a].q=c[a].q||[]).push(arguments)}};\n"
+            f"        t=l.createElement(r);t.async=1;t.src='https://www.clarity.ms/tag/'+encodeURIComponent(i);\n"
+            f"        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);\n"
+            f"      }})(window, document, 'clarity', 'script', {clarity_js});"
+        )
+    analytics_head_block = ""
+    if analytics_parts:
+        joined = "\n".join(analytics_parts)
+        analytics_head_block = (
+            "  <!-- Crawler-Guarded Analytics (GA4 & Microsoft Clarity) -->\n"
+            "  <script type='text/javascript'>\n"
+            "  //<![CDATA[\n"
+            "    if (!window.__koraIsCrawler) {\n"
+            f"{joined}\n"
+            "    }\n"
+            "  //]]>\n"
+            "  </script>\n"
+        )
+
     xml_content = f"""<?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE html>
 <html b:css='false' b:responsive='true' dir='rtl' lang='ar' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
@@ -1849,6 +1888,7 @@ def build_blogger_xml() -> str:
   <meta expr:content='data:blog.canonicalUrl' property='og:url'/>
 
 {ADSTERRA_HEAD_GUARD_AND_LOADER}
+{analytics_head_block}
   
   <b:skin><![CDATA[
 {CSS_STYLES}

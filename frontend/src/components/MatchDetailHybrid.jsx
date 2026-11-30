@@ -26,6 +26,158 @@ const EVENT_ICONS = {
   var: "📺",
 };
 
+const LIVE_SPORTS_CHANNELS = [
+  ...Array.from({ length: 9 }, (_, i) => ({
+    slug: `bein-sports-hd-${i + 1}`,
+    label: `beIN HD ${i + 1}`,
+  })),
+  { slug: "bein-sports-xtra-1", label: "beIN XTRA 1" },
+  { slug: "bein-sports-xtra-2", label: "beIN XTRA 2" },
+  { slug: "starzplay-1", label: "STARZPLAY 1" },
+  { slug: "starzplay-2", label: "STARZPLAY 2" },
+];
+
+function buildChannelOverrideServers(channelItem) {
+  return [
+    {
+      id: `zap-${channelItem.slug}-1`,
+      server_name: `${channelItem.label} • الرئيسي`,
+      type: "iframe",
+      url: `https://24.shootinggames1.com/albaplayer/${channelItem.slug}/?serv=1`,
+      quality: "1080p",
+      is_active: true,
+    },
+    {
+      id: `zap-${channelItem.slug}-2`,
+      server_name: `${channelItem.label} • احتياطي`,
+      type: "iframe",
+      url: `https://23.shootinggames1.com/albaplayer/${channelItem.slug}/?serv=2`,
+      quality: "720p",
+      is_active: true,
+    },
+  ];
+}
+
+function ChannelZapBar({ selectedChannel, onSelectChannel, onReset, matchChannel }) {
+  return (
+    <section
+      data-testid="channel-zap-bar"
+      aria-label="قنوات البث المباشر"
+      className="rounded-2xl border border-slate-800/70 bg-slate-900/95 p-3 shadow-sm"
+    >
+      <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+        <span className="inline-flex items-center gap-1.5 text-xs font-extrabold text-slate-100">
+          <span aria-hidden="true">📺</span>
+          قنوات البث المباشر
+        </span>
+
+        {selectedChannel && (
+          <button
+            type="button"
+            data-testid="channel-zap-reset"
+            onClick={onReset}
+            className="inline-flex items-center gap-1 rounded-full border border-emerald-500/40 bg-emerald-500/15 px-2.5 py-1 text-[11px] font-bold text-emerald-300 transition hover:bg-emerald-500/25"
+          >
+            <span aria-hidden="true">↩</span>
+            العودة لبث المباراة{matchChannel ? ` (${matchChannel})` : ""}
+          </button>
+        )}
+      </div>
+
+      <div className="no-scrollbar flex items-center gap-1.5 overflow-x-auto pb-0.5">
+        {LIVE_SPORTS_CHANNELS.map((ch) => {
+          const isActive = selectedChannel?.slug === ch.slug;
+          return (
+            <button
+              key={ch.slug}
+              type="button"
+              data-testid={`zap-channel-${ch.slug}`}
+              aria-pressed={isActive}
+              onClick={() => onSelectChannel(ch)}
+              className={[
+                "shrink-0 rounded-lg border px-2.5 py-1.5 text-[11px] font-bold transition",
+                isActive
+                  ? "border-emerald-400/70 bg-emerald-500/20 text-emerald-200 shadow-sm"
+                  : "border-slate-700/80 bg-slate-800/90 text-slate-300 hover:border-slate-500 hover:text-white",
+              ].join(" ")}
+            >
+              {ch.label}
+            </button>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
+function SocialShareBar({ match }) {
+  const home = match?.home_team?.name_ar || "الفريق الأول";
+  const away = match?.away_team?.name_ar || "الفريق الثاني";
+  const league = match?.league_name || "بث مباشر";
+  const shareTitle = `شاهد بث مباشر مباراة ${home} ضد ${away} - ${league}`;
+  const shareUrl =
+    typeof window !== "undefined" && window.location?.href
+      ? window.location.href
+      : "https://kora-stream-cinema.pages.dev/";
+
+  const encodedUrl = encodeURIComponent(shareUrl);
+  const encodedTitle = encodeURIComponent(shareTitle);
+  const encodedWhatsapp = encodeURIComponent(`${shareTitle}\n${shareUrl}`);
+
+  const links = [
+    {
+      id: "whatsapp",
+      label: "واتساب",
+      href: `https://api.whatsapp.com/send?text=${encodedWhatsapp}`,
+      style: "border-emerald-500/35 bg-emerald-500/10 text-emerald-300 hover:bg-emerald-500/20",
+    },
+    {
+      id: "telegram",
+      label: "تيليجرام",
+      href: `https://t.me/share/url?url=${encodedUrl}&text=${encodedTitle}`,
+      style: "border-sky-500/35 bg-sky-500/10 text-sky-300 hover:bg-sky-500/20",
+    },
+    {
+      id: "facebook",
+      label: "فيسبوك",
+      href: `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`,
+      style: "border-blue-500/35 bg-blue-500/10 text-blue-300 hover:bg-blue-500/20",
+    },
+    {
+      id: "x",
+      label: "إكس",
+      href: `https://twitter.com/intent/tweet?text=${encodedTitle}&url=${encodedUrl}`,
+      style: "border-slate-500/40 bg-slate-800/80 text-slate-200 hover:bg-slate-700/80",
+    },
+  ];
+
+  return (
+    <section
+      data-testid="social-share-bar"
+      aria-label="مشاركة المباراة"
+      className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-slate-200/70 bg-white/80 px-3.5 py-2.5 dark:border-slate-700/60 dark:bg-slate-900/85"
+    >
+      <span className="text-xs font-extrabold text-slate-700 dark:text-slate-200">
+        شارك رابط البث المباشر:
+      </span>
+      <div className="flex flex-wrap items-center gap-2">
+        {links.map((item) => (
+          <a
+            key={item.id}
+            href={item.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-testid={`share-btn-${item.id}`}
+            className={`inline-flex items-center rounded-lg border px-3 py-1 text-[11px] font-bold transition ${item.style}`}
+          >
+            {item.label}
+          </a>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 function TeamBlock({ team }) {
   if (!team) return <div className="flex flex-1" />;
   return (
@@ -495,6 +647,7 @@ export default function MatchDetailHybrid({
 }) {
   const [activeTab, setActiveTab] = useState("summary");
   const [liveSlate, setLiveSlate] = useState(todayMatches);
+  const [selectedChannel, setSelectedChannel] = useState(null);
 
   const {
     match,
@@ -507,6 +660,10 @@ export default function MatchDetailHybrid({
     stats,
     standings,
   } = detail;
+
+  useEffect(() => {
+    setSelectedChannel(null);
+  }, [match.id]);
 
   useEffect(() => {
     if (todayMatches && todayMatches.length > 0) {
@@ -600,10 +757,17 @@ export default function MatchDetailHybrid({
         </div>
       )}
 
-      {/* 4. Stream Player */}
+      {/* 4. Quick Channel Switcher & Stream Player */}
+      <ChannelZapBar
+        selectedChannel={selectedChannel}
+        onSelectChannel={setSelectedChannel}
+        onReset={() => setSelectedChannel(null)}
+        matchChannel={match.channel}
+      />
+
       <StreamPlayerContainer
-        servers={servers}
-        channel={match.channel}
+        servers={selectedChannel ? buildChannelOverrideServers(selectedChannel) : servers}
+        channel={selectedChannel ? selectedChannel.label : match.channel}
         commentator={match.commentator}
       />
 
@@ -611,8 +775,10 @@ export default function MatchDetailHybrid({
       <SmartlinkVipButton />
       <NativeBannerSlot />
 
-      {/* 5. Match Description & Broadcast Details */}
+      {/* 5. Match Description, Broadcast Details & Social Share */}
       <MatchDescriptionCard match={match} />
+
+      <SocialShareBar match={match} />
 
       {(match.stadium || match.referee) && (
         <div className="flex flex-wrap items-center gap-2 text-[11px] font-semibold text-slate-500 dark:text-slate-400">

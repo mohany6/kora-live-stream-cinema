@@ -99,4 +99,55 @@ describe("MatchDetailHybrid", () => {
     expect(screen.queryByTestId("ad-slot-sticky_bottom")).not.toBeInTheDocument();
     expect(screen.queryByTestId("ad-slot-header_top")).not.toBeInTheDocument();
   });
+
+  it("switches stream channels via the live channel zap bar and resets to match default", () => {
+    render(<MatchDetailHybrid detail={detailFixture} onBack={vi.fn()} />);
+
+    const zapBar = screen.getByTestId("channel-zap-bar");
+    expect(zapBar).toBeInTheDocument();
+    expect(screen.queryByTestId("channel-zap-reset")).not.toBeInTheDocument();
+
+    const bein2Btn = screen.getByTestId("zap-channel-bein-sports-hd-2");
+    fireEvent.click(bein2Btn);
+
+    expect(bein2Btn).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByTestId("stream-iframe")).toHaveAttribute(
+      "src",
+      "https://24.shootinggames1.com/albaplayer/bein-sports-hd-2/?serv=1",
+    );
+
+    const starzBtn = screen.getByTestId("zap-channel-starzplay-1");
+    fireEvent.click(starzBtn);
+    expect(starzBtn).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByTestId("stream-iframe")).toHaveAttribute(
+      "src",
+      "https://24.shootinggames1.com/albaplayer/starzplay-1/?serv=1",
+    );
+
+    fireEvent.click(screen.getByTestId("channel-zap-reset"));
+    expect(screen.queryByTestId("channel-zap-reset")).not.toBeInTheDocument();
+    expect(screen.getByTestId("stream-iframe")).toHaveAttribute(
+      "src",
+      "https://live.example/embed/1",
+    );
+  });
+
+  it("renders the social share bar with encoded match title links", () => {
+    render(<MatchDetailHybrid detail={detailFixture} onBack={vi.fn()} />);
+
+    const shareBar = screen.getByTestId("social-share-bar");
+    expect(shareBar).toBeInTheDocument();
+
+    const wa = screen.getByTestId("share-btn-whatsapp");
+    const tg = screen.getByTestId("share-btn-telegram");
+    const fb = screen.getByTestId("share-btn-facebook");
+    const x = screen.getByTestId("share-btn-x");
+
+    expect(wa).toHaveAttribute("href", expect.stringContaining("api.whatsapp.com/send"));
+    expect(tg).toHaveAttribute("href", expect.stringContaining("t.me/share/url"));
+    expect(fb).toHaveAttribute("href", expect.stringContaining("facebook.com/sharer"));
+    expect(x).toHaveAttribute("href", expect.stringContaining("twitter.com/intent/tweet"));
+    expect(wa).toHaveAttribute("target", "_blank");
+    expect(wa).toHaveAttribute("rel", "noopener noreferrer");
+  });
 });

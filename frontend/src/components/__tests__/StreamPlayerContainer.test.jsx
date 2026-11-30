@@ -259,7 +259,7 @@ describe("StreamPlayerContainer", () => {
     expect(fhdBtn).toHaveClass("bg-brand");
   });
 
-  it("renders refresh button, troubleshooting notice, and working embed modal without extra tabs", () => {
+  it("renders refresh button, troubleshooting notice, and working embed modal without extra tabs", async () => {
     render(<StreamPlayerContainer servers={iframeServers} channel="beIN Sports 2" />);
 
     expect(screen.getAllByRole("tab")).toHaveLength(2);

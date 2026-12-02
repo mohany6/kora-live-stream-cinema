@@ -345,7 +345,8 @@ def build_match_poster_html(match: Mapping[str, Any], *, stage: str = "pre_match
     a_score = int(match.get("away_score") or 0)
 
     is_post = stage == "post_match"
-    has_squads = (not is_post) and bool(match.get("home_lineup") or match.get("away_lineup"))
+    raw_confirmed = match.get("lineups_confirmed")
+    has_squads = (not is_post) and (raw_confirmed is not False) and bool(match.get("home_lineup") or match.get("away_lineup"))
     badge_text = "النتيجة النهائية" if is_post else ("التشكيلة الرسمية" if has_squads else "قمة اليوم")
     center_main = f"{h_score} - {a_score}" if is_post else "VS"
     center_sub = "ملخص الأهداف والتقييمات في أول تعليق" if is_post else f"{times['mecca']} مكة • {times['cairo']} القاهرة"
@@ -511,7 +512,7 @@ def render_poster_png(
     if not browser:
         raise RuntimeError("No Chrome or Edge browser executable found for poster rendering.")
 
-    out_path = Path(out_path)
+    out_path = Path(out_path).resolve()
     out_path.parent.mkdir(parents=True, exist_ok=True)
 
     with tempfile.NamedTemporaryFile("w", suffix=".html", encoding="utf-8", delete=False) as tmp:
@@ -519,12 +520,14 @@ def render_poster_png(
         tmp_html = Path(tmp.name)
 
     try:
+        win_size = "1080,1350" if ("1350px" in html_content and "1080px" in html_content) else "1200,1200"
         cmd = [
             browser,
             "--headless=new",
             "--disable-gpu",
             "--no-sandbox",
-            "--window-size=1200,1200",
+            "--force-device-scale-factor=1",
+            f"--window-size={win_size}",
             "--hide-scrollbars",
             "--virtual-time-budget=6000",
             f"--screenshot={out_path}",
@@ -539,3 +542,143 @@ def render_poster_png(
             tmp_html.unlink(missing_ok=True)
         except OSError:
             pass
+
+
+def build_official_lineup_poster_html(match: Mapping[str, Any]) -> str:
+    """Build a broadcast-grade 4:5 (1080x1350) Official Starting XI Arabic poster."""
+    home = html.escape(str(match.get("home_team") or "الفريق المضيف"))
+    away = html.escape(str(match.get("away_team") or "الفريق الضيف"))
+    comp = html.escape(str(match.get("competition") or "مواجهة كبرى"))
+    h_form = html.escape(str(match.get("home_formation") or "4-3-3"))
+    a_form = html.escape(str(match.get("away_formation") or "4-3-3"))
+    h_logo = html.escape(str(match.get("home_logo") or ""), quote=True)
+    a_logo = html.escape(str(match.get("away_logo") or ""), quote=True)
+
+    def _render_xi(players: Any, accent: str) -> str:
+        items = []
+        for p in (players or [])[:11]:
+            if isinstance(p, Mapping):
+                name = html.escape(str(p.get("name") or p.get("player_name") or ""))
+                num = html.escape(str(p.get("number") or ""))
+                pos = html.escape(str(p.get("position") or ""))
+            else:
+                name, num, pos = html.escape(str(p)), "", ""
+            if not name:
+                continue
+            badge = f"<span class='xi-num' style='background:{accent};'>{num}</span>" if num else ""
+            pos_tag = f"<span class='xi-pos'>{pos}</span>" if pos else ""
+            items.append(f"<div class='xi-row'>{badge}<span class='xi-name'>{name}</span>{pos_tag}</div>")
+        return "\n".join(items)
+
+    h_rows = _render_xi(match.get("home_lineup"), "#10b981")
+    a_rows = _render_xi(match.get("away_lineup"), "#38bdf8")
+    h_img = f"<img src='{h_logo}' alt='' class='xi-crest' onerror='this.style.display=\"none\"'/>" if h_logo else ""
+    a_img = f"<img src='{a_logo}' alt='' class='xi-crest' onerror='this.style.display=\"none\"'/>" if a_logo else ""
+
+    return f"""<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+    html {{ background: #04070f; width: 1080px; height: 1350px; }}
+    body {{
+      width: 1080px; height: 1350px; overflow: hidden;
+      font-family: 'Cairo', sans-serif; color: #f8fafc;
+      background: radial-gradient(circle at 50% 0%, #102a43 0%, #070d19 65%, #04070f 100%);
+      padding: 26px 32px; display: flex; flex-direction: column; justify-content: space-between;
+    }}
+    .top-bar {{ text-align: center; }}
+    .badge {{
+      display: inline-block; background: linear-gradient(135deg, #10b981, #059669);
+      color: #fff; font-size: 24px; font-weight: 900; padding: 6px 28px; border-radius: 999px;
+      box-shadow: 0 8px 26px rgba(16,185,129,0.45);
+    }}
+    .comp-title {{ margin-top: 8px; font-size: 22px; color: #94a3b8; font-weight: 800; }}
+    .columns {{ display: grid; grid-template-columns: 1fr 1fr; gap: 20px; flex: 1; margin: 14px 0; }}
+    .team-col {{
+      background: rgba(15, 23, 42, 0.85); border: 1.5px solid rgba(148, 163, 184, 0.22);
+      border-radius: 22px; padding: 16px; display: flex; flex-direction: column; gap: 6px;
+    }}
+    .team-hdr {{ display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(148,163,184,0.2); padding-bottom: 10px; margin-bottom: 4px; }}
+    .team-id {{ display: flex; align-items: center; gap: 10px; }}
+    .xi-crest {{ width: 44px; height: 44px; object-fit: contain; }}
+    .team-nm {{ font-size: 22px; font-weight: 900; color: #fff; }}
+    .form-pill {{ background: rgba(255,255,255,0.1); color: #34d399; font-size: 17px; font-weight: 900; padding: 3px 10px; border-radius: 10px; direction: ltr; }}
+    .xi-row {{ display: flex; align-items: center; gap: 10px; background: rgba(255,255,255,0.04); padding: 6px 10px; border-radius: 10px; }}
+    .xi-num {{ width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 900; color: #04101d; flex-shrink: 0; }}
+    .xi-name {{ font-size: 18px; font-weight: 800; color: #f8fafc; flex: 1; }}
+    .xi-pos {{ font-size: 12px; font-weight: 800; color: #94a3b8; }}
+    .footer {{ text-align: center; font-size: 20px; font-weight: 900; color: #34d399; padding: 10px 8px; border-top: 1px solid rgba(148,163,184,0.2); }}
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <div class="badge">📋 التشكيلة الرسمية للمباراة</div>
+    <div class="comp-title">🏆 {comp}</div>
+  </div>
+  <div class="columns">
+    <div class="team-col">
+      <div class="team-hdr">
+        <div class="team-id">{h_img}<span class="team-nm">{home}</span></div>
+        <span class="form-pill">{h_form}</span>
+      </div>
+      {h_rows}
+    </div>
+    <div class="team-col">
+      <div class="team-hdr">
+        <div class="team-id">{a_img}<span class="team-nm">{away}</span></div>
+        <span class="form-pill">{a_form}</span>
+      </div>
+      {a_rows}
+    </div>
+  </div>
+  <div class="footer">⚽ كورة لايف — تابع الصفحة عشان نتيجة وتقييمات المباراة توصلّك فوراً 🔔</div>
+</body>
+</html>"""
+
+
+def build_quiet_day_evergreen_poster_html(
+    *,
+    title: str,
+    rows: Sequence[str],
+    subtitle: str = "تحليل كورة لايف اليومي",
+) -> str:
+    """Build a 4:5 (1080x1350) broadcast-grade Quiet-Day Standings/Comparison poster."""
+    items_html = "\n".join(
+        f"<div class='q-row'><span class='q-idx'>{i}</span><span class='q-txt'>{html.escape(str(r))}</span></div>"
+        for i, r in enumerate(rows[:6], start=1)
+    )
+    return f"""<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+    body {{
+      width: 1080px; height: 1350px; overflow: hidden;
+      font-family: 'Cairo', sans-serif; color: #f8fafc;
+      background: radial-gradient(circle at 50% 10%, #1e293b 0%, #060b14 75%);
+      padding: 48px; display: flex; flex-direction: column; justify-content: space-between;
+    }}
+    .hdr {{ text-align: center; }}
+    .sub {{ display: inline-block; background: rgba(16,185,129,0.18); color: #34d399; border: 1px solid #10b981; padding: 8px 26px; border-radius: 999px; font-size: 22px; font-weight: 800; }}
+    h1 {{ margin-top: 20px; font-size: 46px; font-weight: 900; line-height: 1.3; }}
+    .list {{ display: flex; flex-direction: column; gap: 18px; margin: 28px 0; flex: 1; justify-content: center; }}
+    .q-row {{ display: flex; align-items: center; gap: 18px; background: rgba(15,23,42,0.88); border: 1px solid rgba(148,163,184,0.22); border-radius: 20px; padding: 22px 26px; }}
+    .q-idx {{ width: 48px; height: 48px; border-radius: 14px; background: linear-gradient(135deg, #10b981, #059669); color: #04101d; font-size: 26px; font-weight: 900; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }}
+    .q-txt {{ font-size: 28px; font-weight: 800; }}
+    .ftr {{ text-align: center; font-size: 24px; font-weight: 900; color: #34d399; border-top: 1px solid rgba(148,163,184,0.2); padding-top: 18px; }}
+  </style>
+</head>
+<body>
+  <div class="hdr">
+    <div class="sub">🔥 {html.escape(subtitle)}</div>
+    <h1>{html.escape(title)}</h1>
+  </div>
+  <div class="list">{items_html}</div>
+  <div class="ftr">💬 شاركنا رأيك في التعليقات وتابع كورة لايف يومياً 🔔</div>
+</body>
+</html>"""

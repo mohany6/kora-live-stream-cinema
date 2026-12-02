@@ -11,7 +11,7 @@
     function isSearchCrawler() {
       try {
         var ua = (navigator.userAgent || '');
-        if (/Googlebot|InspectionTool|AdsBot|Mediapartners|Bingbot|Slurp|DuckDuckBot|Baiduspider|YandexBot|Lighthouse/i.test(ua)) {
+        if (/Googlebot|InspectionTool|AdsBot|Mediapartners|Bingbot|Slurp|DuckDuckBot|Baiduspider|YandexBot|Lighthouse|GPTBot|PerplexityBot|ClaudeBot|Google-Extended/i.test(ua)) {
           return true;
         }
         if (navigator.webdriver && /HeadlessChrome/i.test(ua)) {
@@ -536,6 +536,72 @@
       border-radius: var(--radius-lg);
       padding: 24px;
       margin-top: 20px;
+      color: #e2e8f0;
+    }
+    .article-post-body .post-body-content,
+    .article-post-body .post-body-content p,
+    .article-post-body .post-body-content li,
+    .article-post-body .post-body-content td,
+    .article-post-body .post-body-content span,
+    .article-post-body .post-body-content div {
+      color: #e2e8f0 !important;
+      line-height: 1.85;
+    }
+    .article-post-body .post-body-content h2,
+    .article-post-body .post-body-content h3,
+    .article-post-body .post-body-content strong {
+      color: #f8fafc !important;
+    }
+    body.light-theme .article-post-body .post-body-content,
+    body.light-theme .article-post-body .post-body-content p,
+    body.light-theme .article-post-body .post-body-content li,
+    body.light-theme .article-post-body .post-body-content td,
+    body.light-theme .article-post-body .post-body-content span,
+    body.light-theme .article-post-body .post-body-content div {
+      color: #1e293b !important;
+    }
+    body.light-theme .article-post-body .post-body-content h2,
+    body.light-theme .article-post-body .post-body-content h3,
+    body.light-theme .article-post-body .post-body-content strong {
+      color: #0f172a !important;
+    }
+    .kora-inpost-ad-slot {
+      margin: 22px auto;
+      padding: 14px 10px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 14px;
+      text-align: center;
+      min-height: 90px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .kora-smartlink-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .kora-smartlink-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: #ffffff !important;
+      font-weight: 800;
+      font-size: 14px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      text-decoration: none;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
+    }
+    .kora-smartlink-btn.secondary {
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
     }
     .cta-watch-btn {
       display: inline-flex;

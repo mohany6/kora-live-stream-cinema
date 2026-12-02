@@ -45,6 +45,7 @@ from src.live_score.domain.facebook_reel_script import (
     fetch_club_star_player,
     synthesize_reel_voiceover,
 )
+from src.live_score.domain.lineup_fetcher import hydrate_match_lineups, is_demo_match
 
 VIDEO_REELS_DIR = ROOT / "video_reels"
 REELS_ASSETS_DIR = ROOT / "assets" / "facebook_reels"
@@ -248,14 +249,11 @@ def backfill_missing_reel_comments(
                     blogger_url = str(art_val["url"])
                     break
 
-        utm_url = build_utm_url(
-            blogger_url,
-            source="facebook",
-            medium="reel_comment",
-            campaign=f"match_{mid}" if mid else "reel_backfill",
-            content=stage,
+        comment_text = (
+            "💬 ما تقييمك للمباراة من 10؟ ومن يستحق لقب رجل اللقاء؟ شاركنا رأيك وتابع كورة لايف! 🏆⚽"
+            if stage == "post_match"
+            else "🔥 اكتب توقعك الصح للنتيجة هنا 👇 وتابع صفحة كورة لايف عشان النتيجة توصلّك فوراً! 🔔⚽"
         )
-        comment_text = f"🔗 لمتابعة البث المباشر والتشكيلة الرسمية عبر كورة لايف:\n{utm_url}"
 
         if post_comment_fn:
             cid = post_comment_fn(
@@ -375,7 +373,7 @@ def run_facebook_reels_publisher(
     utc_now = current_now.astimezone(timezone.utc)
     today_str = utc_now.strftime("%Y-%m-%d")
 
-    matches = get_top_trending_matches(limit=limit, now=current_now)
+    matches = [m for m in get_top_trending_matches(limit=limit, now=current_now) if not is_demo_match(m)]
     if not matches:
         return {"ok": False, "posted": False, "status_message": "لم يتم العثور على مباريات اليوم.", "reels": []}
 
@@ -385,7 +383,11 @@ def run_facebook_reels_publisher(
         finished = [m for m in matches if m.get("status") == "FINISHED" or m.get("stage") == "post_match"]
         selected = [dict(finished[0], stage="post_match")] if finished else [dict(matches[0], stage="post_match")]
     elif mode == "auto":
-        selected = [m for m in matches if _is_match_due_for_auto_post(m, utc_now)]
+        hydrated = [
+            hydrate_match_lineups(m) if str(m.get("stage") or "") != "post_match" and str(m.get("status") or "").upper() != "FINISHED" else dict(m)
+            for m in matches
+        ]
+        selected = [m for m in hydrated if _is_match_due_for_auto_post(m, utc_now)]
     else:
         selected = list(matches)
 
@@ -417,7 +419,10 @@ def run_facebook_reels_publisher(
             save_fb_cache(reels_cache, reels_cache_path)
 
     results: list[dict[str, Any]] = []
+    published_this_run = 0
     for match in selected:
+        if mode == "auto" and not dry_run and page_id and access_token and published_this_run >= 1:
+            break
         mid = str(match["id"])
         stage = str(match.get("stage") or ("post_match" if match.get("status") == "FINISHED" else "pre_match"))
         cache_key = f"reel:{mid}:{stage}:{today_str}"
@@ -489,6 +494,7 @@ def run_facebook_reels_publisher(
             "published_at": datetime.now(timezone.utc).isoformat(),
         }
         save_fb_cache(reels_cache, reels_cache_path)
+        published_this_run += 1
         results.append(
             {
                 "ok": True,

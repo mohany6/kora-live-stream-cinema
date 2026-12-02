@@ -261,6 +261,53 @@ def _localize_team_name(name: str) -> str:
     return _EN_TO_AR_CLUB_MAP.get(cleaned.lower(), cleaned)
 
 
+def _build_match_faq_items(
+    *,
+    home: str,
+    away: str,
+    competition: str,
+    display_time: str,
+    channel: str,
+    commentator: str,
+    venue: str,
+    stage: str,
+    home_score: int,
+    away_score: int,
+    lineups_confirmed: bool = False,
+) -> list[tuple[str, str]]:
+    """Build 1:1 Arabic Q&A pairs shared by both visible FAQ accordion and FAQPage JSON-LD."""
+    if stage == "post_match":
+        return [
+            (
+                f"كم انتهت نتيجة مباراة {home} و{away} اليوم؟",
+                f"انتهت مباراة {home} ضد {away} في {competition} بنتيجة {home_score} - {away_score} على ملعب {venue}.",
+            ),
+            (
+                f"ما هي القنوات الناقلة لملخص وأهداف مباراة {home} و{away}؟",
+                f"أُذيعت المباراة عبر قناة {channel} بتعليق {commentator}، وتتوفر التفاصيل الكاملة والأهداف والإحصائيات داخل مركز المباراة.",
+            ),
+        ]
+    lineup_ans = (
+        f"تم اعتماد التشكيلة الرسمية لمباراة {home} و{away} ويمكنك مطالعة الأسماء الأساسية والبدلاء في جدول التشكيل أعلاه."
+        if lineups_confirmed
+        else f"يتم تحديث التشكيلة الرسمية لمباراة {home} و{away} تلقائياً قبل انطلاق صافرة البداية بـ 60 دقيقة فور إعلان المدربين."
+    )
+    return [
+        (
+            f"متى موعد مباراة {home} و{away} اليوم؟",
+            f"تنطلق مباراة {home} ضد {away} في {competition} في تمام الساعة {display_time} على أرضية ملعب {venue}.",
+        ),
+        (
+            f"ما هي القنوات الناقلة لمباراة {home} و{away} والمعلق؟",
+            f"تُنقل المباراة حصرياً عبر شاشة {channel}، وأسندت مهمة التعليق الصوتي إلى المعلق {commentator}.",
+        ),
+        (
+            f"ما هي تشكيلة مباراة {home} و{away}؟",
+            lineup_ans,
+        ),
+    ]
+
+
 def _build_schema_json(
     *,
     home: str,
@@ -274,8 +321,10 @@ def _build_schema_json(
     away_score: int,
     channel: str = "",
     highlight_embed_url: str = "",
+    faq_items: list[tuple[str, str]] | None = None,
+    modified_iso: str = "",
 ) -> str:
-    """Build Schema.org @graph JSON-LD (SportsEvent + NewsArticle + BroadcastEvent/VideoObject)."""
+    """Build unified Schema.org @graph JSON-LD (SportsEvent + NewsArticle + Speakable + BroadcastEvent + FAQPage + BreadcrumbList)."""
     if stage == "post_match":
         name = f"أهداف وملخص مباراة {home} ({home_score} - {away_score}) {away} - {competition}"
         description = (
@@ -284,27 +333,44 @@ def _build_schema_json(
         )
         event_status = "https://schema.org/EventCompleted"
     else:
-        name = f"مباراة {home} ضد {away} بث مباشر - {competition}"
+        name = f"مباراة {home} ضد {away} - {competition}"
         description = (
-            f"مشاهدة مباراة {home} و{away} اليوم بث مباشر يلا شوت في {competition} "
-            "بدون تقطيع مع التشكيل والقناة الناقلة المعلق."
+            f"موعد مباراة {home} و{away} اليوم في {competition}، القنوات الناقلة، المعلق، والتشكيلة الرسمية وتغطية مركز المباراة."
         )
         event_status = "https://schema.org/EventScheduled"
+
+    broadcast_event: dict[str, Any] = {
+        "@type": "BroadcastEvent",
+        "name": f"تغطية ونقل مباراة {home} ضد {away}",
+        "isLiveBroadcast": stage == "pre_match",
+        "startDate": kickoff_iso,
+        "broadcastOfEvent": {"@type": "SportsEvent", "name": name},
+    }
+    if channel:
+        broadcast_event["videoFormat"] = "HD"
+        broadcast_event["broadcastChannel"] = {
+            "@type": "BroadcastChannel",
+            "name": channel,
+        }
 
     sports_event: dict[str, Any] = {
         "@type": "SportsEvent",
         "name": name,
+        "sport": "Football",
         "startDate": kickoff_iso,
         "eventStatus": event_status,
         "description": description,
+        "homeTeam": {"@type": "SportsTeam", "name": home},
+        "awayTeam": {"@type": "SportsTeam", "name": away},
         "competitor": [
             {"@type": "SportsTeam", "name": home},
             {"@type": "SportsTeam", "name": away},
         ],
         "location": {
-            "@type": "Place",
+            "@type": "StadiumOrArena",
             "name": venue,
         },
+        "potentialAction": broadcast_event,
         "offers": {
             "@type": "Offer",
             "url": target_url,
@@ -319,24 +385,43 @@ def _build_schema_json(
         "headline": name,
         "description": description,
         "datePublished": kickoff_iso,
-        "dateModified": kickoff_iso,
+        "dateModified": modified_iso or kickoff_iso,
         "inLanguage": "ar",
         "author": {"@type": "Organization", "name": "كورة لايف"},
         "publisher": {"@type": "Organization", "name": "كورة لايف"},
+        "speakable": {
+            "@type": "SpeakableSpecification",
+            "cssSelector": [".post-title", ".aeo-answer-box"],
+        },
     }
 
-    graph: list[dict[str, Any]] = [sports_event, news_article]
+    breadcrumb: dict[str, Any] = {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://kora-live-to.blogspot.com/"},
+            {"@type": "ListItem", "position": 2, "name": competition, "item": "https://kora-live-to.blogspot.com/"},
+            {"@type": "ListItem", "position": 3, "name": f"{home} ضد {away}"},
+        ],
+    }
+
+    graph: list[dict[str, Any]] = [sports_event, news_article, breadcrumb]
+
+    if faq_items:
+        graph.append(
+            {
+                "@type": "FAQPage",
+                "mainEntity": [
+                    {
+                        "@type": "Question",
+                        "name": q,
+                        "acceptedAnswer": {"@type": "Answer", "text": a},
+                    }
+                    for q, a in faq_items
+                ],
+            }
+        )
 
     if stage == "pre_match":
-        broadcast_event: dict[str, Any] = {
-            "@type": "BroadcastEvent",
-            "name": f"البث المباشر لمباراة {home} ضد {away}",
-            "isLiveBroadcast": True,
-            "startDate": kickoff_iso,
-            "broadcastOfEvent": {"@type": "SportsEvent", "name": name},
-        }
-        if channel:
-            broadcast_event["videoFormat"] = "HD"
         graph.append(broadcast_event)
     elif highlight_embed_url and highlight_embed_url.strip().lower().startswith(("https://", "http://")):
         graph.append(
@@ -881,10 +966,119 @@ def _build_potm_poll_html(
   </script>"""
 
 
+def _build_pre_match_hero_card_html(
+    *,
+    home_esc: str,
+    away_esc: str,
+    competition_esc: str,
+    display_time_esc: str,
+    home_logo: str = "",
+    away_logo: str = "",
+    lineups_confirmed: bool = False,
+) -> str:
+    h_img = (
+        f'<img src="{html.escape(home_logo, quote=True)}" alt="{home_esc}" width="56" height="56" loading="eager" style="width:56px;height:56px;object-fit:contain;border-radius:50%;background:rgba(255,255,255,0.08);padding:6px;"/>'
+        if home_logo
+        else ""
+    )
+    a_img = (
+        f'<img src="{html.escape(away_logo, quote=True)}" alt="{away_esc}" width="56" height="56" loading="eager" style="width:56px;height:56px;object-fit:contain;border-radius:50%;background:rgba(255,255,255,0.08);padding:6px;"/>'
+        if away_logo
+        else ""
+    )
+    badge = (
+        '<span style="display:inline-block;margin-top:10px;background:#059669;color:#ffffff;padding:4px 12px;border-radius:999px;font-size:12px;font-weight:800;">✅ تم تحديث التشكيلة الرسمية</span>'
+        if lineups_confirmed
+        else '<span style="display:inline-block;margin-top:10px;background:rgba(59,130,246,0.22);color:#93c5fd;padding:4px 12px;border-radius:999px;font-size:12px;font-weight:700;">⏱️ تحديث لحظي للتشكيل قبل اللقاء</span>'
+    )
+    return f"""  <div class="kora-hero-scoreboard" style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: #ffffff; border: 1px solid rgba(148,163,184,0.22); border-radius: 16px; padding: 22px; text-align: center; margin-bottom: 20px;">
+    <div style="font-size: 13px; color: #34d399; font-weight: 800; margin-bottom: 12px;">🏆 {competition_esc} • مركز المباراة</div>
+    <div style="display: flex; align-items: center; justify-content: center; gap: 18px; flex-wrap: wrap;">
+      <div style="display:flex;flex-direction:column;align-items:center;gap:6px;">{h_img}<strong style="font-size:20px;color:#ffffff;">{home_esc}</strong></div>
+      <span style="background: rgba(16,185,129,0.18); color: #34d399; border: 1px solid rgba(16,185,129,0.4); padding: 6px 14px; border-radius: 10px; font-weight: 900; font-size: 16px;">VS</span>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:6px;">{a_img}<strong style="font-size:20px;color:#ffffff;">{away_esc}</strong></div>
+    </div>
+    <div style="margin-top: 12px; font-size: 13px; color: #cbd5e1;">⏰ {display_time_esc}</div>
+    {badge}
+  </div>"""
+
+
+def _build_aeo_answer_box_html(
+    *,
+    home_esc: str,
+    away_esc: str,
+    competition_esc: str,
+    display_time_esc: str,
+    channel_esc: str,
+    commentator_esc: str,
+    venue_esc: str,
+    stage: str,
+    home_score: int,
+    away_score: int,
+    lineups_confirmed: bool = False,
+) -> str:
+    """Build a 40-60 word MSA Direct-Answer Box for Google AI Overviews, Featured Snippets & GEO."""
+    if stage == "post_match":
+        summary = (
+            f"انتهت مباراة <strong>{home_esc}</strong> و<strong>{away_esc}</strong> في <strong>{competition_esc}</strong> "
+            f"بنتيجة <strong>{home_score} - {away_score}</strong> على ملعب {venue_esc}، "
+            f"ونُقلت عبر قناة {channel_esc} بتعليق {commentator_esc}. فيما يلي ملخص الأهداف والإحصائيات الكاملة."
+        )
+    else:
+        lineup_note = "وقد تم اعتماد التشكيلة الرسمية للفريقين أدناه." if lineups_confirmed else "وسيتم تحديث التشكيلة الرسمية فور إعلانها قبل انطلاق اللقاء."
+        summary = (
+            f"تقام مباراة <strong>{home_esc}</strong> ضد <strong>{away_esc}</strong> اليوم ضمن منافسات <strong>{competition_esc}</strong> "
+            f"على ملعب {venue_esc} في تمام الساعة <strong>{display_time_esc}</strong>، "
+            f"وتنقل حصرياً عبر قناة <strong>{channel_esc}</strong> بتعليق {commentator_esc}، {lineup_note}"
+        )
+    return f"""  <section class="aeo-answer-box" style="background: rgba(16, 185, 129, 0.08); border-right: 4px solid #10b981; border-radius: 10px; padding: 16px 18px; margin-bottom: 20px;">
+    <div style="font-size: 12px; font-weight: 800; color: #34d399; margin-bottom: 6px;">📌 الملخص السريع للمباراة</div>
+    <p style="margin: 0; font-size: 15px; line-height: 1.8;">{summary}</p>
+  </section>"""
+
+
+def _build_faq_accordion_html(faq_items: list[tuple[str, str]]) -> str:
+    if not faq_items:
+        return ""
+    blocks = "\n".join(
+        f"""    <details style="background: rgba(15, 23, 42, 0.55); border: 1px solid rgba(148, 163, 184, 0.22); border-radius: 10px; padding: 12px 16px; margin-bottom: 10px;">
+      <summary style="cursor: pointer; font-weight: 800; font-size: 15px; color: #f8fafc;">{html.escape(q)}</summary>
+      <p style="margin: 10px 0 0 0; font-size: 14px; line-height: 1.8;">{html.escape(a)}</p>
+    </details>"""
+        for q, a in faq_items
+    )
+    return f"""  <section class="kora-faq-section" style="margin: 26px 0;">
+    <h2 style="font-size: 19px; font-weight: 900; margin-bottom: 12px;">❓ الأسئلة الشائعة حول المباراة</h2>
+{blocks}
+  </section>"""
+
+
+def _build_related_matches_html(related_matches: list[Mapping[str, Any]] | None) -> str:
+    if not related_matches:
+        return ""
+    links = []
+    for item in related_matches[:4]:
+        t = str(item.get("title") or "").strip()
+        u = str(item.get("url") or "").strip()
+        if t and u and u.lower().startswith(("https://", "http://")):
+            links.append(
+                f'      <li style="margin-bottom: 8px;"><a href="{html.escape(u, quote=True)}" style="color: #34d399; text-decoration: none; font-weight: 700;">⚽ {html.escape(t)}</a></li>'
+            )
+    if not links:
+        return ""
+    return f"""  <section class="kora-related-matches" style="background: rgba(15, 23, 42, 0.55); border: 1px solid rgba(148, 163, 184, 0.2); border-radius: 12px; padding: 16px 20px; margin: 24px 0;">
+    <h2 style="font-size: 18px; font-weight: 900; margin-top: 0; margin-bottom: 10px;">🔥 مباريات اليوم الأخرى في كورة لايف</h2>
+    <ul style="list-style: none; padding: 0; margin: 0;">
+{chr(10).join(links)}
+    </ul>
+  </section>"""
+
+
 def generate_blogger_article(
     match: Mapping[str, Any],
     platform_base_url: str = "",
     stage: str = "pre_match",
+    related_matches: list[Mapping[str, Any]] | None = None,
 ) -> dict[str, Any]:
     """Generate a publication-ready Arabic Blogger article with JSON-LD and CTA.
 
@@ -934,6 +1128,33 @@ def generate_blogger_article(
     target_url_esc = html.escape(target_url, quote=True)
     tunnel_attr = html.escape(clean_base, quote=True)
 
+    lineups_dict = match.get("lineups") if isinstance(match.get("lineups"), Mapping) else {}
+    home_lineup = _normalize_lineup(match.get("home_lineup") or lineups_dict.get("home"))
+    away_lineup = _normalize_lineup(match.get("away_lineup") or lineups_dict.get("away"))
+    home_formation = str(match.get("home_formation") or "")
+    away_formation = str(match.get("away_formation") or "")
+    raw_confirmed = match.get("lineups_confirmed")
+    lineups_confirmed = (
+        bool(raw_confirmed)
+        if raw_confirmed is not None
+        else (len(home_lineup) >= 11 and len(away_lineup) >= 11)
+    )
+    modified_iso = datetime.now(timezone.utc).isoformat()
+
+    faq_items = _build_match_faq_items(
+        home=home,
+        away=away,
+        competition=competition,
+        display_time=display_time,
+        channel=channel,
+        commentator=commentator,
+        venue=venue,
+        stage=normalized_stage,
+        home_score=home_score,
+        away_score=away_score,
+        lineups_confirmed=lineups_confirmed,
+    )
+
     schema_json = _build_schema_json(
         home=home,
         away=away,
@@ -946,13 +1167,25 @@ def generate_blogger_article(
         away_score=away_score,
         channel=channel,
         highlight_embed_url=str(match.get("highlight_embed_url") or ""),
+        faq_items=faq_items,
+        modified_iso=modified_iso,
     )
 
-    lineups_dict = match.get("lineups") if isinstance(match.get("lineups"), Mapping) else {}
-    home_lineup = _normalize_lineup(match.get("home_lineup") or lineups_dict.get("home"))
-    away_lineup = _normalize_lineup(match.get("away_lineup") or lineups_dict.get("away"))
-    home_formation = str(match.get("home_formation") or "")
-    away_formation = str(match.get("away_formation") or "")
+    aeo_box_html = _build_aeo_answer_box_html(
+        home_esc=home_esc,
+        away_esc=away_esc,
+        competition_esc=competition_esc,
+        display_time_esc=display_time_esc,
+        channel_esc=channel_esc,
+        commentator_esc=commentator_esc,
+        venue_esc=venue_esc,
+        stage=normalized_stage,
+        home_score=home_score,
+        away_score=away_score,
+        lineups_confirmed=lineups_confirmed,
+    )
+    faq_html = _build_faq_accordion_html(faq_items)
+    related_html = _build_related_matches_html(related_matches)
 
     bridge_and_schema = f"""<!-- Cloudflare Dynamic Tunnel Discovery Bridge (Decoupled Shield) -->
 <div id="kora-stream-bridge" data-tunnel="{tunnel_attr}" data-match-id="{match_id_esc}" style="display:none;"></div>
@@ -963,8 +1196,21 @@ def generate_blogger_article(
 </script>"""
 
     if normalized_stage == "pre_match":
-        title = f"مشاهدة مباراة {home} و{away} بث مباشر اليوم في {competition} | يلا شوت كورة لايف"
-        labels = ["بث مباشر", competition, "مباريات اليوم"]
+        title = (
+            f"التشكيلة الرسمية وموعد مباراة {home} و{away} اليوم في {competition} والقنوات الناقلة | كورة لايف"
+            if lineups_confirmed
+            else f"مشاهدة مباراة {home} و{away} بث مباشر اليوم في {competition} | يلا شوت كورة لايف"
+        )
+        labels = ["بث مباشر", competition, "مباريات اليوم"] + (["التشكيلة الرسمية"] if lineups_confirmed else [])
+        hero_card_html = _build_pre_match_hero_card_html(
+            home_esc=home_esc,
+            away_esc=away_esc,
+            competition_esc=competition_esc,
+            display_time_esc=display_time_esc,
+            home_logo=str(match.get("home_logo") or ""),
+            away_logo=str(match.get("away_logo") or ""),
+            lineups_confirmed=lineups_confirmed,
+        )
         match_card_html = _build_match_card_html(
             home_esc=home_esc,
             away_esc=away_esc,
@@ -983,38 +1229,59 @@ def generate_blogger_article(
             home_formation=home_formation,
             away_formation=away_formation,
         )
+        lineup_heading = (
+            f"التشكيلة الرسمية لمباراة {home_esc} و{away_esc} اليوم"
+            if lineups_confirmed
+            else f"التشكيلة المتوقعة لمباراة {home_esc} و{away_esc}"
+        )
         content = f"""{bridge_and_schema}
 
-<div dir="rtl" style="font-family: 'Segoe UI', Tahoma, Arial, sans-serif; line-height: 1.8; color: #1e293b; max-width: 800px; margin: 0 auto;">
-  <!-- مقدمة المقال الرياضي المدعومة بكلمات البحث (SEO) -->
-  <p style="font-size: 16px; margin-bottom: 20px;">
-    تتجه أنظار عشاق كرة القدم ومتابعي <strong>{competition_esc}</strong> اليوم نحو القمة المرتقبة التي تجمع بين فريق <strong>{home_esc}</strong> ونظيره <strong>{away_esc}</strong> في مواجهة حاسمة لا تقبل القسمة على اثنين. ويقدم موقعنا تغطية شاملة لمعرفة <strong>القنوات الناقلة لمباراة {home_esc} اليوم</strong>، وموعد اللقاء بتوقيت الدول العربية، واسم المعلق الرياضي، وتفاصيل التشكيل المتوقع لكلا الفريقين.
+<div dir="rtl" style="font-family: 'Segoe UI', Tahoma, Arial, sans-serif; line-height: 1.8; max-width: 820px; margin: 0 auto;">
+{hero_card_html}
+
+{aeo_box_html}
+
+  <h2 style="font-size: 20px; font-weight: 900; margin-top: 22px;">متى موعد مباراة {home_esc} و{away_esc} اليوم؟</h2>
+  <p style="font-size: 16px; margin-bottom: 16px;">
+    تتجه أنظار عشاق كرة القدم ومتابعي <strong>{competition_esc}</strong> اليوم نحو القمة المرتقبة التي تجمع بين فريق <strong>{home_esc}</strong> ونظيره <strong>{away_esc}</strong> على ملعب <strong>{venue_esc}</strong>، حيث تنطلق صافرة البداية في تمام الساعة <strong>{display_time_esc}</strong>.
   </p>
 
 {_build_adsterra_top_banner()}
+
+  <h2 style="font-size: 20px; font-weight: 900; margin-top: 22px;">ما هي القنوات الناقلة لمباراة {home_esc} و{away_esc} والمعلق؟</h2>
+  <p style="font-size: 15px; margin-bottom: 16px;">
+    تنقل المواجهة عبر قناة <strong>{channel_esc}</strong> بصوت المعلق الرياضي <strong>{commentator_esc}</strong>، كما يمكنكم متابعة الإحصائيات المباشرة والتغطية الحية عبر مركز المباراة أدناه.
+  </p>
 
   <!-- زر التوجيه الرئيسي الآمن للمنصة الحية -->
   <div style="text-align: center; margin: 25px 0;">
     <a href="{target_url_esc}" target="_blank" rel="noopener noreferrer"
        style="display: inline-block; background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: #ffffff; text-decoration: none; padding: 16px 36px; font-size: 18px; font-weight: bold; border-radius: 12px; box-shadow: 0 4px 14px rgba(16, 185, 129, 0.4); transition: transform 0.2s;">
-      ▶ الانتقال إلى سيرفر البث المباشر (HD)
+      ▶ الانتقال إلى مركز المباراة والبث المباشر (HD)
     </a>
-    <p style="font-size: 12px; color: #64748b; margin-top: 8px;">(متابعة النتائج المباشرة لحظة بلحظة، إحصائيات الاستحواذ، وتبديل سيرفرات البث)</p>
+    <p style="font-size: 12px; margin-top: 8px;">(متابعة النتائج المباشرة لحظة بلحظة، إحصائيات الاستحواذ، وتحديث التشكيل)</p>
   </div>
 
-{_build_adsterra_smartlink_block("🔥 اضغط هنا للانتقال إلى السيرفر الاحتياطي بدون تقطيع (1080p - 720p - SD)")}
+{_build_adsterra_smartlink_block("🔥 اضغط هنا لفتح مركز الإحصائيات والسيرفر الاحتياطي السريع (1080p - 720p)")}
 
 {match_card_html}
 
+  <h2 style="font-size: 20px; font-weight: 900; margin-top: 24px;">{lineup_heading}</h2>
 {lineups_html}
 
-  <!-- تحليل فني ومحتوى إثرائي لـ Google SEO -->
-  <h3 style="color: #0f172a; font-size: 18px;">تحليل اللقاء وموقف الفريقين (يلا شوت بث مباشر)</h3>
-  <p style="font-size: 15px; color: #334155;">
-    يدخل نادي <strong>{home_esc}</strong> المباراة بتركيز عالٍ لحصد النقاط الثلاث وتعزيز موقعه في جدول الترتيب،
-    في حين يسعى نادي <strong>{away_esc}</strong> لتقديم أداء قوي واستغلال الفرص الهجومية للخروج بنتيجة إيجابية تسعد جماهيره.
-    يمكنكم متابعة التشكيل الرسمي لكلا الفريقين فور اعتماده، بجانب رصد مباشر للإنذارات والأهداف عبر منصة البث المباشر.
+  <!-- In-Post Mid-Article Adsterra Mount Point -->
+  <div class="kora-inpost-ad-mid"></div>
+
+  <!-- تحليل فني ومحتوى إثرائي لـ Google SEO & GEO -->
+  <h2 style="font-size: 19px; font-weight: 900; margin-top: 24px;">التحليل الفني ومفاتيح الفوز في قمة {home_esc} و{away_esc}</h2>
+  <p style="font-size: 15px;">
+    يدخل نادي <strong>{home_esc}</strong> المباراة بتركيز عالٍ لحصد النقاط الثلاث وتعزيز موقعه في جدول ترتيب <strong>{competition_esc}</strong>،
+    في حين يسعى نادي <strong>{away_esc}</strong> لتقديم أداء تكتيكي منظم واستغلال التحولات الهجومية للخروج بنتيجة إيجابية تسعد جماهيره.
   </p>
+
+{faq_html}
+
+{related_html}
 
 {_build_adsterra_footer_blocks()}
 </div>"""
@@ -1103,6 +1370,8 @@ def generate_blogger_article(
     إليكم تغطية شاملة تشمل <strong>أهداف وملخص مباراة {home_esc} و{away_esc}</strong> التي انتهت بنتيجة <strong>{home_score} - {away_score}</strong> في <strong>{competition_esc}</strong>، إلى جانب الخط الزمني الكامل للأهداف والبطاقات والتبديلات والتحليل التكتيكي الدقيق لأحداث القمة.
   </p>
 
+{aeo_box_html}
+
 {_build_adsterra_top_banner()}
 
 {highlight_html}
@@ -1111,11 +1380,18 @@ def generate_blogger_article(
 
 {timeline_html}
 
+  <!-- In-Post Mid-Article Adsterra Mount Point -->
+  <div class="kora-inpost-ad-mid"></div>
+
 {match_card_html}
 
 {tactical_html}
 
 {poll_html}
+
+{faq_html}
+
+{related_html}
 
   <div style="text-align: center; margin: 22px 0;">
     <a href="{target_url_esc}" target="_blank" rel="noopener noreferrer"

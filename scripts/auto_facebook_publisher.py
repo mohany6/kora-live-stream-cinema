@@ -40,9 +40,11 @@ from src.live_score.domain.facebook_poster import (
     build_daily_results_poster_html,
     build_daily_schedule_poster_html,
     build_match_poster_html,
+    build_official_lineup_poster_html,
     render_poster_png,
 )
 from src.live_score.domain.facebook_reel_script import fetch_club_star_player
+from src.live_score.domain.lineup_fetcher import hydrate_match_lineups, is_demo_match
 
 FB_CACHE_PATH = ROOT / "data" / "published_facebook.json"
 FB_ASSETS_DIR = ROOT / "assets" / "facebook"
@@ -165,17 +167,71 @@ def _is_match_due_for_auto_post(
     match: Mapping[str, Any],
     now_utc: datetime,
     *,
-    lead_minutes: int = 30,
+    lead_minutes: int = 25,
+    lineup_window_minutes: int = 75,
+    min_pre_kickoff_minutes: int = 10,
+    max_post_match_hours: int = 6,
 ) -> bool:
-    """Return True when a match should be posted in auto mode (post-match, or <=30m before kickoff)."""
+    """Return True when a real match is inside its optimal auto-post window.
+
+    - Demo/fallback matches are NEVER due.
+    - Post-match (`FINISHED`): due if kickoff was within `max_post_match_hours` (or unknown kickoff).
+    - Pre-match:
+      - Never due once kickoff is < `min_pre_kickoff_minutes` away or already started.
+      - Due immediately inside `[min_pre_kickoff_minutes, lineup_window_minutes]` when `lineups_confirmed` is True.
+      - Safe fallback inside `[min_pre_kickoff_minutes, lead_minutes]` even without confirmed lineups.
+    """
+    if is_demo_match(match):
+        return False
+
     status = str(match.get("status") or "").upper()
     stage = str(match.get("stage") or ("post_match" if status == "FINISHED" else "pre_match"))
-    if stage == "post_match" or status == "FINISHED":
-        return True
     kickoff_utc = _parse_kickoff_utc(match.get("kickoff_time"))
+
+    if stage == "post_match" or status == "FINISHED":
+        if kickoff_utc is None:
+            return True
+        elapsed = now_utc - kickoff_utc
+        return elapsed <= timedelta(hours=max_post_match_hours)
+
     if kickoff_utc is None:
         return True
-    return (kickoff_utc - now_utc) <= timedelta(minutes=lead_minutes)
+
+    mins_to_kickoff = (kickoff_utc - now_utc).total_seconds() / 60.0
+    if mins_to_kickoff < min_pre_kickoff_minutes:
+        return False
+
+    raw_confirmed = match.get("lineups_confirmed")
+    lineups_confirmed = (
+        bool(raw_confirmed)
+        if raw_confirmed is not None
+        else (len(match.get("home_lineup") or []) >= 11 and len(match.get("away_lineup") or []) >= 11)
+    )
+    if lineups_confirmed and mins_to_kickoff <= lineup_window_minutes:
+        return True
+    return mins_to_kickoff <= lead_minutes
+
+
+def _is_within_cooldown(
+    fb_cache: Mapping[str, Any],
+    now_utc: datetime,
+    *,
+    cooldown_minutes: int = 45,
+) -> bool:
+    """Return True if any Facebook Page post was published within `cooldown_minutes`."""
+    posts = fb_cache.get("posts") if isinstance(fb_cache, Mapping) else None
+    if not isinstance(posts, Mapping) or not posts:
+        return False
+    latest_dt: datetime | None = None
+    for key, entry in posts.items():
+        if not str(key).startswith("match:") or not isinstance(entry, Mapping):
+            continue
+        ts = _parse_kickoff_utc(entry.get("published_at"))
+        if ts is not None and (latest_dt is None or ts > latest_dt):
+            latest_dt = ts
+    if latest_dt is None:
+        return False
+    return (now_utc - latest_dt) < timedelta(minutes=cooldown_minutes)
 
 
 def _daily_results_ready(matches: list[dict[str, Any]], now_utc: datetime) -> bool:
@@ -202,6 +258,7 @@ def _run_single_facebook_post(
     blogger_cache: Mapping[str, Any],
     page_id: str,
     access_token: str,
+    now_utc: datetime | None = None,
 ) -> dict[str, Any]:
     if mode == "match":
         base_match = next((m for m in matches if str(m["id"]) == str(match_id)), matches[0]) if match_id else matches[0]
@@ -217,8 +274,15 @@ def _run_single_facebook_post(
                 team_name_en=str(target_match.get("away_team_en") or ""),
             )["image_url"]
         stage = str(target_match.get("stage") or ("post_match" if target_match.get("status") == "FINISHED" else "pre_match"))
+        if stage == "pre_match":
+            target_match = hydrate_match_lineups(target_match)
+        lineups_confirmed = bool(target_match.get("lineups_confirmed"))
         cache_key = f"match:{target_match['id']}:{stage}:{today_str}"
-        html = build_match_poster_html(target_match, stage=stage)
+        html = (
+            build_official_lineup_poster_html(target_match)
+            if (stage == "pre_match" and lineups_confirmed)
+            else build_match_poster_html(target_match, stage=stage)
+        )
         poster_path = out_dir / f"match_{target_match['id']}_{stage}_{today_str}.png"
         copy = build_match_copy(
             target_match,
@@ -281,7 +345,7 @@ def _run_single_facebook_post(
         "post_id": res["post_id"],
         "comment_id": res["comment_id"],
         "poster_path": str(poster_path),
-        "published_at": datetime.now(timezone.utc).isoformat(),
+        "published_at": (now_utc or datetime.now(timezone.utc)).isoformat(),
     }
     save_fb_cache(fb_cache, fb_cache_path)
 
@@ -314,12 +378,17 @@ def _run_trending_matches_posts(
     only_due_matches: bool = False,
     now_utc: datetime | None = None,
 ) -> dict[str, Any]:
-    """Generate or publish one individual post per trending match with match-specific hashtags."""
-    eligible = (
-        [m for m in matches if _is_match_due_for_auto_post(m, now_utc)]
-        if (only_due_matches and now_utc is not None)
-        else list(matches)
-    )
+    """Generate or publish one individual post per trending match with anti-burst pacing."""
+    real_matches = [m for m in matches if not is_demo_match(m)]
+    if only_due_matches and now_utc is not None:
+        hydrated_matches = [
+            hydrate_match_lineups(m) if str(m.get("stage") or "") != "post_match" and str(m.get("status") or "").upper() != "FINISHED" else dict(m)
+            for m in real_matches
+        ]
+        eligible = [m for m in hydrated_matches if _is_match_due_for_auto_post(m, now_utc)]
+    else:
+        eligible = list(real_matches)
+
     if not eligible:
         return {
             "ok": True,
@@ -331,27 +400,57 @@ def _run_trending_matches_posts(
             "caption": "",
             "first_comment": "",
             "matches": list(matches),
-            "status_message": "لا توجد مباريات ترند ضمن نافذة الـ 30 دقيقة قبل الانطلاق حالياً.",
+            "status_message": "لا توجد مباريات ترند ضمن نافذة النشر (التشكيلة الرسمية أو 25 دقيقة قبل الانطلاق) حالياً.",
         }
 
+    # Anti-burst pacing: cap live auto runs to 1 newly published match post per run (allow 1 slot if breaking confirmed lineup during cooldown)
+    in_cooldown = False
+    if only_due_matches and now_utc is not None and not dry_run and (page_id and access_token):
+        in_cooldown = _is_within_cooldown(fb_cache, now_utc, cooldown_minutes=45)
+
     posts: list[dict[str, Any]] = []
+    newly_posted = 0
     for match in eligible:
-        posts.append(
-            _run_single_facebook_post(
-                mode="match",
-                matches=matches,
-                today_str=today_str,
-                date_lbl=date_lbl,
-                match_id=str(match["id"]),
-                dry_run=dry_run,
-                out_dir=out_dir,
-                fb_cache=fb_cache,
-                fb_cache_path=fb_cache_path,
-                blogger_cache=blogger_cache,
-                page_id=page_id,
-                access_token=access_token,
-            )
+        m_stage = str(match.get("stage") or ("post_match" if match.get("status") == "FINISHED" else "pre_match"))
+        m_key = f"match:{match['id']}:{m_stage}:{today_str}"
+        already_cached = m_key in fb_cache.get("posts", {})
+        if not already_cached and only_due_matches and now_utc is not None and not dry_run and (page_id and access_token):
+            if newly_posted >= 1:
+                continue
+            if in_cooldown and not bool(match.get("lineups_confirmed")):
+                continue
+        res = _run_single_facebook_post(
+            mode="match",
+            matches=eligible,
+            today_str=today_str,
+            date_lbl=date_lbl,
+            match_id=str(match["id"]),
+            dry_run=dry_run,
+            out_dir=out_dir,
+            fb_cache=fb_cache,
+            fb_cache_path=fb_cache_path,
+            blogger_cache=blogger_cache,
+            page_id=page_id,
+            access_token=access_token,
+            now_utc=now_utc,
         )
+        posts.append(res)
+        if res.get("posted"):
+            newly_posted += 1
+
+    if not posts:
+        return {
+            "ok": True,
+            "posted": False,
+            "skipped": True,
+            "posted_count": 0,
+            "posts": [],
+            "poster_path": None,
+            "caption": "",
+            "first_comment": "",
+            "matches": list(matches),
+            "status_message": "في فترة تهدئة لمنع النشر المتتالي (45 دقيقة بين المنشورات).",
+        }
 
     posted_count = sum(1 for p in posts if p.get("posted"))
     last = posts[-1]

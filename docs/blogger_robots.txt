@@ -1,0 +1,29 @@
+# Blogger Custom robots.txt for Kora Live (SEO + AEO + GEO)
+# Paste into: Blogger -> Settings -> Crawlers and indexing -> Enable custom robots.txt
+
+User-agent: Googlebot
+Allow: /
+Disallow: /search
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /search
+
+User-agent: GPTBot
+Allow: /
+Disallow: /search
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /search
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /search
+
+User-agent: *
+Disallow: /search
+Allow: /
+
+Sitemap: https://kora-live-to.blogspot.com/sitemap.xml
+Sitemap: https://kora-live-to.blogspot.com/sitemap-pages.xml

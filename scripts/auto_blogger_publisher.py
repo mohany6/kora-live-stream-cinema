@@ -26,29 +26,31 @@ if str(ROOT) not in sys.path:
 
 from live_score.api.fixtures import create_catalog, load_fixtures
 from live_score.domain.article_generator import generate_blogger_article
+from live_score.domain.lineup_fetcher import is_demo_match
 from scripts.extract_tunnel_url import copy_to_clipboard
 
 MAX_DAILY_MATCHES = 5
 PUBLISHED_CACHE_PATH = ROOT / "data" / "published_articles.json"
 DEFAULT_BLOGGER_FEED_URL = "https://kora-live-to.blogspot.com/feeds/posts/default?alt=json&max-results=50"
 
-# League prestige scores for automated trend detection
+# League prestige scores for automated trend detection (GCC-weighted for higher MENA RPM)
 LEAGUE_WEIGHTS = {
     "دوري أبطال أوروبا": 100,
+    "دوري روشن السعودي": 95,
     "الدوري الإنجليزي": 90,
     "الدوري الإسباني": 85,
-    "دوري روشن السعودي": 80,
     "الدوري الإيطالي": 75,
     "الدوري الألماني": 70,
     "الدوري الفرنسي": 65,
     "الدوري المصري": 60,
-    "كأس الملك": 55,
+    "كأس الملك": 65,
 }
 
 TOP_CLUBS = {
     "ريال مدريد", "برشلونة", "مانشستر سيتي", "ليفربول", "أرسنال",
     "مانشستر يونايتد", "بايرن ميونخ", "بوروسيا دورتموند", "نابولي",
-    "باريس سان جيرمان", "الهلال", "النصر", "الاتحاد", "الأهلي",
+    "باريس سان جيرمان", "الهلال", "النصر", "الاتحاد", "الأهلي السعودي",
+    "الشباب", "التعاون", "القادسية", "الأهلي",
     "الزمالك", "إنتر ميلان", "يوفنتوس", "أتلتيكو مدريد", "تشيلسي",
     "أستون فيلا", "غلطة سراي",
 }
@@ -81,6 +83,9 @@ def _status_value(match_obj: Any) -> str:
 
 def score_match_trend(match_obj: Any, target_date_str: str) -> int:
     """Calculate trending score strictly for today's active, upcoming, or finished matches."""
+    if is_demo_match(match_obj):
+        return -9999  # Strictly block fallback/demo fixtures from publishing
+
     kickoff = getattr(match_obj, "kickoff_time", None)
     if _extract_utc_date(kickoff) != target_date_str:
         return -9999  # Strictly discard past or future matches
@@ -121,11 +126,10 @@ def score_match_trend(match_obj: Any, target_date_str: str) -> int:
         else ""
     )
 
-    for club in TOP_CLUBS:
-        if club in home:
-            score += 60
-        if club in away:
-            score += 60
+    if any(club in home for club in TOP_CLUBS):
+        score += 60
+    if any(club in away for club in TOP_CLUBS):
+        score += 60
 
     if getattr(match_obj, "has_stream", False) or getattr(match_obj, "stream_servers", None):
         score += 30

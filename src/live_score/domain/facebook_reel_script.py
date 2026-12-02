@@ -16,6 +16,7 @@ from src.live_score.domain.facebook_caption import (
     build_match_hashtags,
     build_utm_url,
     format_cairo_mecca_times,
+    sanitize_clean_facebook_text,
 )
 
 DEFAULT_REEL_VOICE = "ar-EG-ShakirNeural"
@@ -207,8 +208,9 @@ def build_reel_script(
     *,
     stage: str = "pre_match",
     blogger_url: str = DEFAULT_BLOGGER_URL,
+    link_free: bool = True,
 ) -> dict[str, Any]:
-    """Build 4-scene vertical Reel script, link-free description, and first comment."""
+    """Build 4-scene vertical Reel script, clean link-free description, and engagement first comment."""
     home = str(match.get("home_team") or "").strip()
     away = str(match.get("away_team") or "").strip()
     comp = str(match.get("competition") or "مواجهة كبرى").strip()
@@ -221,6 +223,12 @@ def build_reel_script(
     goal_events = _extract_goal_events(match.get("events"))
     stat_bars = _extract_stat_bars(match.get("stats"))
     hashtags = " ".join(build_match_hashtags(match, stage=stage))
+    raw_confirmed = match.get("lineups_confirmed")
+    lineups_confirmed = (
+        bool(raw_confirmed)
+        if raw_confirmed is not None
+        else (len(match.get("home_lineup") or []) >= 11 and len(match.get("away_lineup") or []) >= 11)
+    )
 
     match_id = str(match.get("id") or "featured").strip() or "featured"
     utm_blogger_url = build_utm_url(
@@ -231,11 +239,11 @@ def build_reel_script(
     )
 
     if stage == "post_match":
-        hook_text = f"ملخص قمة {home} و{away}.. من كان نجم اللقاء؟"
+        hook_text = f"مفاجأة قمة {home} و{away} ({h_score}-{a_score})! من نجم اللقاء؟"
         info_primary = f"{home} {h_score} - {a_score} {away}"
         info_secondary = f"{comp} • {venue}"
-        engagement_prompt = f"من يستحق لقب رجل المباراة بين نجوم {home} و{away}؟"
-        cta_text = "ملخص الأهداف والإحصائيات الكاملة في أول تعليق"
+        engagement_prompt = f"هل النتيجة عادلة؟ ومين يستحق رجل المباراة بين {home} و{away}؟"
+        cta_text = "تابع صفحة كورة لايف 🔔 عشان تقييمات ونتائج كل مباراة توصلّك فوراً"
 
         scorers_speech = ""
         if goal_events:
@@ -244,54 +252,72 @@ def build_reel_script(
                 scorers_speech = f" وسجل الأهداف {names}. "
 
         voiceover_raw = (
-            f"نتيجة وإحصائيات قمة {home} ضد {away} في {comp}. "
-            f"انتهت المباراة بنتيجة {h_score} مقابل {a_score}.{scorers_speech} "
-            f"شاركنا رأيك في التعليقات، من يستحق لقب رجل المباراة، "
-            f"ورابط الملخص والأهداف الكامل موجود الآن في أول تعليق."
+            f"صافرة النهاية في قمة {home} ضد {away} في {comp}! "
+            f"النتيجة {h_score} مقابل {a_score}.{scorers_speech} "
+            f"هل النتيجة عادلة برأيك؟ اكتب اسم رجل المباراة في التعليقات، "
+            f"وتابع صفحة كورة لايف عشان تقييمات وأهداف كل قمة توصلّك أول بأول."
         )
         goals_lines = (
             [f"⚽ {g['player']} ({g['minute']})" if g["minute"] else f"⚽ {g['player']}" for g in goal_events]
             if goal_events
             else []
         )
-        description = "\n".join(
-            [
-                f"🏁 صافرة النهاية | {home} ({h_score}) 🆚 ({a_score}) {away}",
-                f"🏆 {comp} | 🏟️ {venue}",
-                *goals_lines,
-                "",
-                f"👇 {cta_text}",
-                f"💬 {engagement_prompt}",
-                "",
-                hashtags,
-            ]
+        description = sanitize_clean_facebook_text(
+            "\n".join(
+                [
+                    f"🏁 صافرة النهاية | {home} ({h_score}) 🆚 ({a_score}) {away}",
+                    f"🏆 {comp} | 🏟️ {venue}",
+                    *goals_lines,
+                    "",
+                    f"🔔 {cta_text}",
+                    f"💬 {engagement_prompt}",
+                    "",
+                    hashtags,
+                ]
+            )
         )
-        first_comment = f"🎥 ملخص وأهداف {home} ضد {away} وإحصائيات اللقاء كاملة:\n{utm_blogger_url}"
+        first_comment = (
+            f"💬 تقييمك للمباراة من 10؟ واكتب اسم رجل المباراة بين {home} و{away} 👇🏆"
+            if link_free
+            else f"🎥 ملخص وأهداف {home} ضد {away} وإحصائيات اللقاء كاملة:\n{utm_blogger_url}"
+        )
     else:
-        hook_text = f"من يحسم قمة {home} ضد {away} اليوم؟"
+        if lineups_confirmed:
+            h_form = str(match.get("home_formation") or "").strip()
+            a_form = str(match.get("away_formation") or "").strip()
+            form_note = f" ({h_form} ضد {a_form})" if (h_form and a_form) else ""
+            hook_text = f"التشكيلة الرسمية نزلت! 🔥 {home} 🆚 {away}{form_note}"
+        else:
+            hook_text = f"من يحسم قمة {home} ضد {away} اليوم؟ 🔥"
         info_primary = f"{times['cairo']} القاهرة  |  {times['mecca']} مكة"
         info_secondary = f"{comp} • {channel}"
-        engagement_prompt = f"اكتب توقعك للنتيجة قبل صافرة البداية في التعليقات!"
-        cta_text = "رابط التشكيلة الرسمية والمتابعة المباشرة في أول تعليق"
+        engagement_prompt = "اكتب توقعك الصح للنتيجة في كومنت 👇 وأول توقع صح هنثبته!"
+        cta_text = "تابع صفحة كورة لايف 🔔 عشان نتيجة وتقييمات المباراة توصلّك أول ما يصفر الحكم"
         voiceover_raw = (
-            f"من يحسم قمة {home} ضد {away} اليوم، "
+            f"{hook_text}. "
             f"مواجهة نارية في {comp} تنطلق بتوقيت القاهرة ومكة على قناة {channel}. "
             f"اكتب توقعك للنتيجة الآن في التعليقات، "
-            f"ورابط التشكيلة الرسمية والمتابعة المباشرة موجود في أول تعليق."
+            f"وتابع صفحة كورة لايف عشان النتيجة النهائية توصلّك فور صافرة النهاية."
         )
-        description = "\n".join(
-            [
-                f"🔥 {hook_text}",
-                f"🏆 {comp} | ⏰ {info_primary}",
-                f"📺 {channel}",
-                "",
-                f"👇 {cta_text}",
-                f"💬 {engagement_prompt}",
-                "",
-                hashtags,
-            ]
+        description = sanitize_clean_facebook_text(
+            "\n".join(
+                [
+                    f"🔥 {hook_text}",
+                    f"🏆 {comp} | ⏰ {info_primary}",
+                    f"📺 {channel}",
+                    "",
+                    f"🔔 {cta_text}",
+                    f"💬 {engagement_prompt}",
+                    "",
+                    hashtags,
+                ]
+            )
         )
-        first_comment = f"🔗 التشكيلة الرسمية والنتيجة المباشرة لمباراة {home} ضد {away}:\n{utm_blogger_url}"
+        first_comment = (
+            f"🔥 اكتب توقعك للنتيجة بين {home} و{away} هنا 👇 وأول توقع صح هنثبت تعليقه بعد الماتش! 🏆"
+            if link_free
+            else f"🔗 التشكيلة الرسمية والنتيجة المباشرة لمباراة {home} ضد {away}:\n{utm_blogger_url}"
+        )
 
     return {
         "stage": stage,
@@ -330,7 +356,7 @@ async def _synthesize_async(
 ) -> None:
     import edge_tts
 
-    communicate = edge_tts.Communicate(text=text, voice=voice, boundary="WordBoundary")
+    communicate = edge_tts.Communicate(text=text, voice=voice, rate="+10%", boundary="WordBoundary")
     word_events: list[dict[str, Any]] = []
     with open(out_path, "wb") as audio_file:
         async for chunk in communicate.stream():

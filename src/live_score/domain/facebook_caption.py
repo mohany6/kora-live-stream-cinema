@@ -99,8 +99,32 @@ def format_arabic_date_label(now: datetime | None = None) -> str:
     return f"{_AR_WEEKDAYS[local_dt.weekday()]} {local_dt.day} {_AR_MONTHS[local_dt.month]}"
 
 
+_BANNED_FB_PHRASES = (
+    "مشاهدة البث المباشر",
+    "البث المباشر",
+    "بث مباشر",
+    "مشاهدة البث",
+    "يلا شوت",
+    "سيرفرات VIP",
+    "سيرفر VIP",
+    "سيرفرات البث",
+    "سيرفر البث",
+    "سيرفرات",
+)
+
+
 def _strip_urls(text: str) -> str:
-    return text.replace("https://", "").replace("http://", "")
+    return re.sub(r"https?://\S+", "", text).replace("https://", "").replace("http://", "")
+
+
+def sanitize_clean_facebook_text(text: str) -> str:
+    """Ensure Facebook Page copy stays 100% clean for Meta Content Monetization (zero piracy/URLs)."""
+    cleaned = _strip_urls(str(text or ""))
+    for phrase in _BANNED_FB_PHRASES:
+        cleaned = re.sub(re.escape(phrase), "", cleaned, flags=re.IGNORECASE)
+    cleaned = re.sub(r"[ \t]{2,}", " ", cleaned)
+    cleaned = re.sub(r"\n{3,}", "\n\n", cleaned)
+    return cleaned.strip()
 
 
 def build_daily_schedule_copy(
@@ -207,6 +231,8 @@ def _extract_starters(lineup: Any, *, limit: int = 11) -> list[dict[str, str]]:
 
 
 def _format_squad_caption_lines(match: Mapping[str, Any]) -> list[str]:
+    if match.get("lineups_confirmed") is False:
+        return []
     home = str(match.get("home_team") or "").strip()
     away = str(match.get("away_team") or "").strip()
     h_starters = _extract_starters(match.get("home_lineup"))
@@ -258,20 +284,41 @@ def build_match_copy(
         comment_prefix = "🎥 لمتابعة ملخص وأهداف المباراة وتفاصيل اللقاء كاملة:"
     else:
         squad_lines = _format_squad_caption_lines(match)
+        raw_confirmed = match.get("lineups_confirmed")
+        lineups_confirmed = (
+            bool(raw_confirmed)
+            if raw_confirmed is not None
+            else (
+                len(_extract_starters(match.get("home_lineup"))) >= 11
+                and len(_extract_starters(match.get("away_lineup"))) >= 11
+            )
+        )
+        if lineups_confirmed:
+            headline = f"📋 التشكيلة الرسمية نزلت! 🔥 | {home} 🆚 {away} ⚽"
+            debate_q = (
+                f"💬 مين نجم المباراة من التشكيلة دي؟ وهل المدرب أخطأ في أي مركز؟ "
+                f"اكتب رأيك وتابع الصفحة عشان نتيجة وتقييمات اللقاء توصلّك فوراً 🔔👇"
+            )
+        else:
+            headline = f"🔥 قمة منتظرة اليوم | {home} 🆚 {away} ⚽✨"
+            debate_q = (
+                f"💬 توقعك للنتيجة الصح قبل صافرة البداية؟ اكتب توقعك في كومنت 👇 "
+                f"وتابع الصفحة عشان النتيجة والتشكيلة الرسمية توصلّك لحظة بلحظة 🔔🔥"
+            )
         caption_lines = [
-            f"🔥 قمة منتظرة اليوم | {home} 🆚 {away} ⚽✨",
+            headline,
             f"🏆 {comp}",
             f"⏰ {times['cairo']} بتوقيت القاهرة | {times['mecca']} بتوقيت مكة",
             f"📺 القناة الناقلة: {ch}",
             *squad_lines,
             "",
-            "👇 رابط التشكيلة الرسمية ومتابعة اللقاء لحظة بلحظة في أول تعليق!",
+            "👇 مركز المباراة والتشكيلة الكاملة والإحصائيات في أول تعليق!",
             "",
-            f"💬 توقعك للنتيجة قبل صافرة البداية؟ كم تتوقع أن تنتهي مواجهة {home} ضد {away}؟ 👇🔥",
+            debate_q,
             "",
             hashtags_line,
         ]
-        comment_prefix = "🔗 لمتابعة التشكيلة الرسمية والنتيجة المباشرة لحظة بلحظة:"
+        comment_prefix = "🔗 مركز المباراة — التشكيلة الرسمية والإحصائيات والنتيجة المباشرة:"
 
     match_id = str(match.get("id") or "featured").strip() or "featured"
     target_url = build_utm_url(
@@ -281,8 +328,37 @@ def build_match_copy(
         content=stage,
     )
     return {
-        "caption": _strip_urls("\n".join(caption_lines)),
+        "caption": sanitize_clean_facebook_text("\n".join(caption_lines)),
         "first_comment": f"{comment_prefix}\n{target_url}",
+    }
+
+
+def build_quiet_day_copy(
+    *,
+    title: str,
+    rows: Sequence[str],
+    debate_question: str,
+    blogger_url: str = DEFAULT_BLOGGER_URL,
+) -> dict[str, str]:
+    """Generate a high-engagement quiet-day Arabic football debate post (Standings / Top Scorers / Comparison)."""
+    lines = [
+        f"🔥 {title} ⚽📊",
+        "",
+        *[f"▪ {r}" for r in rows[:6]],
+        "",
+        f"💬 {debate_question} 👇",
+        "🔔 تابع الصفحة عشان أخبار وجداول وترتيب الدوريات توصلّك يومياً!",
+        "",
+        "#كورة_لايف #كرة_القدم #دوري_روشن #الدوري_الإنجليزي #تحليل_كروي",
+    ]
+    target_url = build_utm_url(
+        (blogger_url or DEFAULT_BLOGGER_URL).strip(),
+        medium="photo_comment",
+        campaign="quiet_day_evergreen",
+    )
+    return {
+        "caption": sanitize_clean_facebook_text("\n".join(lines)),
+        "first_comment": f"📊 جدول الترتيب الكامل وأهم مباريات الأسبوع:\n{target_url}",
     }
 
 
@@ -321,4 +397,4 @@ def build_daily_results_copy(
         "🎥 لمتابعة ملخصات وأهداف مباريات اليوم وجداول الترتيب المحدّثة:\n"
         f"{target_url}"
     )
-    return {"caption": _strip_urls("\n".join(lines)), "first_comment": first_comment}
+    return {"caption": sanitize_clean_facebook_text("\n".join(lines)), "first_comment": first_comment}

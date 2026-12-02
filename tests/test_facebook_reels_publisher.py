@@ -54,11 +54,11 @@ def test_build_reel_script_has_hook_no_urls_in_description_and_match_hashtags():
 
     assert "http://" not in pre["description"] and "https://" not in pre["description"]
     assert "http://" not in post["description"] and "https://" not in post["description"]
-    assert DEFAULT_BLOGGER_URL in pre["first_comment"]
-    assert DEFAULT_BLOGGER_URL in post["first_comment"]
+    assert "http://" not in pre["first_comment"] and "https://" not in pre["first_comment"]
+    assert "http://" not in post["first_comment"] and "https://" not in post["first_comment"]
     assert "#نوتنغهام_فورست_تشيلسي" in pre["description"]
     assert "#الاتحاد_نيوم" in post["description"]
-    assert "أول تعليق" in pre["voiceover_text"]
+    assert "كورة لايف" in pre["voiceover_text"]
     assert "3" in post["info_primary"] and "1" in post["info_primary"]
     assert post["goal_events"] == [{"player": "كريم بنزيما", "minute": "24'", "side": "home"}]
     assert post["stat_bars"] == [{"label": "الاستحواذ", "home": "58%", "away": "42%"}]
@@ -195,6 +195,7 @@ def test_reel_script_preserves_digits_in_voiceover_and_tags_utm_first_comment():
         detailed_post,
         stage="post_match",
         blogger_url="https://kora-live-to.blogspot.com/2026/11/ittihad-neom.html",
+        link_free=False,
     )
     assert "3" in post["voiceover_text"] and "1" in post["voiceover_text"]
     assert "utm_source=facebook" in post["first_comment"]

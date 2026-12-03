@@ -2,7 +2,8 @@ name: Sync Matches, Publish to Blogger & Deploy Stream Cinema
 
 on:
   schedule:
-    - cron: "*/20 * * * *"
+    # Backup schedule (primary 15-min trigger runs via cloudflare/github_cron_worker)
+    - cron: "13 9,13,16,17,18,19,20,21,22,23 * * *"
   workflow_dispatch:
   push:
     branches:

@@ -253,7 +253,7 @@ def test_workflow_triggers_schedule_dispatch_and_push() -> None:
     schedule = triggers.get("schedule")
     assert isinstance(schedule, list) and schedule, "Schedule trigger is required"
     crons = [entry.get("cron") for entry in schedule if isinstance(entry, dict)]
-    assert "*/20 * * * *" in crons
+    assert any(c in crons for c in ("*/20 * * * *", "13 9,13,16,17,18,19,20,21,22,23 * * *"))
 
     assert "workflow_dispatch" in triggers
 

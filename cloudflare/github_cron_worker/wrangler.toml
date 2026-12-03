@@ -1,0 +1,22 @@
+name = "kora-live-github-cron"
+main = "src/index.mjs"
+compatibility_date = "2026-12-03"
+
+[triggers]
+crons = ["*/15 * * * *"]
+
+[vars]
+GITHUB_OWNER = "mohany6"
+GITHUB_REPO = "kora-live-stream-cinema"
+GITHUB_WORKFLOW = "sync_and_publish.yml"
+GITHUB_REF = "main"
+
+[observability]
+enabled = true
+
+[observability.traces]
+enabled = true
+head_sampling_rate = 1
+
+# Required Worker secret (set via `npx wrangler secret put GITHUB_PAT`):
+#   GITHUB_PAT = Fine-grained GitHub Personal Access Token with Actions (Read & Write) on mohany6/kora-live-stream-cinema

@@ -347,3 +347,6 @@ def test_workflow_contains_required_steps_and_secrets() -> None:
     summary_step = next(s for s in steps if s.get("name") == "Report social publishing warnings")
     assert "steps.fb_posters.outcome == 'failure'" in str(summary_step.get("if", ""))
     assert "steps.fb_reels.outcome == 'failure'" in str(summary_step.get("if", ""))
+
+    commit_step = next(s for s in steps if s.get("name") == "Commit and push updated data files")
+    assert "git pull --rebase -X theirs" in str(commit_step.get("run", ""))

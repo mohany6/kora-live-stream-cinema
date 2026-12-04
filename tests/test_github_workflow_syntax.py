@@ -333,3 +333,17 @@ def test_workflow_contains_required_steps_and_secrets() -> None:
         s for s in steps if s.get("uses", "").startswith("actions/upload-artifact@v4")
     )
     assert artifact_step.get("if") == "env.HAS_CLOUDFLARE_PAGES != 'true'"
+
+    fb_posters_step = next(s for s in steps if "auto_facebook_publisher.py" in str(s.get("run", "")))
+    assert fb_posters_step.get("continue-on-error") is True
+    assert "--soft-fail" in str(fb_posters_step.get("run", ""))
+    assert fb_posters_step.get("id") == "fb_posters"
+
+    fb_reels_step = next(s for s in steps if "auto_facebook_reels_publisher.py" in str(s.get("run", "")))
+    assert fb_reels_step.get("continue-on-error") is True
+    assert "--soft-fail" in str(fb_reels_step.get("run", ""))
+    assert fb_reels_step.get("id") == "fb_reels"
+
+    summary_step = next(s for s in steps if s.get("name") == "Report social publishing warnings")
+    assert "steps.fb_posters.outcome == 'failure'" in str(summary_step.get("if", ""))
+    assert "steps.fb_reels.outcome == 'failure'" in str(summary_step.get("if", ""))

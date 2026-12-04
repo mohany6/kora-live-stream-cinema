@@ -244,6 +244,19 @@ def _daily_results_ready(matches: list[dict[str, Any]], now_utc: datetime) -> bo
     return now_utc.hour >= 22 and len(finished) >= 1
 
 
+def _emit_github_warning(title: str, message: str) -> None:
+    """Emit a GitHub Actions annotation and append a Job Summary warning if running in CI."""
+    clean_msg = " ".join(str(message).splitlines()).strip()
+    print(f"::warning title={title}::{clean_msg}")
+    summary_path = os.environ.get("GITHUB_STEP_SUMMARY", "").strip()
+    if summary_path:
+        try:
+            with open(summary_path, "a", encoding="utf-8") as fh:
+                fh.write(f"\n### ⚠️ {title}\n\n`{clean_msg}`\n")
+        except OSError:
+            pass
+
+
 def _run_single_facebook_post(
     *,
     mode: str,
@@ -259,6 +272,7 @@ def _run_single_facebook_post(
     page_id: str,
     access_token: str,
     now_utc: datetime | None = None,
+    soft_fail: bool = False,
 ) -> dict[str, Any]:
     if mode == "match":
         base_match = next((m for m in matches if str(m["id"]) == str(match_id)), matches[0]) if match_id else matches[0]
@@ -334,13 +348,35 @@ def _run_single_facebook_post(
             "status_message": f"تم نشر هذا المنشور مسبقاً ({cache_key}).",
         }
 
-    res = publish_photo_with_first_comment(
-        page_id=page_id,
-        access_token=access_token,
-        image_path=poster_path,
-        caption=copy["caption"],
-        first_comment=copy["first_comment"],
-    )
+    try:
+        res = publish_photo_with_first_comment(
+            page_id=page_id,
+            access_token=access_token,
+            image_path=poster_path,
+            caption=copy["caption"],
+            first_comment=copy["first_comment"],
+        )
+    except (RuntimeError, requests.RequestException, OSError) as exc:
+        if not soft_fail:
+            raise
+        err_msg = str(exc)
+        _emit_github_warning(
+            "Facebook Page Publisher Warning",
+            f"{cache_key} failed (check FB_PAGE_ACCESS_TOKEN / Meta App status): {err_msg}",
+        )
+        return {
+            "ok": False,
+            "posted": False,
+            "skipped": False,
+            "soft_failed": True,
+            "error": err_msg,
+            "cache_key": cache_key,
+            "poster_path": str(poster_path),
+            "caption": copy["caption"],
+            "first_comment": copy["first_comment"],
+            "matches": matches,
+            "status_message": f"تعذر النشر على فيسبوك ({cache_key}): {err_msg}",
+        }
     fb_cache.setdefault("posts", {})[cache_key] = {
         "post_id": res["post_id"],
         "comment_id": res["comment_id"],
@@ -377,6 +413,7 @@ def _run_trending_matches_posts(
     access_token: str | None,
     only_due_matches: bool = False,
     now_utc: datetime | None = None,
+    soft_fail: bool = False,
 ) -> dict[str, Any]:
     """Generate or publish one individual post per trending match with anti-burst pacing."""
     real_matches = [m for m in matches if not is_demo_match(m)]
@@ -433,6 +470,7 @@ def _run_trending_matches_posts(
             page_id=page_id,
             access_token=access_token,
             now_utc=now_utc,
+            soft_fail=soft_fail,
         )
         posts.append(res)
         if res.get("posted"):
@@ -453,18 +491,23 @@ def _run_trending_matches_posts(
         }
 
     posted_count = sum(1 for p in posts if p.get("posted"))
+    errors = [str(p["error"]) for p in posts if p.get("error")]
     last = posts[-1]
     if dry_run or not (page_id and access_token):
         msg = f"تم تجهيز {len(posts)} منشورات لمباريات الترند محلياً (هاشتاجات مخصصة لكل مباراة)."
     elif posted_count:
         msg = f"تم نشر {posted_count} منشور جديد لمباريات الترند (إجمالي {len(posts)} مباراة) بهاشتاجات منفصلة!"
+    elif errors:
+        msg = f"تعذر نشر {len(errors)} منشور ترند على فيسبوك بسبب خطأ في التوكن/الصلاحيات."
     else:
         msg = f"جميع منشورات مباريات الترند ({len(posts)}) منشورة مسبقاً لليوم."
 
     return {
-        "ok": True,
+        "ok": len(errors) == 0,
         "posted": posted_count > 0,
-        "skipped": posted_count == 0,
+        "skipped": posted_count == 0 and not errors,
+        "soft_failed": bool(errors),
+        "errors": errors,
         "posted_count": posted_count,
         "posts": posts,
         "poster_path": last.get("poster_path"),
@@ -485,6 +528,7 @@ def run_facebook_publisher(
     fb_cache_path: Path = FB_CACHE_PATH,
     blogger_cache_path: Path = PUBLISHED_CACHE_PATH,
     now: datetime | None = None,
+    soft_fail: bool = False,
 ) -> dict[str, Any]:
     """Generate poster + caption/first-comment and publish via Graph API if configured.
 
@@ -523,6 +567,7 @@ def run_facebook_publisher(
             blogger_cache=blogger_cache,
             page_id=page_id,
             access_token=access_token,
+            soft_fail=soft_fail,
         )
 
     if mode == "auto":
@@ -539,6 +584,7 @@ def run_facebook_publisher(
             blogger_cache=blogger_cache,
             page_id=page_id,
             access_token=access_token,
+            soft_fail=soft_fail,
         )
         trending_res = _run_trending_matches_posts(
             matches=matches,
@@ -553,6 +599,7 @@ def run_facebook_publisher(
             access_token=access_token,
             only_due_matches=True,
             now_utc=utc_now,
+            soft_fail=soft_fail,
         )
         results_res: dict[str, Any] | None = None
         if _daily_results_ready(matches, utc_now):
@@ -569,11 +616,23 @@ def run_facebook_publisher(
                 blogger_cache=blogger_cache,
                 page_id=page_id,
                 access_token=access_token,
+                soft_fail=soft_fail,
             )
-        final = results_res if (results_res and results_res.get("posted")) else (trending_res if trending_res.get("posted") else slate_res)
+        all_errors: list[str] = []
+        for sub_res in (slate_res, trending_res, results_res):
+            if isinstance(sub_res, dict):
+                if sub_res.get("error"):
+                    all_errors.append(str(sub_res["error"]))
+                all_errors.extend(str(e) for e in sub_res.get("errors", []))
+        final = dict(results_res if (results_res and results_res.get("posted")) else (trending_res if trending_res.get("posted") else slate_res))
         final["daily_slate"] = slate_res
         final["trending_posts"] = trending_res["posts"]
         final["daily_results"] = results_res
+        if all_errors:
+            final["ok"] = False
+            final["soft_failed"] = True
+            final["errors"] = all_errors
+            final["status_message"] = f"اكتمل التشغيل مع {len(all_errors)} تحذير في النشر على فيسبوك: {all_errors[0]}"
         return final
 
     return _run_single_facebook_post(
@@ -589,6 +648,7 @@ def run_facebook_publisher(
         blogger_cache=blogger_cache,
         page_id=page_id,
         access_token=access_token,
+        soft_fail=soft_fail,
     )
 
 
@@ -601,10 +661,18 @@ def main() -> None:
     )
     parser.add_argument("--match-id", default=None)
     parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--soft-fail", action="store_true")
     args = parser.parse_args()
 
-    result = run_facebook_publisher(mode=args.mode, match_id=args.match_id, dry_run=args.dry_run)
+    result = run_facebook_publisher(
+        mode=args.mode,
+        match_id=args.match_id,
+        dry_run=args.dry_run,
+        soft_fail=args.soft_fail,
+    )
     print(f"[*] {result['status_message']}")
+    for err in result.get("errors", []):
+        print(f"[!] Facebook warning: {err}")
     if result.get("poster_path"):
         print(f"[✓] Poster PNG: {result['poster_path']}")
 

@@ -82,13 +82,15 @@ jobs:
         run: python scripts/auto_telegram_publisher.py || true
 
       - name: Publish daily match & results posters to Facebook Page
+        id: fb_posters
+        continue-on-error: true
         env:
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           FB_PAGE_ACCESS_TOKEN: ${{ secrets.FB_PAGE_ACCESS_TOKEN }}
           LIVE_SCORE_API_URL: ${{ secrets.LIVE_SCORE_API_URL }}
           LIVE_SCORE_SCRAPER_URL: ${{ secrets.LIVE_SCORE_SCRAPER_URL }}
           LIVE_SCORE_LEAGUES: ${{ secrets.LIVE_SCORE_LEAGUES }}
-        run: python scripts/auto_facebook_publisher.py --mode auto
+        run: python scripts/auto_facebook_publisher.py --mode auto --soft-fail
 
       - name: Set up Node.js 22 for Remotion Reels
         uses: actions/setup-node@v4
@@ -99,19 +101,33 @@ jobs:
         run: cd video_reels && npm install --no-audit --no-fund
 
       - name: Publish automated Facebook Reels
+        id: fb_reels
+        continue-on-error: true
         env:
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           FB_PAGE_ACCESS_TOKEN: ${{ secrets.FB_PAGE_ACCESS_TOKEN }}
           LIVE_SCORE_API_URL: ${{ secrets.LIVE_SCORE_API_URL }}
           LIVE_SCORE_SCRAPER_URL: ${{ secrets.LIVE_SCORE_SCRAPER_URL }}
           LIVE_SCORE_LEAGUES: ${{ secrets.LIVE_SCORE_LEAGUES }}
-        run: python scripts/auto_facebook_reels_publisher.py --mode auto
+        run: python scripts/auto_facebook_reels_publisher.py --mode auto --soft-fail
 
       - name: Collect Facebook Reels video insights
         if: env.HAS_FB_PAGE_TOKEN == 'true'
+        continue-on-error: true
         env:
           FB_PAGE_ACCESS_TOKEN: ${{ secrets.FB_PAGE_ACCESS_TOKEN }}
         run: python scripts/fetch_facebook_insights.py || true
+
+      - name: Report social publishing warnings
+        if: always() && (steps.fb_posters.outcome == 'failure' || steps.fb_reels.outcome == 'failure')
+        run: |
+          echo "::warning title=Social Publishing Partial Failure::One or more optional Facebook steps failed; core sync and Cloudflare deploy continued."
+          {
+            echo "## Social Publishing Partial Failure"
+            echo "- Posters step outcome: \`${{ steps.fb_posters.outcome }}\`"
+            echo "- Reels step outcome: \`${{ steps.fb_reels.outcome }}\`"
+            echo "- Check GitHub Secrets \`FB_PAGE_ACCESS_TOKEN\` and Meta App status."
+          } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Commit and push updated data files
         run: |

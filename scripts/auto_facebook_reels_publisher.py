@@ -355,6 +355,19 @@ def publish_reel_with_first_comment(
     return {"video_id": video_id, "post_id": post_id, "comment_id": comment_id}
 
 
+def _emit_github_warning(title: str, message: str) -> None:
+    """Emit a GitHub Actions annotation and append a Job Summary warning if running in CI."""
+    clean_msg = " ".join(str(message).splitlines()).strip()
+    print(f"::warning title={title}::{clean_msg}")
+    summary_path = os.environ.get("GITHUB_STEP_SUMMARY", "").strip()
+    if summary_path:
+        try:
+            with open(summary_path, "a", encoding="utf-8") as fh:
+                fh.write(f"\n### ⚠️ {title}\n\n`{clean_msg}`\n")
+        except OSError:
+            pass
+
+
 def run_facebook_reels_publisher(
     *,
     mode: str = "auto",
@@ -365,6 +378,7 @@ def run_facebook_reels_publisher(
     reels_cache_path: Path = REELS_CACHE_PATH,
     blogger_cache_path: Path = PUBLISHED_CACHE_PATH,
     now: datetime | None = None,
+    soft_fail: bool = False,
 ) -> dict[str, Any]:
     """Generate MP4 Reels + Edge-TTS voiceover and publish to Facebook Reels."""
     current_now = now or datetime.now(timezone.utc)
@@ -409,16 +423,22 @@ def run_facebook_reels_publisher(
     access_token = _get_setting("FB_PAGE_ACCESS_TOKEN", env_vars)
 
     if page_id and access_token and not dry_run:
-        backfilled = backfill_missing_reel_comments(
-            reels_cache,
-            page_id=page_id,
-            access_token=access_token,
-            blogger_cache=blogger_cache,
-        )
-        if backfilled:
-            save_fb_cache(reels_cache, reels_cache_path)
+        try:
+            backfilled = backfill_missing_reel_comments(
+                reels_cache,
+                page_id=page_id,
+                access_token=access_token,
+                blogger_cache=blogger_cache,
+            )
+            if backfilled:
+                save_fb_cache(reels_cache, reels_cache_path)
+        except Exception as exc:
+            if not soft_fail:
+                raise
+            _emit_github_warning("Facebook Reels Backfill Warning", str(exc))
 
     results: list[dict[str, Any]] = []
+    errors: list[str] = []
     published_this_run = 0
     for match in selected:
         if mode == "auto" and not dry_run and page_id and access_token and published_this_run >= 1:
@@ -479,13 +499,36 @@ def run_facebook_reels_publisher(
             )
             continue
 
-        pub = publish_reel_with_first_comment(
-            page_id=page_id,
-            access_token=access_token,
-            video_path=mp4_path,
-            description=script_payload["description"],
-            first_comment=script_payload["first_comment"],
-        )
+        try:
+            pub = publish_reel_with_first_comment(
+                page_id=page_id,
+                access_token=access_token,
+                video_path=mp4_path,
+                description=script_payload["description"],
+                first_comment=script_payload["first_comment"],
+            )
+        except (RuntimeError, requests.RequestException, OSError) as exc:
+            if not soft_fail:
+                raise
+            err_msg = str(exc)
+            errors.append(err_msg)
+            _emit_github_warning(
+                "Facebook Reels Publisher Warning",
+                f"{cache_key} failed (check FB_PAGE_ACCESS_TOKEN / Meta App status): {err_msg}",
+            )
+            results.append(
+                {
+                    "ok": False,
+                    "posted": False,
+                    "skipped": False,
+                    "soft_failed": True,
+                    "error": err_msg,
+                    "cache_key": cache_key,
+                    "video_path": str(mp4_path),
+                }
+            )
+            continue
+
         reels_cache.setdefault("posts", {})[cache_key] = {
             "video_id": pub["video_id"],
             "post_id": pub["post_id"],
@@ -513,12 +556,16 @@ def run_facebook_reels_publisher(
         msg = f"تم تجهيز {len(results)} فيديو Reel محلياً بالصوت العربي والهوك."
     elif posted_count:
         msg = f"تم نشر {posted_count} فيديو Reel جديد على صفحة فيسبوك!"
+    elif errors:
+        msg = f"تعذر نشر {len(errors)} فيديو Reel على فيسبوك: {errors[0]}"
     else:
         msg = f"جميع فيديوهات Reels ({len(results)}) منشورة مسبقاً لليوم."
 
     return {
-        "ok": True,
+        "ok": len(errors) == 0,
         "posted": posted_count > 0,
+        "soft_failed": bool(errors),
+        "errors": errors,
         "posted_count": posted_count,
         "reels": results,
         "video_path": results[-1].get("video_path") if results else None,
@@ -531,10 +578,18 @@ def main() -> None:
     parser.add_argument("--mode", choices=["auto", "trending_matches", "match", "results"], default="auto")
     parser.add_argument("--match-id", default=None)
     parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--soft-fail", action="store_true")
     args = parser.parse_args()
 
-    res = run_facebook_reels_publisher(mode=args.mode, match_id=args.match_id, dry_run=args.dry_run)
+    res = run_facebook_reels_publisher(
+        mode=args.mode,
+        match_id=args.match_id,
+        dry_run=args.dry_run,
+        soft_fail=args.soft_fail,
+    )
     print(f"[*] {res['status_message']}")
+    for err in res.get("errors", []):
+        print(f"[!] Facebook Reels warning: {err}")
     if res.get("video_path"):
         print(f"[✓] Reel MP4: {res['video_path']}")
 

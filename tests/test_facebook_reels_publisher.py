@@ -318,3 +318,47 @@ def test_backfill_missing_reel_comments_updates_cache(tmp_path: Path):
     assert cache_data["posts"]["m1_pre"]["comment_id"] == "comment_new_1"
     assert cache_data["posts"]["m2_post"]["comment_id"] == "already_commented"
 
+
+def test_run_facebook_reels_publisher_soft_fail_isolates_api_errors(tmp_path: Path, monkeypatch):
+    from datetime import datetime, timezone
+    import pytest
+    from scripts.auto_facebook_reels_publisher import run_facebook_reels_publisher
+
+    monkeypatch.setattr(
+        "scripts.auto_facebook_reels_publisher.load_env_vars",
+        lambda: {"FB_PAGE_ID": "999", "FB_PAGE_ACCESS_TOKEN": "tok_bad"},
+    )
+    monkeypatch.setattr("scripts.auto_facebook_reels_publisher.get_top_trending_matches", lambda **kw: [SAMPLE_MATCHES[1]])
+    monkeypatch.setattr("scripts.auto_facebook_reels_publisher.synthesize_reel_voiceover", lambda text, p, **kw: Path(p).write_bytes(b"MP3") or Path(p))
+    monkeypatch.setattr("scripts.auto_facebook_reels_publisher.render_match_reel_mp4", lambda payload, p, **kw: Path(p).write_bytes(b"MP4") or Path(p))
+    monkeypatch.setattr("scripts.auto_facebook_reels_publisher.fetch_club_star_player", lambda *a, **kw: {"name": "", "image_url": ""})
+    monkeypatch.setattr("scripts.auto_facebook_reels_publisher.backfill_missing_reel_comments", lambda *a, **kw: 0)
+
+    def failing_reel(**kw):
+        raise RuntimeError("Facebook Reel start phase failed: Cannot call API for app 1913095386513735")
+
+    monkeypatch.setattr("scripts.auto_facebook_reels_publisher.publish_reel_with_first_comment", failing_reel)
+
+    with pytest.raises(RuntimeError, match="Cannot call API for app 1913095386513735"):
+        run_facebook_reels_publisher(
+            mode="auto",
+            out_dir=tmp_path / "reels_strict",
+            reels_cache_path=tmp_path / "reels_strict.json",
+            blogger_cache_path=tmp_path / "b.json",
+            now=datetime(2026, 11, 27, 9, 0, tzinfo=timezone.utc),
+        )
+
+    res = run_facebook_reels_publisher(
+        mode="auto",
+        soft_fail=True,
+        out_dir=tmp_path / "reels_soft",
+        reels_cache_path=tmp_path / "reels_soft.json",
+        blogger_cache_path=tmp_path / "b.json",
+        now=datetime(2026, 11, 27, 9, 0, tzinfo=timezone.utc),
+    )
+    assert res["ok"] is False
+    assert res["posted"] is False
+    assert res["soft_failed"] is True
+    assert len(res["errors"]) == 1
+    assert "1913095386513735" in res["errors"][0]
+

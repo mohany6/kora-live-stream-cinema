@@ -430,3 +430,51 @@ def test_run_facebook_publisher_backfills_blogger_urls_from_feed(tmp_path: Path,
     assert "https://kora-live-to.blogspot.com/2026/11/forest-chelsea.html" in res["first_comment"]
     saved = json.loads(b_cache.read_text(encoding="utf-8"))
     assert saved["articles"]["401879225:pre_match"]["url"] == "https://kora-live-to.blogspot.com/2026/11/forest-chelsea.html"
+
+
+def test_run_facebook_publisher_soft_fail_isolates_api_errors_and_keeps_strict_default(tmp_path: Path, monkeypatch):
+    from datetime import datetime, timezone
+    import pytest
+    from scripts.auto_facebook_publisher import run_facebook_publisher
+
+    monkeypatch.setattr(
+        "scripts.auto_facebook_publisher.load_env_vars",
+        lambda: {"FB_PAGE_ID": "999", "FB_PAGE_ACCESS_TOKEN": "tok_bad"},
+    )
+    monkeypatch.setattr("scripts.auto_facebook_publisher.get_top_trending_matches", lambda **kw: [SAMPLE_MATCHES[0]])
+    monkeypatch.setattr("scripts.auto_facebook_publisher.render_poster_png", lambda h, p, **kw: Path(p).write_bytes(b"PNG") or Path(p))
+    monkeypatch.setattr("scripts.auto_facebook_publisher.fetch_club_star_player", lambda *a, **kw: {"name": "", "image_url": ""})
+    monkeypatch.setattr("scripts.auto_facebook_publisher.resolve_blogger_post_urls_from_feed", lambda *a, **kw: 0)
+
+    def failing_publish(**kw):
+        raise RuntimeError("Facebook photo upload failed: Cannot call API for app 1913095386513735 on behalf of user 1134343539373167")
+
+    monkeypatch.setattr("scripts.auto_facebook_publisher.publish_photo_with_first_comment", failing_publish)
+
+    summary_file = tmp_path / "summary.md"
+    monkeypatch.setenv("GITHUB_STEP_SUMMARY", str(summary_file))
+
+    # Strict mode (default) still raises RuntimeError
+    with pytest.raises(RuntimeError, match="Cannot call API for app 1913095386513735"):
+        run_facebook_publisher(
+            mode="auto",
+            out_dir=tmp_path / "out_strict",
+            fb_cache_path=tmp_path / "fb_strict.json",
+            blogger_cache_path=tmp_path / "b_cache.json",
+            now=datetime(2026, 11, 27, 19, 35, tzinfo=timezone.utc),
+        )
+
+    # Soft-fail mode returns structured failure without crashing pipeline
+    res = run_facebook_publisher(
+        mode="auto",
+        soft_fail=True,
+        out_dir=tmp_path / "out_soft",
+        fb_cache_path=tmp_path / "fb_soft.json",
+        blogger_cache_path=tmp_path / "b_cache.json",
+        now=datetime(2026, 11, 27, 19, 35, tzinfo=timezone.utc),
+    )
+    assert res["ok"] is False
+    assert res["posted"] is False
+    assert res["soft_failed"] is True
+    assert any("1913095386513735" in e for e in res["errors"])
+    assert "1913095386513735" in summary_file.read_text(encoding="utf-8")

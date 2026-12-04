@@ -170,4 +170,22 @@ describe("MatchDetailHybrid", () => {
       "https://24.shootinggames1.com/albaplayer/bein-sports-xtra-1/",
     );
   });
+
+  it("renders expanded Adsterra cinema placements and backup VIP smartlinks", () => {
+    render(<MatchDetailHybrid detail={detailFixture} onBack={vi.fn()} />);
+
+    expect(screen.getByTestId("cinema-pre-player-banner")).toBeInTheDocument();
+    expect(screen.getByTestId("cinema-smartlink-vip")).toBeInTheDocument();
+    expect(screen.getByTestId("cinema-smartlink-vip-backup")).toHaveAttribute(
+      "href",
+      "https://asiafilm.org/4/67d5c06c56eb1c96b2ff42f4dc88412e",
+    );
+    expect(screen.getByTestId("server-backup-smartlink")).toHaveAttribute(
+      "href",
+      "https://asiafilm.org/4/67d5c06c56eb1c96b2ff42f4dc88412e",
+    );
+    expect(screen.getByTestId("cinema-native-banner")).toBeInTheDocument();
+    expect(screen.getByTestId("cinema-rect-300x250")).toBeInTheDocument();
+    expect(screen.getByTestId("cinema-bottom-banner")).toBeInTheDocument();
+  });
 });

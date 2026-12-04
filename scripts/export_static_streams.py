@@ -34,7 +34,8 @@ from live_score.api.schemas import (
     StandingRowOut,
     StatItemOut,
 )
-from live_score.domain.models import Match, MatchDetail, StreamServer
+from live_score.api.store import AdminStore
+from live_score.domain.models import Match, MatchDetail, MatchStatus, StreamServer
 from live_score.domain.resolver import ChannelStreamMapper, PriorityResolver
 
 logger = logging.getLogger(__name__)
@@ -42,6 +43,8 @@ logger = logging.getLogger(__name__)
 DEFAULT_TIMEZONE = "Asia/Riyadh"
 DEFAULT_OUTPUT_PATH = ROOT / "frontend" / "public" / "data" / "matches.json"
 SECONDARY_OUTPUT_PATH = ROOT / "data" / "matches.json"
+DEFAULT_OVERRIDES_PATH = ROOT / "data" / "match_overrides.json"
+DEFAULT_ADMIN_DB_PATH = ROOT / "data" / "live_score.db"
 PLAYER_PROXY_PREFIX = "/api/v1/stream/player/"
 
 
@@ -115,10 +118,107 @@ def _serialize_standings(standings: Sequence[Any]) -> list[dict[str, Any]]:
     ]
 
 
+def _coerce_override_streams(raw_streams: Sequence[Any]) -> list[StreamServer]:
+    streams: list[StreamServer] = []
+    for idx, entry in enumerate(raw_streams, start=1):
+        data = dict(entry) if isinstance(entry, dict) else {}
+        url = str(data.get("url") or "").strip()
+        if not url:
+            continue
+        streams.append(
+            StreamServer(
+                id=str(data.get("id") or f"ovr_srv_{idx}"),
+                server_name=str(data.get("server_name") or f"سيرفر {idx}"),
+                url=url,
+                type=str(data.get("type") or "iframe"),
+                is_active=bool(data.get("is_active", True)),
+                quality=data.get("quality"),
+                sandbox=data.get("sandbox"),
+            )
+        )
+    return streams
+
+
+def _load_match_overrides(
+    overrides_path: Path | str | None = DEFAULT_OVERRIDES_PATH,
+    admin_db_path: Path | str | None = None,
+) -> dict[str, dict[str, Any]]:
+    """Load committed static match overrides and optional local AdminStore overrides."""
+    merged: dict[str, dict[str, Any]] = {}
+
+    if overrides_path:
+        path = Path(overrides_path)
+        if path.exists():
+            try:
+                raw = json.loads(path.read_text(encoding="utf-8"))
+                raw_matches = raw.get("matches", {}) if isinstance(raw, dict) else {}
+                if isinstance(raw_matches, dict):
+                    for match_id, entry in raw_matches.items():
+                        if isinstance(entry, dict):
+                            merged[str(match_id)] = dict(entry)
+            except (OSError, ValueError) as exc:
+                logger.warning("Failed to read %s: %s", path, exc)
+
+    env_db = os.environ.get("LIVE_SCORE_DB_PATH", "").strip()
+    resolved_db = Path(admin_db_path) if admin_db_path is not None else (Path(env_db) if env_db else DEFAULT_ADMIN_DB_PATH)
+    if resolved_db.exists():
+        store: AdminStore | None = None
+        try:
+            store = AdminStore(resolved_db)
+            for mid, ov in store.list_overrides().items():
+                entry = dict(merged.get(str(mid), {}))
+                for field in ("home_score", "away_score", "status", "channel", "commentator"):
+                    val = getattr(ov, field, None)
+                    if val is not None:
+                        entry[field] = val
+                merged[str(mid)] = entry
+            for mid, streams in store.list_all_streams().items():
+                entry = dict(merged.get(str(mid), {}))
+                entry["streams"] = [s.model_dump() for s in streams]
+                merged[str(mid)] = entry
+        except Exception as exc:  # noqa: BLE001 - keep static export resilient
+            logger.warning("AdminStore unavailable at %s: %s", resolved_db, exc)
+        finally:
+            if store is not None:
+                try:
+                    store.close()
+                except Exception:
+                    pass
+
+    return merged
+
+
+def _apply_match_overrides(base_match: Match, override_entry: dict[str, Any] | None) -> Match:
+    """Apply broadcast metadata, custom stream servers, and optional score overrides."""
+    if not override_entry:
+        return base_match
+
+    updates: dict[str, Any] = {}
+    for field in ("channel", "commentator", "home_score", "away_score"):
+        if override_entry.get(field) is not None:
+            updates[field] = override_entry[field]
+    if override_entry.get("status") is not None:
+        raw_status = override_entry["status"]
+        updates["status"] = raw_status if isinstance(raw_status, MatchStatus) else MatchStatus(str(raw_status))
+
+    updated_match = base_match.model_copy(update=updates) if updates else base_match
+    custom_streams = _coerce_override_streams(override_entry.get("streams") or [])
+    if custom_streams:
+        seen_urls = {s.url for s in custom_streams}
+        merged_streams = list(custom_streams) + [s for s in updated_match.stream_servers if s.url not in seen_urls]
+        updated_match = updated_match.model_copy(
+            update={"stream_servers": merged_streams, "is_admin_override": True}
+        )
+    elif updates:
+        updated_match = updated_match.model_copy(update={"is_admin_override": True})
+    return updated_match
+
+
 def _serialize_match_entry(
     item: MatchDetail | Match,
     now: datetime,
     zone: Any,
+    override_entry: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     detail = item if isinstance(item, MatchDetail) else MatchDetail(match=item)
     base_match = detail.match
@@ -128,6 +228,7 @@ def _serialize_match_entry(
         )
 
     resolved_match = PriorityResolver.resolve(api_match=base_match, now=now)
+    resolved_match = _apply_match_overrides(resolved_match, override_entry)
     card = build_match_card(resolved_match, now, zone).model_dump(mode="json")
     card["servers"] = _serialize_servers(resolved_match.stream_servers)
     card["home_lineup"] = _serialize_lineup(detail.home_lineup)
@@ -198,10 +299,13 @@ def export_static_matches_json(
     timezone_name: str = DEFAULT_TIMEZONE,
     force_refresh: bool = False,
     hydrate_details: bool = False,
+    overrides_path: Path | str | None = DEFAULT_OVERRIDES_PATH,
+    admin_db_path: Path | str | None = None,
 ) -> int:
     """Export fixtures and streaming servers to static JSON; return match count."""
     current_now = _ensure_utc(now or datetime.now(timezone.utc))
     zone, timezone_label = resolve_timezone(timezone_name)
+    overrides = _load_match_overrides(overrides_path=overrides_path, admin_db_path=admin_db_path)
 
     catalog = create_catalog(current_now)
     if catalog is not None:
@@ -214,7 +318,7 @@ def export_static_matches_json(
         fixture_map = {d.match.id: d for d in build_demo_fixtures(current_now)}
 
     serialized_matches = [
-        _serialize_match_entry(item, current_now, zone)
+        _serialize_match_entry(item, current_now, zone, overrides.get(str(item.match.id if isinstance(item, MatchDetail) else item.id)))
         for item in (fixture_map or {}).values()
     ]
     serialized_matches.sort(key=lambda m: (m["kickoff_time_utc"], m["id"]))

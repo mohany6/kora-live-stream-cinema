@@ -18,20 +18,33 @@ function cleanStreamUrl(url) {
 }
 
 const VIP_SMARTLINK_URL = "https://budgetezy.org/4/ae626546295ba9dbdec2ea24a521084c";
+const BACKUP_SMARTLINK_URL = "https://asiafilm.org/4/67d5c06c56eb1c96b2ff42f4dc88412e";
 
 function VipServerLink() {
   return (
-    <a
-      href={VIP_SMARTLINK_URL}
-      target="_blank"
-      rel="noopener noreferrer"
-      data-testid="server-vip-link"
-      className="inline-flex items-center gap-1.5 rounded-full border border-amber-500/60 bg-gradient-to-r from-amber-500/20 to-amber-600/20 px-3 py-1.5 text-[11px] font-black text-amber-700 hover:from-amber-500/30 hover:to-amber-600/30 hover:border-amber-400 dark:text-amber-300 transition shadow-sm"
-    >
-      <span>⚡</span>
-      <span>سيرفر VIP (4K بدون تقطيع)</span>
-      <span className="rounded bg-amber-500/30 px-1 text-[9px] text-amber-800 dark:text-amber-200">سريع ↗</span>
-    </a>
+    <>
+      <a
+        href={VIP_SMARTLINK_URL}
+        target="_blank"
+        rel="noopener noreferrer nofollow"
+        data-testid="server-vip-link"
+        className="inline-flex items-center gap-1.5 rounded-full border border-amber-500/60 bg-gradient-to-r from-amber-500/20 to-amber-600/20 px-3 py-1.5 text-[11px] font-black text-amber-700 hover:from-amber-500/30 hover:to-amber-600/30 hover:border-amber-400 dark:text-amber-300 transition shadow-sm"
+      >
+        <span>⚡</span>
+        <span>سيرفر VIP (4K بدون تقطيع)</span>
+        <span className="rounded bg-amber-500/30 px-1 text-[9px] text-amber-800 dark:text-amber-200">سريع ↗</span>
+      </a>
+      <a
+        href={BACKUP_SMARTLINK_URL}
+        target="_blank"
+        rel="noopener noreferrer nofollow"
+        data-testid="server-backup-smartlink"
+        className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/50 bg-emerald-500/15 px-3 py-1.5 text-[11px] font-black text-emerald-700 hover:bg-emerald-500/25 hover:border-emerald-400 dark:text-emerald-300 transition shadow-sm"
+      >
+        <span>🚀</span>
+        <span>سيرفر احتياطي فائق السرعة (HD)</span>
+      </a>
+    </>
   );
 }
 

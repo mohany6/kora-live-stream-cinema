@@ -1531,3 +1531,12 @@ def test_create_catalog_sync_refresh_fetches_live_without_demo_seed(tmp_path: Pa
     assert cat.status()["data_source"] == "live"
     assert list(cat.fixture_map(NOW).keys()) == ["live-777"]
 
+
+def test_caf_champions_and_flagship_channel_defaults() -> None:
+    from live_score.adapters.livescore_v2 import DEFAULT_LEAGUE_SLUGS, LEAGUE_NAMES_AR, _channel_for_event
+
+    assert "caf.champions" in DEFAULT_LEAGUE_SLUGS
+    assert "caf.confed" in DEFAULT_LEAGUE_SLUGS
+    assert LEAGUE_NAMES_AR["caf.champions"] == "دوري أبطال أفريقيا"
+    assert _channel_for_event("caf.champions", "401932157", "MC Alger", "Zamalek") == "beIN SPORTS HD 2"
+

@@ -60,6 +60,8 @@ DEFAULT_LEAGUE_SLUGS: tuple[str, ...] = (
     "uefa.europa.conf", # دوري المؤتمر الأوروبي (UEFA Conference League)
     "ksa.1",            # دوري روشن السعودي (Saudi Pro League)
     "tur.1",            # سوبر ليغ التركي (Turkish Super Lig)
+    "caf.champions",    # دوري أبطال أفريقيا (CAF Champions League)
+    "caf.confed",       # كأس الكونفيدرالية الأفريقية (CAF Confederation Cup)
 )
 
 LEAGUE_NAMES_AR: dict[str, str] = {
@@ -73,6 +75,8 @@ LEAGUE_NAMES_AR: dict[str, str] = {
     "uefa.europa.conf": "دوري المؤتمر الأوروبي",
     "ksa.1": "دوري روشن السعودي",
     "tur.1": "سوبر ليغ التركي",
+    "caf.champions": "دوري أبطال أفريقيا",
+    "caf.confed": "كأس الكونفيدرالية الأفريقية",
     "fifa.world": "كأس العالم",
     "eng.2": "دوري البطولة الإنجليزية",
     "eng.3": "الدوري الإنجليزي الدرجة الأولى",
@@ -110,12 +114,15 @@ LEAGUE_CHANNELS_AR: dict[str, tuple[str, ...]] = {
     "uefa.europa.conf": ("beIN SPORTS 3 HD", "beIN SPORTS 4 HD"),
     "ksa.1": ("SSC 1 HD", "SSC EXTRA 1 HD", "SSC 2 HD"),
     "tur.1": ("beIN SPORTS 4 HD", "beIN CONNECT", "beIN SPORTS 2 HD"),
+    "caf.champions": ("beIN SPORTS HD 2", "beIN SPORTS 6 HD", "beIN SPORTS 5 HD"),
+    "caf.confed": ("beIN SPORTS 6 HD", "beIN SPORTS 5 HD", "beIN SPORTS HD 2"),
 }
 
 _FLAGSHIP_TEAMS: frozenset[str] = frozenset({
     "Real Madrid", "Barcelona", "Manchester City", "Liverpool", "Arsenal",
     "Manchester United", "Bayern Munich", "Paris Saint-Germain", "Al Hilal",
     "Al Nassr", "Al Ittihad", "Galatasaray", "Fenerbahce", "Inter Milan", "Juventus",
+    "Zamalek", "MC Alger", "Al Ahly",
 })
 
 

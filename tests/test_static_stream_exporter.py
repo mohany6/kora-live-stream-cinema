@@ -368,3 +368,50 @@ def test_export_default_paths_and_cli_output(tmp_path, monkeypatch, capsys):
     captured = capsys.readouterr()
     assert "1" in captured.out
     assert str(primary_default) in captured.out
+
+
+def test_export_applies_static_match_overrides_and_admin_store(tmp_path, monkeypatch):
+    import scripts.export_static_streams as exporter
+
+    now = datetime(2026, 12, 4, 18, 30, tzinfo=timezone.utc)
+    details = _sample_details(now)[:1]
+    monkeypatch.setattr(exporter, "create_catalog", lambda _now=None: _StubCatalog(details))
+
+    overrides_file = tmp_path / "match_overrides.json"
+    overrides_file.write_text(
+        json.dumps(
+            {
+                "matches": {
+                    "m_live": {
+                        "channel": "beIN SPORTS HD 2",
+                        "commentator": "خليل البلوشي",
+                        "streams": [
+                            {
+                                "id": "srv_custom_1",
+                                "server_name": "سيرفر 1 الرئيسي - البث المباشر (FHD)",
+                                "url": "https://10blogssimo.blogspot.com/p/live2.html",
+                                "type": "iframe",
+                                "is_active": True,
+                            }
+                        ],
+                    }
+                }
+            },
+            ensure_ascii=False,
+        ),
+        encoding="utf-8",
+    )
+
+    out_path = tmp_path / "out.json"
+    exporter.export_static_matches_json(
+        target_path=out_path,
+        now=now,
+        overrides_path=overrides_file,
+        admin_db_path=tmp_path / "missing.db",
+    )
+
+    payload = json.loads(out_path.read_text(encoding="utf-8"))
+    exported = payload["matches"][0]
+    assert exported["channel"] == "beIN SPORTS HD 2"
+    assert exported["commentator"] == "خليل البلوشي"
+    assert exported["servers"][0]["url"] == "https://10blogssimo.blogspot.com/p/live2.html"

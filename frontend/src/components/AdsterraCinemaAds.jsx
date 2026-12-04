@@ -9,6 +9,7 @@ export const ADSTERRA_CINEMA_UNITS = {
   banner728x90: { key: "4c9417da7d5cb7ca587d52f75456a247", width: 728, height: 90 },
   nativeId: "4bebde0fd244becd6c12b116b5e307cc",
   smartlinkUrl: "https://budgetezy.org/4/650d3c460151fee926ac4c54a92c2f8a",
+  secondarySmartlinkUrl: "https://asiafilm.org/4/67d5c06c56eb1c96b2ff42f4dc88412e",
 };
 
 /**
@@ -149,10 +150,61 @@ export function MediumRectBanner() {
   );
 }
 
-/** High-converting Smartlink VIP Backup Server button right below the player */
+/** Pre-player compact banner: 468x60 desktop/tablet, 320x50 mobile */
+export function PrePlayerBanner() {
+  return (
+    <div data-testid="cinema-pre-player-banner" className="my-2 flex w-full justify-center overflow-hidden">
+      <div className="hidden sm:flex">
+        <AdsterraIframeBanner
+          adKey={ADSTERRA_CINEMA_UNITS.banner468x60.key}
+          width={468}
+          height={60}
+        />
+      </div>
+      <div className="flex sm:hidden">
+        <AdsterraIframeBanner
+          adKey={ADSTERRA_CINEMA_UNITS.banner320x50.key}
+          width={320}
+          height={50}
+        />
+      </div>
+    </div>
+  );
+}
+
+/** Bottom responsive leaderboard below tabs: 728x90 desktop, 468x60 tablet, 320x50 mobile */
+export function BottomTabsBanner() {
+  return (
+    <div data-testid="cinema-bottom-banner" className="my-4 flex w-full justify-center overflow-hidden">
+      <div className="hidden md:flex">
+        <AdsterraIframeBanner
+          adKey={ADSTERRA_CINEMA_UNITS.banner728x90.key}
+          width={728}
+          height={90}
+        />
+      </div>
+      <div className="hidden sm:flex md:hidden">
+        <AdsterraIframeBanner
+          adKey={ADSTERRA_CINEMA_UNITS.banner468x60.key}
+          width={468}
+          height={60}
+        />
+      </div>
+      <div className="flex sm:hidden">
+        <AdsterraIframeBanner
+          adKey={ADSTERRA_CINEMA_UNITS.banner320x50.key}
+          width={320}
+          height={50}
+        />
+      </div>
+    </div>
+  );
+}
+
+/** High-converting Smartlink VIP Backup Server buttons right below the player */
 export function SmartlinkVipButton() {
   return (
-    <div className="my-3 flex justify-center">
+    <div className="my-3 flex flex-wrap items-center justify-center gap-2.5">
       <a
         href={ADSTERRA_CINEMA_UNITS.smartlinkUrl}
         target="_blank"
@@ -162,6 +214,16 @@ export function SmartlinkVipButton() {
       >
         <span>⚡</span>
         <span>تشغيل السيرفر الاحتياطي فائق السرعة (VIP HD بدون تقطيع) ↗</span>
+      </a>
+      <a
+        href={ADSTERRA_CINEMA_UNITS.secondarySmartlinkUrl}
+        target="_blank"
+        rel="noopener noreferrer nofollow"
+        data-testid="cinema-smartlink-vip-backup"
+        className="inline-flex items-center justify-center gap-2 rounded-2xl border border-emerald-400/50 bg-emerald-500/15 px-4 py-3 text-xs font-black text-emerald-300 shadow-lg shadow-emerald-500/10 transition hover:scale-[1.02] hover:border-emerald-400 hover:text-white sm:text-sm"
+      >
+        <span>🚀</span>
+        <span>سيرفر بديل 4K مباشر ↗</span>
       </a>
     </div>
   );

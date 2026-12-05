@@ -597,3 +597,199 @@ def test_publish_article_via_email_sanitizes_scripts_and_ad_urls(monkeypatch):
     assert "https://kora-stream-cinema.pages.dev/match/m_mail_clean" in decoded_html
 
 
+def test_build_article_seo_slug_uses_english_or_arabic_lookup():
+    from src.live_score.domain.article_generator import build_article_seo_slug
+
+    pre = generate_blogger_article(
+        {
+            "id": "401879213",
+            "home_team": "تشيلسي",
+            "away_team": "ليفربول",
+            "home_team_en": "Chelsea",
+            "away_team_en": "Liverpool",
+            "competition": "الدوري الإنجليزي الممتاز",
+            "kickoff_time": "2026-12-05T15:30:00Z",
+        },
+        stage="pre_match",
+    )
+    assert pre["slug"] == "chelsea-vs-liverpool-live-401879213"
+
+    post_slug = build_article_seo_slug(
+        {"id": "401882783", "home_team": "برشلونة", "away_team": "ريال مدريد"},
+        stage="post_match",
+    )
+    assert post_slug == "barcelona-vs-real-madrid-highlights-401882783"
+
+
+def test_publish_article_via_blogger_api_two_step_slug_and_patch(monkeypatch):
+    calls: list[dict] = []
+
+    class _Resp:
+        def __init__(self, payload: dict):
+            self._payload = payload
+
+        def raise_for_status(self):
+            return None
+
+        def json(self):
+            return self._payload
+
+    def _fake_post(url, headers=None, json=None, timeout=None):
+        calls.append({"method": "POST", "url": url, "json": json})
+        return _Resp({
+            "id": "post-999",
+            "url": "https://kora-live-to.blogspot.com/2026/12/chelsea-vs-liverpool-live-401879213.html",
+        })
+
+    def _fake_patch(url, headers=None, json=None, timeout=None):
+        calls.append({"method": "PATCH", "url": url, "json": json})
+        return _Resp({
+            "id": "post-999",
+            "title": json["title"],
+            "url": "https://kora-live-to.blogspot.com/2026/12/chelsea-vs-liverpool-live-401879213.html",
+        })
+
+    monkeypatch.setattr(
+        publisher,
+        "load_env_vars",
+        lambda: {"BLOGGER_BLOG_ID": "blog123", "BLOGGER_ACCESS_TOKEN": "tok-abc"},
+    )
+    monkeypatch.setattr(publisher.requests, "post", _fake_post)
+    monkeypatch.setattr(publisher.requests, "patch", _fake_patch)
+
+    meta: dict = {}
+    ok = publisher.publish_article_via_blogger_api(
+        "مشاهدة مباراة تشيلسي وليفربول بث مباشر اليوم",
+        "<p>Body</p>",
+        labels=["بث مباشر"],
+        out_meta=meta,
+        slug="chelsea-vs-liverpool-live-401879213",
+    )
+    assert ok is True
+    assert len(calls) == 2
+    assert calls[0]["method"] == "POST"
+    assert calls[0]["json"]["title"] == "chelsea-vs-liverpool-live-401879213"
+    assert calls[1]["method"] == "PATCH"
+    assert calls[1]["url"] == "https://www.googleapis.com/blogger/v3/blogs/blog123/posts/post-999"
+    assert calls[1]["json"] == {"title": "مشاهدة مباراة تشيلسي وليفربول بث مباشر اليوم"}
+    assert meta["post_id"] == "post-999"
+    assert meta["url"].endswith("chelsea-vs-liverpool-live-401879213.html")
+
+
+def test_resolve_blogger_access_token_individual_client_secrets(monkeypatch):
+    captured: dict = {}
+
+    class _Resp:
+        ok = True
+        status_code = 200
+
+        def raise_for_status(self):
+            return None
+
+        def json(self):
+            return {"access_token": "tok-from-individual"}
+
+    def _fake_post(url, data=None, timeout=None):
+        captured["data"] = data
+        return _Resp()
+
+    monkeypatch.setattr(publisher.requests, "post", _fake_post)
+    tok = publisher._resolve_blogger_access_token(
+        {
+            "BLOGGER_CLIENT_ID": "cid-1",
+            "BLOGGER_CLIENT_SECRET": "csec-1",
+            "BLOGGER_REFRESH_TOKEN": "rtok-1",
+        }
+    )
+    assert tok == "tok-from-individual"
+    assert captured["data"]["client_id"] == "cid-1"
+    assert captured["data"]["refresh_token"] == "rtok-1"
+
+
+def test_run_auto_publisher_reconciles_stale_unverified_email_when_api_enabled(tmp_path, monkeypatch):
+    now = datetime(2026, 12, 5, 20, 0, tzinfo=timezone.utc)
+    details = [
+        _make_detail("401879214", "Brentford", "Manchester City", "الدوري الإنجليزي الممتاز", now + timedelta(hours=1)),
+    ]
+    monkeypatch.setattr(publisher, "create_catalog", lambda _now=None: _StubCatalog(details))
+    monkeypatch.setattr(
+        publisher,
+        "load_env_vars",
+        lambda: {
+            "BLOGGER_BLOG_ID": "blog123",
+            "BLOGGER_ACCESS_TOKEN": "tok-live",
+        },
+    )
+    monkeypatch.setattr(publisher, "resolve_blogger_post_urls_from_feed", lambda *a, **kw: 0)
+
+    api_calls: list[dict] = []
+
+    def _fake_api(title, content, labels=None, out_meta=None, *, slug=None):
+        api_calls.append({"title": title, "slug": slug})
+        if out_meta is not None:
+            out_meta["post_id"] = "live-777"
+            out_meta["url"] = f"https://kora-live-to.blogspot.com/2026/12/{slug}.html"
+        return True
+
+    monkeypatch.setattr(publisher, "publish_article_via_blogger_api", _fake_api)
+
+    cache_path = tmp_path / "published_articles.json"
+    cache_path.write_text(
+        json.dumps(
+            {
+                "articles": {
+                    "401879214:pre_match": {
+                        "match_id": "401879214",
+                        "stage": "pre_match",
+                        "date": "2026-12-05",
+                        "title": "Old stuck email title",
+                        "method": "email",
+                        "published_at": "2026-12-05T00:01:00+00:00",
+                    }
+                }
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    res = publisher.run_auto_publisher(
+        cache_path=cache_path,
+        output_dir=tmp_path / "articles",
+        platform_base_url="https://kora-stream-cinema.pages.dev",
+        now=now,
+        open_browser=False,
+    )
+    assert len(res) == 1
+    assert res[0]["published"] is True
+    assert res[0]["method"] == "blogger_api"
+    assert len(api_calls) == 1
+    assert api_calls[0]["slug"] == "brentford-vs-manchester-city-live-401879214"
+
+    saved = json.loads(cache_path.read_text(encoding="utf-8"))
+    entry = saved["articles"]["401879214:pre_match"]
+    assert entry["method"] == "blogger_api"
+    assert entry["post_id"] == "live-777"
+    assert entry["url"].endswith("brentford-vs-manchester-city-live-401879214.html")
+
+
+def test_setup_blogger_oauth_helpers(tmp_path):
+    from scripts.setup_blogger_oauth import _load_client_pair, upsert_env_values
+
+    secret_file = tmp_path / "client_secret_test.json"
+    secret_file.write_text(
+        json.dumps({"installed": {"client_id": "cid-json", "client_secret": "csec-json"}}),
+        encoding="utf-8",
+    )
+    cid, csec = _load_client_pair(client_secrets_file=secret_file)
+    assert (cid, csec) == ("cid-json", "csec-json")
+
+    env_file = tmp_path / ".env"
+    env_file.write_text("EXISTING=keep\nBLOGGER_REFRESH_TOKEN=old\n", encoding="utf-8")
+    upsert_env_values(env_file, {"BLOGGER_REFRESH_TOKEN": "new_tok", "BLOGGER_CLIENT_ID": "cid-json"})
+    text = env_file.read_text(encoding="utf-8")
+    assert "EXISTING=keep" in text
+    assert "BLOGGER_REFRESH_TOKEN=new_tok" in text
+    assert "BLOGGER_CLIENT_ID=cid-json" in text
+
+
+

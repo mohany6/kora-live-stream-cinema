@@ -318,6 +318,8 @@ def record_published_article(
     labels: list[str] | None = None,
     method: str = "email",
     post_url: str | None = None,
+    post_id: str | None = None,
+    slug: str | None = None,
 ) -> dict[str, Any]:
     """Record a published article entry in ``cache_data`` in place."""
     articles = cache_data.setdefault("articles", {})
@@ -333,8 +335,58 @@ def record_published_article(
     }
     if post_url:
         entry["url"] = post_url
+    if post_id:
+        entry["post_id"] = str(post_id)
+    if slug:
+        entry["slug"] = str(slug)
     articles[key] = entry
     return cache_data
+
+
+def reconcile_unverified_email_entries(
+    cache_data: dict[str, Any],
+    *,
+    feed_url: str = DEFAULT_BLOGGER_FEED_URL,
+    min_age_minutes: int = 20,
+    current_now: datetime | None = None,
+    session: Any = None,
+) -> list[str]:
+    """Evict stale unverified email-published entries that never appeared in Blogger's feed.
+
+    First resolves any newly appeared URLs from ``feed_url``. Only entries with
+    ``method == 'email'``, no ``url``, and ``published_at`` older than ``min_age_minutes``
+    are removed so Blogger API v3 can republish them cleanly with proper permalinks.
+    """
+    articles = cache_data.get("articles")
+    if not isinstance(articles, dict) or not articles:
+        return []
+
+    resolve_blogger_post_urls_from_feed(cache_data, feed_url=feed_url, session=session)
+
+    now_utc = current_now or datetime.now(timezone.utc)
+    if now_utc.tzinfo is None:
+        now_utc = now_utc.replace(tzinfo=timezone.utc)
+
+    evicted: list[str] = []
+    for key, entry in list(articles.items()):
+        if not isinstance(entry, Mapping):
+            continue
+        if entry.get("method") != "email" or str(entry.get("url") or "").strip():
+            continue
+        raw_ts = str(entry.get("published_at") or "").strip()
+        if not raw_ts:
+            continue
+        try:
+            pub_dt = datetime.fromisoformat(raw_ts.replace("Z", "+00:00"))
+            if pub_dt.tzinfo is None:
+                pub_dt = pub_dt.replace(tzinfo=timezone.utc)
+        except ValueError:
+            continue
+        age_minutes = (now_utc - pub_dt).total_seconds() / 60.0
+        if age_minutes >= min_age_minutes:
+            del articles[key]
+            evicted.append(key)
+    return evicted
 
 
 def _normalize_feed_title(title: str) -> str:
@@ -423,49 +475,117 @@ def _get_setting(key: str, env_vars: Mapping[str, str]) -> str:
     return (os.environ.get(key) or env_vars.get(key) or "").strip()
 
 
+def _exchange_oauth_refresh_token(
+    client_id: str,
+    client_secret: str,
+    refresh_token: str,
+) -> str | None:
+    """Exchange a Google OAuth2 refresh token for a fresh Blogger access token."""
+    try:
+        resp = requests.post(
+            "https://oauth2.googleapis.com/token",
+            data={
+                "client_id": client_id,
+                "client_secret": client_secret,
+                "refresh_token": refresh_token,
+                "grant_type": "refresh_token",
+            },
+            timeout=15,
+        )
+        if not getattr(resp, "ok", True) and getattr(resp, "status_code", 200) >= 400:
+            detail = (getattr(resp, "text", "") or "")[:240]
+            print(f"  [-] تعذر تجديد رمز Blogger OAuth (HTTP {resp.status_code}): {detail}")
+            return None
+        resp.raise_for_status()
+        access_token = resp.json().get("access_token")
+        if access_token:
+            return str(access_token)
+    except Exception as exc:
+        print(f"  [-] تعذر تجديد رمز Blogger OAuth: {exc}")
+    return None
+
+
+def _extract_oauth_client_credentials(
+    env_vars: Mapping[str, str],
+) -> tuple[str | None, str | None, str | None, str | None]:
+    """Return ``(client_id, client_secret, refresh_token, legacy_token)`` from env/secrets."""
+    client_id = _get_setting("BLOGGER_CLIENT_ID", env_vars) or None
+    client_secret = _get_setting("BLOGGER_CLIENT_SECRET", env_vars) or None
+    refresh_token = _get_setting("BLOGGER_REFRESH_TOKEN", env_vars) or None
+    legacy_token: str | None = None
+
+    raw_secrets = _get_setting("BLOGGER_CLIENT_SECRETS", env_vars)
+    if raw_secrets:
+        try:
+            parsed = json.loads(raw_secrets)
+            if isinstance(parsed, dict):
+                creds_block = parsed.get("installed") or parsed.get("web") or parsed
+                client_id = client_id or creds_block.get("client_id")
+                client_secret = client_secret or creds_block.get("client_secret")
+                refresh_token = (
+                    refresh_token
+                    or parsed.get("refresh_token")
+                    or creds_block.get("refresh_token")
+                )
+                if parsed.get("token"):
+                    legacy_token = str(parsed["token"])
+        except ValueError:
+            pass
+
+    return client_id, client_secret, refresh_token, legacy_token
+
+
+def blogger_api_is_configured(env_vars: Mapping[str, str] | None = None) -> bool:
+    """Return True when BLOGGER_BLOG_ID and OAuth token/refresh credentials are available."""
+    resolved = env_vars if env_vars is not None else load_env_vars()
+    if not _get_setting("BLOGGER_BLOG_ID", resolved):
+        return False
+    if _get_setting("BLOGGER_ACCESS_TOKEN", resolved):
+        return True
+    cid, csec, rtok, legacy_tok = _extract_oauth_client_credentials(resolved)
+    return bool((cid and csec and rtok) or legacy_tok)
+
+
 def _resolve_blogger_access_token(env_vars: Mapping[str, str]) -> str | None:
     """Resolve a Blogger OAuth2 Bearer token from env/secrets if configured."""
     direct_token = _get_setting("BLOGGER_ACCESS_TOKEN", env_vars)
     if direct_token:
         return direct_token
 
-    raw_secrets = _get_setting("BLOGGER_CLIENT_SECRETS", env_vars)
-    refresh_token = _get_setting("BLOGGER_REFRESH_TOKEN", env_vars)
-    if not raw_secrets:
-        return None
+    client_id, client_secret, refresh_token, legacy_token = _extract_oauth_client_credentials(env_vars)
+    if client_id and client_secret and refresh_token:
+        refreshed = _exchange_oauth_refresh_token(client_id, client_secret, refresh_token)
+        if refreshed:
+            return refreshed
 
+    return legacy_token
+
+
+def _patch_blogger_post_title(
+    endpoint_base: str,
+    post_id: str,
+    arabic_title: str,
+    token: str,
+) -> dict[str, Any] | None:
+    """Patch post display title without altering its locked English SEO permalink."""
+    patch_fn = getattr(requests, "patch", None)
+    if not callable(patch_fn):
+        return None
+    resp = patch_fn(
+        f"{endpoint_base.rstrip('/')}/{post_id}",
+        headers={
+            "Authorization": f"Bearer {token}",
+            "Content-Type": "application/json",
+        },
+        json={"title": arabic_title},
+        timeout=20,
+    )
+    resp.raise_for_status()
     try:
-        parsed = json.loads(raw_secrets)
-    except ValueError:
+        body = resp.json()
+        return body if isinstance(body, dict) else None
+    except Exception:
         return None
-
-    creds_block = parsed.get("installed") or parsed.get("web") or parsed
-    client_id = creds_block.get("client_id")
-    client_secret = creds_block.get("client_secret")
-    refresh = refresh_token or parsed.get("refresh_token") or creds_block.get("refresh_token")
-    if client_id and client_secret and refresh:
-        try:
-            resp = requests.post(
-                "https://oauth2.googleapis.com/token",
-                data={
-                    "client_id": client_id,
-                    "client_secret": client_secret,
-                    "refresh_token": refresh,
-                    "grant_type": "refresh_token",
-                },
-                timeout=15,
-            )
-            resp.raise_for_status()
-            access_token = resp.json().get("access_token")
-            if access_token:
-                return access_token
-        except Exception as exc:
-            print(f"  [-] تعذر تجديد رمز Blogger OAuth: {exc}")
-
-    if isinstance(parsed, dict) and parsed.get("token"):
-        return str(parsed["token"])
-
-    return None
 
 
 def publish_article_via_blogger_api(
@@ -473,8 +593,13 @@ def publish_article_via_blogger_api(
     html_content: str,
     labels: list[str] | None = None,
     out_meta: dict[str, Any] | None = None,
+    *,
+    slug: str | None = None,
 ) -> bool | None:
     """Publish directly via Blogger REST API v3 if credentials are configured.
+
+    When ``slug`` is supplied, uses a two-step publish (insert with ASCII ``slug``
+    to lock a clean SEO permalink, then immediately ``PATCH`` the Arabic ``title``).
 
     Returns ``None`` if Blogger API credentials are not configured, ``True`` on
     publish success, and ``False`` on delivery failure.
@@ -488,11 +613,15 @@ def publish_article_via_blogger_api(
     if not token:
         return None
 
+    clean_slug = (slug or "").strip()
+    use_two_step_slug = bool(clean_slug and clean_slug != title)
+    initial_title = clean_slug if use_two_step_slug else title
+
     endpoint = f"https://www.googleapis.com/blogger/v3/blogs/{blog_id}/posts/"
     payload = {
         "kind": "blogger#post",
         "blog": {"id": blog_id},
-        "title": title,
+        "title": initial_title,
         "content": html_content,
         "labels": list(labels or []),
     }
@@ -507,14 +636,34 @@ def publish_article_via_blogger_api(
             timeout=20,
         )
         resp.raise_for_status()
-        if out_meta is not None:
+
+        post_id = ""
+        post_url = ""
+        try:
+            body = resp.json()
+            if isinstance(body, dict):
+                post_id = str(body.get("id") or "").strip()
+                post_url = str(body.get("url") or "").strip()
+        except Exception:
+            body = None
+
+        if use_two_step_slug and post_id:
             try:
-                body = resp.json()
-                if isinstance(body, dict) and body.get("url"):
-                    out_meta["url"] = str(body["url"])
-            except Exception:
-                pass
-        print("  [🎉] تم النشر عبر Blogger API v3 بنجاح!")
+                patched = _patch_blogger_post_title(endpoint, post_id, title, token)
+                if isinstance(patched, dict) and patched.get("url"):
+                    post_url = str(patched["url"]).strip()
+            except Exception as patch_exc:
+                print(f"  [!] نُشر المقال بالرابط الدائم ({post_url or post_id}) لكن تعذر تحديث العنوان العربي: {patch_exc}")
+
+        if out_meta is not None:
+            if post_url:
+                out_meta["url"] = post_url
+            if post_id:
+                out_meta["post_id"] = post_id
+            if use_two_step_slug:
+                out_meta["slug"] = clean_slug
+
+        print(f"  [🎉] تم النشر عبر Blogger API v3 بنجاح! {post_url or ''}".strip())
         return True
     except Exception as exc:
         print(f"  [-] تعذر النشر عبر Blogger API v3: {exc}")
@@ -670,11 +819,19 @@ def run_auto_publisher(
     out_dir.mkdir(parents=True, exist_ok=True)
 
     cache_data = load_published_articles(cache_path)
+    if blogger_api_is_configured(env_vars):
+        evicted_keys = reconcile_unverified_email_entries(cache_data, current_now=current_now)
+        if evicted_keys:
+            save_published_articles(cache_data, cache_path)
+            print(f"  [↻] إعادة جدولة {len(evicted_keys)} مقالات لم تظهر في الخلاصة للنشر عبر Blogger API v3.")
+
     published_today_ids = published_match_ids_for_date(cache_data, today_str)
     processed: list[dict[str, Any]] = []
     first_unpublished_article: dict[str, Any] | None = None
     first_unpublished_file: Path | None = None
 
+    disable_email_fallback = _get_setting("BLOGGER_DISABLE_EMAIL_FALLBACK", env_vars).lower() == "true"
+    api_sent_count = 0
     email_sent_count = 0
     for match in trending:
         match_id = str(match["id"])
@@ -701,12 +858,16 @@ def run_auto_publisher(
         out_file = out_dir / f"{today_str}_{safe_id}_{stage}.html"
         out_file.write_text(article["content"], encoding="utf-8")
 
+        if api_sent_count > 0 and blogger_api_is_configured(env_vars) and not os.environ.get("PYTEST_CURRENT_TEST"):
+            time.sleep(1.5)
+
         api_meta: dict[str, Any] = {}
         api_result = publish_article_via_blogger_api(
             article["title"],
             article["content"],
             labels=article.get("labels"),
             out_meta=api_meta,
+            slug=article.get("slug"),
         )
         method = ""
         published = False
@@ -714,8 +875,9 @@ def run_auto_publisher(
         if api_result is True:
             published = True
             method = "blogger_api"
+            api_sent_count += 1
         elif api_result is None:
-            if _email_is_configured(env_vars):
+            if not disable_email_fallback and _email_is_configured(env_vars):
                 if email_sent_count > 0 and not os.environ.get("PYTEST_CURRENT_TEST"):
                     try:
                         delay = float(_get_setting("BLOGGER_EMAIL_DELAY_SECONDS", env_vars) or "10")
@@ -744,6 +906,8 @@ def run_auto_publisher(
                 labels=article.get("labels"),
                 method=method,
                 post_url=api_meta.get("url"),
+                post_id=api_meta.get("post_id"),
+                slug=api_meta.get("slug") or article.get("slug"),
             )
             published_today_ids.add(match_id)
             save_published_articles(cache_data, cache_path)
@@ -758,6 +922,8 @@ def run_auto_publisher(
                 "match_id": match_id,
                 "stage": stage,
                 "title": article["title"],
+                "slug": article.get("slug", ""),
+                "url": api_meta.get("url", ""),
                 "labels": article.get("labels", []),
                 "output_file": str(out_file),
                 "published": published,

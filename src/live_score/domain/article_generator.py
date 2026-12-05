@@ -261,6 +261,48 @@ def _localize_team_name(name: str) -> str:
     return _EN_TO_AR_CLUB_MAP.get(cleaned.lower(), cleaned)
 
 
+# Prefer canonical English names (avoiding 'fc ' prefix when a base club name exists)
+_AR_TO_EN_CLUB_MAP: dict[str, str] = {}
+for _en_name, _ar_name in _EN_TO_AR_CLUB_MAP.items():
+    existing = _AR_TO_EN_CLUB_MAP.get(_ar_name)
+    if existing is None or (
+        not _en_name.startswith("fc ")
+        and (existing.startswith("fc ") or len(_en_name) > len(existing))
+    ):
+        _AR_TO_EN_CLUB_MAP[_ar_name] = _en_name
+
+
+def _slugify_ascii(value: str) -> str:
+    """Normalize a string into a lowercase ASCII hyphenated URL slug."""
+    cleaned = re.sub(r"[^a-z0-9]+", "-", (value or "").lower()).strip("-")
+    return re.sub(r"-{2,}", "-", cleaned)
+
+
+def build_article_seo_slug(match: Mapping[str, Any], stage: str = "pre_match") -> str:
+    """Build a deterministic ASCII SEO permalink slug for Blogger API v3 posts."""
+    raw_id = str(match.get("id") or "live").strip()
+    safe_id = re.sub(r"[^A-Za-z0-9_-]", "-", raw_id).strip("-") or "live"
+    suffix = "highlights" if stage == "post_match" else "live"
+
+    raw_home_en = str(match.get("home_team_en") or "").strip()
+    raw_away_en = str(match.get("away_team_en") or "").strip()
+    raw_home = str(match.get("home_team") or "").strip()
+    raw_away = str(match.get("away_team") or "").strip()
+
+    home_en = raw_home_en or _AR_TO_EN_CLUB_MAP.get(raw_home, raw_home)
+    away_en = raw_away_en or _AR_TO_EN_CLUB_MAP.get(raw_away, raw_away)
+
+    home_slug = _slugify_ascii(home_en)[:24].strip("-")
+    away_slug = _slugify_ascii(away_en)[:24].strip("-")
+
+    if home_slug and away_slug:
+        return f"{home_slug}-vs-{away_slug}-{suffix}-{safe_id}"[:80].strip("-")
+    if home_slug or away_slug:
+        team_part = home_slug or away_slug
+        return f"{team_part}-{suffix}-{safe_id}"[:80].strip("-")
+    return f"kora-match-{safe_id}-{suffix}"[:80].strip("-")
+
+
 def _build_match_faq_items(
     *,
     home: str,
@@ -1407,4 +1449,5 @@ def generate_blogger_article(
         "title": title,
         "content": content.strip(),
         "labels": labels,
+        "slug": build_article_seo_slug(match, normalized_stage),
     }

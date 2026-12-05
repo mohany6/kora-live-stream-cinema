@@ -25,6 +25,7 @@ jobs:
       HAS_CLOUDFLARE_PAGES: ${{ secrets.CLOUDFLARE_API_TOKEN != '' && secrets.CLOUDFLARE_ACCOUNT_ID != '' }}
       HAS_FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_ACCESS_TOKEN != '' }}
       HAS_TELEGRAM: ${{ secrets.TELEGRAM_BOT_TOKEN != '' && secrets.TELEGRAM_CHAT_ID != '' }}
+      ENABLE_FACEBOOK_REELS: ${{ vars.ENABLE_FACEBOOK_REELS == 'true' }}
 
     steps:
       - name: Checkout repository
@@ -93,15 +94,18 @@ jobs:
         run: python scripts/auto_facebook_publisher.py --mode auto --soft-fail
 
       - name: Set up Node.js 22 for Remotion Reels
+        if: env.ENABLE_FACEBOOK_REELS == 'true'
         uses: actions/setup-node@v4
         with:
           node-version: "22"
 
       - name: Install Remotion Reels dependencies
+        if: env.ENABLE_FACEBOOK_REELS == 'true'
         run: cd video_reels && npm install --no-audit --no-fund
 
       - name: Publish automated Facebook Reels
         id: fb_reels
+        if: env.ENABLE_FACEBOOK_REELS == 'true'
         continue-on-error: true
         env:
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
@@ -112,7 +116,7 @@ jobs:
         run: python scripts/auto_facebook_reels_publisher.py --mode auto --soft-fail
 
       - name: Collect Facebook Reels video insights
-        if: env.HAS_FB_PAGE_TOKEN == 'true'
+        if: env.ENABLE_FACEBOOK_REELS == 'true' && env.HAS_FB_PAGE_TOKEN == 'true'
         continue-on-error: true
         env:
           FB_PAGE_ACCESS_TOKEN: ${{ secrets.FB_PAGE_ACCESS_TOKEN }}

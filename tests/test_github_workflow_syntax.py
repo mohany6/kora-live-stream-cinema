@@ -358,3 +358,13 @@ def test_workflow_contains_required_steps_and_secrets() -> None:
     cf_retry_step = next(s for s in steps if s.get("name") == "Retry Cloudflare Pages Deploy on transient failure")
     assert "steps.cf_deploy.outcome == 'failure'" in str(cf_retry_step.get("if", ""))
     assert "--commit-dirty=true" in str(cf_retry_step.get("run", ""))
+
+    assert job["env"].get("ENABLE_FACEBOOK_REELS") == "${{ vars.ENABLE_FACEBOOK_REELS == 'true' }}"
+    for step_name in (
+        "Set up Node.js 22 for Remotion Reels",
+        "Install Remotion Reels dependencies",
+        "Publish automated Facebook Reels",
+        "Collect Facebook Reels video insights",
+    ):
+        reels_step = next(s for s in steps if s.get("name") == step_name)
+        assert "env.ENABLE_FACEBOOK_REELS == 'true'" in str(reels_step.get("if", ""))

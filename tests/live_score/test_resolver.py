@@ -540,14 +540,13 @@ def test_channel_stream_mapper_be_in_sports():
     assert ChannelStreamMapper.normalize_slug("Unknown Channel") is None
 
     servers = ChannelStreamMapper.get_servers("beIN SPORTS 1 HD")
-    assert len(servers) == 3
-    assert servers[0].type == "m3u8"
-    assert "akhbarnewscdn.store" in servers[0].url
-    assert servers[1].url == "/api/v1/stream/player/bein-sports-hd-1"
-    assert servers[2].url == "/api/v1/stream/player/bein-sports-hd-1?serv=1"
-    assert servers[1].type == "iframe"
-    assert "allow-scripts" in servers[1].sandbox
-    assert "allow-forms" in servers[1].sandbox
+    assert len(servers) == 2
+    assert servers[0].url == "/api/v1/stream/player/bein-sports-hd-1"
+    assert servers[1].url == "/api/v1/stream/player/bein-sports-hd-1?serv=1"
+    assert servers[0].type == "iframe"
+    assert "allow-scripts" in servers[0].sandbox
+    assert "allow-forms" in servers[0].sandbox
+    assert ChannelStreamMapper.ALBA_BASE_URL == "https://26.shootinggames1.com/albaplayer"
 
 
 def test_priority_resolver_timing_gate_and_hydration(sample_teams, sample_league):
@@ -581,8 +580,8 @@ def test_priority_resolver_timing_gate_and_hydration(sample_teams, sample_league
     )
     assert should_hydrate_channel_stream(imminent_match, now=now) is True
     res_imminent = PriorityResolver.resolve(api_match=imminent_match, now=now)
-    assert len(res_imminent.stream_servers) == 3
-    assert res_imminent.stream_servers[0].type == "m3u8"
+    assert len(res_imminent.stream_servers) == 2
+    assert res_imminent.stream_servers[0].url == "/api/v1/stream/player/bein-sports-hd-1"
 
     # 3. Match IN_PLAY -> Hydrated
     live_match = Match(

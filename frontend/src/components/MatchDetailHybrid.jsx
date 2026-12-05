@@ -45,7 +45,7 @@ function buildChannelOverrideServers(channelItem) {
       id: `zap-${channelItem.slug}-1`,
       server_name: `${channelItem.label} • الرئيسي`,
       type: "iframe",
-      url: `https://24.shootinggames1.com/albaplayer/${channelItem.slug}/`,
+      url: `https://26.shootinggames1.com/albaplayer/${channelItem.slug}/`,
       quality: "1080p",
       is_active: true,
     },
@@ -53,7 +53,7 @@ function buildChannelOverrideServers(channelItem) {
       id: `zap-${channelItem.slug}-2`,
       server_name: `${channelItem.label} • احتياطي`,
       type: "iframe",
-      url: `https://23.shootinggames1.com/albaplayer/${channelItem.slug}/`,
+      url: `https://25.shootinggames1.com/albaplayer/${channelItem.slug}/`,
       quality: "720p",
       is_active: true,
     },
@@ -93,11 +93,11 @@ function resolveClientFallbackServers(match) {
   let inWindow = inLiveState;
   if (!inWindow) {
     if (typeof match.countdown_seconds === "number") {
-      inWindow = match.countdown_seconds <= 1800;
+      inWindow = match.countdown_seconds <= 3600;
     } else if (match.kickoff_time_utc) {
       const kickoffMs = Date.parse(match.kickoff_time_utc);
       if (!Number.isNaN(kickoffMs)) {
-        inWindow = Date.now() >= kickoffMs - 30 * 60 * 1000;
+        inWindow = Date.now() >= kickoffMs - 60 * 60 * 1000;
       }
     }
   }

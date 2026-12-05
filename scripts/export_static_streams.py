@@ -11,7 +11,7 @@ import sys
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from typing import Any, Sequence
+from typing import Any, Mapping, Sequence
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "src"
@@ -36,7 +36,13 @@ from live_score.api.schemas import (
 )
 from live_score.api.store import AdminStore
 from live_score.domain.models import Match, MatchDetail, MatchStatus, StreamServer
-from live_score.domain.resolver import ChannelStreamMapper, PriorityResolver
+from live_score.domain.resolver import (
+    ChannelStreamMapper,
+    PriorityResolver,
+    is_major_stream_match,
+    should_hydrate_channel_stream,
+)
+from live_score.domain.stream_discovery import discover_clean_channel_servers
 
 logger = logging.getLogger(__name__)
 
@@ -214,11 +220,59 @@ def _apply_match_overrides(base_match: Match, override_entry: dict[str, Any] | N
     return updated_match
 
 
+def _discover_major_channel_cache(
+    fixture_map: Mapping[str, Any],
+    overrides: Mapping[str, dict[str, Any]],
+    now: datetime,
+    *,
+    discover_fn: Any = discover_clean_channel_servers,
+    window_minutes: int = 60,
+) -> dict[str, list[StreamServer]]:
+    """Probe each active broadcast channel once across eligible major-league matches."""
+    slug_to_channel: dict[str, str] = {}
+    for item in (fixture_map or {}).values():
+        match = item.match if isinstance(item, MatchDetail) else item
+        override = overrides.get(str(match.id)) or {}
+        if override.get("streams"):
+            continue
+        channel = str(override.get("channel") or match.channel or "").strip()
+        if not channel:
+            continue
+        check_match = match.model_copy(update={"channel": channel}) if override.get("channel") else match
+        if not is_major_stream_match(check_match):
+            continue
+        if not should_hydrate_channel_stream(check_match, now=now, window_minutes=window_minutes):
+            continue
+        slug = ChannelStreamMapper.normalize_slug(channel)
+        if slug and slug not in slug_to_channel:
+            slug_to_channel[slug] = channel
+
+    if not slug_to_channel:
+        return {}
+
+    results: dict[str, list[StreamServer]] = {}
+    def _probe(entry: tuple[str, str]) -> tuple[str, list[StreamServer]]:
+        slug, ch_name = entry
+        try:
+            return slug, list(discover_fn(ch_name) or [])
+        except Exception as exc:  # noqa: BLE001 - discovery is best-effort
+            logger.debug("Stream discovery failed for %s: %s", slug, exc)
+            return slug, []
+
+    with ThreadPoolExecutor(max_workers=min(4, len(slug_to_channel))) as pool:
+        for slug, servers in pool.map(_probe, slug_to_channel.items()):
+            if servers:
+                results[slug] = servers
+    return results
+
+
 def _serialize_match_entry(
     item: MatchDetail | Match,
     now: datetime,
     zone: Any,
     override_entry: dict[str, Any] | None = None,
+    discovered_channels: Mapping[str, list[StreamServer]] | None = None,
+    major_window_minutes: int = 60,
 ) -> dict[str, Any]:
     detail = item if isinstance(item, MatchDetail) else MatchDetail(match=item)
     base_match = detail.match
@@ -229,6 +283,22 @@ def _serialize_match_entry(
 
     resolved_match = PriorityResolver.resolve(api_match=base_match, now=now)
     resolved_match = _apply_match_overrides(resolved_match, override_entry)
+
+    # Widen stream hydration to 60m before kickoff for major-league fixtures when discover_streams is enabled
+    if discovered_channels is not None and not (override_entry and override_entry.get("streams")):
+        if resolved_match.channel and is_major_stream_match(resolved_match) and should_hydrate_channel_stream(
+            resolved_match, now=now, window_minutes=major_window_minutes
+        ):
+            slug = ChannelStreamMapper.normalize_slug(resolved_match.channel)
+            discovered = list(discovered_channels.get(slug or "", []))
+            base_servers = list(resolved_match.stream_servers) or ChannelStreamMapper.get_servers(resolved_match.channel)
+            if discovered:
+                seen_urls = {s.url for s in discovered}
+                merged = discovered + [s for s in base_servers if _normalize_static_stream_url(s.url) not in seen_urls]
+                resolved_match = resolved_match.model_copy(update={"stream_servers": merged})
+            elif not resolved_match.stream_servers:
+                resolved_match = resolved_match.model_copy(update={"stream_servers": base_servers})
+
     card = build_match_card(resolved_match, now, zone).model_dump(mode="json")
     card["servers"] = _serialize_servers(resolved_match.stream_servers)
     card["home_lineup"] = _serialize_lineup(detail.home_lineup)
@@ -301,6 +371,8 @@ def export_static_matches_json(
     hydrate_details: bool = False,
     overrides_path: Path | str | None = DEFAULT_OVERRIDES_PATH,
     admin_db_path: Path | str | None = None,
+    discover_streams: bool = False,
+    discover_fn: Any = discover_clean_channel_servers,
 ) -> int:
     """Export fixtures and streaming servers to static JSON; return match count."""
     current_now = _ensure_utc(now or datetime.now(timezone.utc))
@@ -317,8 +389,24 @@ def export_static_matches_json(
     else:
         fixture_map = {d.match.id: d for d in build_demo_fixtures(current_now)}
 
+    discovered_channels: dict[str, list[StreamServer]] | None = None
+    if discover_streams:
+        discovered_channels = _discover_major_channel_cache(
+            fixture_map or {},
+            overrides,
+            current_now,
+            discover_fn=discover_fn,
+            window_minutes=60,
+        )
+
     serialized_matches = [
-        _serialize_match_entry(item, current_now, zone, overrides.get(str(item.match.id if isinstance(item, MatchDetail) else item.id)))
+        _serialize_match_entry(
+            item,
+            current_now,
+            zone,
+            overrides.get(str(item.match.id if isinstance(item, MatchDetail) else item.id)),
+            discovered_channels=discovered_channels,
+        )
         for item in (fixture_map or {}).values()
     ]
     serialized_matches.sort(key=lambda m: (m["kickoff_time_utc"], m["id"]))
@@ -366,12 +454,20 @@ def main(argv: Sequence[str] | None = None) -> int:
         default=True,
         help="Hydrate lineups, events, stats, standings, and channel metadata.",
     )
+    parser.add_argument(
+        "--discover-streams",
+        action=argparse.BooleanOptionalAction,
+        default=None,
+        help="Probe live/imminent major-league channels for clean stream players.",
+    )
     args = parser.parse_args(argv)
+    discover_flag = args.discover_streams if args.discover_streams is not None else args.hydrate_details
 
     count = export_static_matches_json(
         target_path=args.output,
         force_refresh=args.refresh,
         hydrate_details=args.hydrate_details,
+        discover_streams=discover_flag,
     )
     saved_path = args.output or DEFAULT_OUTPUT_PATH
     print(f"Exported {count} matches to {saved_path}")

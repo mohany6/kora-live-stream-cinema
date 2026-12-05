@@ -746,6 +746,80 @@ def should_hydrate_channel_stream(
     return current_time >= (kickoff - timedelta(minutes=window_minutes))
 
 
+MAJOR_STREAM_LEAGUE_SLUGS: frozenset[str] = frozenset({
+    "uefa.champions",
+    "uefa.europa",
+    "uefa.europa.conf",
+    "eng.1",
+    "esp.1",
+    "ita.1",
+    "ger.1",
+    "fra.1",
+    "ksa.1",
+    "caf.champions",
+    "caf.confed",
+    "fifa.world",
+})
+
+MAJOR_STREAM_LEAGUE_NAMES: tuple[str, ...] = (
+    "دوري أبطال أوروبا",
+    "الدوري الأوروبي",
+    "دوري المؤتمر الأوروبي",
+    "الدوري الإنجليزي",
+    "الدوري الإسباني",
+    "الدوري الإيطالي",
+    "الدوري الألماني",
+    "الدوري الفرنسي",
+    "دوري روشن السعودي",
+    "دوري أبطال أفريقيا",
+    "كأس الكونفيدرالية الأفريقية",
+    "كأس العالم",
+    "Premier League",
+    "La Liga",
+    "Serie A",
+    "Bundesliga",
+    "Ligue 1",
+    "UEFA Champions League",
+    "Saudi Pro League",
+    "CAF Champions League",
+)
+
+_MAJOR_CLUB_KEYWORDS: tuple[str, ...] = (
+    "ريال مدريد", "برشلونة", "ليفربول", "مانشستر سيتي", "مانشستر يونايتد",
+    "أرسنال", "تشيلسي", "بايرن", "باريس", "إنتر", "ميلان", "يوفنتوس", "نابولي",
+    "الهلال", "النصر", "الاتحاد", "الأهلي", "الزمالك", "مولودية", "الرجاء",
+    "نهضة بركان", "الجيش الملكي", "غلطة سراي", "فنربخشة",
+    "Real Madrid", "Barcelona", "Liverpool", "Manchester City", "Manchester United",
+    "Arsenal", "Chelsea", "Bayern", "Paris Saint-Germain", "Inter", "AC Milan",
+    "Juventus", "Napoli", "Al Hilal", "Al Nassr", "Al Ittihad", "Al Ahli",
+    "Al Ahly", "Zamalek", "MC Alger", "Galatasaray", "Fenerbahce",
+)
+
+
+def is_major_stream_match(match: Match) -> bool:
+    """Return True when the match belongs to a major league or involves a flagship club."""
+    league_id = str(getattr(match.league, "id", "") or "").strip().lower()
+    if league_id in MAJOR_STREAM_LEAGUE_SLUGS:
+        return True
+
+    league_names = " ".join(
+        str(v or "") for v in (getattr(match.league, "name_ar", ""), getattr(match.league, "name_en", ""))
+    ).lower()
+    if any(name.lower() in league_names for name in MAJOR_STREAM_LEAGUE_NAMES):
+        return True
+
+    team_names = " ".join(
+        str(v or "")
+        for v in (
+            getattr(match.home_team, "name_ar", ""),
+            getattr(match.home_team, "name_en", ""),
+            getattr(match.away_team, "name_ar", ""),
+            getattr(match.away_team, "name_en", ""),
+        )
+    ).lower()
+    return any(club.lower() in team_names for club in _MAJOR_CLUB_KEYWORDS)
+
+
 class PriorityResolver:
     """
     Resolves live match data across 3 sources using priority rules:
@@ -841,18 +915,15 @@ class ChannelStreamMapper:
     and generates resilient multi-server stream embed configurations.
     """
 
-    ALBA_BASE_URL: str = "https://24.shootinggames1.com/albaplayer"
+    ALBA_BASE_URL: str = "https://26.shootinggames1.com/albaplayer"
     ALBA_MIRROR_URLS: tuple[str, ...] = (
-        "https://24.shootinggames1.com/albaplayer",
-        "https://23.shootinggames1.com/albaplayer",
+        "https://26.shootinggames1.com/albaplayer",
+        "https://25.shootinggames1.com/albaplayer",
         "https://1.shootinggames1.com/albaplayer",
     )
     SANDBOX_CONFIG: str = "allow-forms allow-same-origin allow-scripts allow-presentation"
 
-    KNOWN_M3U8: dict[str, str] = {
-        "bein-sports-hd-1": "https://ylp.akhbarnewscdn.store/cdn/master.m3u8",
-        "bein-sports-hd-3": "https://ylp.akhbarnewscdn.store/cdn/live2/master.m3u8",
-    }
+    KNOWN_M3U8: dict[str, str] = {}
 
     _ARABIC_DIGITS: dict[str, str] = {
         "١": "1", "٢": "2", "٣": "3", "٤": "4", "٥": "5",
@@ -968,5 +1039,8 @@ __all__ = [
     "TeamAliasMatcher",
     "PriorityResolver",
     "ChannelStreamMapper",
+    "MAJOR_STREAM_LEAGUE_SLUGS",
+    "MAJOR_STREAM_LEAGUE_NAMES",
+    "is_major_stream_match",
     "should_hydrate_channel_stream",
 ]

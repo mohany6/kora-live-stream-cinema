@@ -113,7 +113,7 @@ describe("MatchDetailHybrid", () => {
     expect(bein2Btn).toHaveAttribute("aria-pressed", "true");
     expect(screen.getByTestId("stream-iframe")).toHaveAttribute(
       "src",
-      "https://24.shootinggames1.com/albaplayer/bein-sports-hd-2/",
+      "https://26.shootinggames1.com/albaplayer/bein-sports-hd-2/",
     );
 
     const starzBtn = screen.getByTestId("zap-channel-starzplay-1");
@@ -121,7 +121,7 @@ describe("MatchDetailHybrid", () => {
     expect(starzBtn).toHaveAttribute("aria-pressed", "true");
     expect(screen.getByTestId("stream-iframe")).toHaveAttribute(
       "src",
-      "https://24.shootinggames1.com/albaplayer/starzplay-1/",
+      "https://26.shootinggames1.com/albaplayer/starzplay-1/",
     );
 
     fireEvent.click(screen.getByTestId("channel-zap-reset"));
@@ -167,7 +167,7 @@ describe("MatchDetailHybrid", () => {
     expect(screen.queryByTestId("stream-empty")).not.toBeInTheDocument();
     expect(screen.getByTestId("stream-iframe")).toHaveAttribute(
       "src",
-      "https://24.shootinggames1.com/albaplayer/bein-sports-xtra-1/",
+      "https://26.shootinggames1.com/albaplayer/bein-sports-xtra-1/",
     );
   });
 

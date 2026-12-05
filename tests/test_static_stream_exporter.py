@@ -304,7 +304,8 @@ def test_export_hydrates_channel_streams_with_absolute_urls(tmp_path, monkeypatc
     exported = payload["matches"][0]
     assert exported["has_stream"] is True
     assert len(exported["servers"]) >= 2
-    assert exported["servers"][0]["type"] == "m3u8"
+    assert exported["servers"][0]["url"] == "https://26.shootinggames1.com/albaplayer/bein-sports-hd-1/"
+    assert exported["servers"][1]["url"] == "https://25.shootinggames1.com/albaplayer/bein-sports-hd-1/"
     for srv in exported["servers"]:
         assert srv["url"].startswith("https://")
         assert "/api/v1/" not in srv["url"]
@@ -415,3 +416,64 @@ def test_export_applies_static_match_overrides_and_admin_store(tmp_path, monkeyp
     assert exported["channel"] == "beIN SPORTS HD 2"
     assert exported["commentator"] == "خليل البلوشي"
     assert exported["servers"][0]["url"] == "https://10blogssimo.blogspot.com/p/live2.html"
+
+
+def test_export_discovers_streams_for_imminent_big_league_matches_only(tmp_path, monkeypatch):
+    import scripts.export_static_streams as exporter
+    from live_score.domain.models import League, Match, MatchDetail, MatchStatus, StreamServer, Team
+
+    now = datetime(2026, 12, 5, 13, 0, tzinfo=timezone.utc)
+    epl_imminent = MatchDetail(
+        match=Match(
+            id="epl_soon",
+            home_team=Team(id="cfc", name_ar="تشيلسي", name_en="Chelsea"),
+            away_team=Team(id="lfc", name_ar="ليفربول", name_en="Liverpool"),
+            league=League(id="eng.1", name_ar="الدوري الإنجليزي الممتاز"),
+            status=MatchStatus.SCHEDULED,
+            kickoff_time=now + timedelta(minutes=45),
+            channel="beIN SPORTS HD 1",
+        )
+    )
+    minor_live = MatchDetail(
+        match=Match(
+            id="tur_live",
+            home_team=Team(id="kon", name_ar="قونية سبور", name_en="Konyaspor"),
+            away_team=Team(id="gaz", name_ar="غازي عنتاب", name_en="Gaziantep"),
+            league=League(id="tur.1", name_ar="سوبر ليغ التركي"),
+            status=MatchStatus.IN_PLAY,
+            kickoff_time=now - timedelta(minutes=20),
+            channel="beIN SPORTS 4 HD",
+        )
+    )
+    monkeypatch.setattr(exporter, "create_catalog", lambda _now=None: _StubCatalog([epl_imminent, minor_live]))
+
+    probed_channels: list[str] = []
+
+    def fake_discover(ch_name: str):
+        probed_channels.append(ch_name)
+        return [
+            StreamServer(
+                id="srv_clean_bein_1",
+                server_name="سيرفر 1 الرئيسي - البث المباشر (FHD)",
+                url="https://006blogssimo.blogspot.com/p/live1.html",
+                type="iframe",
+                is_active=True,
+            )
+        ]
+
+    out_path = tmp_path / "discovered.json"
+    exporter.export_static_matches_json(
+        target_path=out_path,
+        now=now,
+        overrides_path=tmp_path / "none.json",
+        admin_db_path=tmp_path / "missing.db",
+        discover_streams=True,
+        discover_fn=fake_discover,
+    )
+
+    assert probed_channels == ["beIN SPORTS HD 1"]
+    payload = json.loads(out_path.read_text(encoding="utf-8"))
+    epl_out = next(m for m in payload["matches"] if m["id"] == "epl_soon")
+    assert epl_out["servers"][0]["url"] == "https://006blogssimo.blogspot.com/p/live1.html"
+    tur_out = next(m for m in payload["matches"] if m["id"] == "tur_live")
+    assert all("006blogssimo" not in s["url"] for s in tur_out["servers"])

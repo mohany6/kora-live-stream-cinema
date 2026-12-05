@@ -350,3 +350,11 @@ def test_workflow_contains_required_steps_and_secrets() -> None:
 
     commit_step = next(s for s in steps if s.get("name") == "Commit and push updated data files")
     assert "git pull --rebase -X theirs" in str(commit_step.get("run", ""))
+
+    assert cf_step.get("id") == "cf_deploy"
+    assert cf_step.get("continue-on-error") is True
+    assert "--commit-dirty=true" in str(cf_step["with"]["command"])
+
+    cf_retry_step = next(s for s in steps if s.get("name") == "Retry Cloudflare Pages Deploy on transient failure")
+    assert "steps.cf_deploy.outcome == 'failure'" in str(cf_retry_step.get("if", ""))
+    assert "--commit-dirty=true" in str(cf_retry_step.get("run", ""))

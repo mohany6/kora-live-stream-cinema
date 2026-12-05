@@ -156,12 +156,31 @@ jobs:
         run: cd frontend && npm ci && npm run build
 
       - name: Deploy to Cloudflare Pages
+        id: cf_deploy
         if: env.HAS_CLOUDFLARE_PAGES == 'true'
+        continue-on-error: true
         uses: cloudflare/wrangler-action@v4
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy frontend/dist --project-name=${{ secrets.CLOUDFLARE_PROJECT_NAME || 'kora-stream-cinema' }}
+          command: pages deploy frontend/dist --project-name=${{ secrets.CLOUDFLARE_PROJECT_NAME || 'kora-stream-cinema' }} --commit-dirty=true
+
+      - name: Retry Cloudflare Pages Deploy on transient failure
+        if: env.HAS_CLOUDFLARE_PAGES == 'true' && steps.cf_deploy.outcome == 'failure'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_PROJECT_NAME: ${{ secrets.CLOUDFLARE_PROJECT_NAME || 'kora-stream-cinema' }}
+        run: |
+          echo "::warning title=Cloudflare Deploy Retry::Primary deploy failed; retrying up to 2 more times..."
+          for attempt in 2 3; do
+            sleep $((attempt * 10))
+            echo "Cloudflare Pages deploy retry attempt $attempt..."
+            if npx --yes wrangler@4 pages deploy frontend/dist --project-name="${CLOUDFLARE_PROJECT_NAME}" --commit-dirty=true; then
+              exit 0
+            fi
+          done
+          exit 1
 
       - name: Upload frontend deployment artifact
         if: env.HAS_CLOUDFLARE_PAGES != 'true'

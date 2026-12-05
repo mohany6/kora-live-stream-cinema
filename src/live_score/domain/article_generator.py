@@ -250,6 +250,11 @@ _EN_TO_AR_CLUB_MAP: dict[str, str] = {
     "al ahli": "الأهلي السعودي",
     "al-ahli": "الأهلي السعودي",
     "al shabab": "الشباب",
+    "al ahli tripoli": "الأهلي طرابلس",
+    "as far": "الجيش الملكي",
+    "maghreb as de fès": "المغرب الفاسي",
+    "maghreb as de fes": "المغرب الفاسي",
+    "al hilal omdurman": "الهلال السوداني",
 }
 
 

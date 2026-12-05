@@ -242,3 +242,49 @@ def test_lineups_confirmed_false_explicit_is_not_overridden_by_predicted_11_line
     assert "✅ تم تحديث التشكيلة الرسمية" not in art["content"]
     assert "التشكيلة الرسمية" not in art["title"]
     assert "التشكيلة الرسمية" not in art["labels"]
+
+
+def test_schema_emits_single_valid_sportsevent_with_id_reference_and_no_stubs():
+    from src.live_score.domain.article_generator import generate_blogger_article
+
+    def _collect_sports_events(node):
+        found = []
+        if isinstance(node, dict):
+            if node.get("@type") == "SportsEvent":
+                found.append(node)
+            for v in node.values():
+                found.extend(_collect_sports_events(v))
+        elif isinstance(node, list):
+            for item in node:
+                found.extend(_collect_sports_events(item))
+        return found
+
+    match = {
+        "id": "401932104",
+        "home_team": "الأهلي طرابلس",
+        "away_team": "الجيش الملكي",
+        "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/18827.png",
+        "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21801.png",
+        "competition": "كأس الكونفيدرالية الأفريقية",
+        "kickoff_time": "2026-12-05T19:00:00Z",
+        "channel": "beIN SPORTS HD 9",
+        "venue": "11 June Stadium",
+    }
+    for stage in ("pre_match", "post_match"):
+        art = generate_blogger_article(match, stage=stage)
+        ld = _extract_json_ld(art["content"])
+        events = _collect_sports_events(ld)
+        assert len(events) == 1, f"Expected exactly 1 SportsEvent in {stage}, got {len(events)}"
+        ev = events[0]
+        assert ev.get("@id") == "#sports-event"
+        assert ev.get("startDate")
+        assert ev.get("endDate")
+        assert ev.get("location", {}).get("name") == "11 June Stadium"
+        assert ev.get("organizer", {}).get("name") == "كأس الكونفيدرالية الأفريقية"
+        assert len(ev.get("performer", [])) == 2
+        assert len(ev.get("image", [])) == 2
+
+        if stage == "pre_match":
+            broadcast = next(n for n in ld["@graph"] if isinstance(n, dict) and n.get("@type") == "BroadcastEvent")
+            assert broadcast["broadcastOfEvent"] == {"@id": "#sports-event"}
+

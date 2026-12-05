@@ -5,7 +5,7 @@ from __future__ import annotations
 import html
 import json
 import re
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from typing import Any, Mapping
 from urllib.parse import parse_qs, quote_plus, urlparse
 from zoneinfo import ZoneInfo
@@ -355,6 +355,20 @@ def _build_match_faq_items(
     ]
 
 
+def _compute_end_date_iso(kickoff_iso: str, hours: int = 2) -> str:
+    """Compute an ISO-8601 match end timestamp ``hours`` after ``kickoff_iso``."""
+    raw = str(kickoff_iso or "").strip()
+    if not raw:
+        return ""
+    try:
+        dt = datetime.fromisoformat(raw.replace("Z", "+00:00"))
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        return (dt + timedelta(hours=hours)).isoformat()
+    except ValueError:
+        return ""
+
+
 def _build_schema_json(
     *,
     home: str,
@@ -370,6 +384,7 @@ def _build_schema_json(
     highlight_embed_url: str = "",
     faq_items: list[tuple[str, str]] | None = None,
     modified_iso: str = "",
+    images: list[str] | None = None,
 ) -> str:
     """Build unified Schema.org @graph JSON-LD (SportsEvent + NewsArticle + Speakable + BroadcastEvent + FAQPage + BreadcrumbList)."""
     if stage == "post_match":
@@ -386,12 +401,22 @@ def _build_schema_json(
         )
         event_status = "https://schema.org/EventScheduled"
 
+    sports_event_id = "#sports-event"
+    broadcast_event_id = "#broadcast-event"
+    end_iso = _compute_end_date_iso(kickoff_iso)
+    clean_images = [
+        img.strip()
+        for img in (images or [])
+        if isinstance(img, str) and img.strip().lower().startswith(("https://", "http://"))
+    ]
+
     broadcast_event: dict[str, Any] = {
+        "@id": broadcast_event_id,
         "@type": "BroadcastEvent",
         "name": f"تغطية ونقل مباراة {home} ضد {away}",
         "isLiveBroadcast": stage == "pre_match",
         "startDate": kickoff_iso,
-        "broadcastOfEvent": {"@type": "SportsEvent", "name": name},
+        "broadcastOfEvent": {"@id": sports_event_id},
     }
     if channel:
         broadcast_event["videoFormat"] = "HD"
@@ -401,6 +426,7 @@ def _build_schema_json(
         }
 
     sports_event: dict[str, Any] = {
+        "@id": sports_event_id,
         "@type": "SportsEvent",
         "name": name,
         "sport": "Football",
@@ -413,11 +439,25 @@ def _build_schema_json(
             {"@type": "SportsTeam", "name": home},
             {"@type": "SportsTeam", "name": away},
         ],
+        "performer": [
+            {"@type": "SportsTeam", "name": home},
+            {"@type": "SportsTeam", "name": away},
+        ],
+        "organizer": {
+            "@type": "Organization",
+            "name": competition,
+            "url": "https://kora-live-to.blogspot.com/",
+        },
         "location": {
             "@type": "StadiumOrArena",
             "name": venue,
+            "address": venue,
         },
-        "potentialAction": broadcast_event,
+        "potentialAction": (
+            {"@id": broadcast_event_id}
+            if stage == "pre_match"
+            else {"@type": "WatchAction", "target": target_url}
+        ),
         "offers": {
             "@type": "Offer",
             "url": target_url,
@@ -426,6 +466,10 @@ def _build_schema_json(
             "priceCurrency": "USD",
         },
     }
+    if end_iso:
+        sports_event["endDate"] = end_iso
+    if clean_images:
+        sports_event["image"] = clean_images
 
     news_article: dict[str, Any] = {
         "@type": "NewsArticle",
@@ -441,6 +485,8 @@ def _build_schema_json(
             "cssSelector": [".post-title", ".aeo-answer-box"],
         },
     }
+    if clean_images:
+        news_article["image"] = clean_images
 
     breadcrumb: dict[str, Any] = {
         "@type": "BreadcrumbList",
@@ -1216,6 +1262,7 @@ def generate_blogger_article(
         highlight_embed_url=str(match.get("highlight_embed_url") or ""),
         faq_items=faq_items,
         modified_iso=modified_iso,
+        images=[str(match.get("home_logo") or ""), str(match.get("away_logo") or "")],
     )
 
     aeo_box_html = _build_aeo_answer_box_html(

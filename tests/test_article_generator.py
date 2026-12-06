@@ -792,4 +792,21 @@ def test_setup_blogger_oauth_helpers(tmp_path):
     assert "BLOGGER_CLIENT_ID=cid-json" in text
 
 
+def test_article_localizes_asko_kara_to_arabic():
+    art = generate_blogger_article(
+        {
+            "id": "401932119",
+            "home_team": "ASKO Kara",
+            "away_team": "Al Ahly",
+            "competition": "كأس الكونفيدرالية الأفريقية",
+            "kickoff_time": "2026-12-06T16:00:00Z",
+        },
+        stage="pre_match",
+    )
+    assert "أسكو كارا" in art["title"]
+    assert "الأهلي" in art["title"]
+    assert art["slug"] == "asko-kara-vs-al-ahly-live-401932119"
+
+
+
 

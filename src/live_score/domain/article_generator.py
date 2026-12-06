@@ -255,6 +255,8 @@ _EN_TO_AR_CLUB_MAP: dict[str, str] = {
     "maghreb as de fès": "المغرب الفاسي",
     "maghreb as de fes": "المغرب الفاسي",
     "al hilal omdurman": "الهلال السوداني",
+    "asko kara": "أسكو كارا",
+    "asko de kara": "أسكو كارا",
 }
 
 

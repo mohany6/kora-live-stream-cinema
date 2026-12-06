@@ -47,8 +47,39 @@ from src.live_score.domain.facebook_reel_script import fetch_club_star_player
 from src.live_score.domain.lineup_fetcher import hydrate_match_lineups, is_demo_match
 
 FB_CACHE_PATH = ROOT / "data" / "published_facebook.json"
+MATCH_OVERRIDES_PATH = ROOT / "data" / "match_overrides.json"
 FB_ASSETS_DIR = ROOT / "assets" / "facebook"
 FB_GRAPH_VERSION = "v25.0"
+
+
+def _load_match_overrides_map(overrides_path: Path = MATCH_OVERRIDES_PATH) -> dict[str, dict[str, Any]]:
+    """Load per-match channel/commentator overrides cleanly if present."""
+    if not overrides_path.exists():
+        return {}
+    try:
+        data = json.loads(overrides_path.read_text(encoding="utf-8"))
+        raw = data.get("matches") if isinstance(data, dict) else None
+        if isinstance(raw, dict):
+            return {str(k): dict(v) for k, v in raw.items() if isinstance(v, Mapping)}
+    except (OSError, ValueError, TypeError):
+        pass
+    return {}
+
+
+def _apply_override_metadata(
+    match: Mapping[str, Any],
+    overrides: Mapping[str, Mapping[str, Any]],
+) -> dict[str, Any]:
+    """Merge channel and commentator overrides onto a serialized match dict."""
+    updated = dict(match)
+    entry = overrides.get(str(updated.get("id") or ""))
+    if not entry:
+        return updated
+    for field in ("channel", "commentator"):
+        val = entry.get(field)
+        if val is not None and str(val).strip():
+            updated[field] = str(val).strip()
+    return updated
 
 
 def load_fb_cache(cache_path: Path = FB_CACHE_PATH) -> dict[str, Any]:
@@ -545,6 +576,10 @@ def run_facebook_publisher(
     matches = get_top_trending_matches(limit=limit, now=current_now)
     if not matches:
         return {"ok": False, "posted": False, "status_message": "لم يتم العثور على مباريات اليوم.", "matches": []}
+
+    overrides_map = _load_match_overrides_map()
+    if overrides_map:
+        matches = [_apply_override_metadata(m, overrides_map) for m in matches]
 
     blogger_cache = load_published_articles(blogger_cache_path)
     if resolve_blogger_post_urls_from_feed(blogger_cache) > 0:

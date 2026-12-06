@@ -254,6 +254,115 @@ def _format_squad_caption_lines(match: Mapping[str, Any]) -> list[str]:
     return lines
 
 
+_IGNORED_PLACEHOLDERS = {"", "يحدد لاحقاً", "غير معروف", "ملعب اللقاء", "None", "null"}
+
+
+def _row_val(row: Any, key: str, default: Any = None) -> Any:
+    """Read a standings row field uniformly from either a Mapping or an object."""
+    if isinstance(row, Mapping):
+        return row.get(key, default)
+    return getattr(row, key, default)
+
+
+def _as_int(val: Any) -> int | None:
+    try:
+        return int(val) if val is not None else None
+    except (TypeError, ValueError):
+        return None
+
+
+def _format_standings_caption_lines(match: Mapping[str, Any]) -> list[str]:
+    """Build Meta-safe Arabic standings & points-gap storyline lines for a match caption."""
+    raw_standings = match.get("standings")
+    if not isinstance(raw_standings, Sequence) or isinstance(raw_standings, (str, bytes)):
+        return []
+
+    home = str(match.get("home_team") or "").strip()
+    away = str(match.get("away_team") or "").strip()
+    home_row = None
+    away_row = None
+    leader_row = None
+
+    for row in raw_standings:
+        if not isinstance(row, Mapping) and not hasattr(row, "position"):
+            continue
+        pos = _as_int(_row_val(row, "position"))
+        name = str(_row_val(row, "team_name_ar") or "").strip()
+        if pos == 1 and leader_row is None:
+            leader_row = row
+        if home_row is None and (_row_val(row, "is_home") is True or (home and name == home)):
+            home_row = row
+        if away_row is None and (_row_val(row, "is_away") is True or (away and name == away)):
+            away_row = row
+
+    if home_row is None and away_row is None:
+        return []
+
+    lines: list[str] = ["", "📊 موقف الفريقين في جدول الترتيب:"]
+    for row, fallback_name in ((home_row, home), (away_row, away)):
+        if row is None:
+            continue
+        team_name = str(_row_val(row, "team_name_ar") or fallback_name).strip()
+        pos = _as_int(_row_val(row, "position"))
+        pts = _as_int(_row_val(row, "points"))
+        played = _as_int(_row_val(row, "played"))
+        if not team_name or pos is None or pts is None:
+            continue
+        played_part = f" ({played} مباراة)" if played is not None else ""
+        lines.append(f"▪ {team_name}: المركز {pos} برصيد {pts} نقطة{played_part}")
+
+    if len(lines) == 2:
+        return []
+
+    hook_line = ""
+    h_pts = _as_int(_row_val(home_row, "points")) if home_row is not None else None
+    a_pts = _as_int(_row_val(away_row, "points")) if away_row is not None else None
+    h_played = _as_int(_row_val(home_row, "played")) if home_row is not None else None
+    a_played = _as_int(_row_val(away_row, "played")) if away_row is not None else None
+    min_played = min((p for p in (h_played, a_played) if p is not None), default=0)
+
+    if h_pts is not None and a_pts is not None and abs(h_pts - a_pts) <= 3 and (h_pts == a_pts or min_played >= 3):
+        gap = abs(h_pts - a_pts)
+        hook_line = (
+            "🔥 مواجهة مباشرة متساوية النقاط في صراع الجدول!"
+            if gap == 0
+            else f"🔥 صراع مباشر متقارب بفارق {gap} نقطة فقط في جدول الترتيب!"
+        )
+
+    if not hook_line:
+        for row, fallback_name in ((home_row, home), (away_row, away)):
+            if row is None:
+                continue
+            r_pos = _as_int(_row_val(row, "position"))
+            gf = _as_int(_row_val(row, "goals_for"))
+            ga = _as_int(_row_val(row, "goals_against"))
+            r_name = str(_row_val(row, "team_name_ar") or fallback_name).strip()
+            if r_pos == 1 and ga == 0 and gf is not None and gf > 0 and r_name:
+                hook_line = f"🏆 {r_name} يدخل اللقاء متصدراً بشباك نظيفة (+{gf} أهداف)!"
+                break
+
+    if not hook_line and leader_row is not None:
+        l_pts = _as_int(_row_val(leader_row, "points"))
+        l_name = str(_row_val(leader_row, "team_name_ar") or "").strip()
+        for row, fallback_name in ((home_row, home), (away_row, away)):
+            if row is None or l_pts is None or not l_name:
+                continue
+            r_pos = _as_int(_row_val(row, "position"))
+            r_pts = _as_int(_row_val(row, "points"))
+            r_name = str(_row_val(row, "team_name_ar") or fallback_name).strip()
+            if r_pos is not None and 2 <= r_pos <= 4 and r_pts is not None and l_pts > r_pts:
+                hook_line = f"⚡ {r_name} يلاحق المتصدر {l_name} ({l_pts} نقطة) بفارق {l_pts - r_pts} نقطة!"
+                break
+
+    if not hook_line and h_pts is not None and a_pts is not None and abs(h_pts - a_pts) <= 3:
+        gap = abs(h_pts - a_pts)
+        hook_line = f"🔥 صراع مباشر متقارب بفارق {gap} نقطة فقط في جدول الترتيب!"
+
+    if hook_line:
+        lines.append(hook_line)
+    return lines
+
+
 def build_match_copy(
     match: Mapping[str, Any],
     *,
@@ -284,6 +393,15 @@ def build_match_copy(
         comment_prefix = "🎥 لمتابعة ملخص وأهداف المباراة وتفاصيل اللقاء كاملة:"
     else:
         squad_lines = _format_squad_caption_lines(match)
+        standings_lines = _format_standings_caption_lines(match)
+        meta_extra_lines: list[str] = []
+        commentator = str(match.get("commentator") or "").strip()
+        venue = str(match.get("venue") or match.get("stadium") or "").strip()
+        if commentator not in _IGNORED_PLACEHOLDERS:
+            meta_extra_lines.append(f"🎙️ المعلق: {commentator}")
+        if venue not in _IGNORED_PLACEHOLDERS:
+            meta_extra_lines.append(f"🏟️ الملعب: {venue}")
+
         raw_confirmed = match.get("lineups_confirmed")
         lineups_confirmed = (
             bool(raw_confirmed)
@@ -310,6 +428,8 @@ def build_match_copy(
             f"🏆 {comp}",
             f"⏰ {times['cairo']} بتوقيت القاهرة | {times['mecca']} بتوقيت مكة",
             f"📺 القناة الناقلة: {ch}",
+            *meta_extra_lines,
+            *standings_lines,
             *squad_lines,
             "",
             "👇 مركز المباراة والتشكيلة الكاملة والإحصائيات في أول تعليق!",

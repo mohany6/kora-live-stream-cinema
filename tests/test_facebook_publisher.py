@@ -478,3 +478,78 @@ def test_run_facebook_publisher_soft_fail_isolates_api_errors_and_keeps_strict_d
     assert res["soft_failed"] is True
     assert any("1913095386513735" in e for e in res["errors"])
     assert "1913095386513735" in summary_file.read_text(encoding="utf-8")
+
+
+def test_build_match_copy_includes_standings_points_gap_and_commentator():
+    starters_h = [{"name": f"لاعب بلباو {i}", "number": str(i), "position": "MF"} for i in range(1, 12)]
+    starters_a = [{"name": f"لاعب ريال {i}", "number": str(i), "position": "MF"} for i in range(1, 12)]
+    match = {
+        "id": "401882785",
+        "home_team": "أتلتيك بلباو",
+        "away_team": "ريال مدريد",
+        "competition": "الدوري الإسباني",
+        "kickoff_time": "2026-12-06T15:15:00Z",
+        "channel": "beIN SPORTS 3 HD",
+        "commentator": "حفيظ دراجي",
+        "venue": "San Mamés",
+        "lineups_confirmed": True,
+        "home_formation": "4-2-3-1",
+        "away_formation": "4-2-3-1",
+        "home_lineup": starters_h,
+        "away_lineup": starters_a,
+        "standings": [
+            {"position": 1, "team_name_ar": "برشلونة", "points": 45, "played": 16, "is_home": False, "is_away": False},
+            {"position": 2, "team_name_ar": "ريال مدريد", "points": 36, "played": 15, "is_home": False, "is_away": True},
+            {"position": 10, "team_name_ar": "أتلتيك بلباو", "points": 19, "played": 13, "is_home": True, "is_away": False},
+        ],
+    }
+
+    res = build_match_copy(
+        match,
+        stage="pre_match",
+        blogger_url="https://kora-live-to.blogspot.com/2026/12/athletic-club-vs-real-madrid-live.html",
+    )
+    cap = res["caption"]
+    assert "http://" not in cap and "https://" not in cap
+    assert "التشكيلة الرسمية" in cap
+    assert "حفيظ دراجي" in cap
+    assert "San Mamés" in cap
+    assert "36" in cap and "45" in cap and "9" in cap
+
+
+def test_build_match_copy_standings_clean_sheet_leader_hook():
+    match = {
+        "id": "401932119",
+        "home_team": "أسكو كارا",
+        "away_team": "الأهلي",
+        "competition": "كأس الكونفيدرالية الأفريقية",
+        "kickoff_time": "2026-12-06T16:00:00Z",
+        "channel": "beIN SPORTS HD 2",
+        "commentator": "علي محمد علي",
+        "standings": [
+            {"position": 1, "team_name_ar": "الأهلي", "points": 3, "played": 1, "goals_for": 4, "goals_against": 0, "is_home": False, "is_away": True},
+            {"position": 3, "team_name_ar": "أسكو كارا", "points": 1, "played": 1, "goals_for": 0, "goals_against": 0, "is_home": True, "is_away": False},
+        ],
+    }
+    res = build_match_copy(match, stage="pre_match")
+    cap = res["caption"]
+    assert "http://" not in cap and "https://" not in cap
+    assert "علي محمد علي" in cap
+    assert "بشباك نظيفة" in cap
+
+
+def test_apply_override_metadata_updates_channel_and_commentator():
+    from scripts.auto_facebook_publisher import _apply_override_metadata
+
+    overrides = {"401932119": {"channel": "beIN SPORTS HD 2", "commentator": "علي محمد علي"}}
+    updated = _apply_override_metadata(
+        {"id": "401932119", "channel": "beIN SPORTS 6 HD", "commentator": None},
+        overrides,
+    )
+    assert updated["channel"] == "beIN SPORTS HD 2"
+    assert updated["commentator"] == "علي محمد علي"
+
+    untouched = _apply_override_metadata({"id": "999999", "channel": "SSC 1 HD", "commentator": "فهد"}, overrides)
+    assert untouched["channel"] == "SSC 1 HD"
+    assert untouched["commentator"] == "فهد"
+

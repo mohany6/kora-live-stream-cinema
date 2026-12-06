@@ -188,4 +188,24 @@ describe("MatchDetailHybrid", () => {
     expect(screen.getByTestId("cinema-rect-300x250")).toBeInTheDocument();
     expect(screen.getByTestId("cinema-bottom-banner")).toBeInTheDocument();
   });
+
+  it("shows live badge automatically once kickoff_time_utc passes for a SCHEDULED match", () => {
+    const fiveMinAgoIso = new Date(Date.now() - 5 * 60 * 1000).toISOString();
+    const kickedOffMatch = {
+      ...detailFixture,
+      match: {
+        ...upcomingMatch,
+        status: "SCHEDULED",
+        status_label_ar: "لم تبدأ",
+        kickoff_time_utc: fiveMinAgoIso,
+        countdown_seconds: 0,
+      },
+      servers: [],
+      events: [],
+    };
+    render(<MatchDetailHybrid detail={kickedOffMatch} onBack={vi.fn()} />);
+
+    expect(screen.getByTestId("detail-live-badge")).toHaveTextContent("مباشر الآن");
+    expect(screen.queryByText("لم تبدأ")).not.toBeInTheDocument();
+  });
 });

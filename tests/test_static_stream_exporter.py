@@ -477,3 +477,19 @@ def test_export_discovers_streams_for_imminent_big_league_matches_only(tmp_path,
     assert epl_out["servers"][0]["url"] == "https://006blogssimo.blogspot.com/p/live1.html"
     tur_out = next(m for m in payload["matches"] if m["id"] == "tur_live")
     assert all("006blogssimo" not in s["url"] for s in tur_out["servers"])
+
+
+def test_is_major_stream_match_includes_trabzonspor():
+    from live_score.domain.models import League, Match, MatchStatus, Team
+    from live_score.domain.resolver import is_major_stream_match
+
+    trabzon = Match(
+        id="401888366",
+        home_team=Team(id="997", name_ar="طرابزون سبور", name_en="Trabzonspor"),
+        away_team=Team(id="132334", name_ar="تشوروم", name_en="Çorum FK"),
+        league=League(id="tur.1", name_ar="سوبر ليغ التركي"),
+        status=MatchStatus.SCHEDULED,
+        kickoff_time=datetime(2026, 12, 6, 16, 0, tzinfo=timezone.utc),
+    )
+    assert is_major_stream_match(trabzon) is True
+

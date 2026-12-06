@@ -161,6 +161,7 @@ class TeamAliasMatcher:
         "المغرب الفاسي": "Maghreb As De Fès",
         "الهلال السوداني": "Al Hilal Omdurman",
         "أسكو كارا": "ASKO Kara",
+        "تشوروم": "Çorum FK",
         "شباب بلوزداد": "CR Belouizdad",
         "مولودية الجزائر": "MC Alger",
         "اتحاد العاصمة": "USM Alger",
@@ -329,6 +330,8 @@ class TeamAliasMatcher:
         "Al Hilal Omdurman": "الهلال السوداني",
         "ASKO Kara": "أسكو كارا",
         "ASKO de Kara": "أسكو كارا",
+        "Çorum FK": "تشوروم",
+        "Corum FK": "تشوروم",
         "CR Belouizdad": "شباب بلوزداد",
         "MC Alger": "مولودية الجزائر",
         "USM Alger": "اتحاد العاصمة",
@@ -798,11 +801,11 @@ _MAJOR_CLUB_KEYWORDS: tuple[str, ...] = (
     "ريال مدريد", "برشلونة", "ليفربول", "مانشستر سيتي", "مانشستر يونايتد",
     "أرسنال", "تشيلسي", "بايرن", "باريس", "إنتر", "ميلان", "يوفنتوس", "نابولي",
     "الهلال", "النصر", "الاتحاد", "الأهلي", "الزمالك", "مولودية", "الرجاء",
-    "نهضة بركان", "الجيش الملكي", "غلطة سراي", "فنربخشة",
+    "نهضة بركان", "الجيش الملكي", "غلطة سراي", "فنربخشة", "طرابزون سبور",
     "Real Madrid", "Barcelona", "Liverpool", "Manchester City", "Manchester United",
     "Arsenal", "Chelsea", "Bayern", "Paris Saint-Germain", "Inter", "AC Milan",
     "Juventus", "Napoli", "Al Hilal", "Al Nassr", "Al Ittihad", "Al Ahli",
-    "Al Ahly", "Zamalek", "MC Alger", "Galatasaray", "Fenerbahce",
+    "Al Ahly", "Zamalek", "MC Alger", "Galatasaray", "Fenerbahce", "Trabzonspor",
 )
 
 

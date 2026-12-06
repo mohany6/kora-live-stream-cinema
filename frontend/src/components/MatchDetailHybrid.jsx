@@ -254,10 +254,19 @@ function TeamBlock({ team }) {
   );
 }
 
+function isClientKickoffLive(match) {
+  if (!match || match.status !== "SCHEDULED" || !match.kickoff_time_utc) return false;
+  const kickoffMs = Date.parse(match.kickoff_time_utc);
+  if (!Number.isFinite(kickoffMs)) return false;
+  const elapsedMs = Date.now() - kickoffMs;
+  return elapsedMs >= 0 && elapsedMs <= 150 * 60 * 1000;
+}
+
 function HeaderStatus({ match }) {
   if (!match) return null;
-  const live = isLiveStatus(match.status);
-  const scheduled = match.status === "SCHEDULED";
+  const apiLive = isLiveStatus(match.status);
+  const live = apiLive || isClientKickoffLive(match);
+  const scheduled = match.status === "SCHEDULED" && !live;
   const seconds = useCountdown(match.countdown_seconds);
 
   return (
@@ -271,8 +280,8 @@ function HeaderStatus({ match }) {
             data-testid="detail-live-badge"
             className="rounded-full bg-red-500/20 px-2.5 py-0.5 text-[10px] font-bold text-red-300"
           >
-            {match.status_label_ar || "مباشر الآن"}
-            {liveMinuteLabel(match) ? ` (${liveMinuteLabel(match)})` : ""}
+            {apiLive ? (match.status_label_ar || "مباشر الآن") : "مباشر الآن"}
+            {apiLive && liveMinuteLabel(match) ? ` (${liveMinuteLabel(match)})` : ""}
           </span>
         </>
       ) : scheduled ? (
@@ -792,7 +801,7 @@ export default function MatchDetailHybrid({
         </p>
       </header>
 
-      {match.status === "SCHEDULED" && (
+      {match.status === "SCHEDULED" && !isClientKickoffLive(match) && (
         <div className="flex items-center justify-between rounded-2xl border border-sky-500/30 bg-sky-500/10 px-4 py-2.5 text-xs text-sky-200">
           <div className="flex items-center gap-2">
             <span className="text-base">📺</span>

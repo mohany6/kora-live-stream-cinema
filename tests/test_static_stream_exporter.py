@@ -493,3 +493,57 @@ def test_is_major_stream_match_includes_trabzonspor():
     )
     assert is_major_stream_match(trabzon) is True
 
+
+def test_exporter_preserves_verified_kooralive_slug_over_channel_name(tmp_path, monkeypatch):
+    import scripts.export_static_streams as exporter
+    from live_score.domain.models import League, Match, MatchDetail, MatchStatus, StreamServer, Team
+    from live_score.domain.resolver import ChannelStreamMapper
+
+    now = datetime(2026, 12, 7, 17, 20, tzinfo=timezone.utc)
+    serie_a_match = Match(
+        id="401875011",
+        home_team=Team(id="1", name_ar="فينيسيا", name_en="Venezia"),
+        away_team=Team(id="2", name_ar="ساسولو", name_en="Sassuolo"),
+        league=League(id="ita.1", name_ar="الدوري الإيطالي", name_en="Serie A"),
+        status=MatchStatus.IN_PLAY,
+        kickoff_time=datetime(2026, 12, 7, 17, 30, tzinfo=timezone.utc),
+        channel="Starzplay",
+        stream_servers=ChannelStreamMapper.get_servers_for_slug("bein-sports-hd-5"),
+    )
+    monkeypatch.setattr(
+        exporter,
+        "create_catalog",
+        lambda _now=None: _StubCatalog([MatchDetail(match=serie_a_match)]),
+    )
+
+    probed_targets: list[str] = []
+
+    def fake_discover(target: str):
+        probed_targets.append(target)
+        return [
+            StreamServer(
+                id="srv_hd5",
+                server_name="سيرفر 1 الرئيسي",
+                url="https://25.shootinggames1.com/albaplayer/bein-sports-hd-5/",
+                type="iframe",
+                is_active=True,
+            )
+        ]
+
+    out_path = tmp_path / "serie_a.json"
+    exporter.export_static_matches_json(
+        target_path=out_path,
+        now=now,
+        overrides_path=tmp_path / "none.json",
+        admin_db_path=tmp_path / "missing.db",
+        discover_streams=True,
+        discover_fn=fake_discover,
+    )
+
+    assert probed_targets == ["bein-sports-hd-5"]
+    payload = json.loads(out_path.read_text(encoding="utf-8"))
+    exported = payload["matches"][0]
+    assert exported["channel"] == "Starzplay"
+    assert exported["servers"][0]["url"] == "https://25.shootinggames1.com/albaplayer/bein-sports-hd-5/"
+    assert all("starzplay" not in s["url"] for s in exported["servers"])
+

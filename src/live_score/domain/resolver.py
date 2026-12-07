@@ -191,6 +191,16 @@ class TeamAliasMatcher:
         "جلطة سراي": "Galatasaray",
         "طرابزون سبور": "Trabzonspor",
         "بشكتاش": "Besiktas",
+        # Italian / Spanish KooraLive spelling variants
+        "فينيزيا": "Venezia",
+        "فينيسيا": "Venezia",
+        "مالقا": "Málaga",
+        "مالاجا": "Málaga",
+        "إشبيلية": "Sevilla",
+        "اشبيلية": "Sevilla",
+        "ساسولو": "Sassuolo",
+        "فيورنتينا": "Fiorentina",
+        "كالياري": "Cagliari",
     }
 
     @staticmethod
@@ -422,6 +432,12 @@ class TeamAliasMatcher:
         "Eibar": "إيبار",
         "Deportivo": "ديبورتيفو",
         "FC Badalona": "بادالونا",
+        "Málaga": "مالقا",
+        "Malaga": "مالقا",
+        # Saudi 1st Division / KSA
+        "Abha": "أبها",
+        "Al Faisaly": "الفيصلي",
+        "Al Diriyah": "الدرعية",
         # Italy
         "Bologna": "بولونيا",
         "Torino": "تورينو",

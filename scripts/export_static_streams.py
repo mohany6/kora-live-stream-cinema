@@ -220,6 +220,25 @@ def _apply_match_overrides(base_match: Match, override_entry: dict[str, Any] | N
     return updated_match
 
 
+def _extract_verified_stream_slug(servers: Sequence[StreamServer]) -> str | None:
+    """Return the first verified AlbaPlayer slug present in existing stream servers."""
+    for server in servers or ():
+        slug = ChannelStreamMapper.extract_slug_from_url(getattr(server, "url", None))
+        if slug:
+            return slug
+    return None
+
+
+def _resolve_match_stream_slug(match: Match, override_channel: str | None = None) -> str | None:
+    """Resolve the active stream slug, preferring manual overrides then verified kooralive slugs."""
+    if override_channel:
+        return ChannelStreamMapper.normalize_slug(override_channel)
+    verified_slug = _extract_verified_stream_slug(match.stream_servers)
+    if verified_slug:
+        return verified_slug
+    return ChannelStreamMapper.normalize_slug(match.channel)
+
+
 def _discover_major_channel_cache(
     fixture_map: Mapping[str, Any],
     overrides: Mapping[str, dict[str, Any]],
@@ -235,17 +254,19 @@ def _discover_major_channel_cache(
         override = overrides.get(str(match.id)) or {}
         if override.get("streams"):
             continue
-        channel = str(override.get("channel") or match.channel or "").strip()
-        if not channel:
-            continue
-        check_match = match.model_copy(update={"channel": channel}) if override.get("channel") else match
+        override_channel = str(override.get("channel") or "").strip() or None
+        channel = str(override_channel or match.channel or "").strip()
+        check_match = match.model_copy(update={"channel": channel}) if override_channel else match
         if not is_major_stream_match(check_match):
             continue
         if not should_hydrate_channel_stream(check_match, now=now, window_minutes=window_minutes):
             continue
-        slug = ChannelStreamMapper.normalize_slug(channel)
-        if slug and slug not in slug_to_channel:
-            slug_to_channel[slug] = channel
+        slug = _resolve_match_stream_slug(check_match, override_channel=override_channel)
+        if not slug:
+            continue
+        probe_target = slug if ChannelStreamMapper.normalize_slug(channel) != slug else (channel or slug)
+        if slug not in slug_to_channel:
+            slug_to_channel[slug] = probe_target
 
     if not slug_to_channel:
         return {}
@@ -283,20 +304,29 @@ def _serialize_match_entry(
 
     resolved_match = PriorityResolver.resolve(api_match=base_match, now=now)
     resolved_match = _apply_match_overrides(resolved_match, override_entry)
+    override_channel = str((override_entry or {}).get("channel") or "").strip() or None
 
     # Widen stream hydration to 60m before kickoff for major-league fixtures when discover_streams is enabled
     if discovered_channels is not None and not (override_entry and override_entry.get("streams")):
-        if resolved_match.channel and is_major_stream_match(resolved_match) and should_hydrate_channel_stream(
+        slug = _resolve_match_stream_slug(resolved_match, override_channel=override_channel)
+        if (resolved_match.channel or slug) and is_major_stream_match(resolved_match) and should_hydrate_channel_stream(
             resolved_match, now=now, window_minutes=major_window_minutes
         ):
-            slug = ChannelStreamMapper.normalize_slug(resolved_match.channel)
             discovered = list(discovered_channels.get(slug or "", []))
-            base_servers = list(resolved_match.stream_servers) or ChannelStreamMapper.get_servers(resolved_match.channel)
+            existing_slug = _extract_verified_stream_slug(resolved_match.stream_servers)
+            if override_channel and slug and existing_slug and existing_slug != slug:
+                base_servers = ChannelStreamMapper.get_servers_for_slug(slug)
+            else:
+                base_servers = (
+                    list(resolved_match.stream_servers)
+                    or ChannelStreamMapper.get_servers_for_slug(slug)
+                    or ChannelStreamMapper.get_servers(resolved_match.channel)
+                )
             if discovered:
                 seen_urls = {s.url for s in discovered}
                 merged = discovered + [s for s in base_servers if _normalize_static_stream_url(s.url) not in seen_urls]
                 resolved_match = resolved_match.model_copy(update={"stream_servers": merged})
-            elif not resolved_match.stream_servers:
+            elif not resolved_match.stream_servers or (override_channel and slug and existing_slug != slug):
                 resolved_match = resolved_match.model_copy(update={"stream_servers": base_servers})
 
     card = build_match_card(resolved_match, now, zone).model_dump(mode="json")

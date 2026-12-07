@@ -171,6 +171,23 @@ describe("MatchDetailHybrid", () => {
     );
   });
 
+  it("does not disguise bein-sports-hd-1 under unmapped channel names like AD SPORTS Premium 1", () => {
+    const adSportsWithEmptyServers = {
+      ...detailFixture,
+      match: {
+        ...detailFixture.match,
+        status: "IN_PLAY",
+        channel: "AD SPORTS Premium 1",
+      },
+      servers: [],
+    };
+
+    render(<MatchDetailHybrid detail={adSportsWithEmptyServers} onBack={vi.fn()} />);
+
+    expect(screen.getByTestId("stream-empty")).toBeInTheDocument();
+    expect(screen.queryByTestId("stream-iframe")).not.toBeInTheDocument();
+  });
+
   it("renders expanded Adsterra cinema placements and backup VIP smartlinks", () => {
     render(<MatchDetailHybrid detail={detailFixture} onBack={vi.fn()} />);
 

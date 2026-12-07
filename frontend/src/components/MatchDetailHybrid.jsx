@@ -73,16 +73,19 @@ function resolveFallbackChannelItem(channelName) {
   if (/(connect|كونكت)/.test(clean)) {
     return { slug: "bein-sports-xtra-1", label: "beIN XTRA 1" };
   }
-  if (/(starzplay|starz play|ستارز)/.test(clean)) {
-    return { slug: "bein-sports-hd-3", label: "beIN HD 3" };
+  if (/(english|إنجليزية|انجليزية)/.test(clean) && clean.includes("1")) {
+    return { slug: "bein-sports-english-1", label: "beIN EN 1" };
   }
-  if (/(bein|بي ان|بين|سبورت)/.test(clean)) {
+  if (/(news|إخبارية|اخبارية)/.test(clean)) {
+    return { slug: "bein-sports-news", label: "beIN News" };
+  }
+  if (/(bein|بي ان|بي إن|بين)/.test(clean)) {
     const m = clean.match(/(?:^|[^0-9])([1-9])(?:[^0-9]|$)/);
     if (m) {
       return { slug: `bein-sports-hd-${m[1]}`, label: `beIN HD ${m[1]}` };
     }
   }
-  return { slug: "bein-sports-hd-1", label: channelName.trim() };
+  return null;
 }
 
 function resolveClientFallbackServers(match) {

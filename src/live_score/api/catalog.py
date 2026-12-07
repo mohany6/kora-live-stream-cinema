@@ -24,6 +24,7 @@ from live_score.domain.models import Match, MatchDetail, StreamServer
 from live_score.domain.resolver import (
     ChannelStreamMapper,
     PriorityResolver,
+    is_major_stream_match,
     should_hydrate_channel_stream,
 )
 
@@ -202,17 +203,39 @@ class LiveFixturesCatalog:
         try:
             h = match.home_team.name_en or match.home_team.name_ar or ""
             a = match.away_team.name_en or match.away_team.name_ar or ""
-            meta = PortalScraperAdapter.fetch_broadcast_meta(h, a, now=now)
-            if meta and (meta.get("channel") or meta.get("slug")):
-                if meta.get("channel"):
-                    match.channel = meta["channel"]
-                if meta.get("commentator"):
-                    match.commentator = meta["commentator"]
-                if not match.stream_servers and should_hydrate_channel_stream(match, now=now):
-                    if meta.get("slug"):
-                        match.stream_servers = ChannelStreamMapper.get_servers_for_slug(meta["slug"])
-                    else:
-                        match.stream_servers = ChannelStreamMapper.get_servers(meta["channel"])
+            meta = PortalScraperAdapter.fetch_broadcast_meta(
+                h,
+                a,
+                now=now,
+                home_ar=match.home_team.name_ar or "",
+                away_ar=match.away_team.name_ar or "",
+            )
+            if not meta:
+                return
+            clean_channel = PortalScraperAdapter._clean_meta_value(meta.get("channel"))
+            clean_comm = PortalScraperAdapter._clean_meta_value(meta.get("commentator"))
+            verified_slug = meta.get("slug")
+            if not (clean_channel or verified_slug):
+                return
+            if clean_channel:
+                match.channel = clean_channel
+            if clean_comm:
+                match.commentator = clean_comm
+            window_minutes = 60 if is_major_stream_match(match) else 30
+            if should_hydrate_channel_stream(match, now=now, window_minutes=window_minutes) and not match.is_admin_override:
+                if verified_slug:
+                    current_slug = next(
+                        (
+                            ChannelStreamMapper.extract_slug_from_url(s.url)
+                            for s in match.stream_servers
+                            if ChannelStreamMapper.extract_slug_from_url(s.url)
+                        ),
+                        None,
+                    )
+                    if not match.stream_servers or current_slug != verified_slug:
+                        match.stream_servers = ChannelStreamMapper.get_servers_for_slug(verified_slug)
+                elif not match.stream_servers and clean_channel:
+                    match.stream_servers = ChannelStreamMapper.get_servers(clean_channel)
         except Exception:
             pass
 

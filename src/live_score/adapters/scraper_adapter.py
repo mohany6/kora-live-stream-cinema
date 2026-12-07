@@ -8,6 +8,7 @@ Enforces zero video proxying and client-side iframe sandboxing.
 
 from __future__ import annotations
 
+import difflib
 import html
 import logging
 import re
@@ -263,8 +264,42 @@ class PortalScraperAdapter:
 
     _KOORA_CACHE_TTL: float = 60.0
     _koora_last_fetched: Optional[datetime] = None
-    _koora_cache: dict[tuple[str, str], dict[str, str]] = {}
+    _koora_cache: dict[tuple[str, str], dict[str, Any]] = {}
+    _koora_phonetic_cache: dict[tuple[str, str], dict[str, Any]] = {}
+    _koora_entries: list[tuple[str, str, str, str, dict[str, Any]]] = []
     _koora_lock: threading.Lock = threading.Lock()
+
+    _PLACEHOLDER_META: frozenset[str] = frozenset(
+        {"", "غير معروف", "يحدد لاحقاً", "يحدد لاحقا", "-", "—", "unknown", "tbd", "n/a"}
+    )
+
+    @classmethod
+    def _clean_meta_value(cls, value: Optional[str]) -> str:
+        if not value or not isinstance(value, str):
+            return ""
+        stripped = value.strip()
+        if stripped.lower() in cls._PLACEHOLDER_META:
+            return ""
+        return stripped
+
+    @staticmethod
+    def _phonetic_ar(text: Optional[str]) -> str:
+        """Phonetic Arabic normalization so spelling variants like فينيزيا/فينيسيا match."""
+        if not text or not isinstance(text, str):
+            return ""
+        cleaned = re.sub(r"[\u064B-\u065F\u0670\u0640]", "", text)
+        cleaned = re.sub(r"[إأآٱ]", "ا", cleaned)
+        cleaned = cleaned.replace("ى", "ي").replace("ة", "ه").replace("ؤ", "و").replace("ئ", "ي")
+        cleaned = (
+            cleaned.replace("ز", "س")
+            .replace("ق", "ج")
+            .replace("غ", "ج")
+            .replace("پ", "ب")
+            .replace("ڤ", "ف")
+            .replace("چ", "ج")
+        )
+        tokens = [tok[2:] if tok.startswith("ال") and len(tok) > 3 else tok for tok in cleaned.split()]
+        return " ".join(tokens).strip()
 
     @staticmethod
     def _canonical_meta_key(name: str) -> str:
@@ -280,6 +315,9 @@ class PortalScraperAdapter:
         home_name: str,
         away_name: str,
         now: Optional[datetime] = None,
+        *,
+        home_ar: str = "",
+        away_ar: str = "",
     ) -> Optional[dict[str, Any]]:
         """
         Fetches live channel, commentator, and verified channel slug metadata from kooralive.la
@@ -310,14 +348,16 @@ class PortalScraperAdapter:
 
                     blocks = html_text.split('<div class="AY_Match ')
                     fresh_cache: dict[tuple[str, str], dict[str, Any]] = {}
+                    fresh_phonetic: dict[tuple[str, str], dict[str, Any]] = {}
+                    fresh_entries: list[tuple[str, str, str, str, dict[str, Any]]] = []
                     for b in blocks[1:]:
                         tms = re.findall(r"<div class=['\"]TM_Name['\"]>([^<]+)</div>", b)
                         if len(tms) < 2:
                             continue
                         h_ar, a_ar = tms[0].strip(), tms[1].strip()
                         info_items = re.findall(r"<li><span>([^<]+)</span></li>", b)
-                        ch = info_items[0].strip() if len(info_items) > 0 else None
-                        comm = info_items[1].strip() if len(info_items) > 1 else None
+                        ch = cls._clean_meta_value(info_items[0] if len(info_items) > 0 else None)
+                        comm = cls._clean_meta_value(info_items[1] if len(info_items) > 1 else None)
                         link_m = re.search(r'<a\s+href=["\'](https?://[^"\']+)["\']', b)
                         link = link_m.group(1) if link_m else None
                         slug = ChannelStreamMapper.extract_slug_from_url(link)
@@ -325,7 +365,8 @@ class PortalScraperAdapter:
                         payload = {"channel": ch, "commentator": comm, "link": link, "slug": slug}
 
                         # Store under diacritic-folded canonical English / normalized key
-                        key_std = tuple(sorted([cls._canonical_meta_key(h_ar), cls._canonical_meta_key(a_ar)]))
+                        c1, c2 = cls._canonical_meta_key(h_ar), cls._canonical_meta_key(a_ar)
+                        key_std = tuple(sorted([c1, c2]))
                         fresh_cache[key_std] = payload
                         # Also store under normalized Arabic names
                         key_ar = tuple(sorted([
@@ -334,13 +375,22 @@ class PortalScraperAdapter:
                         ]))
                         fresh_cache[key_ar] = payload
 
+                        p1, p2 = cls._phonetic_ar(h_ar), cls._phonetic_ar(a_ar)
+                        if p1 and p2:
+                            fresh_phonetic[tuple(sorted([p1, p2]))] = payload
+                        fresh_entries.append((c1, c2, p1, p2, payload))
+
                     cls._koora_cache = fresh_cache
+                    cls._koora_phonetic_cache = fresh_phonetic
+                    cls._koora_entries = fresh_entries
                     cls._koora_last_fetched = now
                 except Exception as exc:
                     logger.warning("Failed to refresh KooraLive broadcast metadata: %s", exc)
 
-        # Lookup with same canonical folding so "Goztepe" matches "Göztepe" and "غوز تبة"
-        key = tuple(sorted([cls._canonical_meta_key(home_name), cls._canonical_meta_key(away_name)]))
+        # 1. Exact canonical key from primary names
+        c_home = cls._canonical_meta_key(home_name)
+        c_away = cls._canonical_meta_key(away_name)
+        key = tuple(sorted([c_home, c_away]))
         if key in cls._koora_cache:
             return cls._koora_cache[key]
 
@@ -348,4 +398,60 @@ class PortalScraperAdapter:
             TeamAliasMatcher.normalize_text(home_name) or home_name.lower(),
             TeamAliasMatcher.normalize_text(away_name) or away_name.lower(),
         ]))
-        return cls._koora_cache.get(raw_key)
+        if raw_key in cls._koora_cache:
+            return cls._koora_cache[raw_key]
+
+        # 2. Exact canonical / normalized Arabic key from explicit Arabic team names
+        ar_h = home_ar.strip() or home_name
+        ar_a = away_ar.strip() or away_name
+        if home_ar or away_ar:
+            ar_std_key = tuple(sorted([cls._canonical_meta_key(ar_h), cls._canonical_meta_key(ar_a)]))
+            if ar_std_key in cls._koora_cache:
+                return cls._koora_cache[ar_std_key]
+            ar_raw_key = tuple(sorted([
+                TeamAliasMatcher.normalize_text(ar_h) or ar_h.lower(),
+                TeamAliasMatcher.normalize_text(ar_a) or ar_a.lower(),
+            ]))
+            if ar_raw_key in cls._koora_cache:
+                return cls._koora_cache[ar_raw_key]
+
+        # 3. Phonetic Arabic key match (handles فينيزيا <-> فينيسيا, etc.)
+        p_home = cls._phonetic_ar(ar_h)
+        p_away = cls._phonetic_ar(ar_a)
+        if p_home and p_away:
+            p_key = tuple(sorted([p_home, p_away]))
+            if p_key in cls._koora_phonetic_cache:
+                return cls._koora_phonetic_cache[p_key]
+
+        # 4. Safe fuzzy fallback across cached KooraLive entries
+        best_payload: Optional[dict[str, Any]] = None
+        best_score = 0.0
+        for ec1, ec2, ep1, ep2, payload in cls._koora_entries:
+            pairs = []
+            if c_home and c_away and ec1 and ec2:
+                pairs.append((
+                    difflib.SequenceMatcher(None, c_home, ec1).ratio(),
+                    difflib.SequenceMatcher(None, c_away, ec2).ratio(),
+                ))
+                pairs.append((
+                    difflib.SequenceMatcher(None, c_home, ec2).ratio(),
+                    difflib.SequenceMatcher(None, c_away, ec1).ratio(),
+                ))
+            if p_home and p_away and ep1 and ep2:
+                pairs.append((
+                    difflib.SequenceMatcher(None, p_home, ep1).ratio(),
+                    difflib.SequenceMatcher(None, p_away, ep2).ratio(),
+                ))
+                pairs.append((
+                    difflib.SequenceMatcher(None, p_home, ep2).ratio(),
+                    difflib.SequenceMatcher(None, p_away, ep1).ratio(),
+                ))
+            for s1, s2 in pairs:
+                lo, hi = min(s1, s2), max(s1, s2)
+                if lo >= 0.78 or (hi >= 0.90 and lo >= 0.62):
+                    avg = (s1 + s2) / 2.0
+                    if avg > best_score:
+                        best_score = avg
+                        best_payload = payload
+
+        return best_payload

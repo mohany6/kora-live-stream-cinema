@@ -663,4 +663,63 @@ def test_channel_mapper_and_kooralive_diacritics_regression():
     )
 
 
+def test_kooralive_phonetic_arabic_and_placeholder_regression():
+    from live_score.adapters.scraper_adapter import PortalScraperAdapter
+    from live_score.domain.resolver import TeamAliasMatcher
+
+    # Aliases & Arabic localizations
+    assert TeamAliasMatcher.match_team("فينيزيا") == "Venezia"
+    assert TeamAliasMatcher.match_team("فينيسيا") == "Venezia"
+    assert TeamAliasMatcher.match_team("مالقا") == "Málaga"
+    assert TeamAliasMatcher.get_arabic_name("Málaga") == "مالقا"
+
+    # Placeholder filtering ("غير معروف")
+    assert PortalScraperAdapter._clean_meta_value("غير معروف") == ""
+    assert PortalScraperAdapter._clean_meta_value("  beIN SPORTS HD 4 ") == "beIN SPORTS HD 4"
+
+    # Phonetic fallback when home_ar/away_ar are supplied even if cache was populated via entries
+    assert PortalScraperAdapter._phonetic_ar("فينيزيا") == PortalScraperAdapter._phonetic_ar("فينيسيا")
+
+    now = datetime(2026, 12, 7, 17, 30, tzinfo=timezone.utc)
+    PortalScraperAdapter._koora_last_fetched = now
+    PortalScraperAdapter._koora_cache = {
+        tuple(sorted(["venezia", "sassuolo"])): {
+            "channel": "Starzplay",
+            "commentator": "",
+            "link": "https://27.pinkshooters.com/bein-sports-hd-5",
+            "slug": "bein-sports-hd-5",
+        },
+        tuple(sorted(["sevilla", "malaga"])): {
+            "channel": "beIN SPORTS HD 4",
+            "commentator": "",
+            "link": "https://27.pinkshooters.com/bein-sports-hd-4",
+            "slug": "bein-sports-hd-4",
+        },
+    }
+    PortalScraperAdapter._koora_phonetic_cache = {
+        tuple(sorted([PortalScraperAdapter._phonetic_ar("فينيزيا"), PortalScraperAdapter._phonetic_ar("ساسولو")])): {
+            "channel": "Starzplay",
+            "commentator": "",
+            "link": "https://27.pinkshooters.com/bein-sports-hd-5",
+            "slug": "bein-sports-hd-5",
+        }
+    }
+    PortalScraperAdapter._koora_entries = []
+
+    ven_meta = PortalScraperAdapter.fetch_broadcast_meta(
+        "Venezia", "Sassuolo", now=now, home_ar="فينيسيا", away_ar="ساسولو"
+    )
+    assert ven_meta is not None
+    assert ven_meta["channel"] == "Starzplay"
+    assert ven_meta["slug"] == "bein-sports-hd-5"
+    assert ven_meta["commentator"] == ""
+
+    sev_meta = PortalScraperAdapter.fetch_broadcast_meta(
+        "Sevilla", "Málaga", now=now, home_ar="إشبيلية", away_ar="مالقا"
+    )
+    assert sev_meta is not None
+    assert sev_meta["channel"] == "beIN SPORTS HD 4"
+    assert sev_meta["slug"] == "bein-sports-hd-4"
+
+
 

@@ -184,7 +184,7 @@ def build_daily_schedule_poster_html(
           <span class="league-tag">{comp}</span>
           <div class="time-box">{_esc(times['mecca'])}</div>
           <div class="time-sub">مكة • {_esc(times['cairo'])} القاهرة</div>
-          <div class="channel-tag">📺 {ch}</div>
+          <div class="channel-tag">📺 <bdi>{ch}</bdi></div>
         </div>
         <div class="team away">
           <div class="team-name">{away}</div>
@@ -261,9 +261,9 @@ def build_daily_schedule_poster_html(
       background: rgba(200, 16, 46, 0.85); padding: 2px 12px; border-radius: 999px; white-space: nowrap;
     }}
     .time-box {{ font-family: 'Chakra Petch', 'Cairo', sans-serif; font-size: 30px; font-weight: 800; color: #ffffff; }}
-    .time-box.score-mode {{ font-size: 36px; color: #34d399; letter-spacing: 2px; direction: ltr; }}
+    .time-box.score-mode {{ display: inline-flex; align-items: center; justify-content: center; gap: 10px; font-size: 36px; color: #34d399; direction: rtl; }}
     .time-sub {{ font-size: 13px; font-weight: 800; color: #34d399; }}
-    .channel-tag {{ font-size: 12px; font-weight: 800; color: #cbd5e1; }}
+    .channel-tag {{ display: inline-flex; align-items: center; justify-content: center; gap: 4px; font-size: 12px; font-weight: 800; color: #cbd5e1; }}
     .ribbon {{
       background: #c8102e; color: #ffffff; text-align: center;
       font-size: 24px; font-weight: 900; padding: 12px 22px; border-radius: 10px;
@@ -326,7 +326,7 @@ def build_daily_results_poster_html(
         </div>
         <div class="center">
           <span class="league-tag">{comp}</span>
-          <div class="time-box score-mode">{h_score} - {a_score}</div>
+          <div class="time-box score-mode" data-score="{h_score} - {a_score}" dir="rtl"><span class="score-home">{h_score}</span><span class="score-sep">-</span><span class="score-away">{a_score}</span></div>
           <div class="time-sub">نتيجة نهائية</div>
         </div>
         <div class="team away">
@@ -370,6 +370,80 @@ def _render_squad_column(team_name: str, formation: Any, lineup: Any, accent_cls
         </div>"""
 
 
+def _render_post_match_panel(match: Mapping[str, Any]) -> str:
+    """Render winner verdict banner and RTL-aligned goalscorers grid for post-match posters."""
+    home_raw = str(match.get("home_team") or "").strip()
+    away_raw = str(match.get("away_team") or "").strip()
+    home_en = str(match.get("home_team_en") or "").strip().lower()
+    away_en = str(match.get("away_team_en") or "").strip().lower()
+    home_id = str(match.get("home_team_id") or "").strip()
+    away_id = str(match.get("away_team_id") or "").strip()
+    h_score = int(match.get("home_score") or 0)
+    a_score = int(match.get("away_score") or 0)
+
+    if h_score > a_score:
+        verdict = f"🏆 انتصار مثير لصالح {_esc(home_raw)}"
+    elif a_score > h_score:
+        verdict = f"🏆 انتصار مثير لصالح {_esc(away_raw)}"
+    else:
+        verdict = f"🤝 نهاية اللقاء بالتعادل الإيجابي ({h_score} - {a_score})" if h_score > 0 else "🤝 نهاية اللقاء بالتعادل السلبي (0 - 0)"
+
+    home_goals: list[str] = []
+    away_goals: list[str] = []
+    for ev in match.get("events") or []:
+        if not isinstance(ev, Mapping):
+            continue
+        ev_type = str(ev.get("type") or ev.get("event_type") or "").strip().lower()
+        if "goal" not in ev_type and "penalty" not in ev_type:
+            continue
+        player = _esc(ev.get("player_name") or ev.get("player") or "هدف")
+        minute = _esc(ev.get("minute") or "")
+        min_html = f"<span class='g-min'><bdi>{minute}'</bdi></span>" if minute else ""
+        chip = f"<div class='goal-item'><span>⚽ <bdi>{player}</bdi></span>{min_html}</div>"
+
+        ev_tid = str(ev.get("team_id") or "").strip()
+        ev_tname = str(ev.get("team_name_ar") or ev.get("team_name") or ev.get("team") or "").strip().lower()
+        is_home_ev = (
+            (home_id and ev_tid == home_id)
+            or (ev_tname and (ev_tname == home_raw.lower() or (home_en and ev_tname == home_en)))
+        )
+        is_away_ev = (
+            (away_id and ev_tid == away_id)
+            or (ev_tname and (ev_tname == away_raw.lower() or (away_en and ev_tname == away_en)))
+        )
+        if is_home_ev and not is_away_ev:
+            home_goals.append(chip)
+        elif is_away_ev and not is_home_ev:
+            away_goals.append(chip)
+
+    def _cap_col(items: list[str]) -> str:
+        if not items:
+            return "<div class='goal-empty'>—</div>"
+        if len(items) > 6:
+            return "".join(items[:5]) + f"<div class='goal-more'>+{len(items) - 5} أهداف أخرى</div>"
+        return "".join(items)
+
+    goals_html = ""
+    if home_goals or away_goals:
+        goals_html = f"""
+        <div class="goals-grid">
+          <div class="goals-col">
+            <div class="goals-hdr">أهداف {_esc(home_raw)} ({h_score})</div>
+            {_cap_col(home_goals)}
+          </div>
+          <div class="goals-col">
+            <div class="goals-hdr">أهداف {_esc(away_raw)} ({a_score})</div>
+            {_cap_col(away_goals)}
+          </div>
+        </div>"""
+
+    return f"""
+      <div class="post-summary-wrap">
+        <div class="verdict-banner">{verdict}</div>
+        {goals_html}
+      </div>"""
+
+
 def build_match_poster_html(match: Mapping[str, Any], *, stage: str = "pre_match") -> str:
     """Build 4:5 (1080x1350) Stadium Editorial HTML for a pre-match VS or post-match result card."""
     home = _esc(match.get("home_team") or "")
@@ -384,11 +458,24 @@ def build_match_poster_html(match: Mapping[str, Any], *, stage: str = "pre_match
     a_score = int(match.get("away_score") or 0)
 
     is_post = stage == "post_match"
+    home_winner = is_post and h_score > a_score
+    away_winner = is_post and a_score > h_score
     raw_confirmed = match.get("lineups_confirmed")
     has_squads = (not is_post) and (raw_confirmed is not False) and bool(match.get("home_lineup") or match.get("away_lineup"))
     badge_text = "النتيجة النهائية" if is_post else ("التشكيلة الرسمية" if has_squads else "قمة اليوم")
     spine_text = "FULL TIME" if is_post else "MATCHDAY CLASH"
-    center_main = f"{h_score} - {a_score}" if is_post else "VS"
+    if is_post:
+        h_cls = " winner" if home_winner else ""
+        a_cls = " winner" if away_winner else ""
+        center_html = (
+            f"<div class='score-hero' data-score='{h_score} - {a_score}' dir='rtl'>"
+            f"<span class='score-num home{h_cls}'>{h_score}</span>"
+            f"<span class='score-sep'>-</span>"
+            f"<span class='score-num away{a_cls}'>{a_score}</span>"
+            f"</div>"
+        )
+    else:
+        center_html = "<div class='score-hero'>VS</div>"
     center_sub = "ملخص الأهداف والتقييمات في أول تعليق" if is_post else f"{times['mecca']} مكة • {times['cairo']} القاهرة"
     ribbon_text = "من نجم المباراة؟ اكتب رأيك  •  FULL TIME" if is_post else "اكتب توقعك للنتيجة الآن  •  MATCHDAY"
 
@@ -399,7 +486,9 @@ def build_match_poster_html(match: Mapping[str, Any], *, stage: str = "pre_match
     bg_img_css = f'background-image: url("{backdrop_uri}");' if backdrop_uri else ""
 
     squads_html = ""
-    if has_squads:
+    if is_post:
+        squads_html = _render_post_match_panel(match)
+    elif has_squads:
         h_col = _render_squad_column(str(match.get("home_team") or ""), match.get("home_formation"), match.get("home_lineup"), "home-col")
         a_col = _render_squad_column(str(match.get("away_team") or ""), match.get("away_formation"), match.get("away_lineup"), "away-col")
         squads_html = f"<div class='squads-grid'>{h_col}{a_col}</div>"
@@ -437,8 +526,8 @@ def build_match_poster_html(match: Mapping[str, Any], *, stage: str = "pre_match
     }}
     .layout {{
       position: relative; z-index: 2; width: 100%; height: 100%;
-      padding: 46px 42px 36px 136px;
-      display: flex; flex-direction: column; justify-content: space-between; gap: 20px;
+      padding: 34px 42px 28px 136px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
     }}
     .top-bar {{ display: flex; justify-content: space-between; align-items: center; }}
     .comp-pill {{
@@ -451,11 +540,11 @@ def build_match_poster_html(match: Mapping[str, Any], *, stage: str = "pre_match
       padding: 8px 24px; border-radius: 999px; font-size: 20px; font-weight: 900;
     }}
     .hero-card {{
-      position: relative; flex: 1; overflow: hidden;
+      position: relative; flex: 1; min-height: 0; overflow: hidden;
       background: rgba(8, 22, 34, 0.66); backdrop-filter: blur(10px);
       border: 1.5px solid rgba(255, 255, 255, 0.18); border-radius: 24px;
-      padding: 32px 28px; display: flex; flex-direction: column;
-      align-items: center; justify-content: center; gap: 22px;
+      padding: 16px 24px; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 10px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
     }}
     .player-cutout {{
@@ -470,22 +559,40 @@ def build_match_poster_html(match: Mapping[str, Any], *, stage: str = "pre_match
     .vs-grid {{ width: 100%; display: grid; grid-template-columns: 1fr 220px 1fr; align-items: center; gap: 14px; }}
     .big-team {{ display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; }}
     .crest-wrap {{
-      width: 176px; height: 176px; border-radius: 50%; background: rgba(255,255,255,0.96);
-      border: 6px solid #ffffff; padding: 16px; display: flex; align-items: center; justify-content: center;
+      width: 150px; height: 150px; border-radius: 50%; background: rgba(255,255,255,0.96);
+      border: 6px solid #ffffff; padding: 14px; display: flex; align-items: center; justify-content: center;
       box-shadow: 0 16px 38px rgba(0, 0, 0, 0.5);
     }}
     .crest-wrap img {{ width: 100%; height: 100%; object-fit: contain; }}
     .big-name {{ font-size: 30px; font-weight: 900; color: #ffffff; text-shadow: 0 4px 16px rgba(0,0,0,0.9); }}
+    .crest-wrap.winner {{ border-color: #34d399; box-shadow: 0 0 36px rgba(52, 211, 153, 0.55); }}
+    .win-pill {{ background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: #ffffff; font-size: 14px; font-weight: 900; padding: 3px 14px; border-radius: 999px; }}
     .score-hero {{
       font-family: 'Chakra Petch', sans-serif; font-size: 84px; font-weight: 800; color: #ffffff;
-      text-align: center; text-shadow: 0 6px 28px rgba(0,0,0,0.7); direction: ltr;
+      display: flex; align-items: center; justify-content: center; gap: 18px;
+      text-shadow: 0 6px 28px rgba(0,0,0,0.7); direction: rtl;
     }}
+    .score-num.winner {{ color: #34d399; text-shadow: 0 0 28px rgba(52, 211, 153, 0.55); }}
+    .score-sep {{ color: rgba(255, 255, 255, 0.6); font-size: 56px; }}
     .meta-glass {{
       width: 100%; background: rgba(5, 12, 22, 0.78); border: 1px solid rgba(255,255,255,0.14);
       border-radius: 16px; padding: 16px 22px; display: flex; flex-direction: column; align-items: center; gap: 8px;
     }}
     .info-bar {{ font-size: 24px; font-weight: 900; color: #34d399; }}
-    .channel-sub {{ font-size: 19px; font-weight: 800; color: #cbd5e1; }}
+    .channel-sub {{ display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; font-size: 19px; font-weight: 800; color: #cbd5e1; }}
+    .meta-chip {{ display: inline-flex; align-items: center; gap: 6px; }}
+    .post-summary-wrap {{ width: 100%; display: flex; flex-direction: column; gap: 12px; }}
+    .verdict-banner {{
+      width: 100%; text-align: center; background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(52, 211, 153, 0.45); color: #ecfdf5;
+      border-radius: 12px; padding: 7px 14px; font-size: 18px; font-weight: 900;
+    }}
+    .goals-grid {{ width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }}
+    .goals-col {{ background: rgba(5, 12, 22, 0.8); border-radius: 14px; padding: 8px 12px; border: 1px solid rgba(255,255,255,0.14); display: flex; flex-direction: column; gap: 4px; }}
+    .goals-hdr {{ font-size: 16px; font-weight: 900; color: #fbbf24; padding-bottom: 4px; border-bottom: 1px solid rgba(255,255,255,0.14); }}
+    .goal-item {{ display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 14px; font-weight: 800; color: #f8fafc; }}
+    .g-min {{ font-family: 'Chakra Petch', sans-serif; color: #34d399; font-size: 13px; }}
+    .goal-empty, .goal-more {{ font-size: 13px; color: #94a3b8; font-weight: 700; text-align: center; }}
     .squads-grid {{ width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }}
     .squad-col {{ background: rgba(5, 12, 22, 0.8); border-radius: 14px; padding: 10px 14px; border: 1px solid rgba(255,255,255,0.14); }}
     .squad-head {{ display: flex; justify-content: space-between; font-size: 17px; font-weight: 900; margin-bottom: 6px; padding-bottom: 4px; border-bottom: 1px solid rgba(255,255,255,0.14); }}
@@ -519,18 +626,20 @@ def build_match_poster_html(match: Mapping[str, Any], *, stage: str = "pre_match
         {a_player_html}
         <div class="vs-grid">
           <div class="big-team">
-            <div class="crest-wrap"><img src="{h_logo}" alt="{home}" onerror="this.onerror=null;this.src='{FALLBACK_LOGO_URL}';"/></div>
+            <div class="crest-wrap{' winner' if home_winner else ''}"><img src="{h_logo}" alt="{home}" onerror="this.onerror=null;this.src='{FALLBACK_LOGO_URL}';"/></div>
             <div class="big-name">{home}</div>
+            {'<div class="win-pill">🏆 الفائز</div>' if home_winner else ''}
           </div>
-          <div class="score-hero">{_esc(center_main)}</div>
+          {center_html}
           <div class="big-team">
-            <div class="crest-wrap"><img src="{a_logo}" alt="{away}" onerror="this.onerror=null;this.src='{FALLBACK_LOGO_URL}';"/></div>
+            <div class="crest-wrap{' winner' if away_winner else ''}"><img src="{a_logo}" alt="{away}" onerror="this.onerror=null;this.src='{FALLBACK_LOGO_URL}';"/></div>
             <div class="big-name">{away}</div>
+            {'<div class="win-pill">🏆 الفائز</div>' if away_winner else ''}
           </div>
         </div>
         <div class="meta-glass">
           <div class="info-bar">{_esc(center_sub)}</div>
-          <div class="channel-sub">📺 {ch}  •  🏟️ {venue}</div>
+          <div class="channel-sub"><span class="meta-chip">📺 <bdi>{ch}</bdi></span><span class="meta-dot">•</span><span class="meta-chip">🏟️ <bdi>{venue}</bdi></span></div>
         </div>
         {squads_html}
       </div>

@@ -273,8 +273,10 @@ function HeaderStatus({ match }) {
     <div className="flex flex-col items-center gap-1">
       {live ? (
         <>
-          <div data-testid="detail-score" dir="ltr" className="font-latin text-2xl font-black text-white sm:text-3xl">
-            {match.home_score ?? 0} - {match.away_score ?? 0}
+          <div data-testid="detail-score" dir="rtl" className="font-latin inline-flex items-center justify-center gap-2 text-2xl font-black text-white sm:text-3xl">
+            <span data-testid="detail-score-home">{match.home_score ?? 0}</span>
+            <span>-</span>
+            <span data-testid="detail-score-away">{match.away_score ?? 0}</span>
           </div>
           <span
             data-testid="detail-live-badge"
@@ -296,8 +298,10 @@ function HeaderStatus({ match }) {
         </>
       ) : (
         <>
-          <div data-testid="detail-score" dir="ltr" className="font-latin text-2xl font-black text-white sm:text-3xl">
-            {match.home_score ?? 0} - {match.away_score ?? 0}
+          <div data-testid="detail-score" dir="rtl" className="font-latin inline-flex items-center justify-center gap-2 text-2xl font-black text-white sm:text-3xl">
+            <span data-testid="detail-score-home">{match.home_score ?? 0}</span>
+            <span>-</span>
+            <span data-testid="detail-score-away">{match.away_score ?? 0}</span>
           </div>
           <span className="rounded-full bg-slate-700/60 px-2.5 py-0.5 text-[10px] font-bold text-slate-300">
             {match.status_label_ar || "انتهت"}

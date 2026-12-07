@@ -553,3 +553,48 @@ def test_apply_override_metadata_updates_channel_and_commentator():
     assert untouched["channel"] == "SSC 1 HD"
     assert untouched["commentator"] == "فهد"
 
+
+def test_post_match_poster_preserves_rtl_score_order_bidi_chips_and_goalscorers():
+    match = {
+        "id": "401882784",
+        "home_team": "أتلتيكو مدريد",
+        "away_team": "ريال بيتيس",
+        "home_team_en": "Atlético Madrid",
+        "away_team_en": "Real Betis",
+        "competition": "الدوري الإسباني",
+        "channel": "beIN SPORTS 3 HD",
+        "venue": "Riyadh Air Metropolitano",
+        "home_score": 5,
+        "away_score": 6,
+        "events": [
+            {"type": "goal", "minute": 6, "player_name": "Marc Pubill", "team_name": "Atlético Madrid"},
+            {"type": "goal", "minute": 39, "player_name": "Isco", "team_name": "Real Betis"},
+            {"type": "goal", "minute": 46, "player_name": "Abde Ezzalzouli", "team_name": "Real Betis"},
+        ],
+    }
+    html = build_match_poster_html(match, stage="post_match")
+    assert "dir='rtl'" in html
+    assert ".score-hero {" in html
+    score_css = html.split(".score-hero {", 1)[1].split("}", 1)[0]
+    assert "direction: rtl;" in score_css
+    assert "direction: ltr" not in score_css
+    score_block = html.split("score-hero", 2)[-1].split("meta-glass", 1)[0]
+    assert "direction: ltr" not in score_block
+    idx_home = html.index("<span class='score-num home'>5</span>")
+    idx_away = html.index("<span class='score-num away winner'>6</span>")
+    assert idx_home < idx_away
+    assert "<bdi>beIN SPORTS 3 HD</bdi>" in html
+    assert "<bdi>Riyadh Air Metropolitano</bdi>" in html
+    assert "🏆 الفائز" in html
+    assert "goals-grid" in html
+    assert "Marc Pubill" in html
+    assert "Abde Ezzalzouli" in html
+
+
+def test_daily_results_poster_uses_rtl_score_flex_order():
+    res_html = build_daily_results_poster_html(SAMPLE_MATCHES, date_label="الجمعة 27 نوفمبر")
+    assert 'data-score="3 - 1" dir="rtl"' in res_html
+    assert '<span class="score-home">3</span><span class="score-sep">-</span><span class="score-away">1</span>' in res_html
+    assert ".time-box.score-mode { display: inline-flex; align-items: center; justify-content: center; gap: 10px; font-size: 36px; color: #34d399; direction: rtl; }" in res_html
+
+

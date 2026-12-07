@@ -208,4 +208,11 @@ describe("MatchDetailHybrid", () => {
     expect(screen.getByTestId("detail-live-badge")).toHaveTextContent("مباشر الآن");
     expect(screen.queryByText("لم تبدأ")).not.toBeInTheDocument();
   });
+
+  it("renders detail-score in RTL flex order with home score on the right and away score on the left", () => {
+    render(<MatchDetailHybrid detail={detailFixture} onBack={vi.fn()} />);
+    expect(screen.getByTestId("detail-score")).toHaveAttribute("dir", "rtl");
+    expect(screen.getByTestId("detail-score-home")).toHaveTextContent("2");
+    expect(screen.getByTestId("detail-score-away")).toHaveTextContent("1");
+  });
 });

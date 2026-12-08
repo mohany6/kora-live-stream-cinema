@@ -185,11 +185,16 @@ export default function App() {
     return (
       <div
         data-testid="stream-cinema-redirect"
-        className="min-h-screen bg-[#070b14] text-white flex flex-col items-center justify-center p-6 text-center select-none"
+        className="min-h-screen bg-[#070812] text-white flex flex-col items-center justify-center p-6 text-center select-none"
       >
-        <div className="max-w-md w-full bg-[#111a2e]/95 border border-emerald-500/35 rounded-3xl p-8 shadow-2xl backdrop-blur-md">
-          <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-3xl">
-            ⚽
+        <div className="max-w-md w-full bg-[#121528]/95 border border-amber-400/35 rounded-2xl p-8 shadow-2xl backdrop-blur-md">
+          <div className="w-16 h-16 mx-auto mb-4 rounded-xl bg-[#1a1f38] border border-amber-400/60 flex items-center justify-center">
+            <svg width="34" height="36" viewBox="0 0 120 132" fill="none" aria-hidden="true">
+              <path d="M60 6L110 24V64C110 95 88 116 60 126C32 116 10 95 10 64V24L60 6Z" fill="#121528" stroke="#F5B700" strokeWidth="7" />
+              <circle cx="60" cy="64" r="24" stroke="#F5B700" strokeWidth="5" />
+              <polygon points="60,49 69,56 66,67 54,67 51,56" fill="#F5B700" />
+              <circle cx="88" cy="36" r="7" fill="#E11D48" />
+            </svg>
           </div>
           <h1 className="text-xl font-black text-white mb-2">مدرج 360 — مركز المباريات والأهداف</h1>
           <p className="text-sm text-slate-300 mb-6">
@@ -198,7 +203,7 @@ export default function App() {
           <a
             href="https://modaraj360.blogspot.com"
             data-testid="blogger-hub-redirect-link"
-            className="inline-flex items-center justify-center gap-2 w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-emerald-500 to-amber-500 text-slate-950 font-black text-sm shadow-lg shadow-emerald-500/20 hover:scale-[1.02] active:scale-[0.98] transition"
+            className="inline-flex items-center justify-center gap-2 w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-[#f5b700] to-amber-600 text-[#070812] font-black text-sm shadow-lg shadow-amber-500/20 hover:scale-[1.02] active:scale-[0.98] transition"
           >
             الانتقال إلى جدول مباريات اليوم في مدرج 360 ↗
           </a>
@@ -215,9 +220,14 @@ export default function App() {
         <div className="flex items-center gap-3">
           <span
             aria-hidden="true"
-            className="flex h-11 w-11 items-center justify-center rounded-2xl bg-brand text-xl shadow-sm shadow-brand/30"
+            className="flex h-11 w-11 items-center justify-center rounded-xl border border-amber-400/60 bg-[#1a1f38] shadow-sm shadow-amber-500/20"
           >
-            ⚽
+            <svg width="24" height="26" viewBox="0 0 120 132" fill="none">
+              <path d="M60 6L110 24V64C110 95 88 116 60 126C32 116 10 95 10 64V24L60 6Z" fill="#121528" stroke="#F5B700" strokeWidth="7" />
+              <circle cx="60" cy="64" r="24" stroke="#F5B700" strokeWidth="5" />
+              <polygon points="60,49 69,56 66,67 54,67 51,56" fill="#F5B700" />
+              <circle cx="88" cy="36" r="7" fill="#E11D48" />
+            </svg>
           </span>
           <div>
             <h1 className="text-lg font-extrabold leading-6 text-slate-900 dark:text-white sm:text-xl">

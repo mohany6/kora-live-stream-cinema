@@ -58,7 +58,7 @@ _BASE_POSTER_CSS = """
       width: 1200px;
       height: 1200px;
       overflow: hidden;
-      background: #070b14;
+      background: #070812;
       font-family: 'Cairo', system-ui, sans-serif;
       color: #f8fafc;
     }
@@ -72,9 +72,9 @@ _BASE_POSTER_CSS = """
       justify-content: space-between;
       overflow: hidden;
       background:
-        radial-gradient(circle at 20% 15%, rgba(16, 185, 129, 0.24) 0%, transparent 45%),
-        radial-gradient(circle at 80% 15%, rgba(245, 158, 11, 0.16) 0%, transparent 45%),
-        linear-gradient(180deg, rgba(7, 11, 20, 0.50) 0%, rgba(17, 26, 46, 0.78) 48%, rgba(7, 11, 20, 0.97) 100%);
+        radial-gradient(circle at 20% 15%, rgba(124, 58, 237, 0.24) 0%, transparent 48%),
+        radial-gradient(circle at 80% 15%, rgba(245, 183, 0, 0.18) 0%, transparent 45%),
+        linear-gradient(180deg, rgba(7, 8, 18, 0.50) 0%, rgba(18, 21, 40, 0.82) 48%, rgba(7, 8, 18, 0.97) 100%);
     }
     .pitch-bg {
       position: absolute;
@@ -1019,47 +1019,47 @@ def build_goal_alert_poster_html(
   <meta charset="utf-8" />
   <style>
     * {{ box-sizing: border-box; margin: 0; padding: 0; }}
-    html, body {{ width: 1200px; height: 1200px; overflow: hidden; background: #070b14; font-family: 'Cairo', system-ui, sans-serif; color: #f8fafc; }}
+    html, body {{ width: 1200px; height: 1200px; overflow: hidden; background: #070812; font-family: 'Cairo', system-ui, sans-serif; color: #f8fafc; }}
     .poster {{
       width: 1200px; height: 1200px; padding: 54px;
       display: flex; flex-direction: column; justify-content: space-between;
       background:
-        radial-gradient(circle at 50% 25%, rgba(16, 185, 129, 0.30) 0%, transparent 55%),
-        radial-gradient(circle at 15% 85%, rgba(245, 158, 11, 0.22) 0%, transparent 45%),
-        #070b14;
+        radial-gradient(circle at 50% 25%, rgba(124, 58, 237, 0.28) 0%, transparent 55%),
+        radial-gradient(circle at 15% 85%, rgba(245, 183, 0, 0.20) 0%, transparent 45%),
+        #070812;
     }}
     .top-pill {{
       display: inline-flex; align-items: center; gap: 12px; align-self: center;
-      background: rgba(16, 185, 129, 0.16); border: 2px solid #10b981;
-      color: #34d399; padding: 12px 34px; border-radius: 999px;
+      background: rgba(225, 29, 72, 0.16); border: 2px solid #E11D48;
+      color: #FDA4AF; padding: 12px 34px; border-radius: 999px;
       font-size: 32px; font-weight: 900;
     }}
     .card {{
-      background: #111a2e; border: 2px solid rgba(148, 163, 184, 0.22);
-      border-radius: 32px; padding: 44px; text-align: center;
+      background: #121528; border: 2px solid rgba(245, 183, 0, 0.28);
+      border-radius: 24px; padding: 44px; text-align: center;
       box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65);
     }}
-    .comp {{ font-size: 24px; font-weight: 800; color: #f59e0b; margin-bottom: 24px; }}
+    .comp {{ font-size: 24px; font-weight: 800; color: #F5B700; margin-bottom: 24px; }}
     .teams-row {{ display: flex; align-items: center; justify-content: space-between; gap: 24px; }}
     .team {{ flex: 1; display: flex; flex-direction: column; align-items: center; gap: 14px; }}
     .team img {{ width: 148px; height: 148px; object-fit: contain; }}
     .team-name {{ font-size: 32px; font-weight: 900; }}
     .score-box {{
       display: flex; align-items: center; gap: 18px; direction: rtl;
-      background: #162238; border: 2px solid #10b981; border-radius: 24px;
+      background: #1A1F38; border: 2px solid #F5B700; border-radius: 20px;
       padding: 18px 34px; font-size: 72px; font-weight: 900; color: #ffffff;
     }}
-    .dash {{ color: #10b981; }}
+    .dash {{ color: #F5B700; }}
     .goal-banner {{
-      margin-top: 32px; background: rgba(16, 185, 129, 0.14);
-      border: 1px solid rgba(16, 185, 129, 0.45); border-radius: 22px; padding: 24px;
+      margin-top: 32px; background: rgba(245, 183, 0, 0.10);
+      border: 1px solid rgba(245, 183, 0, 0.45); border-radius: 18px; padding: 24px;
     }}
     .scorer {{ font-size: 46px; font-weight: 900; color: #ffffff; }}
-    .minute {{ color: #10b981; margin-inline-start: 10px; }}
+    .minute {{ color: #F5B700; margin-inline-start: 10px; }}
     .assist {{ margin-top: 8px; font-size: 24px; font-weight: 700; color: #cbd5e1; }}
     .footer {{
-      text-align: center; background: #111a2e; border: 1px solid rgba(245, 158, 11, 0.35);
-      border-radius: 18px; padding: 18px; font-size: 24px; font-weight: 900; color: #f59e0b;
+      text-align: center; background: #121528; border: 1px solid rgba(245, 183, 0, 0.4);
+      border-radius: 14px; padding: 18px; font-size: 24px; font-weight: 900; color: #F5B700;
     }}
   </style>
 </head>

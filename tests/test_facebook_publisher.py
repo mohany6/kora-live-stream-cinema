@@ -622,7 +622,7 @@ def test_facebook_high_engagement_filter_and_goal_alert():
     assert "مدرج 360" in poster
     assert "لامين يامال" in poster
     assert "(68')" in poster
-    assert "#070b14" in poster
+    assert "#070812" in poster
 
     copy = build_goal_alert_copy(match, goal, blogger_url="https://modaraj360.blogspot.com/2026/12/barca.html")
     assert "http://" not in copy["caption"] and "https://" not in copy["caption"]

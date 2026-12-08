@@ -429,24 +429,24 @@ MULTI_DAY_DATA = {
 
 CSS_STYLES = """
     :root {
-      --bg-void: #070b14;
-      --bg-surface: #111a2e;
-      --bg-surface-elevated: #162238;
-      --bg-glass-card: rgba(17, 26, 46, 0.88);
+      --bg-void: #070812;
+      --bg-surface: #121528;
+      --bg-surface-elevated: #1a1f38;
+      --bg-glass-card: rgba(18, 21, 40, 0.92);
       
-      --accent-emerald: #10b981;
-      --accent-emerald-bright: #34d399;
-      --accent-emerald-glow: rgba(16, 185, 129, 0.28);
-      --accent-cyan: #06b6d4;
-      --accent-gold: #f59e0b;
-      --accent-red: #ef4444;
+      --accent-emerald: #f5b700;
+      --accent-emerald-bright: #ffe066;
+      --accent-emerald-glow: rgba(245, 183, 0, 0.28);
+      --accent-cyan: #7c3aed;
+      --accent-gold: #f5b700;
+      --accent-red: #e11d48;
       
       --text-white: #f8fafc;
       --text-silver: #cbd5e1;
-      --text-muted: #94a3b8;
+      --text-muted: #9aa4c2;
       
-      --border-subtle: rgba(148, 163, 184, 0.16);
-      --border-accent: rgba(16, 185, 129, 0.35);
+      --border-subtle: rgba(255, 255, 255, 0.09);
+      --border-accent: rgba(245, 183, 0, 0.40);
       
       --font-display: 'Cairo', system-ui, -apple-system, sans-serif;
       --font-mono: 'Chakra Petch', 'JetBrains Mono', monospace;
@@ -466,8 +466,8 @@ CSS_STYLES = """
     body {
       background-color: var(--bg-void);
       background-image: 
-        radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.12) 0%, transparent 60%),
-        radial-gradient(circle at 90% 40%, rgba(16, 185, 129, 0.06) 0%, transparent 45%);
+        radial-gradient(circle at 20% 0%, rgba(124, 58, 237, 0.16) 0%, transparent 52%),
+        radial-gradient(circle at 85% 10%, rgba(245, 183, 0, 0.09) 0%, transparent 45%);
       background-attachment: fixed;
       color: var(--text-white);
       font-family: var(--font-display);
@@ -522,8 +522,8 @@ CSS_STYLES = """
     body.light-theme .day-tab-btn.active,
     body.light-theme .status-chip-btn.active,
     body.light-theme .league-pill-btn.active {
-      background: linear-gradient(135deg, #10b981, #059669);
-      color: #ffffff;
+      background: linear-gradient(135deg, #f5b700, #d97706);
+      color: #070812;
     }
     body.light-theme .team-logo-box {
       background: #f8fafc;
@@ -561,12 +561,13 @@ CSS_STYLES = """
     .brand-crest {
       width: 44px;
       height: 44px;
-      background: linear-gradient(135deg, #10b981 0%, #06b6d4 100%);
-      border-radius: 14px;
+      background: linear-gradient(145deg, #1a1f38 0%, #0d1021 100%);
+      border: 1.5px solid rgba(245, 183, 0, 0.65);
+      border-radius: 10px;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 4px 16px var(--accent-emerald-glow);
+      box-shadow: 0 4px 16px rgba(245, 183, 0, 0.18);
     }
     .brand-title-wrap h1 {
       font-size: 20px;
@@ -708,7 +709,7 @@ CSS_STYLES = """
     }
     .day-tab-btn.active {
       background: var(--accent-emerald);
-      color: white;
+      color: #070812;
       box-shadow: 0 2px 12px var(--accent-emerald-glow);
     }
 
@@ -748,10 +749,10 @@ CSS_STYLES = """
       position: relative;
     }
     .match-row-card:hover {
-      border-color: rgba(16, 185, 129, 0.4);
-      background: rgba(18, 27, 49, 0.95);
+      border-color: rgba(245, 183, 0, 0.48);
+      background: rgba(26, 31, 56, 0.96);
       transform: translateY(-2px);
-      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.6);
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.65);
     }
     .team-cell {
       display: flex;
@@ -808,12 +809,12 @@ CSS_STYLES = """
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      background: rgba(16, 185, 129, 0.15);
+      background: rgba(245, 183, 0, 0.14);
       color: var(--accent-emerald-bright);
       font-size: 11px;
       font-weight: 800;
       padding: 2px 10px;
-      border-radius: 12px;
+      border-radius: 8px;
       font-family: var(--font-mono);
     }
     .meta-channel-row {
@@ -834,12 +835,12 @@ CSS_STYLES = """
       transition: all 0.2s ease;
     }
     .ad-card-behind-match {
-      background: rgba(16, 185, 129, 0.04);
-      border: 1px dashed rgba(16, 185, 129, 0.3);
+      background: rgba(18, 21, 40, 0.72);
+      border: 1px solid rgba(245, 183, 0, 0.22);
       border-radius: var(--radius-sm);
       margin-top: -6px;
-      margin-bottom: 16px;
-      padding: 8px 16px;
+      margin-bottom: 14px;
+      padding: 7px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -1206,15 +1207,38 @@ CSS_STYLES = """
       font-weight: 700;
       color: var(--accent-emerald-bright);
     }
-    @media (max-width: 480px) {
+    @media (max-width: 640px) {
       .main-wrapper {
         padding: 10px 10px 92px;
       }
       .header-bar {
-        padding: 12px;
+        padding: 10px 0 12px;
       }
       .match-row-card {
         padding: 12px 10px;
+        gap: 8px;
+      }
+      .center-intel-cell {
+        min-width: 112px;
+      }
+      .kickoff-time {
+        font-size: 19px;
+      }
+      .team-logo-box {
+        width: 34px;
+        height: 34px;
+        padding: 4px;
+      }
+      .team-name {
+        font-size: 12px;
+      }
+      .meta-note,
+      .card-intel-drawer > span {
+        display: none;
+      }
+      .ad-card-behind-match {
+        padding: 6px 10px;
+        font-size: 10px;
       }
       .btn-quick-watch,
       .day-tab-btn,
@@ -2097,10 +2121,10 @@ def build_preview_html() -> str:
     <!-- Header Bar -->
     <header class="header-bar">
       <a href="/" class="brand-identity">
-        <div class="brand-crest">⚽</div>
+        <div class="brand-crest"><svg width="26" height="28" viewBox="0 0 120 132" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M60 6L110 24V64C110 95 88 116 60 126C32 116 10 95 10 64V24L60 6Z" fill="#121528" stroke="#F5B700" stroke-width="7"/><circle cx="60" cy="64" r="24" stroke="#F5B700" stroke-width="5"/><polygon points="60,49 69,56 66,67 54,67 51,56" fill="#F5B700"/><circle cx="88" cy="36" r="7" fill="#E11D48"/></svg></div>
         <div class="brand-title-wrap">
-          <h1>كورة لايف</h1>
-          <p class="brand-subtitle">نتائج مباشرة • بث متعدد السيرفرات • تحليل تكتيكي</p>
+          <h1>مدرج 360</h1>
+          <p class="brand-subtitle">تغطية الأهداف لحظة بلحظة • نتائج مباشرة • تحليل تكتيكي</p>
         </div>
       </a>
       <div class="header-controls">
@@ -2386,7 +2410,7 @@ def build_blogger_xml() -> str:
     <!-- Header Bar -->
     <header class='header-bar'>
       <a class='brand-identity' expr:href='data:blog.canonicalHomepageUrl'>
-        <div class='brand-crest'>⚽</div>
+        <div class='brand-crest'><svg fill='none' height='28' viewBox='0 0 120 132' width='26' xmlns='http://www.w3.org/2000/svg'><path d='M60 6L110 24V64C110 95 88 116 60 126C32 116 10 95 10 64V24L60 6Z' fill='#121528' stroke='#F5B700' stroke-width='7'/><circle cx='60' cy='64' r='24' stroke='#F5B700' stroke-width='5'/><polygon fill='#F5B700' points='60,49 69,56 66,67 54,67 51,56'/><circle cx='88' cy='36' fill='#E11D48' r='7'/></svg></div>
         <div class='brand-title-wrap'>
           <h1>مدرج 360</h1>
           <p class='brand-subtitle'>تغطية الأهداف لحظة بلحظة • نتائج مباشرة • تحليل تكتيكي</p>

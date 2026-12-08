@@ -63,7 +63,8 @@ def test_homepage_internal_post_links_60_30_10_and_valid_inpost_ad_keys():
     assert "11755eeb66118e0296eb874eef66bfa2" in xml_text
     assert "f26ab4ebda7f2ba9c84e021112691952" in xml_text
     assert "s.src = 'https://czernik.org/22/' + key;" in xml_text
-    # 60:30:10 Stadium Editorial palette + Modaraj 360 brand
-    assert "--bg-void: #070b14;" in xml_text
-    assert "--bg-surface: #111a2e;" in xml_text
+    # 60:30:10 beIN/UCL Broadcast palette + Modaraj 360 brand
+    assert "--bg-void: #070812;" in xml_text
+    assert "--bg-surface: #121528;" in xml_text
+    assert "--accent-emerald: #f5b700;" in xml_text
     assert "<h1>مدرج 360</h1>" in xml_text

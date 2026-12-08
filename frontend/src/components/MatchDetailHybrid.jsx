@@ -788,9 +788,9 @@ export default function MatchDetailHybrid({
         onSelectMatch={onSelectMatch}
       />
 
-      {/* 3. Match Header Card (60:30:10 Stadium Editorial Palette) */}
-      <header className="overflow-hidden rounded-3xl border border-slate-700/50 bg-gradient-to-br from-[#111a2e] via-[#111a2e] to-emerald-950/60 p-4 shadow-player sm:p-6">
-        <p className="mb-3 text-center text-[11px] font-semibold text-amber-300/90 sm:text-xs">
+      {/* 3. Match Header Card (beIN/UCL 60:30:10 Broadcast Palette) */}
+      <header className="overflow-hidden rounded-2xl border border-amber-400/25 bg-gradient-to-br from-[#121528] via-[#121528] to-violet-950/60 p-4 shadow-player sm:p-6">
+        <p className="mb-3 text-center text-[11px] font-semibold text-[#f5b700] sm:text-xs">
           {match.league?.name_ar}
           {match.league?.round ? ` • ${match.league.round}` : ""}
         </p>
@@ -819,11 +819,11 @@ export default function MatchDetailHybrid({
           <section
             data-testid="goals-summary-strip"
             aria-label="ملخص أهداف المباراة"
-            className="rounded-2xl border border-emerald-500/30 bg-[#111a2e]/90 px-3.5 py-2.5 shadow-sm"
+            className="rounded-xl border border-amber-400/30 bg-[#121528]/95 px-3.5 py-2.5 shadow-sm"
           >
             <div className="mb-1.5 flex items-center justify-between">
-              <span className="text-xs font-extrabold text-emerald-400">⚽ أهداف المباراة</span>
-              <span className="text-[11px] font-bold text-amber-400">{goalEvents.length} أهداف</span>
+              <span className="text-xs font-extrabold text-[#f5b700]">أهداف المباراة</span>
+              <span className="text-[11px] font-bold text-rose-400">{goalEvents.length} أهداف</span>
             </div>
             <div className="flex flex-wrap gap-1.5">
               {goalEvents.map((g, idx) => {
@@ -832,9 +832,9 @@ export default function MatchDetailHybrid({
                 return (
                   <span
                     key={`${g.minute}-${g.player_name}-${idx}`}
-                    className="inline-flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-[11px] font-bold text-slate-100"
+                    className="inline-flex items-center gap-1 rounded-lg border border-amber-400/25 bg-[#1a1f38] px-2.5 py-1 text-[11px] font-bold text-slate-100"
                   >
-                    <span className="font-latin text-emerald-400">{g.minute}&apos;</span>
+                    <span className="font-latin text-[#f5b700]">{g.minute}&apos;</span>
                     <span>{g.player_name}</span>
                     {g.assist_player && (
                       <span className="text-slate-400">({g.assist_player})</span>

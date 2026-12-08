@@ -7,7 +7,7 @@ import MatchDetailHybrid from "./components/MatchDetailHybrid";
 import { detailFixture, homeLineup, awayLineup } from "./test/fixtures";
 import { localDateForOffset } from "./lib/api";
 
-const BLOGGER_HUB_URL = "https://kora-live-to.blogspot.com";
+const BLOGGER_HUB_URL = "https://modaraj360.blogspot.com";
 const VIP_SMARTLINK_URL = "https://budgetezy.org/4/ae626546295ba9dbdec2ea24a521084c";
 
 function buildStaticMatchesPayload() {

@@ -58,7 +58,7 @@ _BASE_POSTER_CSS = """
       width: 1200px;
       height: 1200px;
       overflow: hidden;
-      background: #050811;
+      background: #070b14;
       font-family: 'Cairo', system-ui, sans-serif;
       color: #f8fafc;
     }
@@ -72,9 +72,9 @@ _BASE_POSTER_CSS = """
       justify-content: space-between;
       overflow: hidden;
       background:
-        radial-gradient(circle at 20% 15%, rgba(16, 185, 129, 0.25) 0%, transparent 45%),
-        radial-gradient(circle at 80% 15%, rgba(56, 189, 248, 0.25) 0%, transparent 45%),
-        linear-gradient(180deg, rgba(5, 8, 17, 0.45) 0%, rgba(5, 8, 17, 0.72) 48%, rgba(5, 8, 17, 0.96) 100%);
+        radial-gradient(circle at 20% 15%, rgba(16, 185, 129, 0.24) 0%, transparent 45%),
+        radial-gradient(circle at 80% 15%, rgba(245, 158, 11, 0.16) 0%, transparent 45%),
+        linear-gradient(180deg, rgba(7, 11, 20, 0.50) 0%, rgba(17, 26, 46, 0.78) 48%, rgba(7, 11, 20, 0.97) 100%);
     }
     .pitch-bg {
       position: absolute;
@@ -977,7 +977,7 @@ def build_quiet_day_evergreen_poster_html(
 <body>
   <div class="poster">
     <div class="wash"></div>
-    <div class="spine">KORA INSIGHTS</div>
+    <div class="spine">MODARAJ 360</div>
     <div class="layout">
       <div class="hdr">
         <div class="sub">🔥 {html.escape(subtitle)}</div>
@@ -985,8 +985,100 @@ def build_quiet_day_evergreen_poster_html(
       </div>
       <div class="list">{items_html}</div>
       <div class="ribbon">شاركنا رأيك في التعليقات  •  DEBATE</div>
-      <div class="ftr">⚽ كورة لايف — تابع الصفحة يومياً لآخر الأرقام والترتيب 🔔</div>
+      <div class="ftr">⚽ مدرج 360 — تابع الصفحة يومياً لآخر الأرقام والترتيب 🔔</div>
     </div>
+  </div>
+</body>
+</html>"""
+
+
+def build_goal_alert_poster_html(
+    match: Mapping[str, Any],
+    goal_event: Mapping[str, Any],
+) -> str:
+    """Build a 1200x1200 60:30:10 instant GOAL! alert poster for marquee live matches."""
+    home = html.escape(str(match.get("home_team") or ""))
+    away = html.escape(str(match.get("away_team") or ""))
+    comp = html.escape(str(match.get("competition") or "مباراة كبرى"))
+    home_logo = html.escape(str(match.get("home_logo") or FALLBACK_LOGO_URL), quote=True)
+    away_logo = html.escape(str(match.get("away_logo") or FALLBACK_LOGO_URL), quote=True)
+    h_score = int(match.get("home_score") or 0)
+    a_score = int(match.get("away_score") or 0)
+    scorer = html.escape(str(goal_event.get("player_name") or "هدف حاسم"))
+    minute = html.escape(str(goal_event.get("minute") or ""))
+    assist = str(goal_event.get("assist_player") or "").strip()
+    assist_html = (
+        f'<div class="assist">🎯 تمريرة حاسمة: {html.escape(assist)}</div>'
+        if assist
+        else ""
+    )
+
+    return f"""<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <style>
+    * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+    html, body {{ width: 1200px; height: 1200px; overflow: hidden; background: #070b14; font-family: 'Cairo', system-ui, sans-serif; color: #f8fafc; }}
+    .poster {{
+      width: 1200px; height: 1200px; padding: 54px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      background:
+        radial-gradient(circle at 50% 25%, rgba(16, 185, 129, 0.30) 0%, transparent 55%),
+        radial-gradient(circle at 15% 85%, rgba(245, 158, 11, 0.22) 0%, transparent 45%),
+        #070b14;
+    }}
+    .top-pill {{
+      display: inline-flex; align-items: center; gap: 12px; align-self: center;
+      background: rgba(16, 185, 129, 0.16); border: 2px solid #10b981;
+      color: #34d399; padding: 12px 34px; border-radius: 999px;
+      font-size: 32px; font-weight: 900;
+    }}
+    .card {{
+      background: #111a2e; border: 2px solid rgba(148, 163, 184, 0.22);
+      border-radius: 32px; padding: 44px; text-align: center;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65);
+    }}
+    .comp {{ font-size: 24px; font-weight: 800; color: #f59e0b; margin-bottom: 24px; }}
+    .teams-row {{ display: flex; align-items: center; justify-content: space-between; gap: 24px; }}
+    .team {{ flex: 1; display: flex; flex-direction: column; align-items: center; gap: 14px; }}
+    .team img {{ width: 148px; height: 148px; object-fit: contain; }}
+    .team-name {{ font-size: 32px; font-weight: 900; }}
+    .score-box {{
+      display: flex; align-items: center; gap: 18px; direction: rtl;
+      background: #162238; border: 2px solid #10b981; border-radius: 24px;
+      padding: 18px 34px; font-size: 72px; font-weight: 900; color: #ffffff;
+    }}
+    .dash {{ color: #10b981; }}
+    .goal-banner {{
+      margin-top: 32px; background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.45); border-radius: 22px; padding: 24px;
+    }}
+    .scorer {{ font-size: 46px; font-weight: 900; color: #ffffff; }}
+    .minute {{ color: #10b981; margin-inline-start: 10px; }}
+    .assist {{ margin-top: 8px; font-size: 24px; font-weight: 700; color: #cbd5e1; }}
+    .footer {{
+      text-align: center; background: #111a2e; border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 18px; padding: 18px; font-size: 24px; font-weight: 900; color: #f59e0b;
+    }}
+  </style>
+</head>
+<body>
+  <div class="poster">
+    <div class="top-pill">⚽ جوووول! هدف لحظي مباشر</div>
+    <div class="card">
+      <div class="comp">🏆 {comp}</div>
+      <div class="teams-row">
+        <div class="team"><img src="{home_logo}" alt="{home}" /><div class="team-name">{home}</div></div>
+        <div class="score-box" dir="rtl"><bdi>{h_score}</bdi><span class="dash">-</span><bdi>{a_score}</bdi></div>
+        <div class="team"><img src="{away_logo}" alt="{away}" /><div class="team-name">{away}</div></div>
+      </div>
+      <div class="goal-banner">
+        <div class="scorer">⚽ {scorer} <span class="minute" dir="ltr">({minute}')</span></div>
+        {assist_html}
+      </div>
+    </div>
+    <div class="footer">🔥 مدرج 360 — توقّعك للنتيجة النهائية في التعليقات 👇</div>
   </div>
 </body>
 </html>"""

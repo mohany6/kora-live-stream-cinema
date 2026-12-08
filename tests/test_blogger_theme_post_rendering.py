@@ -50,3 +50,18 @@ def test_blogger_robots_txt_allows_search_and_ai_crawlers():
     for bot in ("Googlebot", "GPTBot", "PerplexityBot", "ClaudeBot", "Google-Extended"):
         assert bot in txt, f"Missing crawler rule for {bot}"
     assert "Sitemap: https://kora-live-to.blogspot.com/sitemap.xml" in txt
+
+
+def test_homepage_internal_post_links_60_30_10_and_valid_inpost_ad_keys():
+    xml_text = THEME_PATH.read_text(encoding="utf-8")
+    # Fixes 1-indexed-page issue: homepage must link directly to Blogger articles
+    assert "<section class='home-articles-section'" in xml_text
+    assert "<a class='home-article-card' expr:href='data:post.url'>" in xml_text
+    # Fixes Desktop 0 clicks / wrong banner keys in mountBanner
+    assert "6703ea03ffb309455182c593d4e6ea81" in xml_text
+    assert "1cdf29d3af257663a92ffa6b5207a68a" in xml_text
+    assert "s.src = 'https://czernik.org/22/' + key;" in xml_text
+    # 60:30:10 Stadium Editorial palette + Modaraj 360 brand
+    assert "--bg-void: #070b14;" in xml_text
+    assert "--bg-surface: #111a2e;" in xml_text
+    assert "<h1>مدرج 360</h1>" in xml_text

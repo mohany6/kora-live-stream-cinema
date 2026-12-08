@@ -50,7 +50,7 @@ def test_generate_blogger_article_pre_match_full_details():
 
     assert (
         article["title"]
-        == "مشاهدة مباراة ريال مدريد وبرشلونة بث مباشر اليوم في الدوري الإسباني | يلا شوت كورة لايف"
+        == "موعد مباراة ريال مدريد وبرشلونة اليوم في الدوري الإسباني والقنوات الناقلة والتشكيل | مدرج 360"
     )
     assert article["labels"] == ["بث مباشر", "الدوري الإسباني", "مباريات اليوم"]
 
@@ -806,6 +806,56 @@ def test_article_localizes_asko_kara_to_arabic():
     assert "أسكو كارا" in art["title"]
     assert "الأهلي" in art["title"]
     assert art["slug"] == "asko-kara-vs-al-ahly-live-401932119"
+
+
+def test_goals_coverage_liveblog_schema_and_post_upsert(monkeypatch):
+    from unittest.mock import MagicMock
+    import scripts.auto_blogger_publisher as pub
+
+    art = generate_blogger_article(
+        {
+            "id": "401882784",
+            "home_team": "أتلتيكو مدريد",
+            "away_team": "ريال بيتيس",
+            "competition": "الدوري الإسباني",
+            "home_score": 5,
+            "away_score": 6,
+            "kickoff_time": "2026-12-06T20:00:00Z",
+            "events": [
+                {"type": "goal", "minute": 6, "player_name": "Marc Pubill", "assist_player": "Koke"},
+                {"type": "goal", "minute": 39, "player_name": "Isco"},
+            ],
+        },
+        stage="post_match",
+    )
+    assert "goals-coverage-box" in art["content"]
+    assert "Marc Pubill" in art["content"]
+    assert "صناعة: Koke" in art["content"]
+    assert '"@type": "LiveBlogPosting"' in art["content"]
+    assert '"liveBlogUpdate"' in art["content"]
+    assert "أهداف وملخص مباراة أتلتيكو مدريد (5 - 6) ريال بيتيس" in art["title"]
+
+    monkeypatch.setattr(pub, "load_env_vars", lambda: {"BLOGGER_BLOG_ID": "blog1", "BLOGGER_ACCESS_TOKEN": "tok"})
+    patch_resp = MagicMock()
+    patch_resp.json.return_value = {"id": "pre-999", "url": "https://modaraj360.blogspot.com/2026/12/atleti.html"}
+    patch_resp.raise_for_status.return_value = None
+    post_mock = MagicMock()
+    patch_mock = MagicMock(return_value=patch_resp)
+    monkeypatch.setattr(pub.requests, "post", post_mock)
+    monkeypatch.setattr(pub.requests, "patch", patch_mock)
+
+    out_meta: dict[str, object] = {}
+    ok = pub.publish_article_via_blogger_api(
+        art["title"],
+        art["content"],
+        labels=art["labels"],
+        out_meta=out_meta,
+        existing_post_id="pre-999",
+    )
+    assert ok is True
+    assert patch_mock.call_count == 1
+    assert post_mock.call_count == 0
+    assert out_meta.get("updated_in_place") is True
 
 
 

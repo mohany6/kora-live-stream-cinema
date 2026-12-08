@@ -64,23 +64,23 @@
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&amp;family=Chakra+Petch:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
   <style>
     :root {
-      --bg-void: #050811;
-      --bg-surface: #0a0f1d;
-      --bg-surface-elevated: #0f172a;
-      --bg-glass-card: rgba(18, 27, 49, 0.7);
+      --bg-void: #070b14;
+      --bg-surface: #111a2e;
+      --bg-surface-elevated: #162238;
+      --bg-glass-card: rgba(17, 26, 46, 0.88);
       
       --accent-emerald: #10b981;
       --accent-emerald-bright: #34d399;
-      --accent-emerald-glow: rgba(16, 185, 129, 0.3);
+      --accent-emerald-glow: rgba(16, 185, 129, 0.28);
       --accent-cyan: #06b6d4;
       --accent-gold: #f59e0b;
       --accent-red: #ef4444;
       
       --text-white: #f8fafc;
       --text-silver: #cbd5e1;
-      --text-muted: #64748b;
+      --text-muted: #94a3b8;
       
-      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-subtle: rgba(148, 163, 184, 0.16);
       --border-accent: rgba(16, 185, 129, 0.35);
       
       --font-display: 'Cairo', system-ui, -apple-system, sans-serif;
@@ -790,6 +790,72 @@
       font-size: 13px;
       color: var(--text-silver);
       line-height: 1.7;
+    }
+    /* Homepage Crawl-Friendly Articles Grid (Fixes Orphaned Posts / 1 Indexed Page) */
+    .home-articles-section {
+      margin-top: 24px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+    }
+    .home-articles-heading {
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--accent-gold);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .home-articles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 12px;
+    }
+    .home-article-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      text-decoration: none;
+      color: var(--text-white);
+      transition: border-color 0.2s ease, transform 0.15s ease;
+    }
+    .home-article-card:hover {
+      border-color: var(--accent-emerald);
+      transform: translateY(-2px);
+    }
+    .home-article-title {
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1.5;
+      margin-bottom: 8px;
+      color: var(--text-white);
+    }
+    .home-article-meta {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent-emerald-bright);
+    }
+    @media (max-width: 480px) {
+      .main-wrapper {
+        padding: 10px 10px 92px;
+      }
+      .header-bar {
+        padding: 12px;
+      }
+      .match-row-card {
+        padding: 12px 10px;
+      }
+      .btn-quick-watch,
+      .day-tab-btn,
+      .status-chip-btn {
+        min-height: 44px;
+      }
     }
 
     /* In-Page Stream Modal */

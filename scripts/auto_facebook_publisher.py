@@ -33,12 +33,14 @@ from src.live_score.domain.facebook_caption import (
     DEFAULT_BLOGGER_URL,
     build_daily_results_copy,
     build_daily_schedule_copy,
+    build_goal_alert_copy,
     build_match_copy,
     format_arabic_date_label,
 )
 from src.live_score.domain.facebook_poster import (
     build_daily_results_poster_html,
     build_daily_schedule_poster_html,
+    build_goal_alert_poster_html,
     build_match_poster_html,
     build_official_lineup_poster_html,
     render_poster_png,
@@ -430,6 +432,129 @@ def _run_single_facebook_post(
     }
 
 
+_HIGH_ENGAGEMENT_LEAGUES: tuple[str, ...] = (
+    "دوري أبطال أوروبا",
+    "دوري أبطال أفريقيا",
+    "دوري روشن السعودي",
+    "كأس الملك",
+    "كأس الكونفيدرالية",
+)
+
+_HIGH_ENGAGEMENT_CLUBS: tuple[str, ...] = (
+    "الهلال", "النصر", "الاتحاد", "الأهلي السعودي", "القادسية",
+    "الأهلي", "الزمالك", "بيراميدز", "الوداد", "الرجاء", "الترجي",
+    "ريال مدريد", "برشلونة", "أتلتيكو مدريد", "ليفربول", "مانشستر سيتي",
+    "أرسنال", "مانشستر يونايتد", "تشيلسي", "توتنهام", "بايرن ميونخ",
+    "باريس سان جيرمان", "إنتر ميلان", "ميلان", "يوفنتوس", "نابولي",
+    "روما", "غلطة سراي", "طرابزون",
+)
+
+
+def is_high_engagement_fb_match(match: Mapping[str, Any]) -> bool:
+    """Return True only for marquee leagues/clubs so weak fixtures do not tank Page reach."""
+    comp = str(match.get("competition") or match.get("league") or "")
+    home = str(match.get("home_team") or match.get("home_name") or "")
+    away = str(match.get("away_team") or match.get("away_name") or "")
+    if any(lg in comp for lg in _HIGH_ENGAGEMENT_LEAGUES):
+        return True
+    if any(club in home or club in away for club in _HIGH_ENGAGEMENT_CLUBS):
+        return True
+    return False
+
+
+def _maybe_publish_live_goal_alert(
+    matches: Sequence[Mapping[str, Any]],
+    *,
+    today_str: str,
+    dry_run: bool,
+    out_dir: Path,
+    fb_cache: dict[str, Any],
+    fb_cache_path: Path,
+    blogger_cache: Mapping[str, Any],
+    page_id: str | None,
+    access_token: str | None,
+    soft_fail: bool = False,
+) -> dict[str, Any] | None:
+    """Publish at most one breaking GOAL alert poster for a live marquee match."""
+    for m in matches:
+        status = str(m.get("status") or "").upper()
+        if status not in {"IN_PLAY", "HALFTIME"} or not is_high_engagement_fb_match(m):
+            continue
+        events = m.get("events") or []
+        goal_events = [
+            ev
+            for ev in events
+            if isinstance(ev, Mapping)
+            and any(k in str(ev.get("type") or ev.get("event_type") or "").lower() for k in ("goal", "penalty"))
+            and str(ev.get("player_name") or "").strip()
+        ]
+        if not goal_events:
+            continue
+        latest_goal = goal_events[-1]
+        minute_val = str(latest_goal.get("minute") or "")
+        player_val = str(latest_goal.get("player_name") or "").strip()
+        cache_key = f"goal:{m['id']}:{minute_val}:{player_val}:{today_str}"
+        if cache_key in fb_cache.get("posts", {}):
+            continue
+
+        blogger_url = _resolve_blogger_link(str(m["id"]), "pre_match", blogger_cache)
+        html = build_goal_alert_poster_html(m, latest_goal)
+        poster_path = out_dir / f"goal_{m['id']}_{minute_val}_{today_str}.png"
+        copy = build_goal_alert_copy(m, latest_goal, blogger_url=blogger_url)
+        render_poster_png(html, poster_path)
+
+        if dry_run or not (page_id and access_token):
+            return {
+                "ok": True,
+                "posted": False,
+                "skipped": True,
+                "cache_key": cache_key,
+                "poster_path": str(poster_path),
+                "caption": copy["caption"],
+                "first_comment": copy["first_comment"],
+                "status_message": f"تم تجهيز بوستر الهدف اللحظي ({cache_key}).",
+            }
+        try:
+            pub = publish_photo_with_first_comment(
+                page_id=page_id,
+                access_token=access_token,
+                image_path=poster_path,
+                caption=copy["caption"],
+                first_comment=copy["first_comment"],
+            )
+            fb_cache.setdefault("posts", {})[cache_key] = {
+                "post_id": pub["post_id"],
+                "comment_id": pub["comment_id"],
+                "poster_path": str(poster_path),
+                "published_at": datetime.now(timezone.utc).isoformat(),
+            }
+            save_fb_cache(fb_cache, fb_cache_path)
+            return {
+                "ok": True,
+                "posted": True,
+                "skipped": False,
+                "cache_key": cache_key,
+                "poster_path": str(poster_path),
+                "post_id": pub["post_id"],
+                "comment_id": pub["comment_id"],
+                "caption": copy["caption"],
+                "first_comment": copy["first_comment"],
+                "status_message": f"تم نشر بوستر الهدف اللحظي! ({cache_key})",
+            }
+        except Exception as exc:
+            if not soft_fail:
+                raise
+            return {
+                "ok": False,
+                "posted": False,
+                "skipped": True,
+                "cache_key": cache_key,
+                "error": str(exc),
+                "status_message": f"تعذر نشر بوستر الهدف: {exc}",
+            }
+    return None
+
+
 def _run_trending_matches_posts(
     *,
     matches: Sequence[Mapping[str, Any]],
@@ -449,15 +574,42 @@ def _run_trending_matches_posts(
     """Generate or publish one individual post per trending match with anti-burst pacing."""
     real_matches = [m for m in matches if not is_demo_match(m)]
     if only_due_matches and now_utc is not None:
+        marquee_matches = [m for m in real_matches if is_high_engagement_fb_match(m)]
         hydrated_matches = [
             hydrate_match_lineups(m) if str(m.get("stage") or "") != "post_match" and str(m.get("status") or "").upper() != "FINISHED" else dict(m)
-            for m in real_matches
+            for m in marquee_matches
         ]
         eligible = [m for m in hydrated_matches if _is_match_due_for_auto_post(m, now_utc)]
     else:
         eligible = list(real_matches)
 
     if not eligible:
+        if only_due_matches:
+            goal_res = _maybe_publish_live_goal_alert(
+                real_matches,
+                today_str=today_str,
+                dry_run=dry_run,
+                out_dir=out_dir,
+                fb_cache=fb_cache,
+                fb_cache_path=fb_cache_path,
+                blogger_cache=blogger_cache,
+                page_id=page_id,
+                access_token=access_token,
+                soft_fail=soft_fail,
+            )
+            if goal_res is not None:
+                return {
+                    "ok": bool(goal_res.get("ok", True)),
+                    "posted": bool(goal_res.get("posted")),
+                    "skipped": bool(goal_res.get("skipped")),
+                    "posted_count": 1 if goal_res.get("posted") else 0,
+                    "posts": [goal_res],
+                    "poster_path": goal_res.get("poster_path"),
+                    "caption": goal_res.get("caption", ""),
+                    "first_comment": goal_res.get("first_comment", ""),
+                    "matches": list(matches),
+                    "status_message": goal_res.get("status_message", ""),
+                }
         return {
             "ok": True,
             "posted": False,
@@ -506,6 +658,24 @@ def _run_trending_matches_posts(
         posts.append(res)
         if res.get("posted"):
             newly_posted += 1
+
+    if only_due_matches and newly_posted == 0:
+        goal_res = _maybe_publish_live_goal_alert(
+            real_matches,
+            today_str=today_str,
+            dry_run=dry_run,
+            out_dir=out_dir,
+            fb_cache=fb_cache,
+            fb_cache_path=fb_cache_path,
+            blogger_cache=blogger_cache,
+            page_id=page_id,
+            access_token=access_token,
+            soft_fail=soft_fail,
+        )
+        if goal_res is not None:
+            posts.append(goal_res)
+            if goal_res.get("posted"):
+                newly_posted += 1
 
     if not posts:
         return {

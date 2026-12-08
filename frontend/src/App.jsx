@@ -65,9 +65,9 @@ export default function App() {
   useEffect(() => {
     if (!selectedId && typeof window !== "undefined") {
       try {
-        window.location.replace("https://kora-live-to.blogspot.com");
+        window.location.replace("https://modaraj360.blogspot.com");
       } catch (e) {
-        window.location.href = "https://kora-live-to.blogspot.com";
+        window.location.href = "https://modaraj360.blogspot.com";
       }
     }
   }, [selectedId]);
@@ -163,7 +163,7 @@ export default function App() {
 
   function closeDetail() {
     if (typeof window !== "undefined") {
-      window.location.href = "https://kora-live-to.blogspot.com";
+      window.location.href = "https://modaraj360.blogspot.com";
       return;
     }
     setSelectedId(null);
@@ -185,22 +185,22 @@ export default function App() {
     return (
       <div
         data-testid="stream-cinema-redirect"
-        className="min-h-screen bg-slate-950 text-white flex flex-col items-center justify-center p-6 text-center select-none"
+        className="min-h-screen bg-[#070b14] text-white flex flex-col items-center justify-center p-6 text-center select-none"
       >
-        <div className="max-w-md w-full bg-slate-900/90 border border-emerald-500/30 rounded-3xl p-8 shadow-2xl backdrop-blur-md">
+        <div className="max-w-md w-full bg-[#111a2e]/95 border border-emerald-500/35 rounded-3xl p-8 shadow-2xl backdrop-blur-md">
           <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-3xl">
             ⚽
           </div>
-          <h1 className="text-xl font-black text-white mb-2">كورة لايف — سينما البث المباشر</h1>
+          <h1 className="text-xl font-black text-white mb-2">مدرج 360 — مركز المباريات والأهداف</h1>
           <p className="text-sm text-slate-300 mb-6">
-            جدول المباريات والتحليلات التكتيكية متوفر حصرياً على موقعنا الرئيسي في بلوجر. جاري تحويلك الآن...
+            جدول المباريات وتغطية الأهداف والتحليلات التكتيكية متوفرة على موقعنا الرئيسي في بلوجر. جاري تحويلك الآن...
           </p>
           <a
-            href="https://kora-live-to.blogspot.com"
+            href="https://modaraj360.blogspot.com"
             data-testid="blogger-hub-redirect-link"
-            className="inline-flex items-center justify-center gap-2 w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 font-black text-sm shadow-lg shadow-emerald-500/20 hover:scale-[1.02] active:scale-[0.98] transition"
+            className="inline-flex items-center justify-center gap-2 w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-emerald-500 to-amber-500 text-slate-950 font-black text-sm shadow-lg shadow-emerald-500/20 hover:scale-[1.02] active:scale-[0.98] transition"
           >
-            الانتقال إلى جدول مباريات اليوم في كورة لايف ↗
+            الانتقال إلى جدول مباريات اليوم في مدرج 360 ↗
           </a>
         </div>
       </div>
@@ -221,22 +221,22 @@ export default function App() {
           </span>
           <div>
             <h1 className="text-lg font-extrabold leading-6 text-slate-900 dark:text-white sm:text-xl">
-              كورة لايف — سينما البث المباشر
+              مدرج 360 — مركز المباريات المباشر
             </h1>
             <p className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
-              بث متعدد السيرفرات • سيرفر VIP 4K • تحليل تكتيكي
+              تغطية الأهداف لحظة بلحظة • بث متعدد السيرفرات • تحليل تكتيكي
             </p>
           </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
           <a
-            href="https://kora-live-to.blogspot.com"
+            href="https://modaraj360.blogspot.com"
             target="_blank"
             rel="noopener noreferrer"
             data-testid="blogger-hub-link"
             className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/40 bg-emerald-500/10 px-2.5 py-1.5 text-[11px] font-extrabold text-emerald-600 hover:bg-emerald-500/20 hover:border-emerald-500 dark:text-emerald-400 transition shadow-sm sm:px-3 sm:text-xs"
-            title="الانتقال إلى موقع كورة لايف الرئيسي على بلوجر"
+            title="الانتقال إلى موقع مدرج 360 الرئيسي على بلوجر"
           >
             <span className="relative flex h-2 w-2">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
@@ -303,18 +303,18 @@ export default function App() {
       <footer className="mt-8 border-t border-slate-200/70 py-5 text-center text-[10px] font-semibold leading-5 text-slate-400 dark:border-slate-700/60">
         <div className="mb-2">
           <a
-            href="https://kora-live-to.blogspot.com"
+            href="https://modaraj360.blogspot.com"
             target="_blank"
             rel="noopener noreferrer"
             data-testid="blogger-footer-link"
             className="inline-flex items-center gap-1 font-bold text-emerald-600 hover:underline dark:text-emerald-400"
           >
-            🌐 الانتقال إلى موقع كورة لايف الرئيسي (Blogger Hub) لمشاهدة جميع المباريات والأخبار الحصرية
+            🌐 الانتقال إلى موقع مدرج 360 الرئيسي لمتابعة جميع المباريات والأهداف الحصرية
           </a>
         </div>
         جميع روابط البث تعرض من مصادر خارجية ولا يتم استضافتها على خوادمنا.
         <br />
-        كورة لايف — تجربة عربية أولاً لكرة القدم.
+        مدرج 360 — تجربة عربية أولاً لكرة القدم.
       </footer>
       <StickyMobileBanner />
     </div>

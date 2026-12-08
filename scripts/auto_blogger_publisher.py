@@ -31,7 +31,8 @@ from scripts.extract_tunnel_url import copy_to_clipboard
 
 MAX_DAILY_MATCHES = 5
 PUBLISHED_CACHE_PATH = ROOT / "data" / "published_articles.json"
-DEFAULT_BLOGGER_FEED_URL = "https://kora-live-to.blogspot.com/feeds/posts/default?alt=json&max-results=50"
+DEFAULT_BLOGGER_SITE_URL = (os.environ.get("BLOGGER_SITE_URL") or "https://modaraj360.blogspot.com").strip().rstrip("/")
+DEFAULT_BLOGGER_FEED_URL = f"{DEFAULT_BLOGGER_SITE_URL}/feeds/posts/default?alt=json&max-results=50"
 
 # League prestige scores for automated trend detection (GCC-weighted for higher MENA RPM)
 LEAGUE_WEIGHTS = {
@@ -588,6 +589,39 @@ def _patch_blogger_post_title(
         return None
 
 
+def _update_blogger_post_via_api(
+    endpoint_base: str,
+    post_id: str,
+    title: str,
+    html_content: str,
+    labels: list[str] | None,
+    token: str,
+) -> dict[str, Any] | None:
+    """Update an existing Blogger post in-place (prevents duplicate URLs per match)."""
+    patch_fn = getattr(requests, "patch", None)
+    if not callable(patch_fn):
+        return None
+    resp = patch_fn(
+        f"{endpoint_base.rstrip('/')}/{post_id}",
+        headers={
+            "Authorization": f"Bearer {token}",
+            "Content-Type": "application/json",
+        },
+        json={
+            "title": title,
+            "content": html_content,
+            "labels": list(labels or []),
+        },
+        timeout=20,
+    )
+    resp.raise_for_status()
+    try:
+        body = resp.json()
+        return body if isinstance(body, dict) else None
+    except Exception:
+        return None
+
+
 def publish_article_via_blogger_api(
     title: str,
     html_content: str,
@@ -595,11 +629,14 @@ def publish_article_via_blogger_api(
     out_meta: dict[str, Any] | None = None,
     *,
     slug: str | None = None,
+    existing_post_id: str | None = None,
 ) -> bool | None:
-    """Publish directly via Blogger REST API v3 if credentials are configured.
+    """Publish or update in-place via Blogger REST API v3 if credentials are configured.
 
-    When ``slug`` is supplied, uses a two-step publish (insert with ASCII ``slug``
-    to lock a clean SEO permalink, then immediately ``PATCH`` the Arabic ``title``).
+    When ``existing_post_id`` is provided, patches the existing post so pre-match
+    and post-match goals/summary live on a single canonical URL.
+    When ``slug`` is supplied for a new post, uses a two-step publish (insert with
+    ASCII ``slug`` to lock a clean SEO permalink, then immediately ``PATCH`` the Arabic ``title``).
 
     Returns ``None`` if Blogger API credentials are not configured, ``True`` on
     publish success, and ``False`` on delivery failure.
@@ -618,6 +655,23 @@ def publish_article_via_blogger_api(
     initial_title = clean_slug if use_two_step_slug else title
 
     endpoint = f"https://www.googleapis.com/blogger/v3/blogs/{blog_id}/posts/"
+    clean_existing_id = str(existing_post_id or "").strip()
+    if clean_existing_id:
+        try:
+            updated_body = _update_blogger_post_via_api(
+                endpoint, clean_existing_id, title, html_content, labels, token
+            )
+            post_url = str((updated_body or {}).get("url") or "").strip()
+            if out_meta is not None:
+                if post_url:
+                    out_meta["url"] = post_url
+                out_meta["post_id"] = clean_existing_id
+                out_meta["updated_in_place"] = True
+            print(f"  [♻️] تم تحديث مقال المباراة الموحد عبر Blogger API v3 بنجاح! {post_url or clean_existing_id}")
+            return True
+        except Exception as exc:
+            print(f"  [!] تعذر تحديث المقال ({clean_existing_id})، سيتم نشر مقال جديد: {exc}")
+
     payload = {
         "kind": "blogger#post",
         "blog": {"id": blog_id},
@@ -861,13 +915,25 @@ def run_auto_publisher(
         if api_sent_count > 0 and blogger_api_is_configured(env_vars) and not os.environ.get("PYTEST_CURRENT_TEST"):
             time.sleep(1.5)
 
+        existing_pre = (cache_data.get("articles") or {}).get(f"{match_id}:pre_match")
+        existing_post_id = (
+            str(existing_pre.get("post_id") or "").strip() or None
+            if (stage == "post_match" and isinstance(existing_pre, Mapping))
+            else None
+        )
+
         api_meta: dict[str, Any] = {}
+        api_kwargs: dict[str, Any] = {
+            "labels": article.get("labels"),
+            "out_meta": api_meta,
+            "slug": article.get("slug"),
+        }
+        if existing_post_id:
+            api_kwargs["existing_post_id"] = existing_post_id
         api_result = publish_article_via_blogger_api(
             article["title"],
             article["content"],
-            labels=article.get("labels"),
-            out_meta=api_meta,
-            slug=article.get("slug"),
+            **api_kwargs,
         )
         method = ""
         published = False

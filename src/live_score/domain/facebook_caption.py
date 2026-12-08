@@ -4,12 +4,15 @@
 from __future__ import annotations
 
 from datetime import datetime, timezone
+import os
 import re
 from typing import Any, Mapping, Sequence
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 from zoneinfo import ZoneInfo
 
-DEFAULT_BLOGGER_URL = "https://kora-live-to.blogspot.com/"
+DEFAULT_BLOGGER_URL = (
+    (os.environ.get("BLOGGER_SITE_URL") or "https://modaraj360.blogspot.com").strip().rstrip("/") + "/"
+)
 
 
 def build_utm_url(
@@ -469,7 +472,7 @@ def build_quiet_day_copy(
         f"💬 {debate_question} 👇",
         "🔔 تابع الصفحة عشان أخبار وجداول وترتيب الدوريات توصلّك يومياً!",
         "",
-        "#كورة_لايف #كرة_القدم #دوري_روشن #الدوري_الإنجليزي #تحليل_كروي",
+        "#مدرج_360 #كرة_القدم #دوري_روشن #الدوري_الإنجليزي #تحليل_كروي",
     ]
     target_url = build_utm_url(
         (blogger_url or DEFAULT_BLOGGER_URL).strip(),
@@ -506,7 +509,7 @@ def build_daily_results_copy(
     lines.append("")
     lines.append("💬 ما أكثر نتيجة فاجأتك اليوم، ومن هو نجم الجولة برأيك؟ شاركنا في التعليقات! 👇🔥")
     lines.append("")
-    lines.append("#كورة_لايف #نتائج_مباريات_اليوم #أهداف_اليوم #كرة_القدم")
+    lines.append("#مدرج_360 #نتائج_مباريات_اليوم #أهداف_اليوم #كرة_القدم")
 
     target_url = build_utm_url(
         (blogger_url or DEFAULT_BLOGGER_URL).strip(),
@@ -518,3 +521,44 @@ def build_daily_results_copy(
         f"{target_url}"
     )
     return {"caption": sanitize_clean_facebook_text("\n".join(lines)), "first_comment": first_comment}
+
+
+def build_goal_alert_copy(
+    match: Mapping[str, Any],
+    goal_event: Mapping[str, Any],
+    *,
+    blogger_url: str = DEFAULT_BLOGGER_URL,
+) -> dict[str, str]:
+    """Generate a link-free instant GOAL alert Facebook caption with debate CTA + first comment URL."""
+    home = str(match.get("home_team") or "")
+    away = str(match.get("away_team") or "")
+    comp = str(match.get("competition") or "بطولة كبرى")
+    h_score = int(match.get("home_score") or 0)
+    a_score = int(match.get("away_score") or 0)
+    scorer = str(goal_event.get("player_name") or "هدف جديد")
+    minute = str(goal_event.get("minute") or "")
+    assist = str(goal_event.get("assist_player") or "").strip()
+
+    lines = [
+        f"🚨 جوووول! {scorer} يهز الشباك في الدقيقة {minute}' ⚽🔥",
+        f"🏆 {comp}: {home} ({h_score}) 🆚 ({a_score}) {away}",
+    ]
+    if assist:
+        lines.append(f"🎯 صناعة رائعة من: {assist}")
+    lines.extend([
+        "",
+        "💬 هل تتوقع عودة الفريق المنافس أم حُسمت المباراة؟ اكتب توقعك الآن 👇",
+        "📌 تغطية الأهداف والإحصائيات لحظة بلحظة في أول تعليق!",
+        "",
+        f"#مدرج_360 #أهداف_اليوم #{home.replace(' ', '_')} #{away.replace(' ', '_')}",
+    ])
+
+    target_url = build_utm_url(
+        (blogger_url or DEFAULT_BLOGGER_URL).strip(),
+        medium="photo_comment",
+        campaign="goal_alert",
+    )
+    return {
+        "caption": sanitize_clean_facebook_text("\n".join(lines)),
+        "first_comment": f"⚽ لمتابعة تفاصيل الأهداف والإحصائيات لحظة بلحظة:\n{target_url}",
+    }

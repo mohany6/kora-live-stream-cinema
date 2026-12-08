@@ -4,20 +4,28 @@
 
 :root {
   color-scheme: light;
-  --app-bg: #f8fafc;
+  --app-bg: #f4f6fa;
   --app-surface: #ffffff;
+  --app-elevated: #eef2f8;
   --app-text: #0f172a;
   --app-muted: #475569;
-  --app-border: #e2e8f0;
+  --app-accent: #10b981;
+  --app-gold: #f59e0b;
+  --app-live: #ef4444;
+  --app-border: #dce3ee;
 }
 
 .dark {
   color-scheme: dark;
-  --app-bg: #0b1120;
-  --app-surface: #111c31;
+  --app-bg: #070b14;
+  --app-surface: #111a2e;
+  --app-elevated: #162238;
   --app-text: #f8fafc;
   --app-muted: #94a3b8;
-  --app-border: #26344a;
+  --app-accent: #10b981;
+  --app-gold: #f59e0b;
+  --app-live: #ef4444;
+  --app-border: rgba(148, 163, 184, 0.16);
 }
 
 @layer base {
@@ -29,8 +37,8 @@
     margin: 0;
     min-height: 100vh;
     background:
-      radial-gradient(circle at 15% -10%, rgba(14, 165, 233, 0.16), transparent 45%),
-      radial-gradient(circle at 90% 0%, rgba(220, 38, 38, 0.12), transparent 40%),
+      radial-gradient(circle at 18% -10%, rgba(16, 185, 129, 0.14), transparent 45%),
+      radial-gradient(circle at 88% 0%, rgba(245, 158, 11, 0.10), transparent 40%),
       var(--app-bg);
     color: var(--app-text);
     font-family: "Cairo", "Tajawal", "Noto Kufi Arabic", sans-serif;
@@ -47,6 +55,18 @@
     max-width: 1180px;
     margin-inline: auto;
     padding: 16px;
+  }
+
+  @media (max-width: 480px) {
+    .app-shell {
+      padding: 10px 10px 84px;
+    }
+
+    [role="tab"],
+    [data-testid^="server-tab-"],
+    [data-testid^="channel-zap-"] {
+      min-height: 44px;
+    }
   }
 
   .glass-card {

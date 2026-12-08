@@ -598,3 +598,35 @@ def test_daily_results_poster_uses_rtl_score_flex_order():
     assert ".time-box.score-mode { display: inline-flex; align-items: center; justify-content: center; gap: 10px; font-size: 36px; color: #34d399; direction: rtl; }" in res_html
 
 
+def test_facebook_high_engagement_filter_and_goal_alert():
+    from scripts.auto_facebook_publisher import is_high_engagement_fb_match
+    from src.live_score.domain.facebook_caption import build_goal_alert_copy
+    from src.live_score.domain.facebook_poster import build_goal_alert_poster_html
+
+    assert is_high_engagement_fb_match({"competition": "الدوري الإيطالي", "home_team": "فينيسيا", "away_team": "ساسولو"}) is False
+    assert is_high_engagement_fb_match({"competition": "دوري يلو", "home_team": "أبها", "away_team": "الخلود"}) is False
+    assert is_high_engagement_fb_match({"competition": "دوري أبطال أوروبا", "home_team": "برشلونة", "away_team": "مانشستر سيتي"}) is True
+    assert is_high_engagement_fb_match({"competition": "دوري روشن السعودي", "home_team": "الهلال", "away_team": "التعاون"}) is True
+    assert is_high_engagement_fb_match({"competition": "الدوري المصري", "home_team": "الأهلي", "away_team": "إنبي"}) is True
+
+    match = {
+        "id": "401915291",
+        "home_team": "برشلونة",
+        "away_team": "مانشستر سيتي",
+        "competition": "دوري أبطال أوروبا",
+        "home_score": 2,
+        "away_score": 1,
+    }
+    goal = {"minute": 68, "player_name": "لامين يامال", "assist_player": "بيدري"}
+    poster = build_goal_alert_poster_html(match, goal)
+    assert "مدرج 360" in poster
+    assert "لامين يامال" in poster
+    assert "(68')" in poster
+    assert "#070b14" in poster
+
+    copy = build_goal_alert_copy(match, goal, blogger_url="https://modaraj360.blogspot.com/2026/12/barca.html")
+    assert "http://" not in copy["caption"] and "https://" not in copy["caption"]
+    assert "https://modaraj360.blogspot.com/2026/12/barca.html" in copy["first_comment"]
+    assert "لامين يامال" in copy["caption"]
+
+

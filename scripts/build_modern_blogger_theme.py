@@ -429,23 +429,23 @@ MULTI_DAY_DATA = {
 
 CSS_STYLES = """
     :root {
-      --bg-void: #050811;
-      --bg-surface: #0a0f1d;
-      --bg-surface-elevated: #0f172a;
-      --bg-glass-card: rgba(18, 27, 49, 0.7);
+      --bg-void: #070b14;
+      --bg-surface: #111a2e;
+      --bg-surface-elevated: #162238;
+      --bg-glass-card: rgba(17, 26, 46, 0.88);
       
       --accent-emerald: #10b981;
       --accent-emerald-bright: #34d399;
-      --accent-emerald-glow: rgba(16, 185, 129, 0.3);
+      --accent-emerald-glow: rgba(16, 185, 129, 0.28);
       --accent-cyan: #06b6d4;
       --accent-gold: #f59e0b;
       --accent-red: #ef4444;
       
       --text-white: #f8fafc;
       --text-silver: #cbd5e1;
-      --text-muted: #64748b;
+      --text-muted: #94a3b8;
       
-      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-subtle: rgba(148, 163, 184, 0.16);
       --border-accent: rgba(16, 185, 129, 0.35);
       
       --font-display: 'Cairo', system-ui, -apple-system, sans-serif;
@@ -1155,6 +1155,72 @@ CSS_STYLES = """
       font-size: 13px;
       color: var(--text-silver);
       line-height: 1.7;
+    }
+    /* Homepage Crawl-Friendly Articles Grid (Fixes Orphaned Posts / 1 Indexed Page) */
+    .home-articles-section {
+      margin-top: 24px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+    }
+    .home-articles-heading {
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--accent-gold);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .home-articles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 12px;
+    }
+    .home-article-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      text-decoration: none;
+      color: var(--text-white);
+      transition: border-color 0.2s ease, transform 0.15s ease;
+    }
+    .home-article-card:hover {
+      border-color: var(--accent-emerald);
+      transform: translateY(-2px);
+    }
+    .home-article-title {
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1.5;
+      margin-bottom: 8px;
+      color: var(--text-white);
+    }
+    .home-article-meta {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent-emerald-bright);
+    }
+    @media (max-width: 480px) {
+      .main-wrapper {
+        padding: 10px 10px 92px;
+      }
+      .header-bar {
+        padding: 12px;
+      }
+      .match-row-card {
+        padding: 12px 10px;
+      }
+      .btn-quick-watch,
+      .day-tab-btn,
+      .status-chip-btn {
+        min-height: 44px;
+      }
     }
 
     /* In-Page Stream Modal */
@@ -2289,7 +2355,7 @@ def build_blogger_xml() -> str:
   <b:include data='blog' name='all-head-content'/>
 {bing_meta_tag}  <meta content='index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1' name='robots'/>
   <b:if cond='data:view.isHomepage'>
-    <meta content='كورة لايف - جدول مباريات اليوم وبث مباشر لمتابعة أهم المباريات ونتائج الدوريات العالمية والعربية بدون تقطيع.' name='description'/>
+    <meta content='مدرج 360 - جدول مباريات اليوم وتغطية الأهداف لحظة بلحظة والتشكيلات الرسمية وتحليل الدوريات العالمية والعربية.' name='description'/>
   </b:if>
   <meta expr:content='data:blog.pageTitle' property='og:title'/>
   <meta content='website' property='og:type'/>
@@ -2322,8 +2388,8 @@ def build_blogger_xml() -> str:
       <a class='brand-identity' expr:href='data:blog.canonicalHomepageUrl'>
         <div class='brand-crest'>⚽</div>
         <div class='brand-title-wrap'>
-          <h1>كورة لايف</h1>
-          <p class='brand-subtitle'>نتائج مباشرة • بث متعدد السيرفرات • تحليل تكتيكي</p>
+          <h1>مدرج 360</h1>
+          <p class='brand-subtitle'>تغطية الأهداف لحظة بلحظة • نتائج مباشرة • تحليل تكتيكي</p>
         </div>
       </a>
       <div class='header-controls'>
@@ -2405,11 +2471,11 @@ def build_blogger_xml() -> str:
 
       <!-- FAQ Accordion Section -->
       <section class='faq-accordion-section'>
-        <h3 class='faq-section-title'>❓ الأسئلة الشائعة حول كورة لايف</h3>
+        <h3 class='faq-section-title'>❓ الأسئلة الشائعة حول مدرج 360</h3>
         <div class='faq-item'>
           <details>
-            <summary>كيف يمكنني متابعة مباريات اليوم على كورة لايف؟</summary>
-            <p>يمكنك ببساطة الدخول إلى الصفحة الرئيسية لموقع كورة لايف واختيار المباراة المطلوبة من جدول المباريات، والضغط عليها لمتابعة النتيجة المباشرة وتفاصيل القناة والمعلق وسيرفرات البث البديلة.</p>
+            <summary>كيف يمكنني متابعة مباريات اليوم والأهداف على مدرج 360؟</summary>
+            <p>يمكنك ببساطة الدخول إلى الصفحة الرئيسية لموقع مدرج 360 واختيار المباراة المطلوبة من جدول المباريات أو من قسم أحدث التغطيات، والضغط عليها لمتابعة النتيجة المباشرة وتغطية الأهداف وتفاصيل القناة والمعلق.</p>
           </details>
         </div>
         <div class='faq-item'>
@@ -2427,7 +2493,7 @@ def build_blogger_xml() -> str:
         <div class='faq-item'>
           <details>
             <summary>هل يعمل الموقع بسلاسة على الهواتف المحمولة وسرعات الإنترنت الضعيفة؟</summary>
-            <p>نعم، تم تصميم واجهة كورة لايف بتصميم متجاوب وخفيف الوزن للغاية ليعمل بكفاءة وسرعة فائقة على جميع الهواتف المحمولة وشبكات الجيل الرابع والثالث.</p>
+            <p>نعم، تم تصميم واجهة مدرج 360 بتصميم متجاوب وخفيف الوزن للغاية ليعمل بكفاءة وسرعة فائقة على جميع الهواتف المحمولة وشبكات الجيل الرابع والثالث.</p>
           </details>
         </div>
       </section>
@@ -2440,10 +2506,10 @@ def build_blogger_xml() -> str:
         "mainEntity": [
           {{
             "@type": "Question",
-            "name": "كيف يمكنني متابعة مباريات اليوم على كورة لايف؟",
+            "name": "كيف يمكنني متابعة مباريات اليوم والأهداف على مدرج 360؟",
             "acceptedAnswer": {{
               "@type": "Answer",
-              "text": "يمكنك ببساطة الدخول إلى الصفحة الرئيسية لموقع كورة لايف واختيار المباراة المطلوبة من جدول المباريات لمتابعة النتائج الحية والقنوات الناقلة."
+              "text": "يمكنك ببساطة الدخول إلى الصفحة الرئيسية لموقع مدرج 360 واختيار المباراة المطلوبة من جدول المباريات لمتابعة الأهداف والنتائج الحية والقنوات الناقلة."
             }}
           }},
           {{
@@ -2517,14 +2583,15 @@ def build_blogger_xml() -> str:
                       var isMobile = window.innerWidth < 768;
                       var w = isMobile ? 320 : 728;
                       var h = isMobile ? 50 : 90;
-                      var key = isMobile ? 'bee904d3f2a415fcd8e41f64598a9680' : '4d85a8908516d9c268b2f4a5df10c8a';
+                      var key = isMobile ? '1cdf29d3af257663a92ffa6b5207a68a' : '6703ea03ffb309455182c593d4e6ea81';
                       var cfg = document.createElement('script');
                       cfg.type = 'text/javascript';
                       cfg.text = 'atOptions = {{"key":"' + key + '","format":"iframe","height":' + h + ',"width":' + w + ',"params":{{}}}};';
                       var s = document.createElement('script');
                       s.type = 'text/javascript';
                       s.async = true;
-                      s.src = isMobile ? ('https://czernik.org/22/' + key) : ('https://czernik.org/14/' + key);
+                      s.setAttribute('data-cfasync', 'false');
+                      s.src = 'https://czernik.org/22/' + key;
                       container.appendChild(cfg);
                       container.appendChild(s);
                     }}
@@ -2568,6 +2635,18 @@ def build_blogger_xml() -> str:
                 </script>
               </article>
             </b:loop>
+          <b:else/>
+            <section class='home-articles-section' id='latestArticlesSection'>
+              <h2 class='home-articles-heading'>📰 أحدث تغطيات وأهداف المباريات</h2>
+              <div class='home-articles-grid'>
+                <b:loop values='data:posts' var='post'>
+                  <a class='home-article-card' expr:href='data:post.url'>
+                    <div class='home-article-title'><data:post.title/></div>
+                    <div class='home-article-meta'>التفاصيل والأهداف والتشكيل ←</div>
+                  </a>
+                </b:loop>
+              </div>
+            </section>
           </b:if>
         </b:includable>
       </b:widget>

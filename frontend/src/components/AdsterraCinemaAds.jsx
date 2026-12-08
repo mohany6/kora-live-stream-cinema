@@ -1,5 +1,27 @@
 import { useEffect, useState } from "react";
 
+function getViewportTier() {
+  if (typeof window === "undefined") return "desktop";
+  const w = window.innerWidth || 1024;
+  if (w >= 1536) return "2xl";
+  if (w >= 768) return "desktop";
+  if (w >= 640) return "tablet";
+  return "mobile";
+}
+
+/** Tracks active viewport tier so hidden off-screen ad iframes never mount or log 0-CTR desktop impressions */
+function useViewportTier() {
+  const [tier, setTier] = useState(getViewportTier);
+  useEffect(() => {
+    function onResize() {
+      setTier(getViewportTier());
+    }
+    window.addEventListener("resize", onResize, { passive: true });
+    return () => window.removeEventListener("resize", onResize);
+  }, []);
+  return tier;
+}
+
 export const ADSTERRA_CINEMA_UNITS = {
   banner160x300: { key: "afe112f7261d84594814c43048d77082", width: 160, height: 300 },
   banner160x600: { key: "de8d99155898f835951bc3067c4645db", width: 160, height: 600 },
@@ -56,42 +78,31 @@ export function AdsterraIframeBanner({ adKey, width, height, label = "إعلان
   );
 }
 
-/** Responsive Top Leaderboard: 728x90 desktop, 468x60 tablet, 320x50 mobile */
+/** Responsive Top Leaderboard: mounts ONLY the unit matching the active viewport */
 export function TopResponsiveBanner() {
+  const tier = useViewportTier();
+  const unit =
+    tier === "mobile"
+      ? ADSTERRA_CINEMA_UNITS.banner320x50
+      : tier === "tablet"
+        ? ADSTERRA_CINEMA_UNITS.banner468x60
+        : ADSTERRA_CINEMA_UNITS.banner728x90;
   return (
     <div data-testid="cinema-top-leaderboard" className="my-3 flex w-full justify-center overflow-hidden">
-      <div className="hidden md:flex">
-        <AdsterraIframeBanner
-          adKey={ADSTERRA_CINEMA_UNITS.banner728x90.key}
-          width={728}
-          height={90}
-        />
-      </div>
-      <div className="hidden sm:flex md:hidden">
-        <AdsterraIframeBanner
-          adKey={ADSTERRA_CINEMA_UNITS.banner468x60.key}
-          width={468}
-          height={60}
-        />
-      </div>
-      <div className="flex sm:hidden">
-        <AdsterraIframeBanner
-          adKey={ADSTERRA_CINEMA_UNITS.banner320x50.key}
-          width={320}
-          height={50}
-        />
-      </div>
+      <AdsterraIframeBanner adKey={unit.key} width={unit.width} height={unit.height} />
     </div>
   );
 }
 
-/** Desktop Side Rails (2xl+ only so they never overlap the stream player) */
+/** Desktop Side Rails (2xl+ only so they never overlap the stream player or mount on smaller screens) */
 export function DesktopSideRails() {
+  const tier = useViewportTier();
+  if (tier !== "2xl") return null;
   return (
     <>
       <aside
         aria-label="إعلان جانبي أيمن"
-        className="fixed right-3 top-24 z-20 hidden 2xl:flex flex-col items-center"
+        className="fixed right-3 top-24 z-20 flex flex-col items-center"
       >
         <AdsterraIframeBanner
           adKey={ADSTERRA_CINEMA_UNITS.banner160x600.key}
@@ -101,7 +112,7 @@ export function DesktopSideRails() {
       </aside>
       <aside
         aria-label="إعلان جانبي أيسر"
-        className="fixed left-3 top-24 z-20 hidden 2xl:flex flex-col items-center"
+        className="fixed left-3 top-24 z-20 flex flex-col items-center"
       >
         <AdsterraIframeBanner
           adKey={ADSTERRA_CINEMA_UNITS.banner160x300.key}
@@ -150,53 +161,29 @@ export function MediumRectBanner() {
   );
 }
 
-/** Pre-player compact banner: 468x60 desktop/tablet, 320x50 mobile */
+/** Pre-player compact banner: 468x60 desktop/tablet, 320x50 mobile (single active mount) */
 export function PrePlayerBanner() {
+  const tier = useViewportTier();
+  const unit = tier === "mobile" ? ADSTERRA_CINEMA_UNITS.banner320x50 : ADSTERRA_CINEMA_UNITS.banner468x60;
   return (
     <div data-testid="cinema-pre-player-banner" className="my-2 flex w-full justify-center overflow-hidden">
-      <div className="hidden sm:flex">
-        <AdsterraIframeBanner
-          adKey={ADSTERRA_CINEMA_UNITS.banner468x60.key}
-          width={468}
-          height={60}
-        />
-      </div>
-      <div className="flex sm:hidden">
-        <AdsterraIframeBanner
-          adKey={ADSTERRA_CINEMA_UNITS.banner320x50.key}
-          width={320}
-          height={50}
-        />
-      </div>
+      <AdsterraIframeBanner adKey={unit.key} width={unit.width} height={unit.height} />
     </div>
   );
 }
 
-/** Bottom responsive leaderboard below tabs: 728x90 desktop, 468x60 tablet, 320x50 mobile */
+/** Bottom responsive leaderboard below tabs: single active mount */
 export function BottomTabsBanner() {
+  const tier = useViewportTier();
+  const unit =
+    tier === "mobile"
+      ? ADSTERRA_CINEMA_UNITS.banner320x50
+      : tier === "tablet"
+        ? ADSTERRA_CINEMA_UNITS.banner468x60
+        : ADSTERRA_CINEMA_UNITS.banner728x90;
   return (
     <div data-testid="cinema-bottom-banner" className="my-4 flex w-full justify-center overflow-hidden">
-      <div className="hidden md:flex">
-        <AdsterraIframeBanner
-          adKey={ADSTERRA_CINEMA_UNITS.banner728x90.key}
-          width={728}
-          height={90}
-        />
-      </div>
-      <div className="hidden sm:flex md:hidden">
-        <AdsterraIframeBanner
-          adKey={ADSTERRA_CINEMA_UNITS.banner468x60.key}
-          width={468}
-          height={60}
-        />
-      </div>
-      <div className="flex sm:hidden">
-        <AdsterraIframeBanner
-          adKey={ADSTERRA_CINEMA_UNITS.banner320x50.key}
-          width={320}
-          height={50}
-        />
-      </div>
+      <AdsterraIframeBanner adKey={unit.key} width={unit.width} height={unit.height} />
     </div>
   );
 }
@@ -229,8 +216,9 @@ export function SmartlinkVipButton() {
   );
 }
 
-/** Dismissible Sticky 320x50 Mobile Footer Banner */
+/** Dismissible Sticky 320x50 Mobile Footer Banner (mounts only on mobile/tablet <768px) */
 export function StickyMobileBanner() {
+  const tier = useViewportTier();
   const [dismissed, setDismissed] = useState(() => {
     try {
       return typeof window !== "undefined" && window.sessionStorage.getItem("kora_cinema_sticky_closed") === "1";
@@ -239,7 +227,7 @@ export function StickyMobileBanner() {
     }
   });
 
-  if (dismissed) return null;
+  if (dismissed || tier === "desktop" || tier === "2xl") return null;
 
   function handleClose() {
     setDismissed(true);

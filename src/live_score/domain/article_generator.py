@@ -4,11 +4,17 @@ from __future__ import annotations
 
 import html
 import json
+import os
 import re
 from datetime import datetime, timedelta, timezone
 from typing import Any, Mapping
 from urllib.parse import parse_qs, quote_plus, urlparse
 from zoneinfo import ZoneInfo
+
+
+def _get_site_base_url() -> str:
+    raw = (os.environ.get("BLOGGER_SITE_URL") or "https://modaraj360.blogspot.com").strip()
+    return raw.rstrip("/") or "https://modaraj360.blogspot.com"
 
 ADSTERRA_SMARTLINK_URL = "https://budgetezy.org/4/ae626546295ba9dbdec2ea24a521084c"
 
@@ -143,11 +149,13 @@ def _normalize_events(
                 team_name = away_name
 
         description = str(_attr(ev, "description_ar", "") or "").strip()
+        assist_player = str(_attr(ev, "assist_player", "") or _attr(ev, "assist", "") or "").strip()
         normalized.append(
             {
                 "minute": minute,
                 "type": event_type,
                 "player_name": player_name,
+                "assist_player": assist_player,
                 "team_name": team_name,
                 "description": description,
             }
@@ -389,6 +397,7 @@ def _build_schema_json(
     faq_items: list[tuple[str, str]] | None = None,
     modified_iso: str = "",
     images: list[str] | None = None,
+    events: list[dict[str, str]] | None = None,
 ) -> str:
     """Build unified Schema.org @graph JSON-LD (SportsEvent + NewsArticle + Speakable + BroadcastEvent + FAQPage + BreadcrumbList)."""
     if stage == "post_match":
@@ -450,7 +459,7 @@ def _build_schema_json(
         "organizer": {
             "@type": "Organization",
             "name": competition,
-            "url": "https://kora-live-to.blogspot.com/",
+            "url": f"{_get_site_base_url()}/",
         },
         "location": {
             "@type": "StadiumOrArena",
@@ -475,6 +484,7 @@ def _build_schema_json(
     if clean_images:
         sports_event["image"] = clean_images
 
+    site_url = _get_site_base_url()
     news_article: dict[str, Any] = {
         "@type": "NewsArticle",
         "headline": name,
@@ -482,8 +492,8 @@ def _build_schema_json(
         "datePublished": kickoff_iso,
         "dateModified": modified_iso or kickoff_iso,
         "inLanguage": "ar",
-        "author": {"@type": "Organization", "name": "كورة لايف"},
-        "publisher": {"@type": "Organization", "name": "كورة لايف"},
+        "author": {"@type": "Organization", "name": "مدرج 360"},
+        "publisher": {"@type": "Organization", "name": "مدرج 360"},
         "speakable": {
             "@type": "SpeakableSpecification",
             "cssSelector": [".post-title", ".aeo-answer-box"],
@@ -492,16 +502,65 @@ def _build_schema_json(
     if clean_images:
         news_article["image"] = clean_images
 
+    live_updates: list[dict[str, Any]] = []
+    for ev in events or []:
+        ev_type = (ev.get("type") or "").lower()
+        if "goal" in ev_type or "penalty" in ev_type or "red" in ev_type:
+            minute_val = ev.get("minute") or ""
+            player_val = ev.get("player_name") or ""
+            assist_val = ev.get("assist_player") or ""
+            headline_ev = (
+                f"هدف {player_val} ({minute_val}')"
+                if ("goal" in ev_type or "penalty" in ev_type)
+                else f"بطاقة حمراء: {player_val} ({minute_val}')"
+            )
+            if assist_val:
+                headline_ev += f" — صناعة {assist_val}"
+            live_updates.append(
+                {
+                    "@type": "BlogPosting",
+                    "headline": headline_ev,
+                    "articleBody": headline_ev,
+                    "datePublished": modified_iso or kickoff_iso,
+                }
+            )
+
+    live_blog_posting: dict[str, Any] = {
+        "@type": "LiveBlogPosting",
+        "headline": name,
+        "description": description,
+        "coverageStartTime": kickoff_iso,
+        "datePublished": kickoff_iso,
+        "dateModified": modified_iso or kickoff_iso,
+        "inLanguage": "ar",
+        "about": {"@id": sports_event_id},
+        "author": {"@type": "Organization", "name": "مدرج 360"},
+        "publisher": {"@type": "Organization", "name": "مدرج 360"},
+        "liveBlogUpdate": live_updates
+        or [
+            {
+                "@type": "BlogPosting",
+                "headline": f"تغطية مباراة {home} و{away} ({home_score} - {away_score})",
+                "articleBody": description,
+                "datePublished": modified_iso or kickoff_iso,
+            }
+        ],
+    }
+    if end_iso:
+        live_blog_posting["coverageEndTime"] = end_iso
+    if clean_images:
+        live_blog_posting["image"] = clean_images
+
     breadcrumb: dict[str, Any] = {
         "@type": "BreadcrumbList",
         "itemListElement": [
-            {"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://kora-live-to.blogspot.com/"},
-            {"@type": "ListItem", "position": 2, "name": competition, "item": "https://kora-live-to.blogspot.com/"},
+            {"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": f"{site_url}/"},
+            {"@type": "ListItem", "position": 2, "name": competition, "item": f"{site_url}/"},
             {"@type": "ListItem", "position": 3, "name": f"{home} ضد {away}"},
         ],
     }
 
-    graph: list[dict[str, Any]] = [sports_event, news_article, breadcrumb]
+    graph: list[dict[str, Any]] = [sports_event, news_article, live_blog_posting, breadcrumb]
 
     if faq_items:
         graph.append(
@@ -732,6 +791,52 @@ def _build_highlight_player_html(
       </a>
     </div>
   </div>"""
+
+
+def _build_goals_coverage_html(
+    *,
+    home_esc: str,
+    away_esc: str,
+    events: list[dict[str, str]],
+    home_score: int,
+    away_score: int,
+    stage: str,
+) -> str:
+    """Render an editorial 60:30:10 Goals & Key Moments coverage box."""
+    goals = [
+        ev
+        for ev in events
+        if "goal" in (ev.get("type") or "").lower() or "penalty" in (ev.get("type") or "").lower()
+    ]
+    if not goals and stage != "post_match":
+        return ""
+    items_html = []
+    for g in goals:
+        ev_type = (g.get("type") or "").lower()
+        minute_esc = html.escape(str(g.get("minute") or ""))
+        player_esc = html.escape(str(g.get("player_name") or "لاعب"))
+        assist = str(g.get("assist_player") or "").strip()
+        assist_part = f' <span style="color:#94a3b8;font-size:12px;">(صناعة: {html.escape(assist)})</span>' if assist else ""
+        tag = " (ركلة جزاء)" if "penalty" in ev_type else (" (هدف عكسي)" if "own" in ev_type else "")
+        items_html.append(
+            f'<li style="display:flex;align-items:center;gap:10px;padding:8px 12px;'
+            f'background:#162238;border-radius:10px;border:1px solid rgba(16,185,129,0.28);">'
+            f'<span style="background:#10b981;color:#070b14;font-weight:900;padding:2px 8px;border-radius:8px;font-size:12px;" dir="ltr">{minute_esc}\'</span>'
+            f'<span style="font-weight:800;color:#f8fafc;">⚽ {player_esc}{tag}{assist_part}</span>'
+            f'</li>'
+        )
+    list_body = (
+        f'<ul style="list-style:none;margin:0;padding:0;display:grid;gap:8px;">{"".join(items_html)}</ul>'
+        if items_html
+        else f'<p style="margin:0;color:#cbd5e1;font-size:14px;">انتهت المواجهة بنتيجة {home_score} - {away_score} بين {home_esc} و{away_esc} وسط متابعة حية دقيقة بدقيقة.</p>'
+    )
+    return f"""  <section class="goals-coverage-box" style="background:#111a2e;border:1px solid rgba(16,185,129,0.35);border-radius:16px;padding:18px;margin:18px 0;color:#f8fafc;">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap;gap:8px;">
+      <h2 style="margin:0;font-size:18px;font-weight:900;color:#10b981;">⚽ تغطية أهداف مباراة {home_esc} و{away_esc}</h2>
+      <span style="background:rgba(245,158,11,0.16);color:#fbbf24;border:1px solid rgba(245,158,11,0.4);padding:3px 10px;border-radius:999px;font-size:12px;font-weight:800;" dir="ltr">{home_score} - {away_score}</span>
+    </div>
+    {list_body}
+  </section>"""
 
 
 def _build_timeline_html(
@@ -1164,7 +1269,7 @@ def _build_related_matches_html(related_matches: list[Mapping[str, Any]] | None)
     if not links:
         return ""
     return f"""  <section class="kora-related-matches" style="background: rgba(15, 23, 42, 0.55); border: 1px solid rgba(148, 163, 184, 0.2); border-radius: 12px; padding: 16px 20px; margin: 24px 0;">
-    <h2 style="font-size: 18px; font-weight: 900; margin-top: 0; margin-bottom: 10px;">🔥 مباريات اليوم الأخرى في كورة لايف</h2>
+    <h2 style="font-size: 18px; font-weight: 900; margin-top: 0; margin-bottom: 10px;">🔥 مباريات اليوم الأخرى في مدرج 360</h2>
     <ul style="list-style: none; padding: 0; margin: 0;">
 {chr(10).join(links)}
     </ul>
@@ -1252,6 +1357,22 @@ def generate_blogger_article(
         lineups_confirmed=lineups_confirmed,
     )
 
+    events = _normalize_events(
+        match.get("events"),
+        home_name=home,
+        away_name=away,
+        home_team_id=match.get("home_team_id"),
+        away_team_id=match.get("away_team_id"),
+    )
+    goals_box_html = _build_goals_coverage_html(
+        home_esc=home_esc,
+        away_esc=away_esc,
+        events=events,
+        home_score=home_score,
+        away_score=away_score,
+        stage=normalized_stage,
+    )
+
     schema_json = _build_schema_json(
         home=home,
         away=away,
@@ -1267,6 +1388,7 @@ def generate_blogger_article(
         faq_items=faq_items,
         modified_iso=modified_iso,
         images=[str(match.get("home_logo") or ""), str(match.get("away_logo") or "")],
+        events=events,
     )
 
     aeo_box_html = _build_aeo_answer_box_html(
@@ -1295,9 +1417,9 @@ def generate_blogger_article(
 
     if normalized_stage == "pre_match":
         title = (
-            f"التشكيلة الرسمية وموعد مباراة {home} و{away} اليوم في {competition} والقنوات الناقلة | كورة لايف"
+            f"التشكيلة الرسمية وموعد مباراة {home} و{away} اليوم في {competition} والقنوات الناقلة | مدرج 360"
             if lineups_confirmed
-            else f"مشاهدة مباراة {home} و{away} بث مباشر اليوم في {competition} | يلا شوت كورة لايف"
+            else f"موعد مباراة {home} و{away} اليوم في {competition} والقنوات الناقلة والتشكيل | مدرج 360"
         )
         labels = ["بث مباشر", competition, "مباريات اليوم"] + (["التشكيلة الرسمية"] if lineups_confirmed else [])
         hero_card_html = _build_pre_match_hero_card_html(
@@ -1338,6 +1460,8 @@ def generate_blogger_article(
 {hero_card_html}
 
 {aeo_box_html}
+
+{goals_box_html}
 
   <h2 style="font-size: 20px; font-weight: 900; margin-top: 22px;">متى موعد مباراة {home_esc} و{away_esc} اليوم؟</h2>
   <p style="font-size: 16px; margin-bottom: 16px;">
@@ -1386,13 +1510,6 @@ def generate_blogger_article(
     else:
         title = f"أهداف وملخص مباراة {home} ({home_score} - {away_score}) {away} في {competition} وتفاصيل القمة"
         labels = ["أهداف وملخصات", "أهداف اليوم", competition]
-        events = _normalize_events(
-            match.get("events"),
-            home_name=home,
-            away_name=away,
-            home_team_id=match.get("home_team_id"),
-            away_team_id=match.get("away_team_id"),
-        )
         score_row = (
             f'\n      <tr style="border-bottom: 1px solid #e2e8f0;">'
             f'\n        <td style="padding: 10px 0; color: #64748b; font-weight: bold;">النتيجة النهائية:</td>'
@@ -1469,6 +1586,8 @@ def generate_blogger_article(
   </p>
 
 {aeo_box_html}
+
+{goals_box_html}
 
 {_build_adsterra_top_banner()}
 

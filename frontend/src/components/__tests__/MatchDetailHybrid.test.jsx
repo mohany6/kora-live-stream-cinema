@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 
 import * as api from "../../lib/api";
 import MatchDetailHybrid from "../MatchDetailHybrid";
+import { TopResponsiveBanner, StickyMobileBanner } from "../AdsterraCinemaAds";
 import { detailFixture, upcomingMatch } from "../../test/fixtures";
 
 describe("MatchDetailHybrid", () => {
@@ -40,7 +41,7 @@ describe("MatchDetailHybrid", () => {
     expect(screen.getAllByTestId("home-player")).toHaveLength(11);
     expect(screen.getAllByTestId("away-player")).toHaveLength(11);
     expect(screen.getByText("Thibaut Courtois")).toBeInTheDocument();
-    expect(screen.getByText("Robert Lewandowski")).toBeInTheDocument();
+    expect(screen.getAllByText("Robert Lewandowski").length).toBeGreaterThanOrEqual(1);
     expect(screen.getByTestId("home-formation")).toHaveTextContent("4-3-3");
     expect(screen.getByTestId("away-formation")).toHaveTextContent("4-3-3");
   });
@@ -231,5 +232,30 @@ describe("MatchDetailHybrid", () => {
     expect(screen.getByTestId("detail-score")).toHaveAttribute("dir", "rtl");
     expect(screen.getByTestId("detail-score-home")).toHaveTextContent("2");
     expect(screen.getByTestId("detail-score-away")).toHaveTextContent("1");
+  });
+
+  it("renders above-the-fold goals summary strip when match has goal events", () => {
+    render(<MatchDetailHybrid detail={detailFixture} onBack={vi.fn()} />);
+    const strip = screen.getByTestId("goals-summary-strip");
+    expect(strip).toBeInTheDocument();
+    expect(strip).toHaveTextContent("Kylian Mbappe");
+    expect(strip).toHaveTextContent("Robert Lewandowski");
+  });
+
+  it("mounts only the single active viewport banner on desktop and omits hidden mobile banners", () => {
+    const prevWidth = window.innerWidth;
+    window.innerWidth = 1280;
+    try {
+      const { container } = render(
+        <>
+          <TopResponsiveBanner />
+          <StickyMobileBanner />
+        </>,
+      );
+      expect(container.querySelectorAll("iframe")).toHaveLength(1);
+      expect(screen.queryByTestId("cinema-sticky-mobile")).not.toBeInTheDocument();
+    } finally {
+      window.innerWidth = prevWidth;
+    }
   });
 });

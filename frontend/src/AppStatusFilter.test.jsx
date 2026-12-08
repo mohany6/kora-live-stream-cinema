@@ -63,7 +63,7 @@ describe("Cloudflare SPA - Stream Cinema Match View & Blogger Bridge", () => {
 
     expect(screen.getByTestId("stream-cinema-redirect")).toBeInTheDocument();
     const redirectLink = screen.getByTestId("blogger-hub-redirect-link");
-    expect(redirectLink).toHaveAttribute("href", "https://kora-live-to.blogspot.com");
+    expect(redirectLink).toHaveAttribute("href", "https://modaraj360.blogspot.com");
   });
 
   it("renders the Blogger Hub bridge link in cinema header on /match/:id", async () => {
@@ -72,7 +72,7 @@ describe("Cloudflare SPA - Stream Cinema Match View & Blogger Bridge", () => {
 
     const bloggerLink = await screen.findByTestId("blogger-hub-link");
     expect(bloggerLink).toBeInTheDocument();
-    expect(bloggerLink).toHaveAttribute("href", "https://kora-live-to.blogspot.com");
+    expect(bloggerLink).toHaveAttribute("href", "https://modaraj360.blogspot.com");
     expect(bloggerLink).toHaveAttribute("target", "_blank");
   });
 

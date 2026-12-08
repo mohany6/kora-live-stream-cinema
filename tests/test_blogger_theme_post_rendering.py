@@ -49,7 +49,7 @@ def test_blogger_robots_txt_allows_search_and_ai_crawlers():
     txt = ROBOTS_PATH.read_text(encoding="utf-8")
     for bot in ("Googlebot", "GPTBot", "PerplexityBot", "ClaudeBot", "Google-Extended"):
         assert bot in txt, f"Missing crawler rule for {bot}"
-    assert "Sitemap: https://kora-live-to.blogspot.com/sitemap.xml" in txt
+    assert "Sitemap: https://modaraj360.blogspot.com/sitemap.xml" in txt
 
 
 def test_homepage_internal_post_links_60_30_10_and_valid_inpost_ad_keys():
@@ -58,8 +58,10 @@ def test_homepage_internal_post_links_60_30_10_and_valid_inpost_ad_keys():
     assert "<section class='home-articles-section'" in xml_text
     assert "<a class='home-article-card' expr:href='data:post.url'>" in xml_text
     # Fixes Desktop 0 clicks / wrong banner keys in mountBanner
-    assert "6703ea03ffb309455182c593d4e6ea81" in xml_text
-    assert "1cdf29d3af257663a92ffa6b5207a68a" in xml_text
+    assert "c120fb98254b000476cf5fd62278607a" in xml_text
+    assert "5a60b9dbe6f8414f7fa7c9192d98f170" in xml_text
+    assert "11755eeb66118e0296eb874eef66bfa2" in xml_text
+    assert "f26ab4ebda7f2ba9c84e021112691952" in xml_text
     assert "s.src = 'https://czernik.org/22/' + key;" in xml_text
     # 60:30:10 Stadium Editorial palette + Modaraj 360 brand
     assert "--bg-void: #070b14;" in xml_text

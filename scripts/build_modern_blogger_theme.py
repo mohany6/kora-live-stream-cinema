@@ -1407,7 +1407,7 @@ ADSTERRA_HEAD_GUARD_AND_LOADER = """  <!-- Crawler Guard + Deferred Adsterra Hea
           sb.type = 'text/javascript';
           sb.async = true;
           sb.setAttribute('data-cfasync', 'false');
-          sb.src = 'https://czernik.org/14/4d85a8908516d9c268b82f4a5df10c8a';
+          sb.src = 'https://czernik.org/14/e5f4c29f3795b3634045942e07e2b75d';
           document.head.appendChild(sb);
         } catch(e) {}
         try {
@@ -1418,7 +1418,7 @@ ADSTERRA_HEAD_GUARD_AND_LOADER = """  <!-- Crawler Guard + Deferred Adsterra Hea
             s.type = 'text/javascript';
             s.async = true;
             s.setAttribute('data-cfasync', 'false');
-            s.src = 'https://capitalhospitals.org/1/9d3379bfa7b20556e0328830cd7e5e7f';
+            s.src = 'https://capitalhospitals.org/1/e8d499152c19d140909cce3e592997dc';
             document.head.appendChild(s);
             localStorage.setItem('kora_popunder_last', now.toString());
           }
@@ -1435,12 +1435,12 @@ ADSTERRA_HEAD_GUARD_AND_LOADER = """  <!-- Crawler Guard + Deferred Adsterra Hea
 
 ADSTERRA_SKYSCRAPER_SCRIPT = """    <script type='text/javascript'>
     //<![CDATA[
-      (function(containerId) {
-        if (window.__koraIsCrawler || window.innerWidth < 1200) return;
+      (function(containerId, key, h) {
+        if (window.__koraIsCrawler || window.innerWidth < 1400) return;
         window.atOptions = {
-          'key' : 'bee904d3f2a415fcd8e41f64598a9680',
+          'key' : key,
           'format' : 'iframe',
-          'height' : 600,
+          'height' : h,
           'width' : 160,
           'params' : {}
         };
@@ -1448,10 +1448,10 @@ ADSTERRA_SKYSCRAPER_SCRIPT = """    <script type='text/javascript'>
         s.type = 'text/javascript';
         s.async = true;
         s.setAttribute('data-cfasync', 'false');
-        s.src = 'https://czernik.org/22/bee904d3f2a415fcd8e41f64598a9680';
+        s.src = 'https://czernik.org/22/' + key;
         var c = document.getElementById(containerId);
         if (c) c.appendChild(s);
-      })('__CONTAINER_ID__');
+      })('__CONTAINER_ID__', '__SKY_KEY__', __SKY_HEIGHT__);
     //]]>
     </script>"""
 
@@ -1459,10 +1459,10 @@ ADSTERRA_BILLBOARD_SCRIPT = """        <script type='text/javascript'>
         //<![CDATA[
           (function() {
             if (window.__koraIsCrawler) return;
-            var isMobile = !(window.innerWidth >= 768);
-            var key = isMobile ? '1cdf29d3af257663a92ffa6b5207a68a' : '6703ea03ffb309455182c593d4e6ea81';
-            var w = isMobile ? 320 : 728;
-            var h = isMobile ? 50 : 90;
+            var vw = window.innerWidth || 1024;
+            var key = vw >= 768 ? 'c120fb98254b000476cf5fd62278607a' : (vw >= 480 ? '5a60b9dbe6f8414f7fa7c9192d98f170' : '11755eeb66118e0296eb874eef66bfa2');
+            var w = vw >= 768 ? 728 : (vw >= 480 ? 468 : 320);
+            var h = vw >= 768 ? 90 : (vw >= 480 ? 60 : 50);
             window.atOptions = {
               'key' : key,
               'format' : 'iframe',
@@ -1490,7 +1490,7 @@ ADSTERRA_NATIVE_SCRIPT = """        <script type='text/javascript'>
             s.async = true;
             s.setAttribute('data-cfasync', 'false');
             s.setAttribute('fetchpriority', 'high');
-            s.src = 'https://czernik.org/21/f1180bd1a9f13152d2247022e3f6f1b0';
+            s.src = 'https://czernik.org/21/88e25e6a1f106664d8f4d7235cbd7f88';
             var c = document.getElementById('adSlotInfeed');
             if (c) c.appendChild(s);
           })();
@@ -1811,7 +1811,7 @@ _COMMON_THEME_RUNTIME_JS = r"""
       if (modal) modal.style.display = "flex";
       if (playerContainer) {
         var pUrl = (typeof PLATFORM_URL !== "undefined" && PLATFORM_URL) ? PLATFORM_URL : "";
-        var iframeSrc = (pUrl && matchId) ? (pUrl + "/match/" + matchId) : "https://budgetezy.org/4/ae626546295ba9dbdec2ea24a521084c";
+        var iframeSrc = (pUrl && matchId) ? (pUrl + "/match/" + matchId) : "https://budgetezy.org/4/989f99dfd43aed4e0eeaf0e91ce40a5b";
         playerContainer.innerHTML = '<iframe src="' + iframeSrc + '" style="position:absolute;top:0;left:0;width:100%;height:100%;border:none;" allowfullscreen="true" allow="autoplay; encrypted-media"></iframe>';
       }
     }
@@ -1830,7 +1830,7 @@ _COMMON_THEME_RUNTIME_JS = r"""
         else btns[i].classList.remove("active");
       }
       if (serverNum === 2) {
-        var vipLinks = ["https://budgetezy.org/4/ae626546295ba9dbdec2ea24a521084c", "https://asiafilm.org/4/67d5c06c56eb1c96b2ff42f4dc88412e"];
+        var vipLinks = ["https://budgetezy.org/4/989f99dfd43aed4e0eeaf0e91ce40a5b", "https://asiafilm.org/4/67d5c06c56eb1c96b2ff42f4dc88412e"];
         var target = vipLinks[Math.floor(Math.random() * vipLinks.length)];
         window.open(target, "_blank");
       }
@@ -2065,8 +2065,8 @@ def build_preview_html() -> str:
     platform_url = get_platform_url()
     runtime_js = _build_theme_runtime_js(platform_url)
     today_cards = "\n".join(render_match_card(m, platform_url) for m in MULTI_DAY_DATA["today"])
-    sky_left = ADSTERRA_SKYSCRAPER_SCRIPT.replace("__CONTAINER_ID__", "adsterra-skyscraper-left")
-    sky_right = ADSTERRA_SKYSCRAPER_SCRIPT.replace("__CONTAINER_ID__", "adsterra-skyscraper-right")
+    sky_left = ADSTERRA_SKYSCRAPER_SCRIPT.replace("__CONTAINER_ID__", "adsterra-skyscraper-left").replace("__SKY_KEY__", "fe51ff06b93ea35c69165057e98bce02").replace("__SKY_HEIGHT__", "600")
+    sky_right = ADSTERRA_SKYSCRAPER_SCRIPT.replace("__CONTAINER_ID__", "adsterra-skyscraper-right").replace("__SKY_KEY__", "6a67dcf8914916c2095bb83e6a1ce2b9").replace("__SKY_HEIGHT__", "300")
 
     return f"""<!DOCTYPE html>
 <html lang="ar" dir="rtl">
@@ -2164,7 +2164,7 @@ def build_preview_html() -> str:
     <div class="ad-slot-infeed" id="adSlotInfeed" data-ad-slot="ad-slot-infeed" style="padding:18px 12px; min-height:100px;">
       <span class="ad-tag-badge" style="position:static; margin-bottom:6px;">إعلان مخصص</span>
 {ADSTERRA_NATIVE_SCRIPT}
-      <div id="container-f1180bd1a9f13152d2247022e3f6f1b0"></div>
+      <div id="container-88e25e6a1f106664d8f4d7235cbd7f88"></div>
     </div>
 
     <!-- Semantic SEO Evergreen Article Block (400+ words) -->
@@ -2277,7 +2277,7 @@ def build_preview_html() -> str:
     <div style="font-size:12px; font-weight:bold; color:var(--text-silver); display:flex; align-items:center; gap:12px;">
       <span style="background:var(--accent-red); color:white; padding:2px 8px; border-radius:10px; font-size:10px;">بث حي</span>
       <span>مباريات اليوم مباشرة عبر السيرفرات السريعة (VIP)</span>
-      <a href="https://budgetezy.org/4/ae626546295ba9dbdec2ea24a521084c" id="stickySmartlinkBtn" target="_blank" rel="noopener noreferrer" style="background:var(--accent-emerald); color:white; padding:4px 14px; border-radius:20px; text-decoration:none; font-weight:800;">شاهد الآن ⚡</a>
+      <a href="https://budgetezy.org/4/989f99dfd43aed4e0eeaf0e91ce40a5b" id="stickySmartlinkBtn" target="_blank" rel="noopener noreferrer" style="background:var(--accent-emerald); color:white; padding:4px 14px; border-radius:20px; text-decoration:none; font-weight:800;">شاهد الآن ⚡</a>
       <a href="https://asiafilm.org/4/67d5c06c56eb1c96b2ff42f4dc88412e" id="stickySmartlinkVip" target="_blank" rel="noopener noreferrer" style="display:none;">سيرفر VIP بديل</a>
     </div>
   </div>
@@ -2298,8 +2298,8 @@ def build_blogger_xml() -> str:
     import html as _html
     import os as _os
 
-    sky_left = ADSTERRA_SKYSCRAPER_SCRIPT.replace("__CONTAINER_ID__", "adsterra-skyscraper-left")
-    sky_right = ADSTERRA_SKYSCRAPER_SCRIPT.replace("__CONTAINER_ID__", "adsterra-skyscraper-right")
+    sky_left = ADSTERRA_SKYSCRAPER_SCRIPT.replace("__CONTAINER_ID__", "adsterra-skyscraper-left").replace("__SKY_KEY__", "fe51ff06b93ea35c69165057e98bce02").replace("__SKY_HEIGHT__", "600")
+    sky_right = ADSTERRA_SKYSCRAPER_SCRIPT.replace("__CONTAINER_ID__", "adsterra-skyscraper-right").replace("__SKY_KEY__", "6a67dcf8914916c2095bb83e6a1ce2b9").replace("__SKY_HEIGHT__", "300")
     bing_token = _os.environ.get("BING_MSVALIDATE_TOKEN", "").strip()
     bing_meta_tag = (
         f"  <meta content='{_html.escape(bing_token, quote=True)}' name='msvalidate.01'/>\n"
@@ -2455,7 +2455,7 @@ def build_blogger_xml() -> str:
       <div class='ad-slot-infeed' id='adSlotInfeed' style='padding:18px 12px; min-height:100px;'>
         <span class='ad-tag-badge' style='position:static; margin-bottom:6px;'>إعلان مخصص</span>
 {ADSTERRA_NATIVE_SCRIPT}
-        <div id='container-f1180bd1a9f13152d2247022e3f6f1b0'></div>
+        <div id='container-88e25e6a1f106664d8f4d7235cbd7f88'></div>
       </div>
 
       <!-- Semantic SEO Evergreen Article Block (400+ words) -->
@@ -2560,14 +2560,15 @@ def build_blogger_xml() -> str:
                 <!-- In-Post Adsterra Slot 2: Mid/Post-Content Native Banner (Lazy-Loaded via IntersectionObserver) -->
                 <div class='kora-inpost-ad-slot' data-ad-zone='post-mid' id='adsterra-post-mid'>
                   <span class='ad-tag-badge' style='position:static;'>محتوى مقترح</span>
-                  <div id='container-f1180bd1a9f13152d2247022e3f6f1b0'></div>
+                  <div id='container-88e25e6a1f106664d8f4d7235cbd7f88'></div>
                 </div>
 
-                <!-- In-Post Adsterra Slot 3: Bottom High-Intent Smartlink & Action Zone -->
+                <!-- In-Post Adsterra Slot 3: Bottom 300x250 Rect + High-Intent Smartlink & Action Zone -->
                 <div class='kora-inpost-ad-slot' data-ad-zone='post-bottom' id='adsterra-post-bottom'>
                   <span class='ad-tag-badge' style='position:static;'>روابط المباراة السريعة</span>
+                  <div id='adsterra-post-rect300' style='margin:8px auto;'></div>
                   <div class='kora-smartlink-cta-row'>
-                    <a class='kora-smartlink-btn' href='https://budgetezy.org/4/ae626546295ba9dbdec2ea24a521084c' rel='noopener noreferrer nofollow' target='_blank'>⚡ مركز الإحصائيات والنتائج الحية</a>
+                    <a class='kora-smartlink-btn' href='https://budgetezy.org/4/989f99dfd43aed4e0eeaf0e91ce40a5b' rel='noopener noreferrer nofollow' target='_blank'>⚡ مركز الإحصائيات والنتائج الحية</a>
                     <a class='kora-smartlink-btn secondary' href='https://asiafilm.org/4/67d5c06c56eb1c96b2ff42f4dc88412e' rel='noopener noreferrer nofollow' target='_blank'>📊 جدول الترتيب والهدافين المباشر</a>
                   </div>
                 </div>
@@ -2580,10 +2581,10 @@ def build_blogger_xml() -> str:
                     function mountBanner(container) {{
                       if (!container || container.getAttribute('data-loaded') === '1') return;
                       container.setAttribute('data-loaded', '1');
-                      var isMobile = window.innerWidth < 768;
-                      var w = isMobile ? 320 : 728;
-                      var h = isMobile ? 50 : 90;
-                      var key = isMobile ? '1cdf29d3af257663a92ffa6b5207a68a' : '6703ea03ffb309455182c593d4e6ea81';
+                      var vw = window.innerWidth || 1024;
+                      var w = vw >= 768 ? 728 : (vw >= 480 ? 468 : 320);
+                      var h = vw >= 768 ? 90 : (vw >= 480 ? 60 : 50);
+                      var key = vw >= 768 ? 'c120fb98254b000476cf5fd62278607a' : (vw >= 480 ? '5a60b9dbe6f8414f7fa7c9192d98f170' : '11755eeb66118e0296eb874eef66bfa2');
                       var cfg = document.createElement('script');
                       cfg.type = 'text/javascript';
                       cfg.text = 'atOptions = {{"key":"' + key + '","format":"iframe","height":' + h + ',"width":' + w + ',"params":{{}}}};';
@@ -2603,12 +2604,29 @@ def build_blogger_xml() -> str:
                       s.type = 'text/javascript';
                       s.async = true;
                       s.setAttribute('data-cfasync', 'false');
-                      s.src = 'https://czernik.org/21/f1180bd1a9f13152d2247022e3f6f1b0';
+                      s.src = 'https://czernik.org/21/88e25e6a1f106664d8f4d7235cbd7f88';
                       container.appendChild(s);
+                    }}
+
+                    function mountRect300(container) {{
+                      var target = document.getElementById('adsterra-post-rect300');
+                      if (!container || !target || container.getAttribute('data-loaded') === '1') return;
+                      container.setAttribute('data-loaded', '1');
+                      var cfg = document.createElement('script');
+                      cfg.type = 'text/javascript';
+                      cfg.text = 'atOptions = {{"key":"f26ab4ebda7f2ba9c84e021112691952","format":"iframe","height":250,"width":300,"params":{{}}}};';
+                      var s = document.createElement('script');
+                      s.type = 'text/javascript';
+                      s.async = true;
+                      s.setAttribute('data-cfasync', 'false');
+                      s.src = 'https://czernik.org/22/f26ab4ebda7f2ba9c84e021112691952';
+                      target.appendChild(cfg);
+                      target.appendChild(s);
                     }}
 
                     var topEl = document.getElementById('adsterra-post-top');
                     var midEl = document.getElementById('adsterra-post-mid');
+                    var botEl = document.getElementById('adsterra-post-bottom');
                     var midMount = document.querySelector('.kora-inpost-ad-mid');
                     if (midMount && midEl) {{
                       midMount.parentNode.insertBefore(midEl, midMount.nextSibling);
@@ -2621,14 +2639,17 @@ def build_blogger_xml() -> str:
                           var zone = entry.target.getAttribute('data-ad-zone');
                           if (zone === 'post-top') mountBanner(entry.target);
                           if (zone === 'post-mid') mountNative(entry.target);
+                          if (zone === 'post-bottom') mountRect300(entry.target);
                           io.unobserve(entry.target);
                         }});
                       }}, {{ rootMargin: '250px 0px' }});
                       if (topEl) io.observe(topEl);
                       if (midEl) io.observe(midEl);
+                      if (botEl) io.observe(botEl);
                     }} else {{
                       mountBanner(topEl);
                       mountNative(midEl);
+                      mountRect300(botEl);
                     }}
                   }})();
                 //]]>
@@ -2680,7 +2701,7 @@ def build_blogger_xml() -> str:
     <div style='font-size:12px; font-weight:bold; color:var(--text-silver); display:flex; align-items:center; gap:12px;'>
       <span style='background:var(--accent-red); color:white; padding:2px 8px; border-radius:10px; font-size:10px;'>بث حي</span>
       <span>مباريات اليوم مباشرة عبر السيرفرات السريعة (VIP)</span>
-      <a href='https://budgetezy.org/4/ae626546295ba9dbdec2ea24a521084c' id='stickySmartlinkBtn' rel='noopener noreferrer' style='background:var(--accent-emerald); color:white; padding:4px 14px; border-radius:20px; text-decoration:none; font-weight:800;' target='_blank'>شاهد الآن ⚡</a>
+      <a href='https://budgetezy.org/4/989f99dfd43aed4e0eeaf0e91ce40a5b' id='stickySmartlinkBtn' rel='noopener noreferrer' style='background:var(--accent-emerald); color:white; padding:4px 14px; border-radius:20px; text-decoration:none; font-weight:800;' target='_blank'>شاهد الآن ⚡</a>
       <a href='https://asiafilm.org/4/67d5c06c56eb1c96b2ff42f4dc88412e' id='stickySmartlinkVip' rel='noopener noreferrer' style='display:none;' target='_blank'>سيرفر VIP بديل</a>
     </div>
   </div>

@@ -16,7 +16,7 @@ def _get_site_base_url() -> str:
     raw = (os.environ.get("BLOGGER_SITE_URL") or "https://modaraj360.blogspot.com").strip()
     return raw.rstrip("/") or "https://modaraj360.blogspot.com"
 
-ADSTERRA_SMARTLINK_URL = "https://budgetezy.org/4/ae626546295ba9dbdec2ea24a521084c"
+ADSTERRA_SMARTLINK_URL = "https://budgetezy.org/4/989f99dfd43aed4e0eeaf0e91ce40a5b"
 
 _EVENT_META: dict[str, tuple[str, str, str]] = {
     "goal": ("⚽", "هدف", "#10b981"),
@@ -602,14 +602,14 @@ def _build_adsterra_top_banner() -> str:
   <div style="text-align: center; margin: 20px 0; overflow: hidden;">
     <script>
       atOptions = {
-        'key' : '6703ea03ffb309455182c593d4e6ea81',
+        'key' : 'c120fb98254b000476cf5fd62278607a',
         'format' : 'iframe',
         'height' : 90,
         'width' : 728,
         'params' : {}
       };
     </script>
-    <script data-cfasync="false" src="https://czernik.org/22/6703ea03ffb309455182c593d4e6ea81"></script>
+    <script data-cfasync="false" src="https://czernik.org/22/c120fb98254b000476cf5fd62278607a"></script>
   </div>"""
 
 
@@ -627,12 +627,12 @@ def _build_adsterra_smartlink_block(button_label: str) -> str:
 def _build_adsterra_footer_blocks() -> str:
     return """  <!-- Adsterra Native Banner -->
   <div style="margin: 25px 0; text-align: center;">
-    <script async="async" fetchpriority="high" data-cfasync="false" src="https://czernik.org/21/f1180bd1a9f13152d2247022e3f6f1b0"></script>
-    <div id="container-f1180bd1a9f13152d2247022e3f6f1b0"></div>
+    <script async="async" fetchpriority="high" data-cfasync="false" src="https://czernik.org/21/88e25e6a1f106664d8f4d7235cbd7f88"></script>
+    <div id="container-88e25e6a1f106664d8f4d7235cbd7f88"></div>
   </div>
 
   <!-- Adsterra SocialBar -->
-  <script data-cfasync="false" src="https://czernik.org/14/4d85a8908516d9c268b82f4a5df10c8a"></script>"""
+  <script data-cfasync="false" src="https://czernik.org/14/e5f4c29f3795b3634045942e07e2b75d"></script>"""
 
 
 def _build_match_card_html(

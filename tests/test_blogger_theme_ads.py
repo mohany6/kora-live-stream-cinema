@@ -14,7 +14,7 @@ def test_adsterra_popunder_and_frequency_capping():
     """Verify Popunder tag exists with 20-minute localStorage frequency capping."""
     html = build_preview_html()
     xml = build_blogger_xml()
-    popunder_url = "https://capitalhospitals.org/1/9d3379bfa7b20556e0328830cd7e5e7f"
+    popunder_url = "https://capitalhospitals.org/1/e8d499152c19d140909cce3e592997dc"
     
     assert popunder_url in html
     assert popunder_url in xml
@@ -26,9 +26,9 @@ def test_adsterra_socialbar_and_billboard_keys():
     """Verify SocialBar, 728x90 desktop, and 320x50 mobile keys are present."""
     html = build_preview_html()
     xml = build_blogger_xml()
-    socialbar_url = "https://czernik.org/14/4d85a8908516d9c268b82f4a5df10c8a"
-    key_728 = "6703ea03ffb309455182c593d4e6ea81"
-    key_320 = "1cdf29d3af257663a92ffa6b5207a68a"
+    socialbar_url = "https://czernik.org/14/e5f4c29f3795b3634045942e07e2b75d"
+    key_728 = "c120fb98254b000476cf5fd62278607a"
+    key_320 = "11755eeb66118e0296eb874eef66bfa2"
 
     for content in (html, xml):
         assert socialbar_url in content
@@ -41,7 +41,7 @@ def test_adsterra_skyscraper_sidebars():
     """Verify 160x600 skyscraper ad tags exist for desktop sidebars."""
     html = build_preview_html()
     xml = build_blogger_xml()
-    key_160 = "bee904d3f2a415fcd8e41f64598a9680"
+    key_160 = "fe51ff06b93ea35c69165057e98bce02"
 
     for content in (html, xml):
         assert key_160 in content
@@ -52,9 +52,9 @@ def test_adsterra_native_banner_and_smartlinks():
     """Verify Native Banner container and smartlink rotation logic exist."""
     html = build_preview_html()
     xml = build_blogger_xml()
-    native_script = "https://czernik.org/21/f1180bd1a9f13152d2247022e3f6f1b0"
-    native_div = "container-f1180bd1a9f13152d2247022e3f6f1b0"
-    smartlink_1 = "https://budgetezy.org/4/ae626546295ba9dbdec2ea24a521084c"
+    native_script = "https://czernik.org/21/88e25e6a1f106664d8f4d7235cbd7f88"
+    native_div = "container-88e25e6a1f106664d8f4d7235cbd7f88"
+    smartlink_1 = "https://budgetezy.org/4/989f99dfd43aed4e0eeaf0e91ce40a5b"
     smartlink_2 = "https://asiafilm.org/4/67d5c06c56eb1c96b2ff42f4dc88412e"
 
     for content in (html, xml):

@@ -1,0 +1,104 @@
+name: Daily News, Matchday Hub & Evergreen Standings Tables
+
+on:
+  schedule:
+    - cron: "17,47 * * * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Workflow mode (all, hub, news, standings)"
+        required: false
+        default: "all"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-news-and-tables-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  news-and-tables:
+    name: Publish News, Matchday Hub & Standings
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+          cache-dependency-path: requirements.txt
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Publish or update Daily Matchday Hub (Blogger in-place PATCH)
+        if: github.event.inputs.mode == '' || github.event.inputs.mode == 'all' || github.event.inputs.mode == 'hub'
+        continue-on-error: true
+        env:
+          BLOGGER_BLOG_ID: ${{ secrets.BLOGGER_BLOG_ID }}
+          BLOGGER_CLIENT_SECRETS: ${{ secrets.BLOGGER_CLIENT_SECRETS }}
+          BLOGGER_CLIENT_ID: ${{ secrets.BLOGGER_CLIENT_ID }}
+          BLOGGER_CLIENT_SECRET: ${{ secrets.BLOGGER_CLIENT_SECRET }}
+          BLOGGER_REFRESH_TOKEN: ${{ secrets.BLOGGER_REFRESH_TOKEN }}
+          BLOGGER_ACCESS_TOKEN: ${{ secrets.BLOGGER_ACCESS_TOKEN }}
+          LIVE_SCORE_API_URL: ${{ secrets.LIVE_SCORE_API_URL }}
+          LIVE_SCORE_LEAGUES: ${{ secrets.LIVE_SCORE_LEAGUES }}
+        run: python scripts/auto_matchday_hub.py --soft-fail
+
+      - name: Publish Breaking Football News (RSS -> Arabic Rewrite -> Blogger & FB)
+        if: github.event.inputs.mode == '' || github.event.inputs.mode == 'all' || github.event.inputs.mode == 'news'
+        continue-on-error: true
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          NEWS_RSS_FEEDS: ${{ vars.NEWS_RSS_FEEDS }}
+          BLOGGER_BLOG_ID: ${{ secrets.BLOGGER_BLOG_ID }}
+          BLOGGER_CLIENT_SECRETS: ${{ secrets.BLOGGER_CLIENT_SECRETS }}
+          BLOGGER_CLIENT_ID: ${{ secrets.BLOGGER_CLIENT_ID }}
+          BLOGGER_CLIENT_SECRET: ${{ secrets.BLOGGER_CLIENT_SECRET }}
+          BLOGGER_REFRESH_TOKEN: ${{ secrets.BLOGGER_REFRESH_TOKEN }}
+          BLOGGER_ACCESS_TOKEN: ${{ secrets.BLOGGER_ACCESS_TOKEN }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_ACCESS_TOKEN: ${{ secrets.FB_PAGE_ACCESS_TOKEN }}
+        run: python scripts/auto_news_publisher.py --soft-fail
+
+      - name: Update Evergreen League Standings Tables & FB Posters
+        if: github.event.inputs.mode == '' || github.event.inputs.mode == 'all' || github.event.inputs.mode == 'standings'
+        continue-on-error: true
+        env:
+          BLOGGER_BLOG_ID: ${{ secrets.BLOGGER_BLOG_ID }}
+          BLOGGER_CLIENT_SECRETS: ${{ secrets.BLOGGER_CLIENT_SECRETS }}
+          BLOGGER_CLIENT_ID: ${{ secrets.BLOGGER_CLIENT_ID }}
+          BLOGGER_CLIENT_SECRET: ${{ secrets.BLOGGER_CLIENT_SECRET }}
+          BLOGGER_REFRESH_TOKEN: ${{ secrets.BLOGGER_REFRESH_TOKEN }}
+          BLOGGER_ACCESS_TOKEN: ${{ secrets.BLOGGER_ACCESS_TOKEN }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_ACCESS_TOKEN: ${{ secrets.FB_PAGE_ACCESS_TOKEN }}
+        run: python scripts/auto_standings_publisher.py --soft-fail
+
+      - name: Commit and push published news, hubs & standings caches
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for file in data/published_news.json data/published_hubs.json data/published_standings.json data/published_facebook.json; do
+            if [ -f "$file" ]; then
+              git add "$file"
+            fi
+          done
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(news-tables): update published news, hubs, and standings [skip ci]"
+            git push || (git pull --rebase -X theirs --autostash origin "${GITHUB_REF_NAME}" && git push)
+          else
+            echo "No news/hub/standings cache changes to commit."
+          fi

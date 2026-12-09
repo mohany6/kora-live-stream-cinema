@@ -1082,3 +1082,207 @@ def build_goal_alert_poster_html(
   </div>
 </body>
 </html>"""
+
+
+_NEWS_CATEGORY_LABELS_AR: dict[str, tuple[str, str]] = {
+    "injury": ("🚨 إصابة وتحديث طبي", "#E11D48"),
+    "lineup": ("👕 التشكيل الرسمي والقائمة", "#0EA5E9"),
+    "press_conference": ("🎙️ مؤتمر صحفي وتصريحات", "#7C3AED"),
+    "transfer": ("🔁 أخبار الانتقالات", "#10B981"),
+    "match_preview": ("⚽ تغطية ما قبل القمة", "#F5B700"),
+    "general": ("📰 خبر عاجل — مدرج 360", "#F5B700"),
+}
+
+
+def build_breaking_news_poster_html(
+    *,
+    title: str,
+    category: str = "general",
+    source_name: str = "مدرج 360",
+    entities: Sequence[str] = (),
+    date_label: str = "",
+) -> str:
+    """Build a 1080x1350 (4:5) Stadium Editorial Breaking News poster for Facebook."""
+    badge_text, accent = _NEWS_CATEGORY_LABELS_AR.get(category, _NEWS_CATEGORY_LABELS_AR["general"])
+    title_esc = _esc(title)
+    source_esc = _esc(source_name)
+    date_esc = _esc(date_label or "تغطية اليوم")
+    chips = "".join(
+        f'<span style="background:rgba(245,183,0,0.16);border:1px solid rgba(245,183,0,0.45);'
+        f'color:#F5B700;padding:8px 18px;border-radius:999px;font-size:22px;font-weight:800;">{_esc(e)}</span>'
+        for e in list(entities)[:4] if str(e).strip()
+    )
+    backdrop = _stadium_backdrop_css()
+    return f"""<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+    body {{
+      width: 1080px; height: 1350px; overflow: hidden;
+      font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+      color: #F8FAFC;
+      {backdrop}
+    }}
+    .poster {{
+      width: 100%; height: 100%; padding: 56px;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }}
+    .top-bar {{ display: flex; justify-content: space-between; align-items: center; }}
+    .brand {{ font-size: 32px; font-weight: 900; color: #F5B700; }}
+    .badge {{
+      background: {accent}; color: #FFFFFF; padding: 12px 26px;
+      border-radius: 999px; font-size: 26px; font-weight: 900;
+    }}
+    .hero-card {{
+      background: rgba(18, 21, 40, 0.94);
+      border: 2px solid {accent};
+      border-radius: 28px;
+      padding: 54px 48px;
+      box-shadow: 0 28px 70px rgba(0,0,0,0.65);
+    }}
+    .headline {{
+      font-size: 52px; font-weight: 900; line-height: 1.4; color: #FFFFFF;
+      margin-bottom: 36px;
+    }}
+    .chips {{ display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 30px; }}
+    .meta {{
+      border-top: 1px solid rgba(148,163,184,0.22);
+      padding-top: 22px; display: flex; justify-content: space-between;
+      font-size: 24px; color: #CBD5E1; font-weight: 700;
+    }}
+    .footer {{
+      text-align: center; background: #121528;
+      border: 1px solid rgba(245, 183, 0, 0.45);
+      border-radius: 16px; padding: 20px; font-size: 26px; font-weight: 900; color: #F5B700;
+    }}
+  </style>
+</head>
+<body>
+  <div class="poster">
+    <div class="top-bar">
+      <div class="brand">⚽ مدرج 360</div>
+      <div class="badge">{_esc(badge_text)}</div>
+    </div>
+    <div class="hero-card">
+      <div class="headline">{title_esc}</div>
+      <div class="chips">{chips}</div>
+      <div class="meta">
+        <span>📰 المصدر: {source_esc}</span>
+        <span>📅 {date_esc}</span>
+      </div>
+    </div>
+    <div class="footer">📌 التفاصيل الكاملة في أول تعليق — شاركنا رأيك 👇</div>
+  </div>
+</body>
+</html>"""
+
+
+def build_standings_poster_html(
+    *,
+    league_ar: str,
+    rows: Sequence[Mapping[str, Any]],
+    date_label: str = "",
+    max_rows: int = 10,
+) -> str:
+    """Build a 1080x1350 (4:5) Stadium Editorial League Standings Table poster for Facebook."""
+    league_esc = _esc(league_ar)
+    date_esc = _esc(date_label or "تحديث مباشر")
+    backdrop = _stadium_backdrop_css()
+
+    tr_html: list[str] = []
+    for idx, row in enumerate(list(rows)[:max_rows], start=1):
+        pos = int(row.get("position") or idx)
+        team = _esc(row.get("team_name_ar") or row.get("team_name") or "")
+        played = int(row.get("played") or 0)
+        won = int(row.get("won") or 0)
+        drawn = int(row.get("drawn") or 0)
+        lost = int(row.get("lost") or 0)
+        gf = int(row.get("goals_for") or 0)
+        ga = int(row.get("goals_against") or 0)
+        gd = gf - ga
+        gd_str = f"+{gd}" if gd > 0 else str(gd)
+        pts = int(row.get("points") or 0)
+        pos_bg = "#F5B700" if pos == 1 else ("#10B981" if pos <= 4 else "#334155")
+        pos_fg = "#070812" if pos <= 4 else "#F8FAFC"
+        tr_html.append(
+            f'<tr style="border-bottom:1px solid rgba(148,163,184,0.16);">'
+            f'<td style="padding:14px 10px;"><span style="display:inline-block;width:36px;height:36px;line-height:36px;text-align:center;border-radius:10px;background:{pos_bg};color:{pos_fg};font-weight:900;font-size:20px;">{pos}</span></td>'
+            f'<td style="padding:14px 10px;font-weight:900;font-size:24px;color:#FFFFFF;">{team}</td>'
+            f'<td style="padding:14px 8px;text-align:center;font-size:22px;color:#CBD5E1;">{played}</td>'
+            f'<td style="padding:14px 8px;text-align:center;font-size:22px;color:#CBD5E1;">{won}</td>'
+            f'<td style="padding:14px 8px;text-align:center;font-size:22px;color:#CBD5E1;">{drawn}</td>'
+            f'<td style="padding:14px 8px;text-align:center;font-size:22px;color:#CBD5E1;">{lost}</td>'
+            f'<td style="padding:14px 8px;text-align:center;font-size:22px;color:#94A3B8;" dir="ltr">{gd_str}</td>'
+            f'<td style="padding:14px 12px;text-align:center;font-size:26px;font-weight:900;color:#F5B700;">{pts}</td>'
+            f"</tr>"
+        )
+
+    return f"""<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+    body {{
+      width: 1080px; height: 1350px; overflow: hidden;
+      font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+      color: #F8FAFC;
+      {backdrop}
+    }}
+    .poster {{
+      width: 100%; height: 100%; padding: 48px;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }}
+    .header {{ display: flex; justify-content: space-between; align-items: center; }}
+    .title-box h1 {{ font-size: 42px; font-weight: 900; color: #F5B700; }}
+    .title-box p {{ font-size: 22px; color: #CBD5E1; margin-top: 4px; }}
+    .brand-pill {{
+      background: #E11D48; color: #FFFFFF; padding: 10px 24px;
+      border-radius: 999px; font-size: 24px; font-weight: 900;
+    }}
+    .table-card {{
+      background: rgba(18, 21, 40, 0.94);
+      border: 2px solid rgba(245, 183, 0, 0.4);
+      border-radius: 24px;
+      padding: 20px 24px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.65);
+    }}
+    table {{ width: 100%; border-collapse: collapse; }}
+    th {{
+      color: #F5B700; font-size: 20px; font-weight: 900;
+      padding: 12px 8px; text-align: center;
+      border-bottom: 2px solid rgba(245, 183, 0, 0.35);
+    }}
+    th.team-col {{ text-align: right; }}
+    .footer {{
+      text-align: center; background: #121528;
+      border: 1px solid rgba(245, 183, 0, 0.45);
+      border-radius: 16px; padding: 18px; font-size: 24px; font-weight: 900; color: #F5B700;
+    }}
+  </style>
+</head>
+<body>
+  <div class="poster">
+    <div class="header">
+      <div class="title-box">
+        <h1>🏆 جدول ترتيب {league_esc}</h1>
+        <p>الترتيب المحدث للأندية • {date_esc}</p>
+      </div>
+      <div class="brand-pill">مدرج 360</div>
+    </div>
+    <div class="table-card">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th><th class="team-col">الفريق</th><th>لعب</th><th>ف</th><th>ت</th><th>خ</th><th>+/-</th><th>نقاط</th>
+          </tr>
+        </thead>
+        <tbody>{"".join(tr_html)}</tbody>
+      </table>
+    </div>
+    <div class="footer">📊 الجدول الكامل وتفاصيل المراكز في أول تعليق 👇 — #مدرج_360</div>
+  </div>
+</body>
+</html>"""

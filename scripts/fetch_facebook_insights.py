@@ -26,9 +26,10 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from scripts.auto_blogger_publisher import load_env_vars
-from scripts.auto_facebook_publisher import load_fb_cache
+from scripts.auto_facebook_publisher import FB_CACHE_PATH, load_fb_cache
 
 DEFAULT_INSIGHTS_OUTPUT = ROOT / "data" / "facebook_insights.json"
+DEFAULT_FB_SEO_FEEDBACK_OUTPUT = ROOT / "data" / "fb_seo_feedback.json"
 REELS_CACHE_PATH = ROOT / "data" / "published_facebook_reels.json"
 
 INSIGHT_METRICS = [
@@ -36,6 +37,13 @@ INSIGHT_METRICS = [
     "total_video_impressions",
     "total_video_avg_time_watched",
     "total_video_view_total_time",
+]
+
+PAGE_POST_INSIGHT_METRICS = [
+    "post_impressions",
+    "post_impressions_unique",
+    "post_clicks",
+    "post_reactions_by_type_total",
 ]
 
 
@@ -119,11 +127,98 @@ def collect_all_reel_insights(
     return summary
 
 
-def main() -> int:
+def fetch_page_post_insights(
+    post_id: str,
+    access_token: str,
+    *,
+    api_version: str = "v25.0",
+    get_fn: Callable[..., Any] | None = None,
+    timeout: int = 20,
+) -> dict[str, Any]:
+    """Fetch Page post-level insights (impressions, reach, clicks, reactions) via Graph API."""
+    getter = get_fn or requests.get
+    url = f"https://graph.facebook.com/{api_version}/{post_id}/insights"
+    params = {
+        "metric": ",".join(PAGE_POST_INSIGHT_METRICS),
+        "access_token": access_token,
+    }
+    try:
+        resp = getter(url, params=params, timeout=timeout)
+        data = resp.json() if hasattr(resp, "json") else {}
+    except Exception as exc:
+        return {"post_id": post_id, "error": str(exc), "metrics": {}}
+
+    metrics: dict[str, Any] = {}
+    for item in data.get("data", []):
+        m_name = item.get("name")
+        values = item.get("values", [])
+        if m_name and isinstance(values, list) and values:
+            metrics[m_name] = values[0].get("value", 0)
+    return {
+        "post_id": post_id,
+        "metrics": metrics,
+        "fetched_at": datetime.now(timezone.utc).isoformat(),
+    }
+
+
+def collect_page_post_insights(
+    fb_cache: Mapping[str, Any],
+    access_token: str,
+    *,
+    output_path: Path | None = None,
+    api_version: str = "v25.0",
+    fetch_post_fn: Callable[..., dict[str, Any]] | None = None,
+) -> dict[str, Any]:
+    """Aggregate reach & clicks across published Facebook Page posts into data/fb_seo_feedback.json."""
+    fetcher = fetch_post_fn or fetch_page_post_insights
+    posts = fb_cache.get("posts", {})
+    report: dict[str, Any] = {}
+    total_impressions = 0
+    total_clicks = 0
+
+    for key, info in posts.items():
+        if not isinstance(info, Mapping):
+            continue
+        post_id = str(info.get("post_id") or "").strip()
+        if not post_id:
+            continue
+        res = fetcher(post_id, access_token, api_version=api_version)
+        m = res.get("metrics", {})
+        report[key] = {
+            "kind": info.get("kind") or "match",
+            "post_id": post_id,
+            "metrics": m,
+        }
+        total_impressions += int(m.get("post_impressions") or 0)
+        total_clicks += int(m.get("post_clicks") or 0)
+
+    summary = {
+        "updated_at": datetime.now(timezone.utc).isoformat(),
+        "total_posts": len(report),
+        "total_impressions": total_impressions,
+        "total_clicks": total_clicks,
+        "posts": report,
+    }
+    out_file = output_path or DEFAULT_FB_SEO_FEEDBACK_OUTPUT
+    out_file.parent.mkdir(parents=True, exist_ok=True)
+    out_file.write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
+    return summary
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Collect Facebook Reels and Page Post Insights.")
+    parser.add_argument("--include-page-posts", action="store_true")
+    parser.add_argument("--soft-fail", action="store_true")
+    args = parser.parse_args(argv)
+
     env = load_env_vars()
-    token = env.get("FB_PAGE_ACCESS_TOKEN", "").strip()
+    token = (os.environ.get("FB_PAGE_ACCESS_TOKEN") or env.get("FB_PAGE_ACCESS_TOKEN") or "").strip()
     if not token:
-        print("[!] FB_PAGE_ACCESS_TOKEN not found in environment.")
+        msg = "FB_PAGE_ACCESS_TOKEN not found in environment."
+        if args.soft_fail:
+            print(f"::warning title=Facebook Insights Skipped::{msg}")
+            return 0
+        print(f"[!] {msg}")
         return 1
 
     cache = load_fb_cache(REELS_CACHE_PATH)
@@ -133,6 +228,13 @@ def main() -> int:
         f"[+] Done. Processed {summary['total_videos']} videos | "
         f"Total Views: {summary['total_views']} | Total Impressions: {summary['total_impressions']}"
     )
+    if args.include_page_posts:
+        fb_cache = load_fb_cache(FB_CACHE_PATH)
+        p_summary = collect_page_post_insights(fb_cache, token)
+        print(
+            f"[+] Page Posts: {p_summary['total_posts']} | "
+            f"Impressions: {p_summary['total_impressions']} | Clicks: {p_summary['total_clicks']}"
+        )
     return 0
 
 

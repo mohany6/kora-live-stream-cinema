@@ -137,6 +137,6 @@ def test_monetag_verification_meta_and_umami_preserved():
     index_html = (
         Path(__file__).resolve().parents[1] / "frontend" / "index.html"
     ).read_text(encoding="utf-8")
-    assert '<meta name="monetag" content="623d44b4b6c0923299ca0f6b137c55cf" />' in index_html
+    assert '<meta name="monetag" content="ffdb1a663b0e29010246e46885e24543" />' in index_html
     assert '<meta name="robots" content="noindex, nofollow, noarchive" />' in index_html
 

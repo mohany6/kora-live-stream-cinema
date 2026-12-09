@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 
 import MatchDetailHybrid from "./components/MatchDetailHybrid";
+import { StickyMobileBanner } from "./components/AdsterraCinemaAds";
 import {
   SUPPORTED_TIMEZONES,
   fetchMatchDetail,
@@ -209,7 +210,7 @@ export default function App() {
 
   // Match live cinema view
   return (
-    <div className="app-shell">
+    <div className="app-shell pb-16 md:pb-0">
       <header className="mb-5 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
           <span
@@ -318,6 +319,7 @@ export default function App() {
         <br />
         مدرج 360 — تجربة عربية أولاً لكرة القدم.
       </footer>
+      <StickyMobileBanner />
     </div>
   );
 }

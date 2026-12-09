@@ -191,11 +191,11 @@ describe("MatchDetailHybrid", () => {
     expect(screen.queryByTestId("stream-iframe")).not.toBeInTheDocument();
   });
 
-  it("removes dead 0%-CTR banners and renders Monetag Direct Link + Adsterra Smartlink VIP actions", () => {
+  it("removes dead 0%-CTR banners, restores NativeBannerSlot, and renders Monetag Direct Link + Adsterra Smartlink VIP actions", () => {
     render(<MatchDetailHybrid detail={detailFixture} onBack={vi.fn()} />);
 
     expect(screen.queryByTestId("cinema-pre-player-banner")).not.toBeInTheDocument();
-    expect(screen.queryByTestId("cinema-native-banner")).not.toBeInTheDocument();
+    expect(screen.getByTestId("cinema-native-banner")).toBeInTheDocument();
     expect(screen.queryByTestId("cinema-rect-300x250")).not.toBeInTheDocument();
     expect(screen.queryByTestId("cinema-bottom-banner")).not.toBeInTheDocument();
     expect(screen.queryByTestId("cinema-top-leaderboard")).not.toBeInTheDocument();
@@ -255,11 +255,11 @@ describe("MatchDetailHybrid", () => {
     expect(strip).toHaveTextContent("Robert Lewandowski");
   });
 
-  it("mounts zero dead banner iframes on desktop or mobile", () => {
+  it("mounts zero dead banner iframes on desktop and mounts 1 single 320x50 StickyMobileBanner on mobile", () => {
     const prevWidth = window.innerWidth;
     window.innerWidth = 1280;
     try {
-      const { container } = render(
+      const { container, unmount } = render(
         <>
           <TopResponsiveBanner />
           <StickyMobileBanner />
@@ -267,6 +267,17 @@ describe("MatchDetailHybrid", () => {
       );
       expect(container.querySelectorAll("iframe")).toHaveLength(0);
       expect(screen.queryByTestId("cinema-sticky-mobile")).not.toBeInTheDocument();
+      unmount();
+
+      window.innerWidth = 390;
+      const mobile = render(
+        <>
+          <TopResponsiveBanner />
+          <StickyMobileBanner />
+        </>,
+      );
+      expect(screen.getByTestId("cinema-sticky-mobile")).toBeInTheDocument();
+      expect(mobile.container.querySelectorAll("iframe")).toHaveLength(1);
     } finally {
       window.innerWidth = prevWidth;
     }

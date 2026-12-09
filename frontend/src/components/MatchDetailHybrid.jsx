@@ -7,8 +7,8 @@ import StreamPlayerContainer from "./StreamPlayerContainer";
 import TacticalPitchView from "./TacticalPitchView";
 import {
   MidMatchDirectLinkStrip,
+  NativeBannerSlot,
   SmartlinkVipButton,
-  triggerDirectLinkGate,
 } from "./AdsterraCinemaAds";
 
 const TABS = [
@@ -947,10 +947,7 @@ export default function MatchDetailHybrid({
       {/* 4. Quick Channel Switcher & Stream Player */}
       <ChannelZapBar
         selectedChannel={selectedChannel}
-        onSelectChannel={(ch) => {
-          triggerDirectLinkGate();
-          setSelectedChannel(ch);
-        }}
+        onSelectChannel={setSelectedChannel}
         onReset={() => setSelectedChannel(null)}
         matchChannel={match.channel}
       />
@@ -974,6 +971,7 @@ export default function MatchDetailHybrid({
 
       {/* High-RPM Non-Intrusive Monetization Below Player */}
       <SmartlinkVipButton />
+      <NativeBannerSlot />
 
       {/* 5. Match Description, Broadcast Details & Social Share */}
       <MatchDescriptionCard match={match} />

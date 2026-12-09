@@ -154,7 +154,7 @@ def test_monetag_ad_zones_wired_for_blogger_and_cinema():
     root = Path(__file__).resolve().parents[1]
     index_html = (root / "frontend" / "index.html").read_text(encoding="utf-8")
     for snippet in (
-        "10 * 60 * 1000",
+        "5 * 60 * 1000",
         "setTimeout(loadPopunderOnce, 400)",
         "https://5gvci.com/act/files/tag.min.js?z=12459637",
         "s.dataset.zone='12459643'",

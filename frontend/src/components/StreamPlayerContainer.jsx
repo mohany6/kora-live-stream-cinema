@@ -3,8 +3,6 @@ import Hls from "hls.js";
 import {
   ADSTERRA_CINEMA_UNITS,
   MONETAG_CINEMA_DIRECT_LINK,
-  isSmartlinkGateDue,
-  triggerDirectLinkGate,
 } from "./AdsterraCinemaAds";
 
 const DEFAULT_SANDBOX = "allow-forms allow-scripts allow-same-origin allow-presentation";
@@ -68,7 +66,6 @@ export default function StreamPlayerContainer({ servers = [], channel, commentat
   const [selectedQuality, setSelectedQuality] = useState(-1);
   const [embedOpen, setEmbedOpen] = useState(false);
   const [copiedEmbed, setCopiedEmbed] = useState(false);
-  const [gateUnlocked, setGateUnlocked] = useState(() => !isSmartlinkGateDue());
 
   const iframeLoaded = useRef(false);
   const videoRef = useRef(null);
@@ -202,10 +199,6 @@ export default function StreamPlayerContainer({ servers = [], channel, commentat
   }
 
   function selectServer(index) {
-    if (isSmartlinkGateDue()) {
-      triggerDirectLinkGate();
-      setGateUnlocked(true);
-    }
     setActiveIndex(index);
     setFailedAll(false);
     setRetryKey((value) => value + 1);
@@ -365,25 +358,6 @@ export default function StreamPlayerContainer({ servers = [], channel, commentat
               iframeLoaded.current = true;
             }}
           />
-        )}
-        {!gateUnlocked && !failedAll && activeServers.length > 0 && (
-          <button
-            type="button"
-            data-testid="stream-play-gate"
-            onClick={() => {
-              triggerDirectLinkGate();
-              setGateUnlocked(true);
-            }}
-            aria-label="اضغط لتشغيل البث المباشر HD"
-            className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-3 bg-slate-950/75 text-white backdrop-blur-[2px] transition hover:bg-slate-950/65"
-          >
-            <span className="flex h-16 w-16 items-center justify-center rounded-full border-2 border-amber-400 bg-amber-400/20 text-2xl text-amber-300 shadow-lg shadow-amber-500/30">
-              ▶
-            </span>
-            <span className="rounded-full border border-amber-400/60 bg-amber-400 px-5 py-2 text-xs font-black text-slate-950 shadow-md sm:text-sm">
-              اضغط لتشغيل البث المباشر HD
-            </span>
-          </button>
         )}
       </div>
 

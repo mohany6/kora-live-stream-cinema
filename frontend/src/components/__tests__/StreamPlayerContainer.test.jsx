@@ -296,22 +296,17 @@ describe("StreamPlayerContainer", () => {
     expect(screen.queryByTestId("embed-code-modal")).not.toBeInTheDocument();
   });
 
-  it("shows 1-click pre-play Direct Link gate on fresh visit and stays unlocked for 10 minutes", () => {
-    const openSpy = vi.spyOn(window, "open").mockImplementation(() => null);
-    const { unmount } = render(<StreamPlayerContainer servers={iframeServers} />);
-
-    const gate = screen.getByTestId("stream-play-gate");
-    expect(gate).toBeInTheDocument();
-
-    fireEvent.click(gate);
-    expect(openSpy).toHaveBeenCalledTimes(1);
-    expect(openSpy.mock.calls[0][0]).toMatch(
-      /^https:\/\/(uplcm\.com\/4\/12459750|budgetezy\.org\/4\/650d3c460151fee926ac4c54a92c2f8a)$/,
-    );
-    expect(screen.queryByTestId("stream-play-gate")).not.toBeInTheDocument();
-
-    unmount();
+  it("does not render a play-gate overlay over the player and renders Monetag + Adsterra VIP server links", () => {
     render(<StreamPlayerContainer servers={iframeServers} />);
+
     expect(screen.queryByTestId("stream-play-gate")).not.toBeInTheDocument();
+    expect(screen.getByTestId("server-vip-link")).toHaveAttribute(
+      "href",
+      "https://uplcm.com/4/12459750",
+    );
+    expect(screen.getByTestId("server-backup-smartlink")).toHaveAttribute(
+      "href",
+      "https://budgetezy.org/4/650d3c460151fee926ac4c54a92c2f8a",
+    );
   });
 });

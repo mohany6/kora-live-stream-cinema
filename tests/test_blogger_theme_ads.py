@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """Test suite verifying Blogger Theme Adsterra units, zero-CLS containers, and homepage upgrades."""
 
+from pathlib import Path
 import xml.etree.ElementTree as ET
 from scripts.build_modern_blogger_theme import (
     build_preview_html,
@@ -125,3 +126,17 @@ def test_blogger_xml_has_single_canonical_and_crawler_ad_guard():
         assert "__koraIsCrawler" in content
         assert "Googlebot" in content
         assert "InspectionTool" in content
+
+
+def test_monetag_verification_meta_and_umami_preserved():
+    """Verify Monetag verification meta tag is in Blogger XML and SPA index.html, and Umami is preserved."""
+    xml = build_blogger_xml()
+    assert '<meta name="monetag" content="623d44b4b6c0923299ca0f6b137c55cf"/>' in xml
+    assert "44fd4a83-e936-4d21-a31a-bf548b9f9cc7" in xml
+
+    index_html = (
+        Path(__file__).resolve().parents[1] / "frontend" / "index.html"
+    ).read_text(encoding="utf-8")
+    assert '<meta name="monetag" content="623d44b4b6c0923299ca0f6b137c55cf" />' in index_html
+    assert '<meta name="robots" content="noindex, nofollow, noarchive" />' in index_html
+

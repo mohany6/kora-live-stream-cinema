@@ -2377,6 +2377,7 @@ def build_blogger_xml() -> str:
   <meta content='width=device-width, initial-scale=1.0' name='viewport'/>
   <title><data:blog.pageTitle/></title>
   <b:include data='blog' name='all-head-content'/>
+  <meta name="monetag" content="623d44b4b6c0923299ca0f6b137c55cf"/>
 {bing_meta_tag}  <meta content='index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1' name='robots'/>
   <b:if cond='data:view.isHomepage'>
     <meta content='مدرج 360 - جدول مباريات اليوم وتغطية الأهداف لحظة بلحظة والتشكيلات الرسمية وتحليل الدوريات العالمية والعربية.' name='description'/>
@@ -2384,6 +2385,20 @@ def build_blogger_xml() -> str:
   <meta expr:content='data:blog.pageTitle' property='og:title'/>
   <meta content='website' property='og:type'/>
   <meta expr:content='data:blog.canonicalUrl' property='og:url'/>
+  <!-- Umami Privacy-First Analytics -->
+  <script type='text/javascript'>
+  //<![CDATA[
+    (function() {{
+      var id = window.MODARAJ360_UMAMI_ID || '44fd4a83-e936-4d21-a31a-bf548b9f9cc7';
+      if (!id) return;
+      var u = document.createElement('script');
+      u.defer = true;
+      u.src = window.MODARAJ360_UMAMI_SRC || 'https://cloud.umami.is/script.js';
+      u.setAttribute('data-website-id', id);
+      document.head.appendChild(u);
+    }})();
+  //]]>
+  </script>
 
 {ADSTERRA_HEAD_GUARD_AND_LOADER}
 {analytics_head_block}

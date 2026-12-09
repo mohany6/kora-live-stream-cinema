@@ -8,6 +8,8 @@ import { detailFixture, upcomingMatch } from "../../test/fixtures";
 
 describe("MatchDetailHybrid", () => {
   beforeEach(() => {
+    window.localStorage.clear();
+    vi.spyOn(window, "open").mockImplementation(() => null);
     vi.spyOn(api, "fetchActiveAds").mockResolvedValue({ ads: [] });
   });
 
@@ -189,22 +191,33 @@ describe("MatchDetailHybrid", () => {
     expect(screen.queryByTestId("stream-iframe")).not.toBeInTheDocument();
   });
 
-  it("renders expanded Adsterra cinema placements and backup VIP smartlinks", () => {
+  it("removes dead 0%-CTR banners and renders Monetag Direct Link + Adsterra Smartlink VIP actions", () => {
     render(<MatchDetailHybrid detail={detailFixture} onBack={vi.fn()} />);
 
-    expect(screen.getByTestId("cinema-pre-player-banner")).toBeInTheDocument();
-    expect(screen.getByTestId("cinema-smartlink-vip")).toBeInTheDocument();
+    expect(screen.queryByTestId("cinema-pre-player-banner")).not.toBeInTheDocument();
+    expect(screen.queryByTestId("cinema-native-banner")).not.toBeInTheDocument();
+    expect(screen.queryByTestId("cinema-rect-300x250")).not.toBeInTheDocument();
+    expect(screen.queryByTestId("cinema-bottom-banner")).not.toBeInTheDocument();
+    expect(screen.queryByTestId("cinema-top-leaderboard")).not.toBeInTheDocument();
+    expect(screen.queryByTestId("cinema-sticky-mobile")).not.toBeInTheDocument();
+
+    expect(screen.getByTestId("cinema-smartlink-vip")).toHaveAttribute(
+      "href",
+      "https://uplcm.com/4/12459750",
+    );
     expect(screen.getByTestId("cinema-smartlink-vip-backup")).toHaveAttribute(
       "href",
-      "https://asiafilm.org/4/67d5c06c56eb1c96b2ff42f4dc88412e",
+      "https://budgetezy.org/4/650d3c460151fee926ac4c54a92c2f8a",
+    );
+    expect(screen.getByTestId("server-vip-link")).toHaveAttribute(
+      "href",
+      "https://uplcm.com/4/12459750",
     );
     expect(screen.getByTestId("server-backup-smartlink")).toHaveAttribute(
       "href",
-      "https://asiafilm.org/4/67d5c06c56eb1c96b2ff42f4dc88412e",
+      "https://budgetezy.org/4/650d3c460151fee926ac4c54a92c2f8a",
     );
-    expect(screen.getByTestId("cinema-native-banner")).toBeInTheDocument();
-    expect(screen.getByTestId("cinema-rect-300x250")).toBeInTheDocument();
-    expect(screen.getByTestId("cinema-bottom-banner")).toBeInTheDocument();
+    expect(screen.getByTestId("cinema-mid-directlink-strip")).toBeInTheDocument();
   });
 
   it("shows live badge automatically once kickoff_time_utc passes for a SCHEDULED match", () => {
@@ -242,7 +255,7 @@ describe("MatchDetailHybrid", () => {
     expect(strip).toHaveTextContent("Robert Lewandowski");
   });
 
-  it("mounts only the single active viewport banner on desktop and omits hidden mobile banners", () => {
+  it("mounts zero dead banner iframes on desktop or mobile", () => {
     const prevWidth = window.innerWidth;
     window.innerWidth = 1280;
     try {
@@ -252,7 +265,7 @@ describe("MatchDetailHybrid", () => {
           <StickyMobileBanner />
         </>,
       );
-      expect(container.querySelectorAll("iframe")).toHaveLength(1);
+      expect(container.querySelectorAll("iframe")).toHaveLength(0);
       expect(screen.queryByTestId("cinema-sticky-mobile")).not.toBeInTheDocument();
     } finally {
       window.innerWidth = prevWidth;

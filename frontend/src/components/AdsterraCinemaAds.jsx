@@ -1,26 +1,8 @@
-import { useEffect, useState } from "react";
+export const MONETAG_CINEMA_DIRECT_LINK = "https://uplcm.com/4/12459750";
+export const SMARTLINK_GATE_CAP_MS = 10 * 60 * 1000;
 
-function getViewportTier() {
-  if (typeof window === "undefined") return "desktop";
-  const w = window.innerWidth || 1024;
-  if (w >= 1536) return "2xl";
-  if (w >= 768) return "desktop";
-  if (w >= 640) return "tablet";
-  return "mobile";
-}
-
-/** Tracks active viewport tier so hidden off-screen ad iframes never mount or log 0-CTR desktop impressions */
-function useViewportTier() {
-  const [tier, setTier] = useState(getViewportTier);
-  useEffect(() => {
-    function onResize() {
-      setTier(getViewportTier());
-    }
-    window.addEventListener("resize", onResize, { passive: true });
-    return () => window.removeEventListener("resize", onResize);
-  }, []);
-  return tier;
-}
+const GATE_LAST_KEY = "kora_cinema_smartlink_gate_last";
+const GATE_ROT_KEY = "kora_cinema_smartlink_rot";
 
 export const ADSTERRA_CINEMA_UNITS = {
   banner160x300: { key: "afe112f7261d84594814c43048d77082", width: 160, height: 300 },
@@ -32,230 +14,142 @@ export const ADSTERRA_CINEMA_UNITS = {
   nativeId: "4bebde0fd244becd6c12b116b5e307cc",
   smartlinkUrl: "https://budgetezy.org/4/650d3c460151fee926ac4c54a92c2f8a",
   secondarySmartlinkUrl: "https://asiafilm.org/4/67d5c06c56eb1c96b2ff42f4dc88412e",
+  monetagDirectLink: MONETAG_CINEMA_DIRECT_LINK,
 };
 
-/**
- * Renders an Adsterra atOptions iframe banner inside a sandboxed srcDoc iframe
- * so multiple banners can load simultaneously with zero window.atOptions collision
- * and zero Cumulative Layout Shift (CLS).
- */
-export function AdsterraIframeBanner({ adKey, width, height, label = "إعلان" }) {
-  const srcDoc = `<!doctype html>
-<html><head><meta charset="utf-8"><style>html,body{margin:0;padding:0;overflow:hidden;background:transparent;display:flex;align-items:center;justify-content:center;}</style></head>
-<body>
-<script>
-  atOptions = {
-    'key' : '${adKey}',
-    'format' : 'iframe',
-    'height' : ${height},
-    'width' : ${width},
-    'params' : {}
-  };
-</script>
-<script data-cfasync="false" src="https://czernik.org/22/${adKey}"></script>
-</body></html>`;
-
-  return (
-    <div
-      data-testid={`adsterra-banner-${adKey}`}
-      className="flex flex-col items-center justify-center"
-    >
-      <span className="mb-1 text-[9px] font-semibold tracking-wider text-slate-400/80">
-        {label}
-      </span>
-      <iframe
-        title={`ad-${adKey}`}
-        srcDoc={srcDoc}
-        width={width}
-        height={height}
-        scrolling="no"
-        frameBorder="0"
-        loading="lazy"
-        style={{ width: `${width}px`, height: `${height}px`, border: 0, overflow: "hidden" }}
-        className="rounded-xl bg-slate-900/40"
-      />
-    </div>
-  );
+export function isSmartlinkGateDue(now = Date.now()) {
+  try {
+    if (typeof window === "undefined" || !window.localStorage) return true;
+    const raw = window.localStorage.getItem(GATE_LAST_KEY);
+    if (!raw) return true;
+    const last = parseInt(raw, 10);
+    if (Number.isNaN(last)) return true;
+    return now - last >= SMARTLINK_GATE_CAP_MS;
+  } catch {
+    return true;
+  }
 }
 
-/** Responsive Top Leaderboard: mounts ONLY the unit matching the active viewport */
+export function triggerDirectLinkGate(now = Date.now()) {
+  if (!isSmartlinkGateDue(now)) {
+    return { opened: false, url: null };
+  }
+
+  let url = MONETAG_CINEMA_DIRECT_LINK;
+  try {
+    if (typeof window !== "undefined" && window.localStorage) {
+      const rotRaw = parseInt(window.localStorage.getItem(GATE_ROT_KEY) || "0", 10);
+      const rot = Number.isNaN(rotRaw) ? 0 : rotRaw;
+      url = rot % 2 === 0 ? MONETAG_CINEMA_DIRECT_LINK : ADSTERRA_CINEMA_UNITS.smartlinkUrl;
+      window.localStorage.setItem(GATE_ROT_KEY, String(rot + 1));
+      window.localStorage.setItem(GATE_LAST_KEY, String(now));
+    }
+  } catch {
+    url = MONETAG_CINEMA_DIRECT_LINK;
+  }
+
+  try {
+    if (typeof window !== "undefined" && typeof window.open === "function") {
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+  } catch {
+    // Ignore popup blocker / test environment errors
+  }
+
+  return { opened: true, url };
+}
+
+/** Dead 0%-CTR display banners removed for maximum mobile RPM & speed */
+export function AdsterraIframeBanner() {
+  return null;
+}
+
 export function TopResponsiveBanner() {
-  const tier = useViewportTier();
-  const unit =
-    tier === "mobile"
-      ? ADSTERRA_CINEMA_UNITS.banner320x50
-      : tier === "tablet"
-        ? ADSTERRA_CINEMA_UNITS.banner468x60
-        : ADSTERRA_CINEMA_UNITS.banner728x90;
-  return (
-    <div data-testid="cinema-top-leaderboard" className="my-3 flex w-full justify-center overflow-hidden">
-      <AdsterraIframeBanner adKey={unit.key} width={unit.width} height={unit.height} />
-    </div>
-  );
+  return null;
 }
 
-/** Desktop Side Rails (2xl+ only so they never overlap the stream player or mount on smaller screens) */
 export function DesktopSideRails() {
-  const tier = useViewportTier();
-  if (tier !== "2xl") return null;
-  return (
-    <>
-      <aside
-        aria-label="إعلان جانبي أيمن"
-        className="fixed right-3 top-24 z-20 flex flex-col items-center"
-      >
-        <AdsterraIframeBanner
-          adKey={ADSTERRA_CINEMA_UNITS.banner160x600.key}
-          width={160}
-          height={600}
-        />
-      </aside>
-      <aside
-        aria-label="إعلان جانبي أيسر"
-        className="fixed left-3 top-24 z-20 flex flex-col items-center"
-      >
-        <AdsterraIframeBanner
-          adKey={ADSTERRA_CINEMA_UNITS.banner160x300.key}
-          width={160}
-          height={300}
-        />
-      </aside>
-    </>
-  );
+  return null;
 }
 
-/** High-CTR Native Banner directly below the stream player */
 export function NativeBannerSlot() {
-  useEffect(() => {
-    const scriptId = `adsterra-native-${ADSTERRA_CINEMA_UNITS.nativeId}`;
-    if (document.getElementById(scriptId)) return;
-    const s = document.createElement("script");
-    s.id = scriptId;
-    s.async = true;
-    s.setAttribute("data-cfasync", "false");
-    s.src = `https://czernik.org/21/${ADSTERRA_CINEMA_UNITS.nativeId}`;
-    document.body.appendChild(s);
-  }, []);
-
-  return (
-    <div
-      data-testid="cinema-native-banner"
-      className="my-4 w-full overflow-hidden rounded-2xl border border-slate-800/60 bg-slate-900/40 p-3 text-center"
-    >
-      <span className="mb-2 block text-[10px] font-semibold text-slate-400">محتوى مقترح</span>
-      <div id={`container-${ADSTERRA_CINEMA_UNITS.nativeId}`} />
-    </div>
-  );
+  return null;
 }
 
-/** 300x250 Medium Rectangle between match info and tabs */
 export function MediumRectBanner() {
-  return (
-    <div data-testid="cinema-rect-300x250" className="my-4 flex w-full justify-center">
-      <AdsterraIframeBanner
-        adKey={ADSTERRA_CINEMA_UNITS.banner300x250.key}
-        width={300}
-        height={250}
-      />
-    </div>
-  );
+  return null;
 }
 
-/** Pre-player compact banner: 468x60 desktop/tablet, 320x50 mobile (single active mount) */
 export function PrePlayerBanner() {
-  const tier = useViewportTier();
-  const unit = tier === "mobile" ? ADSTERRA_CINEMA_UNITS.banner320x50 : ADSTERRA_CINEMA_UNITS.banner468x60;
-  return (
-    <div data-testid="cinema-pre-player-banner" className="my-2 flex w-full justify-center overflow-hidden">
-      <AdsterraIframeBanner adKey={unit.key} width={unit.width} height={unit.height} />
-    </div>
-  );
+  return null;
 }
 
-/** Bottom responsive leaderboard below tabs: single active mount */
 export function BottomTabsBanner() {
-  const tier = useViewportTier();
-  const unit =
-    tier === "mobile"
-      ? ADSTERRA_CINEMA_UNITS.banner320x50
-      : tier === "tablet"
-        ? ADSTERRA_CINEMA_UNITS.banner468x60
-        : ADSTERRA_CINEMA_UNITS.banner728x90;
-  return (
-    <div data-testid="cinema-bottom-banner" className="my-4 flex w-full justify-center overflow-hidden">
-      <AdsterraIframeBanner adKey={unit.key} width={unit.width} height={unit.height} />
-    </div>
-  );
+  return null;
 }
 
-/** High-converting Smartlink VIP Backup Server buttons right below the player */
+export function StickyMobileBanner() {
+  return null;
+}
+
+/** High-converting Monetag Direct Link + Adsterra Smartlink VIP Backup Server buttons right below the player */
 export function SmartlinkVipButton() {
   return (
     <div className="my-3 flex flex-wrap items-center justify-center gap-2.5">
       <a
-        href={ADSTERRA_CINEMA_UNITS.smartlinkUrl}
+        href={MONETAG_CINEMA_DIRECT_LINK}
         target="_blank"
         rel="noopener noreferrer nofollow"
         data-testid="cinema-smartlink-vip"
         className="inline-flex items-center justify-center gap-2 rounded-2xl border border-amber-400/50 bg-gradient-to-r from-amber-500/20 via-emerald-500/20 to-sky-500/20 px-5 py-3 text-xs font-black text-amber-300 shadow-lg shadow-amber-500/10 transition hover:scale-[1.02] hover:border-amber-400 hover:text-white sm:text-sm"
       >
         <span>⚡</span>
-        <span>تشغيل السيرفر الاحتياطي فائق السرعة (VIP HD بدون تقطيع) ↗</span>
+        <span>تشغيل السيرفر الاحتياطي فائق السرعة (VIP 4K بدون تقطيع) ↗</span>
       </a>
       <a
-        href={ADSTERRA_CINEMA_UNITS.secondarySmartlinkUrl}
+        href={ADSTERRA_CINEMA_UNITS.smartlinkUrl}
         target="_blank"
         rel="noopener noreferrer nofollow"
         data-testid="cinema-smartlink-vip-backup"
         className="inline-flex items-center justify-center gap-2 rounded-2xl border border-emerald-400/50 bg-emerald-500/15 px-4 py-3 text-xs font-black text-emerald-300 shadow-lg shadow-emerald-500/10 transition hover:scale-[1.02] hover:border-emerald-400 hover:text-white sm:text-sm"
       >
         <span>🚀</span>
-        <span>سيرفر بديل 4K مباشر ↗</span>
+        <span>سيرفر بديل HD مباشر ↗</span>
       </a>
     </div>
   );
 }
 
-/** Dismissible Sticky 320x50 Mobile Footer Banner (mounts only on mobile/tablet <768px) */
-export function StickyMobileBanner() {
-  const tier = useViewportTier();
-  const [dismissed, setDismissed] = useState(() => {
-    try {
-      return typeof window !== "undefined" && window.sessionStorage.getItem("kora_cinema_sticky_closed") === "1";
-    } catch {
-      return false;
-    }
-  });
-
-  if (dismissed || tier === "desktop" || tier === "2xl") return null;
-
-  function handleClose() {
-    setDismissed(true);
-    try {
-      window.sessionStorage.setItem("kora_cinema_sticky_closed", "1");
-    } catch {}
-  }
-
+/** High-CTR Mid-Match Direct Link & Smartlink strip replacing the dead 300x250 banner above tabs */
+export function MidMatchDirectLinkStrip() {
   return (
     <div
-      data-testid="cinema-sticky-mobile"
-      className="fixed inset-x-0 bottom-0 z-40 flex items-center justify-center border-t border-slate-700/70 bg-slate-950/95 px-2 py-1.5 backdrop-blur md:hidden"
+      data-testid="cinema-mid-directlink-strip"
+      className="my-3 flex flex-wrap items-center justify-between gap-2.5 rounded-2xl border border-amber-400/35 bg-gradient-to-r from-slate-900 via-slate-900/95 to-amber-950/30 px-4 py-3 shadow-sm"
     >
-      <div className="relative flex items-center justify-center">
-        <AdsterraIframeBanner
-          adKey={ADSTERRA_CINEMA_UNITS.banner320x50.key}
-          width={320}
-          height={50}
-          label=""
-        />
-        <button
-          type="button"
-          onClick={handleClose}
-          aria-label="إغلاق الإعلان"
-          className="absolute -top-3 left-0 flex h-6 w-6 items-center justify-center rounded-full border border-slate-600 bg-slate-900 text-xs font-bold text-slate-300 shadow hover:bg-slate-800 hover:text-white"
+      <div className="flex items-center gap-2 text-xs font-extrabold text-slate-100">
+        <span>🔥</span>
+        <span>روابط البث السريع والملخصات الفورية (بدون تقطيع)</span>
+      </div>
+      <div className="flex flex-wrap items-center gap-2">
+        <a
+          href={MONETAG_CINEMA_DIRECT_LINK}
+          target="_blank"
+          rel="noopener noreferrer nofollow"
+          data-testid="cinema-mid-monetag-link"
+          className="inline-flex items-center gap-1.5 rounded-xl bg-amber-400 px-3.5 py-2 text-xs font-black text-slate-950 shadow transition hover:bg-amber-300"
         >
-          ✕
-        </button>
+          <span>⚡ سيرفر المشاهدة السريع</span>
+        </a>
+        <a
+          href={ADSTERRA_CINEMA_UNITS.smartlinkUrl}
+          target="_blank"
+          rel="noopener noreferrer nofollow"
+          data-testid="cinema-mid-adsterra-link"
+          className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-400/50 bg-emerald-500/15 px-3.5 py-2 text-xs font-black text-emerald-300 transition hover:bg-emerald-500/25 hover:text-white"
+        >
+          <span>📊 مركز الإحصائيات والنتائج</span>
+        </a>
       </div>
     </div>
   );

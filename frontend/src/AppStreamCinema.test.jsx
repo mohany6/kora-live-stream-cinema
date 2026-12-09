@@ -8,7 +8,7 @@ import { detailFixture, homeLineup, awayLineup } from "./test/fixtures";
 import { localDateForOffset } from "./lib/api";
 
 const BLOGGER_HUB_URL = "https://modaraj360.blogspot.com";
-const VIP_SMARTLINK_URL = "https://budgetezy.org/4/ae626546295ba9dbdec2ea24a521084c";
+const VIP_SMARTLINK_URL = "https://uplcm.com/4/12459750";
 
 function buildStaticMatchesPayload() {
   const todayStr = localDateForOffset(0, { timeZone: "Asia/Riyadh" });

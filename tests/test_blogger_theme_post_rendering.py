@@ -52,17 +52,16 @@ def test_blogger_robots_txt_allows_search_and_ai_crawlers():
     assert "Sitemap: https://modaraj360.blogspot.com/sitemap.xml" in txt
 
 
-def test_homepage_internal_post_links_60_30_10_and_valid_inpost_ad_keys():
+def test_homepage_internal_post_links_60_30_10_and_direct_link_slots():
     xml_text = THEME_PATH.read_text(encoding="utf-8")
     # Fixes 1-indexed-page issue: homepage must link directly to Blogger articles
     assert "<section class='home-articles-section'" in xml_text
     assert "<a class='home-article-card' expr:href='data:post.url'>" in xml_text
-    # Fixes Desktop 0 clicks / wrong banner keys in mountBanner
-    assert "c120fb98254b000476cf5fd62278607a" in xml_text
-    assert "5a60b9dbe6f8414f7fa7c9192d98f170" in xml_text
-    assert "11755eeb66118e0296eb874eef66bfa2" in xml_text
-    assert "f26ab4ebda7f2ba9c84e021112691952" in xml_text
-    assert "s.src = 'https://czernik.org/22/' + key;" in xml_text
+    # Dead 0%-CTR display banners replaced with Monetag Direct Link + Adsterra Smartlink
+    assert "https://uplcm.com/4/12459753" in xml_text
+    assert "https://budgetezy.org/4/989f99dfd43aed4e0eeaf0e91ce40a5b" in xml_text
+    assert "mountDirectActionCard" in xml_text
+    assert "czernik.org/22/" not in xml_text
     # 60:30:10 beIN/UCL Broadcast palette + Modaraj 360 brand
     assert "--bg-void: #070812;" in xml_text
     assert "--bg-surface: #121528;" in xml_text

@@ -6,11 +6,9 @@ import { fetchTodayMatches, localDateForOffset } from "../lib/api";
 import StreamPlayerContainer from "./StreamPlayerContainer";
 import TacticalPitchView from "./TacticalPitchView";
 import {
-  BottomTabsBanner,
-  MediumRectBanner,
-  NativeBannerSlot,
-  PrePlayerBanner,
+  MidMatchDirectLinkStrip,
   SmartlinkVipButton,
+  triggerDirectLinkGate,
 } from "./AdsterraCinemaAds";
 
 const TABS = [
@@ -949,12 +947,13 @@ export default function MatchDetailHybrid({
       {/* 4. Quick Channel Switcher & Stream Player */}
       <ChannelZapBar
         selectedChannel={selectedChannel}
-        onSelectChannel={setSelectedChannel}
+        onSelectChannel={(ch) => {
+          triggerDirectLinkGate();
+          setSelectedChannel(ch);
+        }}
         onReset={() => setSelectedChannel(null)}
         matchChannel={match.channel}
       />
-
-      <PrePlayerBanner />
 
       <StreamPlayerContainer
         servers={
@@ -975,7 +974,6 @@ export default function MatchDetailHybrid({
 
       {/* High-RPM Non-Intrusive Monetization Below Player */}
       <SmartlinkVipButton />
-      <NativeBannerSlot />
 
       {/* 5. Match Description, Broadcast Details & Social Share */}
       <MatchDescriptionCard match={match} />
@@ -997,7 +995,7 @@ export default function MatchDetailHybrid({
         </div>
       )}
 
-      <MediumRectBanner />
+      <MidMatchDirectLinkStrip />
 
       {/* 6. Center Tabs Section */}
       <section id="match-tabs-section" className="glass-card overflow-hidden rounded-3xl">
@@ -1045,8 +1043,6 @@ export default function MatchDetailHybrid({
           {activeTab === "standings" && <StandingsTable rows={standings} />}
         </div>
       </section>
-
-      <BottomTabsBanner />
     </div>
   );
 }

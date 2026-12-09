@@ -30,6 +30,11 @@ const iframeServers = [
 ];
 
 describe("StreamPlayerContainer", () => {
+  beforeEach(() => {
+    window.localStorage.clear();
+    vi.spyOn(window, "open").mockImplementation(() => null);
+  });
+
   it("renders active server pills and loads the first server", () => {
     render(<StreamPlayerContainer servers={iframeServers} channel="beIN Sports 1" commentator="عصام الشوالي" />);
 
@@ -289,5 +294,24 @@ describe("StreamPlayerContainer", () => {
 
     fireEvent.click(screen.getByTestId("embed-modal-close"));
     expect(screen.queryByTestId("embed-code-modal")).not.toBeInTheDocument();
+  });
+
+  it("shows 1-click pre-play Direct Link gate on fresh visit and stays unlocked for 10 minutes", () => {
+    const openSpy = vi.spyOn(window, "open").mockImplementation(() => null);
+    const { unmount } = render(<StreamPlayerContainer servers={iframeServers} />);
+
+    const gate = screen.getByTestId("stream-play-gate");
+    expect(gate).toBeInTheDocument();
+
+    fireEvent.click(gate);
+    expect(openSpy).toHaveBeenCalledTimes(1);
+    expect(openSpy.mock.calls[0][0]).toMatch(
+      /^https:\/\/(uplcm\.com\/4\/12459750|budgetezy\.org\/4\/650d3c460151fee926ac4c54a92c2f8a)$/,
+    );
+    expect(screen.queryByTestId("stream-play-gate")).not.toBeInTheDocument();
+
+    unmount();
+    render(<StreamPlayerContainer servers={iframeServers} />);
+    expect(screen.queryByTestId("stream-play-gate")).not.toBeInTheDocument();
   });
 });

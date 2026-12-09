@@ -8,6 +8,8 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parents[1]
 OUT_HTML = ROOT / "blogger_theme" / "theme_preview.html"
 OUT_XML = ROOT / "blogger_theme" / "kora_pro_blogger_theme.xml"
+MONETAG_BLOGGER_DIRECT_LINK = "https://uplcm.com/4/12459753"
+ADSTERRA_BLOGGER_SMARTLINK = "https://budgetezy.org/4/989f99dfd43aed4e0eeaf0e91ce40a5b"
 
 def get_platform_url() -> str:
     """Retrieve active Stream Cinema URL or fallback to production Cloudflare Pages."""
@@ -1403,7 +1405,7 @@ def render_match_card(m: dict, platform_url: str) -> str:
 """
 
 
-ADSTERRA_HEAD_GUARD_AND_LOADER = """  <!-- Crawler Guard + Deferred Adsterra Head Loader (Popunder 20-min Cap & SocialBar) -->
+ADSTERRA_HEAD_GUARD_AND_LOADER = """  <!-- Crawler Guard + Deferred Head Ad Loader (Adsterra Popunder 20-min Cap & SocialBar + Monetag Vignette & In-Page Push) -->
   <script type='text/javascript'>
   //<![CDATA[
     function isSearchCrawler() {
@@ -1437,7 +1439,7 @@ ADSTERRA_HEAD_GUARD_AND_LOADER = """  <!-- Crawler Guard + Deferred Adsterra Hea
         try {
           var lastPop = localStorage.getItem('kora_popunder_last');
           var now = Date.now();
-          if (!lastPop || (now - parseInt(lastPop, 10)) > 20 * 60 * 1000) {
+          if (!lastPop || (now - parseInt(lastPop, 10)) > 10 * 60 * 1000) {
             var s = document.createElement('script');
             s.type = 'text/javascript';
             s.async = true;
@@ -1446,6 +1448,12 @@ ADSTERRA_HEAD_GUARD_AND_LOADER = """  <!-- Crawler Guard + Deferred Adsterra Hea
             document.head.appendChild(s);
             localStorage.setItem('kora_popunder_last', now.toString());
           }
+        } catch(e) {}
+        try {
+          (function(s){s.dataset.zone='12459646';s.src='https://n6wxm.com/vignette.min.js';})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')));
+        } catch(e) {}
+        try {
+          (function(s){s.dataset.zone='12459645';s.src='https://nap5k.com/tag.min.js';})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')));
         } catch(e) {}
       }
       var evts = ['pointerdown', 'touchstart', 'scroll', 'mousemove', 'keydown'];
@@ -1854,7 +1862,7 @@ _COMMON_THEME_RUNTIME_JS = r"""
         else btns[i].classList.remove("active");
       }
       if (serverNum === 2) {
-        var vipLinks = ["https://budgetezy.org/4/989f99dfd43aed4e0eeaf0e91ce40a5b", "https://asiafilm.org/4/67d5c06c56eb1c96b2ff42f4dc88412e"];
+        var vipLinks = ["https://uplcm.com/4/12459753", "https://budgetezy.org/4/989f99dfd43aed4e0eeaf0e91ce40a5b"];
         var target = vipLinks[Math.floor(Math.random() * vipLinks.length)];
         window.open(target, "_blank");
       }
@@ -2089,8 +2097,6 @@ def build_preview_html() -> str:
     platform_url = get_platform_url()
     runtime_js = _build_theme_runtime_js(platform_url)
     today_cards = "\n".join(render_match_card(m, platform_url) for m in MULTI_DAY_DATA["today"])
-    sky_left = ADSTERRA_SKYSCRAPER_SCRIPT.replace("__CONTAINER_ID__", "adsterra-skyscraper-left").replace("__SKY_KEY__", "fe51ff06b93ea35c69165057e98bce02").replace("__SKY_HEIGHT__", "600")
-    sky_right = ADSTERRA_SKYSCRAPER_SCRIPT.replace("__CONTAINER_ID__", "adsterra-skyscraper-right").replace("__SKY_KEY__", "6a67dcf8914916c2095bb83e6a1ce2b9").replace("__SKY_HEIGHT__", "300")
 
     return f"""<!DOCTYPE html>
 <html lang="ar" dir="rtl">
@@ -2107,16 +2113,6 @@ def build_preview_html() -> str:
   <style>{CSS_STYLES}</style>
 </head>
 <body>
-  <!-- Desktop 160x600 Left Skyscraper -->
-  <div class="desktop-side-banner left" id="adsterra-skyscraper-left">
-{sky_left}
-  </div>
-
-  <!-- Desktop 160x600 Right Skyscraper -->
-  <div class="desktop-side-banner right" id="adsterra-skyscraper-right">
-{sky_right}
-  </div>
-
   <div class="main-wrapper">
     <!-- Header Bar -->
     <header class="header-bar">
@@ -2137,11 +2133,14 @@ def build_preview_html() -> str:
       </div>
     </header>
 
-    <!-- Sponsor Billboard Banner (Responsive 728x90 Desktop / 320x50 Mobile) -->
-    <div class="sponsor-billboard-card" data-ad-slot="ad-slot-header" style="padding:14px 10px;">
-      <span class="ad-tag-badge">إعلان</span>
+    <!-- Dual Direct Link Action Bar (Monetag Direct Link + Adsterra Smartlink) -->
+    <div class="sponsor-billboard-card" data-ad-slot="ad-slot-header" style="padding:14px 12px;">
+      <span class="ad-tag-badge">روابط سريعة</span>
       <div class="adsterra-header-wrapper" id="adsterra-header-billboard">
-{ADSTERRA_BILLBOARD_SCRIPT}
+        <div class="kora-smartlink-cta-row">
+          <a class="kora-smartlink-btn" href="{MONETAG_BLOGGER_DIRECT_LINK}" rel="noopener noreferrer nofollow" target="_blank">⚡ مشاهدة البث المباشر VIP (4K بدون تقطيع) ↗</a>
+          <a class="kora-smartlink-btn secondary" href="{ADSTERRA_BLOGGER_SMARTLINK}" rel="noopener noreferrer nofollow" target="_blank">🔴 سيرفر المباريات الاحتياطي السريع ↗</a>
+        </div>
       </div>
     </div>
 
@@ -2184,11 +2183,13 @@ def build_preview_html() -> str:
       {today_cards}
     </div>
 
-    <!-- In-feed Ad Slot (Adsterra Native Banner) -->
-    <div class="ad-slot-infeed" id="adSlotInfeed" data-ad-slot="ad-slot-infeed" style="padding:18px 12px; min-height:100px;">
-      <span class="ad-tag-badge" style="position:static; margin-bottom:6px;">إعلان مخصص</span>
-{ADSTERRA_NATIVE_SCRIPT}
-      <div id="container-88e25e6a1f106664d8f4d7235cbd7f88"></div>
+    <!-- In-feed Dual Direct Link Action Card -->
+    <div class="ad-slot-infeed" id="adSlotInfeed" data-ad-slot="ad-slot-infeed" style="padding:16px 12px;">
+      <span class="ad-tag-badge" style="position:static; margin-bottom:8px;">بث مباشر وسيرفرات سريعة</span>
+      <div class="kora-smartlink-cta-row">
+        <a class="kora-smartlink-btn" href="{MONETAG_BLOGGER_DIRECT_LINK}" rel="noopener noreferrer nofollow" target="_blank">⚡ تشغيل البث المباشر السريع (HD) ↗</a>
+        <a class="kora-smartlink-btn secondary" href="{ADSTERRA_BLOGGER_SMARTLINK}" rel="noopener noreferrer nofollow" target="_blank">📊 مركز المباريات والنتائج الفورية ↗</a>
+      </div>
     </div>
 
     <!-- Semantic SEO Evergreen Article Block (400+ words) -->
@@ -2295,14 +2296,14 @@ def build_preview_html() -> str:
     </div>
   </div>
 
-  <!-- Sticky Bottom Ad Bar (Adsterra Smartlink) -->
+  <!-- Sticky Bottom Ad Bar (Monetag Direct Link + Adsterra Smartlink) -->
   <div class="sticky-ad-bar" id="stickyAdBar" data-ad-slot="ad-slot-sticky">
     <button class="close-sticky-btn" type="button" onclick="dismissStickyAd()">✕</button>
     <div style="font-size:12px; font-weight:bold; color:var(--text-silver); display:flex; align-items:center; gap:12px;">
       <span style="background:var(--accent-red); color:white; padding:2px 8px; border-radius:10px; font-size:10px;">بث حي</span>
       <span>مباريات اليوم مباشرة عبر السيرفرات السريعة (VIP)</span>
-      <a href="https://budgetezy.org/4/989f99dfd43aed4e0eeaf0e91ce40a5b" id="stickySmartlinkBtn" target="_blank" rel="noopener noreferrer" style="background:var(--accent-emerald); color:white; padding:4px 14px; border-radius:20px; text-decoration:none; font-weight:800;">شاهد الآن ⚡</a>
-      <a href="https://asiafilm.org/4/67d5c06c56eb1c96b2ff42f4dc88412e" id="stickySmartlinkVip" target="_blank" rel="noopener noreferrer" style="display:none;">سيرفر VIP بديل</a>
+      <a href="{MONETAG_BLOGGER_DIRECT_LINK}" id="stickySmartlinkBtn" target="_blank" rel="noopener noreferrer nofollow" style="background:var(--accent-emerald); color:#070812; padding:4px 14px; border-radius:20px; text-decoration:none; font-weight:800;">شاهد الآن ⚡</a>
+      <a href="{ADSTERRA_BLOGGER_SMARTLINK}" id="stickySmartlinkVip" target="_blank" rel="noopener noreferrer nofollow" style="display:none;">سيرفر VIP بديل</a>
     </div>
   </div>
 
@@ -2322,8 +2323,6 @@ def build_blogger_xml() -> str:
     import html as _html
     import os as _os
 
-    sky_left = ADSTERRA_SKYSCRAPER_SCRIPT.replace("__CONTAINER_ID__", "adsterra-skyscraper-left").replace("__SKY_KEY__", "fe51ff06b93ea35c69165057e98bce02").replace("__SKY_HEIGHT__", "600")
-    sky_right = ADSTERRA_SKYSCRAPER_SCRIPT.replace("__CONTAINER_ID__", "adsterra-skyscraper-right").replace("__SKY_KEY__", "6a67dcf8914916c2095bb83e6a1ce2b9").replace("__SKY_HEIGHT__", "300")
     bing_token = _os.environ.get("BING_MSVALIDATE_TOKEN", "").strip()
     bing_meta_tag = (
         f"  <meta content='{_html.escape(bing_token, quote=True)}' name='msvalidate.01'/>\n"
@@ -2411,16 +2410,6 @@ def build_blogger_xml() -> str:
   <link href='https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&amp;family=Chakra+Petch:wght@600;700;800&amp;display=swap' rel='stylesheet'/>
 </head>
 <body>
-  <!-- Desktop 160x600 Left Skyscraper -->
-  <div class='desktop-side-banner left' id='adsterra-skyscraper-left'>
-{sky_left}
-  </div>
-
-  <!-- Desktop 160x600 Right Skyscraper -->
-  <div class='desktop-side-banner right' id='adsterra-skyscraper-right'>
-{sky_right}
-  </div>
-
   <div class='main-wrapper'>
     <!-- Header Bar -->
     <header class='header-bar'>
@@ -2441,11 +2430,14 @@ def build_blogger_xml() -> str:
       </div>
     </header>
 
-    <!-- Sponsor Billboard Banner (Responsive 728x90 Desktop / 320x50 Mobile) -->
-    <div class='sponsor-billboard-card' id='adSlotHeader' data-ad-slot='ad-slot-header' style='padding:14px 10px;'>
-      <span class='ad-tag-badge'>إعلان</span>
+    <!-- Dual Direct Link Action Bar (Monetag Direct Link + Adsterra Smartlink) -->
+    <div class='sponsor-billboard-card' id='adSlotHeader' data-ad-slot='ad-slot-header' style='padding:14px 12px;'>
+      <span class='ad-tag-badge'>روابط سريعة</span>
       <div class='adsterra-header-wrapper' id='adsterra-header-billboard'>
-{ADSTERRA_BILLBOARD_SCRIPT}
+        <div class='kora-smartlink-cta-row'>
+          <a class='kora-smartlink-btn' href='{MONETAG_BLOGGER_DIRECT_LINK}' rel='noopener noreferrer nofollow' target='_blank'>⚡ مشاهدة البث المباشر VIP (4K بدون تقطيع) ↗</a>
+          <a class='kora-smartlink-btn secondary' href='{ADSTERRA_BLOGGER_SMARTLINK}' rel='noopener noreferrer nofollow' target='_blank'>🔴 سيرفر المباريات الاحتياطي السريع ↗</a>
+        </div>
       </div>
     </div>
 
@@ -2490,11 +2482,13 @@ def build_blogger_xml() -> str:
         {today_cards}
       </div>
 
-      <!-- In-feed Ad Slot (Adsterra Native Banner) -->
-      <div class='ad-slot-infeed' id='adSlotInfeed' style='padding:18px 12px; min-height:100px;'>
-        <span class='ad-tag-badge' style='position:static; margin-bottom:6px;'>إعلان مخصص</span>
-{ADSTERRA_NATIVE_SCRIPT}
-        <div id='container-88e25e6a1f106664d8f4d7235cbd7f88'></div>
+      <!-- In-feed Dual Direct Link Action Card -->
+      <div class='ad-slot-infeed' id='adSlotInfeed' style='padding:16px 12px;'>
+        <span class='ad-tag-badge' style='position:static; margin-bottom:8px;'>بث مباشر وسيرفرات سريعة</span>
+        <div class='kora-smartlink-cta-row'>
+          <a class='kora-smartlink-btn' href='{MONETAG_BLOGGER_DIRECT_LINK}' rel='noopener noreferrer nofollow' target='_blank'>⚡ تشغيل البث المباشر السريع (HD) ↗</a>
+          <a class='kora-smartlink-btn secondary' href='{ADSTERRA_BLOGGER_SMARTLINK}' rel='noopener noreferrer nofollow' target='_blank'>📊 مركز المباريات والنتائج الفورية ↗</a>
+        </div>
       </div>
 
       <!-- Semantic SEO Evergreen Article Block (400+ words) -->
@@ -2589,26 +2583,24 @@ def build_blogger_xml() -> str:
               <article class='article-post-body' itemscope='itemscope' itemtype='https://schema.org/NewsArticle'>
                 <h1 class='post-title' itemprop='headline' style='font-size:24px; font-weight:900; margin-bottom:14px; color:#f8fafc;'><data:post.title/></h1>
 
-                <!-- In-Post Adsterra Slot 1: Post-Hero High-Viewability Banner -->
+                <!-- In-Post Slot 1: Post-Hero High-CTR Direct Link Zone -->
                 <div class='kora-inpost-ad-slot' data-ad-zone='post-top' id='adsterra-post-top'>
-                  <span class='ad-tag-badge' style='position:static;'>إعلان</span>
+                  <span class='ad-tag-badge' style='position:static;'>روابط البث السريعة</span>
                 </div>
 
                 <div class='post-body-content' itemprop='articleBody'><data:post.body/></div>
 
-                <!-- In-Post Adsterra Slot 2: Mid/Post-Content Native Banner (Lazy-Loaded via IntersectionObserver) -->
+                <!-- In-Post Slot 2: Mid/Post-Content Direct Link Zone (Lazy-Loaded via IntersectionObserver) -->
                 <div class='kora-inpost-ad-slot' data-ad-zone='post-mid' id='adsterra-post-mid'>
-                  <span class='ad-tag-badge' style='position:static;'>محتوى مقترح</span>
-                  <div id='container-88e25e6a1f106664d8f4d7235cbd7f88'></div>
+                  <span class='ad-tag-badge' style='position:static;'>تغطية مباشرة</span>
                 </div>
 
-                <!-- In-Post Adsterra Slot 3: Bottom 300x250 Rect + High-Intent Smartlink & Action Zone -->
+                <!-- In-Post Slot 3: Bottom High-Intent Monetag Direct Link & Adsterra Smartlink Zone -->
                 <div class='kora-inpost-ad-slot' data-ad-zone='post-bottom' id='adsterra-post-bottom'>
                   <span class='ad-tag-badge' style='position:static;'>روابط المباراة السريعة</span>
-                  <div id='adsterra-post-rect300' style='margin:8px auto;'></div>
                   <div class='kora-smartlink-cta-row'>
-                    <a class='kora-smartlink-btn' href='https://budgetezy.org/4/989f99dfd43aed4e0eeaf0e91ce40a5b' rel='noopener noreferrer nofollow' target='_blank'>⚡ مركز الإحصائيات والنتائج الحية</a>
-                    <a class='kora-smartlink-btn secondary' href='https://asiafilm.org/4/67d5c06c56eb1c96b2ff42f4dc88412e' rel='noopener noreferrer nofollow' target='_blank'>📊 جدول الترتيب والهدافين المباشر</a>
+                    <a class='kora-smartlink-btn' href='{MONETAG_BLOGGER_DIRECT_LINK}' rel='noopener noreferrer nofollow' target='_blank'>⚡ مشاهدة البث المباشر VIP (HD)</a>
+                    <a class='kora-smartlink-btn secondary' href='{ADSTERRA_BLOGGER_SMARTLINK}' rel='noopener noreferrer nofollow' target='_blank'>📊 مركز الإحصائيات والنتائج الحية</a>
                   </div>
                 </div>
 
@@ -2617,50 +2609,26 @@ def build_blogger_xml() -> str:
                   (function() {{
                     if (window.__koraIsCrawler) return;
 
-                    function mountBanner(container) {{
+                    function mountDirectActionCard(container, primaryLabel, secondaryLabel) {{
                       if (!container || container.getAttribute('data-loaded') === '1') return;
                       container.setAttribute('data-loaded', '1');
-                      var vw = window.innerWidth || 1024;
-                      var w = vw >= 768 ? 728 : (vw >= 480 ? 468 : 320);
-                      var h = vw >= 768 ? 90 : (vw >= 480 ? 60 : 50);
-                      var key = vw >= 768 ? 'c120fb98254b000476cf5fd62278607a' : (vw >= 480 ? '5a60b9dbe6f8414f7fa7c9192d98f170' : '11755eeb66118e0296eb874eef66bfa2');
-                      var cfg = document.createElement('script');
-                      cfg.type = 'text/javascript';
-                      cfg.text = 'atOptions = {{"key":"' + key + '","format":"iframe","height":' + h + ',"width":' + w + ',"params":{{}}}};';
-                      var s = document.createElement('script');
-                      s.type = 'text/javascript';
-                      s.async = true;
-                      s.setAttribute('data-cfasync', 'false');
-                      s.src = 'https://czernik.org/22/' + key;
-                      container.appendChild(cfg);
-                      container.appendChild(s);
-                    }}
-
-                    function mountNative(container) {{
-                      if (!container || container.getAttribute('data-loaded') === '1') return;
-                      container.setAttribute('data-loaded', '1');
-                      var s = document.createElement('script');
-                      s.type = 'text/javascript';
-                      s.async = true;
-                      s.setAttribute('data-cfasync', 'false');
-                      s.src = 'https://czernik.org/21/88e25e6a1f106664d8f4d7235cbd7f88';
-                      container.appendChild(s);
-                    }}
-
-                    function mountRect300(container) {{
-                      var target = document.getElementById('adsterra-post-rect300');
-                      if (!container || !target || container.getAttribute('data-loaded') === '1') return;
-                      container.setAttribute('data-loaded', '1');
-                      var cfg = document.createElement('script');
-                      cfg.type = 'text/javascript';
-                      cfg.text = 'atOptions = {{"key":"f26ab4ebda7f2ba9c84e021112691952","format":"iframe","height":250,"width":300,"params":{{}}}};';
-                      var s = document.createElement('script');
-                      s.type = 'text/javascript';
-                      s.async = true;
-                      s.setAttribute('data-cfasync', 'false');
-                      s.src = 'https://czernik.org/22/f26ab4ebda7f2ba9c84e021112691952';
-                      target.appendChild(cfg);
-                      target.appendChild(s);
+                      var row = document.createElement('div');
+                      row.className = 'kora-smartlink-cta-row';
+                      var a1 = document.createElement('a');
+                      a1.className = 'kora-smartlink-btn';
+                      a1.href = '{MONETAG_BLOGGER_DIRECT_LINK}';
+                      a1.target = '_blank';
+                      a1.rel = 'noopener noreferrer nofollow';
+                      a1.textContent = primaryLabel;
+                      var a2 = document.createElement('a');
+                      a2.className = 'kora-smartlink-btn secondary';
+                      a2.href = '{ADSTERRA_BLOGGER_SMARTLINK}';
+                      a2.target = '_blank';
+                      a2.rel = 'noopener noreferrer nofollow';
+                      a2.textContent = secondaryLabel;
+                      row.appendChild(a1);
+                      row.appendChild(a2);
+                      container.appendChild(row);
                     }}
 
                     var topEl = document.getElementById('adsterra-post-top');
@@ -2676,9 +2644,9 @@ def build_blogger_xml() -> str:
                         entries.forEach(function(entry) {{
                           if (!entry.isIntersecting) return;
                           var zone = entry.target.getAttribute('data-ad-zone');
-                          if (zone === 'post-top') mountBanner(entry.target);
-                          if (zone === 'post-mid') mountNative(entry.target);
-                          if (zone === 'post-bottom') mountRect300(entry.target);
+                          if (zone === 'post-top') mountDirectActionCard(entry.target, '⚡ سيرفر البث المباشر فائق السرعة ↗', '🔴 التشكيل والإحصائيات الحية ↗');
+                          if (zone === 'post-mid') mountDirectActionCard(entry.target, '🚀 شاهد ملخص المباراة والأهداف الآن ↗', '📊 جدول الترتيب والهدافين المباشر ↗');
+                          if (zone === 'post-bottom') entry.target.setAttribute('data-loaded', '1');
                           io.unobserve(entry.target);
                         }});
                       }}, {{ rootMargin: '250px 0px' }});
@@ -2686,9 +2654,8 @@ def build_blogger_xml() -> str:
                       if (midEl) io.observe(midEl);
                       if (botEl) io.observe(botEl);
                     }} else {{
-                      mountBanner(topEl);
-                      mountNative(midEl);
-                      mountRect300(botEl);
+                      mountDirectActionCard(topEl, '⚡ سيرفر البث المباشر فائق السرعة ↗', '🔴 التشكيل والإحصائيات الحية ↗');
+                      mountDirectActionCard(midEl, '🚀 شاهد ملخص المباراة والأهداف الآن ↗', '📊 جدول الترتيب والهدافين المباشر ↗');
                     }}
                   }})();
                 //]]>
@@ -2734,14 +2701,14 @@ def build_blogger_xml() -> str:
     </div>
   </div>
 
-  <!-- Sticky Bottom Ad Bar (Adsterra Smartlink) -->
+  <!-- Sticky Bottom Ad Bar (Monetag Direct Link + Adsterra Smartlink) -->
   <div class='sticky-ad-bar' id='stickyAdBar' data-ad-slot='ad-slot-sticky'>
     <button class='close-sticky-btn' onclick="dismissStickyAd()" type='button'>✕</button>
     <div style='font-size:12px; font-weight:bold; color:var(--text-silver); display:flex; align-items:center; gap:12px;'>
       <span style='background:var(--accent-red); color:white; padding:2px 8px; border-radius:10px; font-size:10px;'>بث حي</span>
       <span>مباريات اليوم مباشرة عبر السيرفرات السريعة (VIP)</span>
-      <a href='https://budgetezy.org/4/989f99dfd43aed4e0eeaf0e91ce40a5b' id='stickySmartlinkBtn' rel='noopener noreferrer' style='background:var(--accent-emerald); color:white; padding:4px 14px; border-radius:20px; text-decoration:none; font-weight:800;' target='_blank'>شاهد الآن ⚡</a>
-      <a href='https://asiafilm.org/4/67d5c06c56eb1c96b2ff42f4dc88412e' id='stickySmartlinkVip' rel='noopener noreferrer' style='display:none;' target='_blank'>سيرفر VIP بديل</a>
+      <a href='{MONETAG_BLOGGER_DIRECT_LINK}' id='stickySmartlinkBtn' rel='noopener noreferrer nofollow' style='background:var(--accent-emerald); color:#070812; padding:4px 14px; border-radius:20px; text-decoration:none; font-weight:800;' target='_blank'>شاهد الآن ⚡</a>
+      <a href='{ADSTERRA_BLOGGER_SMARTLINK}' id='stickySmartlinkVip' rel='noopener noreferrer nofollow' style='display:none;' target='_blank'>سيرفر VIP بديل</a>
     </div>
   </div>
 

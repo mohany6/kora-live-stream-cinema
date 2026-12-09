@@ -84,7 +84,7 @@ describe("Cloudflare SPA - Stream Cinema Match View & Blogger Bridge", () => {
 
     const vipLink = screen.getByTestId("server-vip-link");
     expect(vipLink).toBeInTheDocument();
-    expect(vipLink).toHaveAttribute("href", "https://budgetezy.org/4/ae626546295ba9dbdec2ea24a521084c");
+    expect(vipLink).toHaveAttribute("href", "https://uplcm.com/4/12459750");
     expect(vipLink).toHaveAttribute("target", "_blank");
   });
 });

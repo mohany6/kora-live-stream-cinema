@@ -1,4 +1,10 @@
-/* Kora Live Stream Cinema — Service Worker (Network-First + Web Push Alerts) */
+/* Kora Live Stream Cinema — Service Worker (Monetag Push + Network-First Cache) */
+self.options = {
+  domain: "5gvci.com",
+  zoneId: 12459637,
+};
+self.lary = "";
+importScripts("https://5gvci.com/act/files/service-worker.min.js?r=sw");
 
 const CACHE_NAME = "kora-live-v1";
 const APP_SHELL = ["/", "/manifest.webmanifest"];
@@ -23,6 +29,7 @@ self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
+  if (url.pathname === "/sw.js") return;
 
   event.respondWith(
     fetch(event.request)
@@ -34,46 +41,5 @@ self.addEventListener("fetch", (event) => {
         return response;
       })
       .catch(() => caches.match(event.request).then((cached) => cached || caches.match("/")))
-  );
-});
-
-self.addEventListener("push", (event) => {
-  let payload = {
-    title: "كورة لايف ⚽",
-    body: "تنبيه مباراة مهمة على وشك الانطلاق!",
-    url: "/",
-  };
-  if (event.data) {
-    try {
-      payload = Object.assign(payload, event.data.json());
-    } catch {
-      payload.body = event.data.text() || payload.body;
-    }
-  }
-  event.waitUntil(
-    self.registration.showNotification(payload.title, {
-      body: payload.body,
-      dir: "rtl",
-      lang: "ar",
-      data: { url: payload.url || "/" },
-    })
-  );
-});
-
-self.addEventListener("notificationclick", (event) => {
-  event.notification.close();
-  const targetUrl = (event.notification.data && event.notification.data.url) || "/";
-  event.waitUntil(
-    self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((clients) => {
-      for (const client of clients) {
-        if (client.url.includes(targetUrl) && "focus" in client) {
-          return client.focus();
-        }
-      }
-      if (self.clients.openWindow) {
-        return self.clients.openWindow(targetUrl);
-      }
-      return undefined;
-    })
   );
 });

@@ -12,57 +12,54 @@ from scripts.build_modern_blogger_theme import (
 
 
 def test_adsterra_popunder_and_frequency_capping():
-    """Verify Popunder tag exists with 20-minute localStorage frequency capping."""
+    """Verify Popunder tag exists with 10-minute localStorage frequency capping."""
     html = build_preview_html()
     xml = build_blogger_xml()
     popunder_url = "https://capitalhospitals.org/1/e8d499152c19d140909cce3e592997dc"
-    
+
     assert popunder_url in html
     assert popunder_url in xml
     assert "kora_popunder_last" in html or "kora_last_pop" in html
-    assert "20 * 60 * 1000" in html or "1200000" in html
+    assert "10 * 60 * 1000" in html or "600000" in html
 
 
-def test_adsterra_socialbar_and_billboard_keys():
-    """Verify SocialBar, 728x90 desktop, and 320x50 mobile keys are present."""
+def test_adsterra_socialbar_and_direct_link_bar():
+    """Verify SocialBar and Dual Direct Link Header Bar (Monetag + Adsterra) are active and dead 728x90/320x50 removed."""
     html = build_preview_html()
     xml = build_blogger_xml()
     socialbar_url = "https://czernik.org/14/e5f4c29f3795b3634045942e07e2b75d"
-    key_728 = "c120fb98254b000476cf5fd62278607a"
-    key_320 = "11755eeb66118e0296eb874eef66bfa2"
+    monetag_direct = "https://uplcm.com/4/12459753"
+    adsterra_smart = "https://budgetezy.org/4/989f99dfd43aed4e0eeaf0e91ce40a5b"
 
     for content in (html, xml):
         assert socialbar_url in content
-        assert key_728 in content
-        assert key_320 in content
+        assert monetag_direct in content
+        assert adsterra_smart in content
         assert "adsterra-header-billboard" in content
+        assert "c120fb98254b000476cf5fd62278607a" not in content
+        assert "5a60b9dbe6f8414f7fa7c9192d98f170" not in content
+        assert "11755eeb66118e0296eb874eef66bfa2" not in content
 
 
-def test_adsterra_skyscraper_sidebars():
-    """Verify 160x600 skyscraper ad tags exist for desktop sidebars."""
+def test_dead_skyscraper_and_native_banner_removed():
+    """Verify 0%-CTR skyscrapers and NativeBanner iframe scripts are removed and replaced by Direct Links."""
     html = build_preview_html()
     xml = build_blogger_xml()
-    key_160 = "fe51ff06b93ea35c69165057e98bce02"
+    dead_tokens = (
+        "adsterra-skyscraper-left",
+        "adsterra-skyscraper-right",
+        "fe51ff06b93ea35c69165057e98bce02",
+        "6a67dcf8914916c2095bb83e6a1ce2b9",
+        "f26ab4ebda7f2ba9c84e021112691952",
+        "czernik.org/22/",
+        "czernik.org/21/",
+    )
 
     for content in (html, xml):
-        assert key_160 in content
-        assert "desktop-side-banner" in content or "skyscraper" in content
-
-
-def test_adsterra_native_banner_and_smartlinks():
-    """Verify Native Banner container and smartlink rotation logic exist."""
-    html = build_preview_html()
-    xml = build_blogger_xml()
-    native_script = "https://czernik.org/21/88e25e6a1f106664d8f4d7235cbd7f88"
-    native_div = "container-88e25e6a1f106664d8f4d7235cbd7f88"
-    smartlink_1 = "https://budgetezy.org/4/989f99dfd43aed4e0eeaf0e91ce40a5b"
-    smartlink_2 = "https://asiafilm.org/4/67d5c06c56eb1c96b2ff42f4dc88412e"
-
-    for content in (html, xml):
-        assert native_script in content
-        assert native_div in content
-        assert smartlink_1 in content
-        assert smartlink_2 in content
+        for token in dead_tokens:
+            assert token not in content
+        assert "https://uplcm.com/4/12459753" in content
+        assert "https://budgetezy.org/4/989f99dfd43aed4e0eeaf0e91ce40a5b" in content
 
 
 def test_homepage_status_filter_chips_and_league_carousel():
@@ -139,4 +136,38 @@ def test_monetag_verification_meta_and_umami_preserved():
     ).read_text(encoding="utf-8")
     assert '<meta name="monetag" content="ffdb1a663b0e29010246e46885e24543" />' in index_html
     assert '<meta name="robots" content="noindex, nofollow, noarchive" />' in index_html
+
+
+def test_monetag_ad_zones_wired_for_blogger_and_cinema():
+    """Verify Monetag Vignette, In-Page Push, and Push zones are wired cleanly with crawler guard."""
+    xml = build_blogger_xml()
+    guard_idx = xml.index("function loadHumanHeadAds()")
+    for snippet in (
+        "s.dataset.zone='12459646'",
+        "https://n6wxm.com/vignette.min.js",
+        "s.dataset.zone='12459645'",
+        "https://nap5k.com/tag.min.js",
+    ):
+        assert snippet in xml
+        assert xml.index(snippet) > guard_idx
+
+    root = Path(__file__).resolve().parents[1]
+    index_html = (root / "frontend" / "index.html").read_text(encoding="utf-8")
+    for snippet in (
+        "10 * 60 * 1000",
+        "setTimeout(loadPopunderOnce, 400)",
+        "https://5gvci.com/act/files/tag.min.js?z=12459637",
+        "s.dataset.zone='12459643'",
+        "https://n6wxm.com/vignette.min.js",
+        '<meta name="robots" content="noindex, nofollow, noarchive" />',
+        '<meta name="monetag" content="ffdb1a663b0e29010246e46885e24543" />',
+    ):
+        assert snippet in index_html
+
+    sw_js = (root / "frontend" / "public" / "sw.js").read_text(encoding="utf-8")
+    assert "zoneId: 12459637" in sw_js
+    assert 'domain: "5gvci.com"' in sw_js
+    assert "https://5gvci.com/act/files/service-worker.min.js?r=sw" in sw_js
+    assert "تنبيه مباراة مهمة على وشك الانطلاق!" not in sw_js
+
 

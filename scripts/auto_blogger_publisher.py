@@ -188,6 +188,7 @@ def _serialize_match_detail(detail: Any, score: int, fallback_now: datetime) -> 
         "stats": getattr(detail, "stats", None),
         "standings": getattr(detail, "standings", None) or [],
         "highlight_embed_url": getattr(m, "highlight_embed_url", None) or getattr(detail, "highlight_embed_url", None),
+        "highlight_videos": getattr(detail, "highlight_videos", None) or [],
         "score": score,
     }
 
@@ -240,6 +241,13 @@ def get_top_trending_matches(
             except Exception:
                 pass
         results.append(_serialize_match_detail(resolved_detail, score, current_now))
+
+    try:
+        from live_score.domain.highlight_aggregator import attach_official_highlights
+
+        attach_official_highlights(results)
+    except Exception:
+        pass
 
     return results
 

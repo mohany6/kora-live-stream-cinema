@@ -258,4 +258,74 @@ describe("MatchDetailHybrid", () => {
       window.innerWidth = prevWidth;
     }
   });
+
+  it("renders playable YouTube iframe for embeddable official highlights and preview card for beIN SPORTS", () => {
+    const withHighlights = {
+      ...detailFixture,
+      match: {
+        ...detailFixture.match,
+        highlight_embed_url: "https://www.youtube.com/embed/mci123",
+        highlight_videos: [
+          {
+            video_id: "mci123",
+            title: "HIGHLIGHTS | Barcelona 2-1 Man City",
+            channel_name: "Manchester City",
+            channel_handle: "@mancity",
+            embeddable: true,
+            embed_url: "https://www.youtube.com/embed/mci123",
+            watch_url: "https://www.youtube.com/watch?v=mci123",
+            thumbnail_url: "https://i.ytimg.com/vi/mci123/hqdefault.jpg",
+          },
+          {
+            video_id: "bein123",
+            title: "أهداف وملخص برشلونة ومانشستر سيتي",
+            channel_name: "beIN SPORTS",
+            channel_handle: "@beINSPORTS",
+            embeddable: false,
+            embed_url: null,
+            watch_url: "https://www.youtube.com/watch?v=bein123",
+            thumbnail_url: "https://i.ytimg.com/vi/bein123/hqdefault.jpg",
+          },
+        ],
+      },
+    };
+
+    render(<MatchDetailHybrid detail={withHighlights} onBack={vi.fn()} />);
+
+    const iframe = screen.getByTestId("official-highlight-iframe");
+    expect(iframe).toHaveAttribute("src", "https://www.youtube.com/embed/mci123");
+
+    const cards = screen.getAllByTestId("official-highlight-card");
+    expect(cards).toHaveLength(1);
+    expect(cards[0]).toHaveAttribute("href", "https://www.youtube.com/watch?v=bein123");
+    expect(cards[0]).toHaveTextContent("beIN SPORTS");
+  });
+
+  it("renders only clickable preview card and zero YouTube iframe when highlight is non-embeddable", () => {
+    const beinOnly = {
+      ...detailFixture,
+      match: {
+        ...detailFixture.match,
+        highlight_embed_url: null,
+        highlight_videos: [
+          {
+            video_id: "bein999",
+            title: "ملخص أرسنال وريال مدريد",
+            channel_name: "beIN SPORTS",
+            channel_handle: "@beINSPORTS",
+            embeddable: false,
+            embed_url: null,
+            watch_url: "https://www.youtube.com/watch?v=bein999",
+            thumbnail_url: "https://i.ytimg.com/vi/bein999/hqdefault.jpg",
+          },
+        ],
+      },
+    };
+
+    render(<MatchDetailHybrid detail={beinOnly} onBack={vi.fn()} />);
+
+    expect(screen.queryByTestId("official-highlight-iframe")).not.toBeInTheDocument();
+    const card = screen.getByTestId("official-highlight-card");
+    expect(card).toHaveAttribute("href", "https://www.youtube.com/watch?v=bein999");
+  });
 });

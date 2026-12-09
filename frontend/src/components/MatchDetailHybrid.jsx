@@ -704,6 +704,90 @@ function SmartLinksToolbar({ onTabChange }) {
   );
 }
 
+function OfficialHighlightsSection({ highlightVideos = [], highlightEmbedUrl = null }) {
+  const videos = Array.isArray(highlightVideos) ? highlightVideos : [];
+  const playableVideo = videos.find((v) => v && v.embeddable && v.embed_url);
+  const iframeSrc = playableVideo?.embed_url || (
+    typeof highlightEmbedUrl === "string" && highlightEmbedUrl.includes("/embed/") && !highlightEmbedUrl.includes("listType=search")
+      ? highlightEmbedUrl
+      : null
+  );
+  const previewCards = videos.filter((v) => v && (!iframeSrc || v.embed_url !== iframeSrc));
+
+  if (!iframeSrc && previewCards.length === 0) {
+    return null;
+  }
+
+  return (
+    <section
+      data-testid="official-highlights-section"
+      aria-label="ملخصات وأهداف رسمية"
+      className="rounded-2xl border border-amber-400/25 bg-[#121528] p-4 shadow-player space-y-3"
+    >
+      <div className="flex items-center justify-between gap-2">
+        <h3 className="text-sm font-black text-[#f5b700] sm:text-base">
+          🎬 ملخصات وأهداف المباراة الرسمية
+        </h3>
+        <span className="rounded-full border border-amber-400/30 bg-[#1a1f38] px-2.5 py-0.5 text-[10px] font-bold text-slate-300">
+          YouTube Official
+        </span>
+      </div>
+
+      {iframeSrc && (
+        <div className="overflow-hidden rounded-xl border border-amber-400/20 bg-[#070812]">
+          <div className="aspect-video w-full">
+            <iframe
+              data-testid="official-highlight-iframe"
+              src={iframeSrc}
+              title={playableVideo?.title || "ملخص أهداف المباراة الرسمي"}
+              className="h-full w-full border-0"
+              loading="lazy"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowFullScreen
+            />
+          </div>
+        </div>
+      )}
+
+      {previewCards.length > 0 && (
+        <div className="grid gap-2.5 sm:grid-cols-2">
+          {previewCards.map((vid) => (
+            <a
+              key={vid.video_id || vid.watch_url}
+              data-testid="official-highlight-card"
+              href={vid.watch_url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex items-center gap-3 rounded-xl border border-amber-400/20 bg-[#1a1f38]/90 p-2.5 transition hover:border-amber-400/60 hover:bg-[#1a1f38]"
+            >
+              {vid.thumbnail_url && (
+                <img
+                  src={vid.thumbnail_url}
+                  alt={vid.title || "ملخص رسمي"}
+                  loading="lazy"
+                  className="h-14 w-24 shrink-0 rounded-lg object-cover"
+                />
+              )}
+              <div className="min-w-0 flex-1">
+                <p className="text-[10px] font-extrabold text-[#f5b700]">
+                  📺 {vid.channel_name || "YouTube"} • مشاهدة على يوتيوب
+                </p>
+                <p className="mt-0.5 line-clamp-2 text-xs font-bold text-slate-100 group-hover:text-white">
+                  {vid.title}
+                </p>
+              </div>
+              <span className="shrink-0 rounded-lg bg-rose-600 px-2.5 py-1 text-[11px] font-extrabold text-white">
+                ▶
+              </span>
+            </a>
+          ))}
+        </div>
+      )}
+    </section>
+  );
+}
+
 export default function MatchDetailHybrid({
   detail,
   onBack,
@@ -882,6 +966,11 @@ export default function MatchDetailHybrid({
         }
         channel={selectedChannel ? selectedChannel.label : match.channel}
         commentator={match.commentator}
+      />
+
+      <OfficialHighlightsSection
+        highlightVideos={match.highlight_videos}
+        highlightEmbedUrl={match.highlight_embed_url}
       />
 
       {/* High-RPM Non-Intrusive Monetization Below Player */}

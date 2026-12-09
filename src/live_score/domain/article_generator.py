@@ -394,6 +394,8 @@ def _build_schema_json(
     away_score: int,
     channel: str = "",
     highlight_embed_url: str = "",
+    highlight_thumbnail_url: str = "",
+    highlight_upload_date: str = "",
     faq_items: list[tuple[str, str]] | None = None,
     modified_iso: str = "",
     images: list[str] | None = None,
@@ -579,16 +581,31 @@ def _build_schema_json(
 
     if stage == "pre_match":
         graph.append(broadcast_event)
-    elif highlight_embed_url and highlight_embed_url.strip().lower().startswith(("https://", "http://")):
-        graph.append(
-            {
-                "@type": "VideoObject",
-                "name": name,
-                "description": description,
-                "uploadDate": kickoff_iso,
-                "embedUrl": highlight_embed_url.strip(),
-            }
-        )
+    elif (
+        highlight_embed_url
+        and highlight_embed_url.strip().lower().startswith(("https://", "http://"))
+        and "listtype=search" not in highlight_embed_url.lower()
+    ):
+        clean_embed = highlight_embed_url.strip()
+        thumb = highlight_thumbnail_url.strip() if isinstance(highlight_thumbnail_url, str) else ""
+        if not thumb and "/embed/" in clean_embed:
+            vid_part = clean_embed.split("/embed/", 1)[1].split("?", 1)[0].split("/", 1)[0].strip()
+            if vid_part:
+                thumb = f"https://i.ytimg.com/vi/{vid_part}/hqdefault.jpg"
+        video_obj: dict[str, Any] = {
+            "@type": "VideoObject",
+            "name": name,
+            "description": description,
+            "uploadDate": (highlight_upload_date or kickoff_iso),
+            "embedUrl": clean_embed,
+        }
+        if thumb:
+            video_obj["thumbnailUrl"] = [thumb]
+        elif images:
+            valid_imgs = [img for img in images if isinstance(img, str) and img.strip()]
+            if valid_imgs:
+                video_obj["thumbnailUrl"] = valid_imgs
+        graph.append(video_obj)
 
     schema_data: dict[str, Any] = {
         "@context": "https://schema.org",
@@ -751,29 +768,18 @@ def _build_highlight_player_html(
 ) -> str:
     raw_highlight = match.get("highlight_embed_url") or match.get("highlights_url") or ""
     embed_url, direct_url = _normalize_highlight_embed_url(raw_highlight)
+    highlight_videos = [
+        v for v in (match.get("highlight_videos") or []) if isinstance(v, Mapping)
+    ]
 
     search_query = f"أهداف وملخص مباراة {home} و {away} {competition}"
     youtube_search_url = f"https://www.youtube.com/results?search_query={quote_plus(search_query)}"
-    youtube_wrapper_embed = f"https://www.youtube.com/embed?listType=search&list={quote_plus(search_query)}"
 
+    player_block = ""
     if embed_url:
         iframe_src_esc = html.escape(embed_url, quote=True)
         fallback_link_esc = html.escape(direct_url or youtube_search_url, quote=True)
-        wrapper_badge = "🎬 مشغل الفيديو الرسمي للأهداف والملخص (16:9 HD)"
-        fallback_text = "▶ فتح فيديو الأهداف في نافذة مستقلة"
-    else:
-        iframe_src_esc = html.escape(youtube_wrapper_embed, quote=True)
-        fallback_link_esc = html.escape(youtube_search_url, quote=True)
-        wrapper_badge = "📺 مشغل ملخص يوتيوب الرسمي (YouTube Official Highlights)"
-        fallback_text = f"▶ مشاهدة أهداف {home_esc} و{away_esc} عبر يوتيوب الرسمي"
-
-    return f"""  <!-- مشغل فيديو الأهداف والملخص المتجاوب 16:9 -->
-  <div id="kora-highlights-player" style="background: #0f172a; border-radius: 14px; padding: 16px; margin: 24px 0; color: #f8fafc; box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);">
-    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 8px;">
-      <h3 style="margin: 0; font-size: 17px; color: #34d399;">{wrapper_badge}</h3>
-      <span style="font-size: 12px; color: #cbd5e1;">{competition_esc}</span>
-    </div>
-    <div style="position: relative; width: 100%; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 10px; background: #020617;">
+        player_block = f"""    <div style="position: relative; width: 100%; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 10px; background: #070812; border: 1px solid rgba(245, 183, 0, 0.3);">
       <iframe
         src="{iframe_src_esc}"
         title="أهداف وملخص مباراة {home_esc} ضد {away_esc}"
@@ -786,10 +792,54 @@ def _build_highlight_player_html(
       </iframe>
     </div>
     <div style="margin-top: 12px; text-align: center;">
-      <a href="{fallback_link_esc}" target="_blank" rel="noopener noreferrer" style="display: inline-block; background: #dc2626; color: #ffffff; text-decoration: none; padding: 10px 22px; border-radius: 8px; font-size: 14px; font-weight: bold;">
-        {fallback_text}
+      <a href="{fallback_link_esc}" target="_blank" rel="noopener noreferrer" style="display: inline-block; background: #e11d48; color: #ffffff; text-decoration: none; padding: 9px 20px; border-radius: 8px; font-size: 13px; font-weight: bold;">
+        ▶ فتح فيديو الأهداف في نافذة مستقلة
       </a>
+    </div>"""
+
+    # Official preview cards (e.g. @beINSPORTS Arabic summaries where playableInEmbed=false, or extra clips)
+    preview_cards: list[str] = []
+    for vid in highlight_videos:
+        vid_embed_url = str(vid.get("embed_url") or "").strip()
+        if embed_url and vid_embed_url and vid_embed_url == embed_url:
+            continue
+        watch_url = str(vid.get("watch_url") or youtube_search_url).strip()
+        thumb_url = str(vid.get("thumbnail_url") or "").strip()
+        v_title = html.escape(str(vid.get("title") or f"ملخص {home} و{away}"))
+        ch_name = html.escape(str(vid.get("channel_name") or "YouTube Official"))
+        thumb_html = (
+            f'<img src="{html.escape(thumb_url, quote=True)}" alt="{v_title}" loading="lazy" style="width: 120px; height: 68px; object-fit: cover; border-radius: 8px; flex-shrink: 0;"/>'
+            if thumb_url
+            else ""
+        )
+        preview_cards.append(f"""    <a href="{html.escape(watch_url, quote=True)}" target="_blank" rel="noopener noreferrer" style="display: flex; align-items: center; gap: 12px; background: #1a1f38; border: 1px solid rgba(245, 183, 0, 0.3); border-radius: 10px; padding: 10px; margin-top: 10px; text-decoration: none; color: #f8fafc;">
+      {thumb_html}
+      <div style="flex: 1; min-width: 0;">
+        <div style="font-size: 11px; color: #f5b700; font-weight: 800; margin-bottom: 4px;">📺 {ch_name} — ملخص رسمي على يوتيوب</div>
+        <div style="font-size: 13px; font-weight: 700; color: #ffffff; line-height: 1.4;">{v_title}</div>
+      </div>
+      <span style="background: #e11d48; color: #ffffff; padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 800; flex-shrink: 0;">▶ مشاهدة</span>
+    </a>""")
+
+    if not player_block and not preview_cards:
+        youtube_esc = html.escape(youtube_search_url, quote=True)
+        return f"""  <!-- رابط البحث عن الملخص الرسمي على يوتيوب (بدون iframe مكسور) -->
+  <div id="kora-highlights-player" style="background: #121528; border: 1px solid rgba(245, 183, 0, 0.35); border-radius: 14px; padding: 16px; margin: 24px 0; color: #f8fafc; text-align: center;">
+    <h3 style="margin: 0 0 8px 0; font-size: 17px; color: #f5b700;">📺 ملخص وأهداف مباراة {home_esc} و{away_esc}</h3>
+    <p style="margin: 0 0 12px 0; font-size: 13px; color: #cbd5e1;">لم يصدر فيديو الملخص الرسمي القابل للتضمين بعد — يمكنك متابعة الملخصات الرسمية فور صدورها عبر يوتيوب:</p>
+    <a href="{youtube_esc}" target="_blank" rel="noopener noreferrer" style="display: inline-block; background: #e11d48; color: #ffffff; text-decoration: none; padding: 10px 22px; border-radius: 8px; font-size: 14px; font-weight: bold;">
+      ▶ ابحث عن الملخص الرسمي على يوتيوب
+    </a>
+  </div>"""
+
+    return f"""  <!-- مشغل وبطاقات ملخصات الفيديو الرسمية -->
+  <div id="kora-highlights-player" style="background: #121528; border: 1px solid rgba(245, 183, 0, 0.35); border-radius: 14px; padding: 16px; margin: 24px 0; color: #f8fafc; box-shadow: 0 10px 25px rgba(7, 8, 18, 0.45);">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 8px;">
+      <h3 style="margin: 0; font-size: 17px; color: #f5b700;">🎬 الفيديو الرسمي للأهداف والملخص ({home_esc} × {away_esc})</h3>
+      <span style="font-size: 12px; color: #cbd5e1;">{competition_esc}</span>
     </div>
+{player_block}
+{chr(10).join(preview_cards)}
   </div>"""
 
 
@@ -1385,6 +1435,8 @@ def generate_blogger_article(
         away_score=away_score,
         channel=channel,
         highlight_embed_url=str(match.get("highlight_embed_url") or ""),
+        highlight_thumbnail_url=str(match.get("highlight_thumbnail_url") or ""),
+        highlight_upload_date=str(match.get("highlight_published_at") or ""),
         faq_items=faq_items,
         modified_iso=modified_iso,
         images=[str(match.get("home_logo") or ""), str(match.get("away_logo") or "")],

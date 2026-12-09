@@ -403,6 +403,7 @@ def export_static_matches_json(
     admin_db_path: Path | str | None = None,
     discover_streams: bool = False,
     discover_fn: Any = discover_clean_channel_servers,
+    fetch_highlights: bool = False,
 ) -> int:
     """Export fixtures and streaming servers to static JSON; return match count."""
     current_now = _ensure_utc(now or datetime.now(timezone.utc))
@@ -440,6 +441,15 @@ def export_static_matches_json(
         for item in (fixture_map or {}).values()
     ]
     serialized_matches.sort(key=lambda m: (m["kickoff_time_utc"], m["id"]))
+
+    if fetch_highlights:
+        try:
+            from live_score.domain.highlight_aggregator import attach_official_highlights
+
+            enriched_count = attach_official_highlights(serialized_matches)
+            logger.info("Attached official highlights to %d matches", enriched_count)
+        except Exception as exc:  # noqa: BLE001 - keep static export resilient
+            logger.warning("Highlight enrichment skipped: %s", exc)
 
     payload = {
         "date": current_now.astimezone(zone).date().isoformat(),
@@ -490,14 +500,22 @@ def main(argv: Sequence[str] | None = None) -> int:
         default=None,
         help="Probe live/imminent major-league channels for clean stream players.",
     )
+    parser.add_argument(
+        "--fetch-highlights",
+        action=argparse.BooleanOptionalAction,
+        default=None,
+        help="Fetch official YouTube RSS highlights and attach embeddable/preview cards.",
+    )
     args = parser.parse_args(argv)
     discover_flag = args.discover_streams if args.discover_streams is not None else args.hydrate_details
+    highlights_flag = args.fetch_highlights if args.fetch_highlights is not None else args.hydrate_details
 
     count = export_static_matches_json(
         target_path=args.output,
         force_refresh=args.refresh,
         hydrate_details=args.hydrate_details,
         discover_streams=discover_flag,
+        fetch_highlights=highlights_flag,
     )
     saved_path = args.output or DEFAULT_OUTPUT_PATH
     print(f"Exported {count} matches to {saved_path}")

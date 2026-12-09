@@ -181,7 +181,8 @@ def test_post_match_fallback_youtube_wrapper_and_min_word_count():
     article = generate_blogger_article(match, stage="post_match")
     content = article["content"]
     assert "kora-highlights-player" in content
-    assert "https://www.youtube.com/embed?listType=search&amp;list=" in content
+    assert "https://www.youtube.com/results?search_query=" in content
+    assert "listType=search" not in content
     assert "https://www.youtube.com/results?search_query=" in content
 
     tactical_match = re.search(r'<article id="kora-tactical-review".*?</article>', content, re.S)

@@ -286,9 +286,16 @@ def run_news_publisher(
                         date_label=today_str,
                     )
                     png_path = png_renderer(poster_html, assets_dir / f"news_{cand['fingerprint']}.png")
-                    fb_pub(png_path, fb_caption, first_comment, page_id=page_id, access_token=fb_token)
+                    fb_res = fb_pub(
+                        page_id=page_id,
+                        access_token=fb_token,
+                        image_path=png_path,
+                        caption=fb_caption,
+                        first_comment=first_comment,
+                    )
                     fb_posts[f"news:{cand['fingerprint']}"] = {
                         "kind": "news",
+                        "post_id": str((fb_res or {}).get("post_id") or ""),
                         "date": today_str,
                         "published_at": current_now.isoformat(),
                         "seo_score": fb_seo["score"],

@@ -96,19 +96,30 @@ def _invoke_provider(
         return str(resp.json()["candidates"][0]["content"]["parts"][0]["text"])
 
     if provider == "groq":
-        resp = poster(
-            "https://api.groq.com/openai/v1/chat/completions",
-            headers={"Authorization": f"Bearer {creds['api_key']}", "Content-Type": "application/json"},
-            json={
-                "model": "llama-3.3-70b-versatile",
-                "messages": [{"role": "user", "content": prompt}],
-                "response_format": {"type": "json_object"},
-                "temperature": 0.4,
-            },
-            timeout=timeout,
-        )
-        resp.raise_for_status()
-        return str(resp.json()["choices"][0]["message"]["content"])
+        custom_model = str(creds.get("model") or os.environ.get("GROQ_MODEL") or "").strip()
+        groq_models = [custom_model] if custom_model else ["openai/gpt-oss-120b", "qwen/qwen3.8-27b", "openai/gpt-oss-20b"]
+        last_exc: Exception | None = None
+        for model_id in groq_models:
+            try:
+                resp = poster(
+                    "https://api.groq.com/openai/v1/chat/completions",
+                    headers={"Authorization": f"Bearer {creds['api_key']}", "Content-Type": "application/json"},
+                    json={
+                        "model": model_id,
+                        "messages": [{"role": "user", "content": prompt}],
+                        "response_format": {"type": "json_object"},
+                        "temperature": 0.4,
+                    },
+                    timeout=timeout,
+                )
+                resp.raise_for_status()
+                return str(resp.json()["choices"][0]["message"]["content"])
+            except Exception as exc:
+                last_exc = exc
+                continue
+        if last_exc is not None:
+            raise last_exc
+        raise RuntimeError("No Groq models succeeded.")
 
     acc = creds["account_id"]
     resp = poster(

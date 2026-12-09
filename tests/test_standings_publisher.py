@@ -89,8 +89,8 @@ def test_run_standings_publisher_patches_in_place_and_enforces_12h_fb_cooldown(t
         out_path.write_bytes(b"\x89PNG\r\n\x1a\n")
         return out_path
 
-    def _fake_fb_pub(image_path: Path, caption: str, first_comment: str, **kwargs: Any) -> dict[str, Any]:
-        fb_calls.append({"caption": caption, "first_comment": first_comment})
+    def _fake_fb_pub(*, page_id: str, access_token: str, image_path: Path, caption: str, first_comment: str, **kwargs: Any) -> dict[str, Any]:
+        fb_calls.append({"caption": caption, "first_comment": first_comment, "page_id": page_id})
         return {"post_id": "fb_std_1", "comment_id": "c_std_1"}
 
     cache_path = tmp_path / "published_standings.json"
@@ -176,3 +176,51 @@ def test_default_espn_standings_fallback_retries_previous_season(monkeypatch: An
     assert res["ok"] is True
     assert seen_seasons == [2026, 2025]
     assert res["leagues"][0]["rows"] == 4
+
+
+def test_standings_catchup_posts_to_facebook_when_blogger_unchanged_and_caps_at_2(tmp_path: Path) -> None:
+    fb_calls: list[dict[str, Any]] = []
+    cache_path = tmp_path / "published_standings.json"
+    fb_cache_path = tmp_path / "published_facebook.json"
+
+    from live_score.domain.standings_publisher import compute_standings_hash
+
+    h = compute_standings_hash(_sample_rows())
+    cache_path.write_text(
+        json.dumps(
+            {
+                "leagues": {
+                    "eng.1": {"post_id": "p1", "url": "https://modaraj360.blogspot.com/eng1.html", "standings_hash": h},
+                    "esp.1": {"post_id": "p2", "url": "https://modaraj360.blogspot.com/esp1.html", "standings_hash": h},
+                    "ita.1": {"post_id": "p3", "url": "https://modaraj360.blogspot.com/ita1.html", "standings_hash": h},
+                }
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    def _fake_fb_pub(*, page_id: str, access_token: str, image_path: Path, caption: str, first_comment: str, **kwargs: Any) -> dict[str, Any]:
+        fb_calls.append({"caption": caption, "first_comment": first_comment})
+        return {"post_id": f"fb_{len(fb_calls)}", "comment_id": "c1"}
+
+    def _fake_render_png(html_str: str, out_path: Path) -> Path:
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_bytes(b"\x89PNG\r\n\x1a\n")
+        return out_path
+
+    res = run_standings_publisher(
+        leagues=[("eng.1", "الدوري الإنجليزي الممتاز"), ("esp.1", "الدوري الإسباني"), ("ita.1", "الدوري الإيطالي")],
+        cache_path=cache_path,
+        fb_cache_path=fb_cache_path,
+        assets_dir=tmp_path / "assets",
+        env_vars={"BLOGGER_BLOG_ID": "1", "BLOGGER_ACCESS_TOKEN": "t", "FB_PAGE_ID": "p", "FB_PAGE_ACCESS_TOKEN": "ft"},
+        fetch_standings_fn=lambda slug, s: _sample_rows(),
+        blogger_publish_fn=lambda *a, **kw: True,
+        render_png_fn=_fake_render_png,
+        fb_publish_fn=_fake_fb_pub,
+        now=datetime(2026, 12, 9, 15, 0, tzinfo=timezone.utc),
+    )
+    assert res["ok"] is True
+    assert len(fb_calls) == 2
+    saved_fb = json.loads(fb_cache_path.read_text(encoding="utf-8"))
+    assert saved_fb["posts"]["standings:eng.1"]["post_id"] == "fb_1"

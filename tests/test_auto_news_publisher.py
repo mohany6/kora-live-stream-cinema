@@ -115,8 +115,8 @@ def test_run_news_publisher_end_to_end_with_fakes(tmp_path: Path) -> None:
         out_path.write_bytes(b"\x89PNG\r\n\x1a\n")
         return out_path
 
-    def _fake_fb_pub(image_path: Path, caption: str, first_comment: str, **kwargs: Any) -> dict[str, Any]:
-        published_fb.append({"caption": caption, "first_comment": first_comment})
+    def _fake_fb_pub(*, page_id: str, access_token: str, image_path: Path, caption: str, first_comment: str, **kwargs: Any) -> dict[str, Any]:
+        published_fb.append({"caption": caption, "first_comment": first_comment, "page_id": page_id})
         return {"post_id": "fb_1", "comment_id": "c_1"}
 
     cache_path = tmp_path / "published_news.json"

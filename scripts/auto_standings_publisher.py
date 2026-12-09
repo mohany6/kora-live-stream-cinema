@@ -7,6 +7,7 @@ import argparse
 import json
 import os
 import sys
+import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Callable, Mapping, Sequence
@@ -128,6 +129,10 @@ def run_standings_publisher(
     seo_feedback = load_seo_feedback()
 
     updated_results: list[dict[str, Any]] = []
+    fb_posts_this_run = 0
+    max_fb_posts_per_run = 2
+    blogger_writes_this_run = 0
+
     for league_slug, league_ar in leagues:
         try:
             rows = fetcher(league_slug, target_season)
@@ -144,7 +149,9 @@ def run_standings_publisher(
             inventory=inventory,
         )
         existing = leagues_map.get(league_slug) if isinstance(leagues_map.get(league_slug), Mapping) else None
-        if existing and existing.get("standings_hash") == art["standings_hash"] and not dry_run:
+        blogger_unchanged = bool(existing and existing.get("standings_hash") == art["standings_hash"])
+        needs_fb_catchup = f"standings:{league_slug}" not in fb_posts and fb_posts_this_run < max_fb_posts_per_run
+        if blogger_unchanged and not needs_fb_catchup and not dry_run:
             continue
 
         seo_res = score_article_seo(
@@ -170,16 +177,20 @@ def run_standings_publisher(
 
         existing_post_id = str(existing.get("post_id") or "").strip() if existing else None
         out_meta: dict[str, Any] = {}
-        ok = pub_fn(
-            art["title"],
-            art["content"],
-            labels=["جدول الترتيب", league_ar],
-            out_meta=out_meta,
-            slug=art["slug"],
-            existing_post_id=existing_post_id or None,
-        )
-        if not ok:
-            continue
+        if not blogger_unchanged:
+            if blogger_publish_fn is None and blogger_writes_this_run > 0:
+                time.sleep(2.0)
+            ok = pub_fn(
+                art["title"],
+                art["content"],
+                labels=["جدول الترتيب", league_ar],
+                out_meta=out_meta,
+                slug=art["slug"],
+                existing_post_id=existing_post_id or None,
+            )
+            blogger_writes_this_run += 1
+            if not ok:
+                continue
 
         league_url = str(out_meta.get("url") or (existing or {}).get("url") or DEFAULT_BLOG_URL)
         post_id = str(out_meta.get("post_id") or existing_post_id or "")
@@ -187,7 +198,12 @@ def run_standings_publisher(
         fb_posted = False
         page_id = _get_setting("FB_PAGE_ID", resolved_env)
         fb_token = _get_setting("FB_PAGE_ACCESS_TOKEN", resolved_env)
-        if page_id and fb_token and _fb_league_cooldown_ok(fb_posts, league_slug, current_now):
+        if (
+            page_id
+            and fb_token
+            and fb_posts_this_run < max_fb_posts_per_run
+            and _fb_league_cooldown_ok(fb_posts, league_slug, current_now)
+        ):
             fb_caption = optimize_facebook_caption(
                 f"جدول ترتيب {league_ar} بعد مباريات اليوم — {art['leader']} في الصدارة!",
                 entities=[league_ar, art["leader"], "جدول ترتيب"],
@@ -201,40 +217,49 @@ def run_standings_publisher(
                 try:
                     poster_html = build_standings_poster_html(league_ar=league_ar, rows=rows, date_label=today_str)
                     png_path = png_renderer(poster_html, assets_dir / f"standings_{league_slug.replace('.', '_')}.png")
-                    fb_pub(png_path, fb_caption, first_comment, page_id=page_id, access_token=fb_token)
+                    fb_res = fb_pub(
+                        page_id=page_id,
+                        access_token=fb_token,
+                        image_path=png_path,
+                        caption=fb_caption,
+                        first_comment=first_comment,
+                    )
                     fb_posts[f"standings:{league_slug}"] = {
                         "kind": "standings",
                         "league_slug": league_slug,
+                        "post_id": str((fb_res or {}).get("post_id") or ""),
                         "date": today_str,
                         "published_at": current_now.isoformat(),
                     }
                     save_fb_cache(fb_cache, fb_cache_path)
                     fb_posted = True
+                    fb_posts_this_run += 1
                 except Exception as exc:
                     if not soft_fail:
                         raise
                     print(f"::warning title=Facebook Standings Post Failed::{exc}")
 
-        leagues_map[league_slug] = {
-            "league_ar": league_ar,
-            "title": art["title"],
-            "slug": art["slug"],
-            "url": league_url,
-            "post_id": post_id,
-            "standings_hash": art["standings_hash"],
-            "seo_score": seo_res["score"],
-            "updated_at": current_now.isoformat(),
-        }
-        save_standings_cache(cache_data, cache_path)
-        updated_results.append(
-            {
-                "league_slug": league_slug,
+        if not blogger_unchanged:
+            leagues_map[league_slug] = {
+                "league_ar": league_ar,
+                "title": art["title"],
+                "slug": art["slug"],
                 "url": league_url,
                 "post_id": post_id,
+                "standings_hash": art["standings_hash"],
                 "seo_score": seo_res["score"],
-                "fb_posted": fb_posted,
+                "updated_at": current_now.isoformat(),
             }
-        )
+            save_standings_cache(cache_data, cache_path)
+            updated_results.append(
+                {
+                    "league_slug": league_slug,
+                    "url": league_url,
+                    "post_id": post_id,
+                    "seo_score": seo_res["score"],
+                    "fb_posted": fb_posted,
+                }
+            )
 
     return {"ok": True, "updated_count": len(updated_results), "leagues": updated_results}
 

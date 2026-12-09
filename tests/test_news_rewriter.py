@@ -107,3 +107,29 @@ def test_rewrite_news_to_arabic_cascades_to_groq_when_gemini_fails() -> None:
     assert res is not None
     assert res["provider"] == "groq"
     assert len(calls) == 2
+
+
+def test_rewrite_news_to_arabic_retries_next_groq_model_on_404() -> None:
+    model_json = {
+        "title": "تحديث عاجل حول أرسنال قبل قمة دوري أبطال أوروبا",
+        "slug": "2026-12-09-arsenal-ucl",
+        "lead": "استعدادات مكثفة في ملعب الإمارات.",
+        "sections": [{"heading": "التفاصيل", "body": "تفاصيل الخبر"}],
+        "faqs": [],
+        "entities": ["أرسنال"],
+        "keywords": ["أرسنال"],
+    }
+    models_tried: list[str] = []
+
+    def _fake_post(url: str, **kwargs: Any) -> _FakeResp:
+        model_id = kwargs["json"]["model"]
+        models_tried.append(model_id)
+        if len(models_tried) == 1:
+            return _FakeResp({"error": "model_not_found"}, status_code=404)
+        return _FakeResp({"choices": [{"message": {"content": json.dumps(model_json, ensure_ascii=False)}}]})
+
+    item = {"title": "Arsenal UCL update", "link": "https://espn.com/2", "summary": "Update", "source": "ESPN", "category": "general"}
+    res = rewrite_news_to_arabic(item, env_vars={"GROQ_API_KEY": "good-groq"}, post_fn=_fake_post)
+    assert res is not None
+    assert res["provider"] == "groq"
+    assert len(models_tried) == 2

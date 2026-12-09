@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import html
+import re
 import shutil
 import subprocess
 import tempfile
@@ -721,8 +722,277 @@ def _resolve_club_palette(team_name: str) -> tuple[str, str]:
     return ("#c8102e", "#0284c7")
 
 
-def build_official_lineup_poster_html(match: Mapping[str, Any]) -> str:
-    """Build a 4:5 (1080x1350) Stadium Editorial Official Starting XI poster (Bundesliga/433 style)."""
+def _layout_players_by_formation(players: Any, formation: str = "") -> list[list[dict[str, str]]]:
+    """Group up to 11 starters into [GK] + outfield formation rows (e.g. [1, 4, 2, 3, 1])."""
+    normalized: list[dict[str, str]] = []
+    for p in list(players or [])[:11]:
+        if isinstance(p, Mapping):
+            name = str(p.get("name") or p.get("player_name") or "").strip()
+            if not name:
+                continue
+            normalized.append(
+                {
+                    "name": name,
+                    "number": str(p.get("number") or "•").strip(),
+                    "headshot_url": str(p.get("headshot_url") or "").strip(),
+                }
+            )
+        else:
+            name = str(p).strip()
+            if name:
+                normalized.append({"name": name, "number": "•", "headshot_url": ""})
+
+    if not normalized:
+        return []
+
+    raw_nums = [int(x) for x in re.findall(r"\d+", str(formation or "")) if int(x) > 0]
+    if sum(raw_nums) != 10 or len(raw_nums) < 2:
+        raw_nums = [4, 3, 3]
+
+    rows: list[list[dict[str, str]]] = [[normalized[0]]]
+    idx = 1
+    for count in raw_nums:
+        chunk = normalized[idx : idx + count]
+        if chunk:
+            rows.append(chunk)
+        idx += count
+    if idx < len(normalized):
+        rows.append(normalized[idx:])
+    return rows
+
+
+def build_team_3d_pitch_lineup_poster_html(
+    match: Mapping[str, Any],
+    *,
+    side: str = "home",
+) -> str:
+    """Build a 1080x1350 (4:5) 3D-perspective Stadium Pitch Official Lineup poster for one team."""
+    focus = "away" if side == "away" else "home"
+    home = html.escape(str(match.get("home_team") or "الفريق المضيف"))
+    away = html.escape(str(match.get("away_team") or "الفريق الضيف"))
+    team_name = away if focus == "away" else home
+    comp = html.escape(str(match.get("competition") or "دوري أبطال أوروبا"))
+    formation = html.escape(
+        str(match.get("away_formation" if focus == "away" else "home_formation") or "4-2-3-1")
+    )
+    h_logo = html.escape(str(match.get("home_logo") or FALLBACK_LOGO_URL), quote=True)
+    a_logo = html.escape(str(match.get("away_logo") or FALLBACK_LOGO_URL), quote=True)
+    players = match.get("away_lineup" if focus == "away" else "home_lineup") or []
+
+    home_accent, _ = _resolve_club_palette(str(match.get("home_team") or ""))
+    away_accent, _ = _resolve_club_palette(str(match.get("away_team") or ""))
+    focus_accent = away_accent if focus == "away" else home_accent
+    backdrop_uri = STADIUM_BACKDROP_PATH.resolve().as_uri() if STADIUM_BACKDROP_PATH.exists() else ""
+    bg_img_css = f'background-image: url("{backdrop_uri}");' if backdrop_uri else ""
+
+    # Render striker row at top of 3D pitch down to GK at bottom.
+    gk_first_rows = _layout_players_by_formation(players, formation)
+    top_down_rows = list(reversed(gk_first_rows))
+
+    pitch_rows_html: list[str] = []
+    for r_idx, row in enumerate(top_down_rows):
+        n_cols = len(row)
+        avatar_sz = 68 if n_cols >= 5 else (76 if n_cols == 4 else 84)
+        nodes: list[str] = []
+        for p in row:
+            short_name = html.escape(p["name"].split()[-1] if len(p["name"]) > 14 else p["name"])
+            num = html.escape(p["number"] or "•")
+            hs = html.escape(p["headshot_url"], quote=True)
+            img_tag = (
+                f'<img src="{hs}" alt="" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'flex\';"/>'
+                if hs
+                else ""
+            )
+            fallback_disp = "none" if hs else "flex"
+            badge_tag = f'<span class="p-badge">{num}</span>' if hs else ""
+            nodes.append(
+                f'<div class="p-node">'
+                f'<div class="p-avatar" style="width:{avatar_sz}px;height:{avatar_sz}px;">'
+                f"{img_tag}"
+                f'<span class="p-num-fb" style="display:{fallback_disp};">{num}</span>'
+                f"{badge_tag}"
+                f"</div>"
+                f'<div class="p-plate">{short_name}</div>'
+                f"</div>"
+            )
+        pitch_rows_html.append(f'<div class="pitch-row pitch-row-{r_idx}">{"".join(nodes)}</div>')
+
+    return f"""<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Chakra+Petch:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+    html, body {{
+      width: 1080px; height: 1350px; overflow: hidden;
+      font-family: 'Cairo', sans-serif; color: #f8fafc; background: #070812;
+    }}
+    .poster {{
+      position: relative; width: 1080px; height: 1350px; overflow: hidden;
+      {bg_img_css} background-size: cover; background-position: center;
+      display: flex; flex-direction: column; justify-content: space-between;
+      padding: 28px 40px 96px;
+    }}
+    .wash {{
+      position: absolute; inset: 0; z-index: 1;
+      background:
+        radial-gradient(circle at 18% 14%, {home_accent}cc 0%, transparent 45%),
+        radial-gradient(circle at 82% 14%, {away_accent}cc 0%, transparent 45%),
+        linear-gradient(180deg, rgba(7,8,18,0.82) 0%, rgba(10,14,32,0.72) 48%, rgba(7,8,18,0.95) 100%);
+    }}
+    .header {{
+      position: relative; z-index: 3;
+      display: grid; grid-template-columns: 150px 1fr 150px; align-items: center; gap: 16px;
+      text-align: center; direction: rtl;
+    }}
+    .crest-box {{
+      width: 132px; height: 132px; margin: 0 auto; border-radius: 50%;
+      background: rgba(255,255,255,0.95); border: 4px solid #F5B700;
+      display: flex; align-items: center; justify-content: center; padding: 14px;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.6);
+    }}
+    .crest-box img {{ width: 100%; height: 100%; object-fit: contain; }}
+    .comp-pill {{
+      display: inline-block; background: rgba(245,183,0,0.18); border: 1px solid #F5B700;
+      color: #F5B700; font-size: 20px; font-weight: 900; padding: 4px 18px; border-radius: 999px;
+      margin-bottom: 8px;
+    }}
+    .match-title {{
+      font-size: 38px; font-weight: 900; color: #FFFFFF; line-height: 1.2;
+      text-shadow: 0 4px 20px rgba(0,0,0,0.85);
+    }}
+    .team-sub {{
+      margin-top: 8px; display: inline-block;
+      background: {focus_accent}; color: #FFFFFF; border: 2px solid #F5B700;
+      padding: 6px 22px; border-radius: 10px; font-size: 24px; font-weight: 900;
+    }}
+    .pitch-stage {{
+      position: relative; z-index: 2; height: 840px; flex: none; margin: 8px 0;
+      display: flex; align-items: center; justify-content: center;
+      perspective: 1100px;
+    }}
+    .pitch-bg {{
+      position: absolute; inset: 12px 34px 24px;
+      background: repeating-linear-gradient(
+        180deg,
+        #166534 0px, #166534 54px,
+        #15803d 54px, #15803d 108px
+      );
+      border: 4px solid rgba(255,255,255,0.88);
+      border-radius: 18px;
+      transform: rotateX(18deg);
+      transform-origin: center 55%;
+      box-shadow: 0 28px 70px rgba(0,0,0,0.8), inset 0 0 60px rgba(0,0,0,0.35);
+      overflow: hidden;
+    }}
+    .pitch-line-mid {{
+      position: absolute; top: 50%; left: 0; right: 0; height: 3px;
+      background: rgba(255,255,255,0.75);
+    }}
+    .pitch-circle {{
+      position: absolute; top: 50%; left: 50%; width: 170px; height: 170px;
+      transform: translate(-50%, -50%); border: 3px solid rgba(255,255,255,0.75); border-radius: 50%;
+    }}
+    .pitch-box-top {{
+      position: absolute; top: 0; left: 50%; width: 380px; height: 110px;
+      transform: translateX(-50%); border: 3px solid rgba(255,255,255,0.75); border-top: none;
+    }}
+    .pitch-box-bot {{
+      position: absolute; bottom: 0; left: 50%; width: 420px; height: 120px;
+      transform: translateX(-50%); border: 3px solid rgba(255,255,255,0.75); border-bottom: none;
+    }}
+    .players-layer {{
+      position: relative; z-index: 4; width: 100%; height: 100%;
+      padding: 26px 56px 22px;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }}
+    .pitch-row {{
+      display: flex; justify-content: space-evenly; align-items: center; gap: 10px;
+      direction: ltr;
+    }}
+    .p-node {{
+      display: flex; flex-direction: column; align-items: center; gap: 4px;
+      min-width: 118px;
+    }}
+    .p-avatar {{
+      position: relative; border-radius: 50%;
+      background: linear-gradient(145deg, #1e293b, #0f172a);
+      border: 3px solid #F5B700; overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.65);
+    }}
+    .p-avatar img {{ width: 100%; height: 100%; object-fit: cover; object-position: top center; }}
+    .p-num-fb {{
+      width: 100%; height: 100%; align-items: center; justify-content: center;
+      font-family: 'Chakra Petch', sans-serif; font-size: 28px; font-weight: 800; color: #F5B700;
+    }}
+    .p-badge {{
+      position: absolute; bottom: -2px; right: -2px;
+      background: #070812; color: #F5B700; border: 1.5px solid #F5B700;
+      border-radius: 999px; font-family: 'Chakra Petch', sans-serif;
+      font-size: 13px; font-weight: 800; padding: 1px 7px;
+    }}
+    .p-plate {{
+      background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 100%);
+      color: #070812; border: 2px solid #F5B700; border-radius: 6px;
+      padding: 2px 10px; font-size: 15px; font-weight: 900;
+      white-space: nowrap; max-width: 165px; overflow: hidden; text-overflow: ellipsis;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.6);
+    }}
+    .footer {{
+      position: relative; z-index: 3;
+      display: flex; justify-content: space-between; align-items: center;
+      background: rgba(18,21,40,0.92); border: 1.5px solid rgba(245,183,0,0.55);
+      border-radius: 14px; padding: 12px 22px;
+    }}
+    .brand-tag {{
+      background: #070812; color: #F5B700; border: 2px solid #F5B700;
+      padding: 4px 16px; border-radius: 8px; font-family: 'Chakra Petch', sans-serif;
+      font-size: 20px; font-weight: 800; letter-spacing: 1px;
+    }}
+    .cta-txt {{ font-size: 20px; font-weight: 900; color: #F8FAFC; }}
+  </style>
+</head>
+<body>
+  <div class="poster">
+    <div class="wash"></div>
+    <div class="header">
+      <div class="crest-box"><img src="{h_logo}" alt="" onerror="this.src='{FALLBACK_LOGO_URL}'"/></div>
+      <div>
+        <div class="comp-pill">🏆 {comp}</div>
+        <div class="match-title">{home} × {away}</div>
+        <div class="team-sub">التشكيلة الرسمية: {team_name} <span dir="ltr">({formation})</span></div>
+      </div>
+      <div class="crest-box"><img src="{a_logo}" alt="" onerror="this.src='{FALLBACK_LOGO_URL}'"/></div>
+    </div>
+    <div class="pitch-stage">
+      <div class="pitch-bg">
+        <div class="pitch-box-top"></div>
+        <div class="pitch-line-mid"></div>
+        <div class="pitch-circle"></div>
+        <div class="pitch-box-bot"></div>
+      </div>
+      <div class="players-layer">
+        {"".join(pitch_rows_html)}
+      </div>
+    </div>
+    <div class="footer">
+      <span class="cta-txt">🔥 قيّم التشكيلة من 10 في التعليقات 👇</span>
+      <span class="brand-tag">MODARAJ 360</span>
+    </div>
+  </div>
+</body>
+</html>"""
+
+
+def build_official_lineup_poster_html(
+    match: Mapping[str, Any],
+    *,
+    focus_side: str | None = None,
+) -> str:
+    """Build a 4:5 (1080x1350) Official Starting XI poster (3D Pitch when focus_side is set)."""
+    if focus_side in ("home", "away"):
+        return build_team_3d_pitch_lineup_poster_html(match, side=focus_side)
     home = html.escape(str(match.get("home_team") or "الفريق المضيف"))
     away = html.escape(str(match.get("away_team") or "الفريق الضيف"))
     comp = html.escape(str(match.get("competition") or "مواجهة كبرى"))

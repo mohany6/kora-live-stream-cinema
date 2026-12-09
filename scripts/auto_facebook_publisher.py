@@ -46,6 +46,7 @@ from src.live_score.domain.facebook_poster import (
     render_poster_png,
 )
 from src.live_score.domain.facebook_reel_script import fetch_club_star_player
+from src.live_score.domain.facebook_seo import build_utm_url, optimize_facebook_caption, score_facebook_seo
 from src.live_score.domain.lineup_fetcher import hydrate_match_lineups, is_demo_match
 
 FB_CACHE_PATH = ROOT / "data" / "published_facebook.json"
@@ -719,6 +720,125 @@ def _run_trending_matches_posts(
     }
 
 
+def _run_live_lineups_posts(
+    *,
+    matches: Sequence[Mapping[str, Any]],
+    today_str: str,
+    dry_run: bool,
+    out_dir: Path,
+    fb_cache: dict[str, Any],
+    fb_cache_path: Path,
+    blogger_cache: Mapping[str, Any],
+    page_id: str | None,
+    access_token: str | None,
+    now_utc: datetime,
+    soft_fail: bool = False,
+    max_posters_per_run: int = 4,
+) -> dict[str, Any]:
+    """Publish separate 3D-pitch Home & Away Starting XI posters for all confirmed tonight matches."""
+    real_matches = [m for m in matches if not is_demo_match(m)]
+    posts_map = fb_cache.setdefault("posts", {})
+    posts: list[dict[str, Any]] = []
+    errors: list[str] = []
+    posted_count = 0
+
+    for raw_match in real_matches:
+        if posted_count >= max_posters_per_run:
+            break
+        status = str(raw_match.get("status") or "").upper()
+        if status == "FINISHED":
+            continue
+        kickoff = _parse_kickoff_utc(raw_match.get("kickoff_time"))
+        if kickoff is not None and (kickoff - now_utc) > timedelta(minutes=95):
+            continue
+
+        hydrated = (
+            dict(raw_match)
+            if raw_match.get("lineups_confirmed")
+            else hydrate_match_lineups(raw_match)
+        )
+        if not hydrated.get("lineups_confirmed"):
+            continue
+
+        m_id = str(hydrated.get("id") or "")
+        home = str(hydrated.get("home_team") or "")
+        away = str(hydrated.get("away_team") or "")
+        comp = str(hydrated.get("competition") or "مباريات اليوم")
+        blogger_url = _resolve_blogger_link(m_id, "pre_match", blogger_cache)
+        cinema_url = f"https://kora-stream-cinema.pages.dev/match/{m_id}"
+
+        for side in ("home", "away"):
+            if posted_count >= max_posters_per_run:
+                break
+            cache_key = f"lineup:{m_id}:{side}:{today_str}"
+            if cache_key in posts_map:
+                continue
+
+            team_name = away if side == "away" else home
+            opp_name = home if side == "away" else away
+            formation = str(hydrated.get("away_formation" if side == "away" else "home_formation") or "4-2-3-1")
+            starters = hydrated.get("away_lineup" if side == "away" else "home_lineup") or []
+            starter_names = " • ".join(
+                str(p.get("name") if isinstance(p, Mapping) else p).strip()
+                for p in starters[:11]
+                if str(p.get("name") if isinstance(p, Mapping) else p).strip()
+            )
+
+            poster_html = build_official_lineup_poster_html(hydrated, focus_side=side)
+            poster_path = out_dir / f"lineup_{m_id}_{side}_{today_str}.png"
+            render_poster_png(poster_html, poster_path)
+
+            caption = optimize_facebook_caption(
+                f"التشكيل الرسمي لنادي {team_name} أمام {opp_name} ({formation}) في {comp}!\n\n📋 الأسماء الأساسية:\n{starter_names}",
+                entities=[team_name, opp_name, comp],
+                cta_question=f"قيّم تشكيلة {team_name} من 10 في التعليقات! من نجم اللقاء الليلة؟",
+                hashtags=[team_name, opp_name, comp, "التشكيلة_الرسمية", "مدرج_360"],
+            )
+            utm_blogger = build_utm_url(blogger_url, campaign=f"lineup_{side}_{today_str.replace('-', '')}")
+            utm_cinema = build_utm_url(cinema_url, campaign=f"lineup_{side}_{today_str.replace('-', '')}")
+            first_comment = f"📋 التغطية الكاملة ومركز المباراة المباشر:\n🔗 {utm_blogger}\n🏟️ {utm_cinema}"
+            fb_seo = score_facebook_seo(caption, entities=[team_name, opp_name, comp], first_comment=first_comment)
+            if not fb_seo["passed"]:
+                continue
+
+            if dry_run or not (page_id and access_token):
+                posts.append({"cache_key": cache_key, "poster_path": str(poster_path), "posted": False})
+                continue
+
+            try:
+                pub = publish_photo_with_first_comment(
+                    page_id=page_id,
+                    access_token=access_token,
+                    image_path=poster_path,
+                    caption=caption,
+                    first_comment=first_comment,
+                )
+                posts_map[cache_key] = {
+                    "kind": "lineup",
+                    "side": side,
+                    "post_id": pub["post_id"],
+                    "comment_id": pub["comment_id"],
+                    "poster_path": str(poster_path),
+                    "published_at": datetime.now(timezone.utc).isoformat(),
+                }
+                save_fb_cache(fb_cache, fb_cache_path)
+                posted_count += 1
+                posts.append({"cache_key": cache_key, "post_id": pub["post_id"], "posted": True})
+            except Exception as exc:
+                if not soft_fail:
+                    raise
+                errors.append(f"{cache_key}: {exc}")
+
+    return {
+        "ok": not errors,
+        "posted": posted_count > 0,
+        "posted_count": posted_count,
+        "posts": posts,
+        "errors": errors,
+        "status_message": f"تم نشر {posted_count} بوستر تشكيلة رسمية 3D.",
+    }
+
+
 def run_facebook_publisher(
     *,
     mode: str = "daily_slate",
@@ -730,6 +850,7 @@ def run_facebook_publisher(
     blogger_cache_path: Path = PUBLISHED_CACHE_PATH,
     now: datetime | None = None,
     soft_fail: bool = False,
+    env_vars: Mapping[str, str] | None = None,
 ) -> dict[str, Any]:
     """Generate poster + caption/first-comment and publish via Graph API if configured.
 
@@ -743,7 +864,8 @@ def run_facebook_publisher(
     today_str = utc_now.strftime("%Y-%m-%d")
     date_lbl = format_arabic_date_label(current_now)
 
-    matches = get_top_trending_matches(limit=limit, now=current_now)
+    effective_limit = 12 if mode == "lineups" and limit == 5 else limit
+    matches = get_top_trending_matches(limit=effective_limit, now=current_now)
     if not matches:
         return {"ok": False, "posted": False, "status_message": "لم يتم العثور على مباريات اليوم.", "matches": []}
 
@@ -756,9 +878,24 @@ def run_facebook_publisher(
         save_published_articles(blogger_cache, blogger_cache_path)
     fb_cache = load_fb_cache(fb_cache_path)
     out_dir.mkdir(parents=True, exist_ok=True)
-    env_vars = load_env_vars()
-    page_id = _get_setting("FB_PAGE_ID", env_vars)
-    access_token = _get_setting("FB_PAGE_ACCESS_TOKEN", env_vars)
+    resolved_env = dict(env_vars) if env_vars is not None else load_env_vars()
+    page_id = _get_setting("FB_PAGE_ID", resolved_env)
+    access_token = _get_setting("FB_PAGE_ACCESS_TOKEN", resolved_env)
+
+    if mode == "lineups":
+        return _run_live_lineups_posts(
+            matches=matches,
+            today_str=today_str,
+            dry_run=dry_run,
+            out_dir=out_dir,
+            fb_cache=fb_cache,
+            fb_cache_path=fb_cache_path,
+            blogger_cache=blogger_cache,
+            page_id=page_id,
+            access_token=access_token,
+            now_utc=utc_now,
+            soft_fail=soft_fail,
+        )
 
     if mode == "trending_matches":
         return _run_trending_matches_posts(
@@ -861,7 +998,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Kora Live Automated Facebook Page Publisher")
     parser.add_argument(
         "--mode",
-        choices=["auto", "daily_slate", "daily_results", "trending_matches", "match"],
+        choices=["auto", "daily_slate", "daily_results", "trending_matches", "match", "lineups"],
         default="daily_slate",
     )
     parser.add_argument("--match-id", default=None)

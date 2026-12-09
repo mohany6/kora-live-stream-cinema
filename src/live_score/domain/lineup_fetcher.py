@@ -62,12 +62,27 @@ def _empty_lineups(source: str = "none") -> dict[str, Any]:
     }
 
 
-def _normalize_player(name: Any, jersey: Any = "", position: Any = "", formation_place: int = 0) -> dict[str, Any]:
+def _normalize_player(
+    name: Any,
+    jersey: Any = "",
+    position: Any = "",
+    formation_place: int = 0,
+    athlete_id: Any = "",
+    headshot_url: Any = "",
+) -> dict[str, Any]:
+    clean_id = str(athlete_id or "").strip()
+    clean_headshot = str(headshot_url or "").strip()
+    if not clean_headshot and clean_id.isdigit():
+        clean_headshot = (
+            f"https://a.espncdn.com/combiner/i?img=/i/headshots/soccer/players/full/{clean_id}.png&w=180&h=130"
+        )
     return {
         "name": str(name or "").strip(),
         "number": str(jersey or "").strip(),
         "position": str(position or "").strip().upper(),
         "formation_place": int(formation_place or 0),
+        "athlete_id": clean_id,
+        "headshot_url": clean_headshot,
     }
 
 
@@ -106,6 +121,9 @@ def parse_espn_summary_lineups(payload: Mapping[str, Any] | None) -> dict[str, A
             if not str(name).strip():
                 continue
             jersey = athlete.get("jersey") or item.get("jersey") or ""
+            athlete_id = athlete.get("id") or item.get("athleteId") or ""
+            hs_obj = athlete.get("headshot")
+            headshot_url = hs_obj.get("href") if isinstance(hs_obj, Mapping) else (hs_obj if isinstance(hs_obj, str) else "")
             pos_obj = item.get("position") if isinstance(item.get("position"), Mapping) else athlete.get("position")
             pos_abbr = pos_obj.get("abbreviation") if isinstance(pos_obj, Mapping) else ""
             place = item.get("formationPlace") or 0
@@ -114,7 +132,14 @@ def parse_espn_summary_lineups(payload: Mapping[str, Any] | None) -> dict[str, A
             except (TypeError, ValueError):
                 place_int = 0
 
-            player = _normalize_player(name, jersey=jersey, position=pos_abbr, formation_place=place_int)
+            player = _normalize_player(
+                name,
+                jersey=jersey,
+                position=pos_abbr,
+                formation_place=place_int,
+                athlete_id=athlete_id,
+                headshot_url=headshot_url,
+            )
             if item.get("starter") is True:
                 starters.append(player)
             else:

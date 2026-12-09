@@ -87,6 +87,16 @@ jobs:
           FB_PAGE_ACCESS_TOKEN: ${{ secrets.FB_PAGE_ACCESS_TOKEN }}
         run: python scripts/auto_standings_publisher.py --soft-fail
 
+      - name: Publish 3D-Pitch Official Starting Lineups to Facebook
+        if: github.event.inputs.mode == '' || github.event.inputs.mode == 'all' || github.event.inputs.mode == 'lineups'
+        continue-on-error: true
+        env:
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_ACCESS_TOKEN: ${{ secrets.FB_PAGE_ACCESS_TOKEN }}
+          LIVE_SCORE_API_URL: ${{ secrets.LIVE_SCORE_API_URL }}
+          LIVE_SCORE_LEAGUES: ${{ secrets.LIVE_SCORE_LEAGUES }}
+        run: python scripts/auto_facebook_publisher.py --mode lineups --soft-fail
+
       - name: Commit and push published news, hubs & standings caches
         run: |
           git config user.name "github-actions[bot]"

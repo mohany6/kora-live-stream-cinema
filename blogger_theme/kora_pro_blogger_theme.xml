@@ -12,6 +12,20 @@
   <meta expr:content='data:blog.pageTitle' property='og:title'/>
   <meta content='website' property='og:type'/>
   <meta expr:content='data:blog.canonicalUrl' property='og:url'/>
+  <!-- Umami Privacy-First Analytics -->
+  <script type='text/javascript'>
+  //<![CDATA[
+    (function() {
+      var id = window.MODARAJ360_UMAMI_ID || '44fd4a83-e936-4d21-a31a-bf548b9f9cc7';
+      if (!id) return;
+      var u = document.createElement('script');
+      u.defer = true;
+      u.src = window.MODARAJ360_UMAMI_SRC || 'https://cloud.umami.is/script.js';
+      u.setAttribute('data-website-id', id);
+      document.head.appendChild(u);
+    })();
+  //]]>
+  </script>
 
   <!-- Crawler Guard + Deferred Adsterra Head Loader (Popunder 20-min Cap & SocialBar) -->
   <script type='text/javascript'>

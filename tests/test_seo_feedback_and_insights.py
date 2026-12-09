@@ -10,6 +10,7 @@ from typing import Any
 from scripts.fetch_facebook_insights import collect_page_post_insights, fetch_page_post_insights
 from scripts.run_librecrawl_audit import audit_html_document, verify_pages_noindex
 from scripts.seo_feedback_collector import collect_seo_feedback, extract_gsc_opportunity_queries
+from scripts.setup_gsc_oauth import GSC_SCOPE, _load_client_pair
 
 
 class _FakeResp:
@@ -116,3 +117,14 @@ def test_fetch_and_collect_page_post_insights_writes_fb_seo_feedback(tmp_path: P
     assert summary["total_posts"] == 2
     assert summary["total_impressions"] == 8400
     assert out_file.exists()
+
+
+def test_setup_gsc_oauth_uses_webmasters_readonly_and_loads_client_pair(tmp_path: Path) -> None:
+    assert GSC_SCOPE == "https://www.googleapis.com/auth/webmasters.readonly"
+    secrets_file = tmp_path / "client_secret.json"
+    secrets_file.write_text(
+        json.dumps({"installed": {"client_id": "cid-1", "client_secret": "csec-1"}}),
+        encoding="utf-8",
+    )
+    cid, csec = _load_client_pair(client_secrets_file=secrets_file)
+    assert (cid, csec) == ("cid-1", "csec-1")

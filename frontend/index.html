@@ -4,18 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex, nofollow, noarchive" />
-    <!-- Conditional Umami Analytics (enabled only when VITE_UMAMI_WEBSITE_ID is injected) -->
-    <script>
-      (function () {
-        var id = "%VITE_UMAMI_WEBSITE_ID%";
-        if (!id || id.indexOf("VITE_") !== -1) return;
-        var s = document.createElement("script");
-        s.defer = true;
-        s.src = "https://cloud.umami.is/script.js";
-        s.setAttribute("data-website-id", id);
-        document.head.appendChild(s);
-      })();
-    </script>
+    <!-- Umami Privacy-First Analytics -->
+    <script defer src="https://cloud.umami.is/script.js" data-website-id="44fd4a83-e936-4d21-a31a-bf548b9f9cc7"></script>
     <meta name="theme-color" content="#070812" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />

@@ -77,3 +77,33 @@ def test_rewrite_news_to_arabic_via_gemini_returns_structured_article() -> None:
 def test_rewrite_news_to_arabic_returns_none_without_llm_keys() -> None:
     item = {"title": "Test", "link": "https://example.com", "summary": "Test", "source": "BBC", "category": "general"}
     assert rewrite_news_to_arabic(item, env_vars={}) is None
+
+
+def test_rewrite_news_to_arabic_cascades_to_groq_when_gemini_fails() -> None:
+    model_json = {
+        "title": "تحديث عاجل حول برشلونة وريال مدريد قبل قمة الدوري الإسباني",
+        "slug": "2026-12-09-barca-real-update",
+        "lead": "تطورات جديدة قبل اللقاء المرتقب.",
+        "sections": [{"heading": "التفاصيل", "body": "نص تحليلي"}],
+        "faqs": [],
+        "entities": ["برشلونة", "ريال مدريد"],
+        "keywords": ["برشلونة"],
+    }
+    calls: list[str] = []
+
+    def _fake_post(url: str, **kwargs: Any) -> _FakeResp:
+        calls.append(url)
+        if "generativelanguage.googleapis.com" in url:
+            return _FakeResp({"error": "bad key"}, status_code=401)
+        assert "api.groq.com" in url
+        return _FakeResp({"choices": [{"message": {"content": json.dumps(model_json, ensure_ascii=False)}}]})
+
+    item = {"title": "Barca vs Real update", "link": "https://espn.com/1", "summary": "Update", "source": "ESPN", "category": "general"}
+    res = rewrite_news_to_arabic(
+        item,
+        env_vars={"GEMINI_API_KEY": "bad", "GROQ_API_KEY": "good-groq"},
+        post_fn=_fake_post,
+    )
+    assert res is not None
+    assert res["provider"] == "groq"
+    assert len(calls) == 2

@@ -151,7 +151,8 @@ def collect_seo_feedback(
                 raise
             warnings.append(f"Umami pull warning: {exc}")
     else:
-        warnings.append("UMAMI_API_TOKEN / UMAMI_WEBSITE_ID not configured; skipping Umami metrics pull.")
+        # Umami Cloud Hobby plan tracks dashboard metrics without API keys (Pro-only).
+        pass
 
     payload = {
         "updated_at": current_now.isoformat(),

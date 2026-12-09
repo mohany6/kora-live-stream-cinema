@@ -2,7 +2,7 @@
   "date": "2026-12-10",
   "timezone": "Asia/Riyadh",
   "timezone_label_ar": "بتوقيت مكة المكرمة",
-  "updated_at": "2026-12-09T21:15:25.415792Z",
+  "updated_at": "2026-12-09T21:30:33.402543Z",
   "count": 71,
   "matches": [
     {
@@ -489,15 +489,15 @@
           "published_at": "2026-12-08T22:20:04+00:00"
         },
         {
-          "video_id": "xyt15dO5yOY",
-          "title": "MATCHDAY LIVE! HAALAND ON TARGET IN CITY DEFEAT | Barcelona 2-1 Man City | UEFA Champions League",
-          "channel_name": "Manchester City",
-          "channel_handle": "@mancity",
+          "video_id": "ACIGcN4VYhM",
+          "title": "FC BARCELONA 2 vs 1 MANCHESTER CITY | VLOG | Un Dia De Partit 🔵🔴",
+          "channel_name": "FC Barcelona",
+          "channel_handle": "@FCBarcelona",
           "embeddable": true,
-          "embed_url": "https://www.youtube.com/embed/xyt15dO5yOY",
-          "watch_url": "https://www.youtube.com/watch?v=xyt15dO5yOY",
-          "thumbnail_url": "https://i1.ytimg.com/vi/xyt15dO5yOY/hqdefault.jpg",
-          "published_at": "2026-12-08T22:59:17+00:00"
+          "embed_url": "https://www.youtube.com/embed/ACIGcN4VYhM",
+          "watch_url": "https://www.youtube.com/watch?v=ACIGcN4VYhM",
+          "thumbnail_url": "https://i2.ytimg.com/vi/ACIGcN4VYhM/hqdefault.jpg",
+          "published_at": "2026-12-09T12:07:30+00:00"
         }
       ],
       "highlight_embed_url": "https://www.youtube.com/embed/KhV0NBcX3jw",
@@ -3251,10 +3251,10 @@
       "kickoff_time_utc": "2026-12-09T20:00:00Z",
       "kickoff_time_local": "23:00",
       "kickoff_date_local": "2026-12-09",
-      "home_score": 0,
+      "home_score": 1,
       "away_score": 1,
-      "elapsed_time": 58,
-      "live_minute_label": "58'",
+      "elapsed_time": 73,
+      "live_minute_label": "73'",
       "countdown_seconds": null,
       "competition_subtitle": "دوري أبطال أوروبا",
       "is_admin_override": false,
@@ -3522,42 +3522,66 @@
           "player_name": "Sasa Kalajdzic",
           "team_id": "4411",
           "description_ar": "تبديل • خروج Moses Usor"
+        },
+        {
+          "id": "56257109",
+          "minute": 58,
+          "type": "goal",
+          "player_name": "Samuel Adeniran",
+          "team_id": "4411",
+          "description_ar": "هدف • صناعة Robert Ljubicic"
+        },
+        {
+          "id": "56258624",
+          "minute": 68,
+          "type": "substitution",
+          "player_name": "Oğuz Aydın",
+          "team_id": "436",
+          "description_ar": "تبديل • خروج Vedat Muriqi"
+        },
+        {
+          "id": "56258625",
+          "minute": 68,
+          "type": "substitution",
+          "player_name": "Romelu Lukaku",
+          "team_id": "436",
+          "description_ar": "تبديل • خروج Dorgeles Nene"
         }
       ],
       "stats": [
         {
           "key": "possessionPct",
           "label_ar": "الاستحواذ",
-          "home": 46.5,
-          "away": 53.5,
+          "home": 46.1,
+          "away": 53.9,
           "unit": "%"
         },
         {
           "key": "totalShots",
           "label_ar": "التسديدات",
-          "home": 10.0,
-          "away": 14.0,
+          "home": 12.0,
+          "away": 19.0,
           "unit": ""
         },
         {
           "key": "shotsOnTarget",
           "label_ar": "على المرمى",
-          "home": 2.0,
+          "home": 4.0,
           "away": 3.0,
           "unit": ""
         },
         {
           "key": "wonCorners",
           "label_ar": "الركنيات",
-          "home": 1.0,
-          "away": 4.0,
+          "home": 2.0,
+          "away": 5.0,
           "unit": ""
         },
         {
           "key": "foulsCommitted",
           "label_ar": "الأخطاء",
-          "home": 11.0,
-          "away": 4.0,
+          "home": 14.0,
+          "away": 5.0,
           "unit": ""
         }
       ],
@@ -4060,8 +4084,8 @@
       "kickoff_date_local": "2026-12-09",
       "home_score": 0,
       "away_score": 1,
-      "elapsed_time": 59,
-      "live_minute_label": "59'",
+      "elapsed_time": 74,
+      "live_minute_label": "74'",
       "countdown_seconds": null,
       "competition_subtitle": "دوري أبطال أوروبا",
       "is_admin_override": false,
@@ -4081,8 +4105,8 @@
           "sandbox": "allow-forms allow-same-origin allow-scripts allow-presentation"
         },
         {
-          "id": "alba_bein-sports-hd-6_0",
-          "server_name": "سيرفر 1 - مشغل AlbaPlayer البديل",
+          "id": "alba_live_bein-sports-hd-6_2",
+          "server_name": "سيرفر 2 - مشغل AlbaPlayer (احتياطي)",
           "url": "https://26.shootinggames1.com/albaplayer/bein-sports-hd-6/",
           "type": "iframe",
           "is_active": true,
@@ -4321,42 +4345,74 @@
           "player_name": "Jamie Leweling",
           "team_id": "134",
           "description_ar": "تبديل • خروج Josha Vagnoman"
+        },
+        {
+          "id": "56257189",
+          "minute": 59,
+          "type": "substitution",
+          "player_name": "Finn Jeltsch",
+          "team_id": "134",
+          "description_ar": "تبديل • خروج Ameen Al-Dakhil"
+        },
+        {
+          "id": "56258762",
+          "minute": 70,
+          "type": "substitution",
+          "player_name": "Tiago Tomás",
+          "team_id": "134",
+          "description_ar": "تبديل • خروج Deniz Undav"
+        },
+        {
+          "id": "56258763",
+          "minute": 70,
+          "type": "substitution",
+          "player_name": "Leo Sauer",
+          "team_id": "134",
+          "description_ar": "تبديل • خروج Chris Führich"
+        },
+        {
+          "id": "56259124",
+          "minute": 72,
+          "type": "yellow_card",
+          "player_name": "Nathan Ngoy",
+          "team_id": "166",
+          "description_ar": "بطاقة صفراء"
         }
       ],
       "stats": [
         {
           "key": "possessionPct",
           "label_ar": "الاستحواذ",
-          "home": 52.7,
-          "away": 47.3,
+          "home": 54.0,
+          "away": 46.0,
           "unit": "%"
         },
         {
           "key": "totalShots",
           "label_ar": "التسديدات",
-          "home": 7.0,
-          "away": 6.0,
+          "home": 9.0,
+          "away": 10.0,
           "unit": ""
         },
         {
           "key": "shotsOnTarget",
           "label_ar": "على المرمى",
           "home": 0.0,
-          "away": 4.0,
+          "away": 5.0,
           "unit": ""
         },
         {
           "key": "wonCorners",
           "label_ar": "الركنيات",
-          "home": 4.0,
-          "away": 2.0,
+          "home": 6.0,
+          "away": 3.0,
           "unit": ""
         },
         {
           "key": "foulsCommitted",
           "label_ar": "الأخطاء",
-          "home": 10.0,
-          "away": 4.0,
+          "home": 14.0,
+          "away": 7.0,
           "unit": ""
         }
       ],
@@ -4859,8 +4915,8 @@
       "kickoff_date_local": "2026-12-09",
       "home_score": 0,
       "away_score": 1,
-      "elapsed_time": 55,
-      "live_minute_label": "55'",
+      "elapsed_time": 70,
+      "live_minute_label": "70'",
       "countdown_seconds": null,
       "competition_subtitle": "دوري أبطال أوروبا",
       "is_admin_override": false,
@@ -4880,8 +4936,8 @@
           "sandbox": "allow-forms allow-same-origin allow-scripts allow-presentation"
         },
         {
-          "id": "alba_bein-sports-hd-6_0",
-          "server_name": "سيرفر 1 - مشغل AlbaPlayer البديل",
+          "id": "alba_live_bein-sports-hd-6_2",
+          "server_name": "سيرفر 2 - مشغل AlbaPlayer (احتياطي)",
           "url": "https://26.shootinggames1.com/albaplayer/bein-sports-hd-6/",
           "type": "iframe",
           "is_active": true,
@@ -5112,27 +5168,51 @@
           "player_name": "Ruben Van Bommel",
           "team_id": "148",
           "description_ar": "بطاقة صفراء"
+        },
+        {
+          "id": "56258732",
+          "minute": 66,
+          "type": "substitution",
+          "player_name": "Filip Kostic",
+          "team_id": "148",
+          "description_ar": "تبديل • خروج Yarek Gasiorowski"
+        },
+        {
+          "id": "56258733",
+          "minute": 67,
+          "type": "substitution",
+          "player_name": "Noah Fernandez",
+          "team_id": "148",
+          "description_ar": "تبديل • خروج Paul Wanner"
+        },
+        {
+          "id": "56259112",
+          "minute": 68,
+          "type": "yellow_card",
+          "player_name": "Pablo Barrios",
+          "team_id": "1068",
+          "description_ar": "بطاقة صفراء"
         }
       ],
       "stats": [
         {
           "key": "possessionPct",
           "label_ar": "الاستحواذ",
-          "home": 52.0,
-          "away": 48.0,
+          "home": 50.8,
+          "away": 49.2,
           "unit": "%"
         },
         {
           "key": "totalShots",
           "label_ar": "التسديدات",
-          "home": 2.0,
-          "away": 7.0,
+          "home": 3.0,
+          "away": 10.0,
           "unit": ""
         },
         {
           "key": "shotsOnTarget",
           "label_ar": "على المرمى",
-          "home": 0.0,
+          "home": 1.0,
           "away": 4.0,
           "unit": ""
         },
@@ -5146,8 +5226,8 @@
         {
           "key": "foulsCommitted",
           "label_ar": "الأخطاء",
-          "home": 11.0,
-          "away": 7.0,
+          "home": 14.0,
+          "away": 10.0,
           "unit": ""
         }
       ],
@@ -5677,8 +5757,8 @@
       "kickoff_date_local": "2026-12-09",
       "home_score": 2,
       "away_score": 4,
-      "elapsed_time": 55,
-      "live_minute_label": "55'",
+      "elapsed_time": 69,
+      "live_minute_label": "69'",
       "countdown_seconds": null,
       "competition_subtitle": "دوري أبطال أوروبا",
       "is_admin_override": false,
@@ -5978,21 +6058,53 @@
           "player_name": "William Saliba",
           "team_id": "359",
           "description_ar": "تبديل • خروج Ezri Konsa"
+        },
+        {
+          "id": "56257962",
+          "minute": 60,
+          "type": "yellow_card",
+          "player_name": "Bruno Guimarães",
+          "team_id": "359",
+          "description_ar": "بطاقة صفراء"
+        },
+        {
+          "id": "56258516",
+          "minute": 64,
+          "type": "yellow_card",
+          "player_name": "Martin Ødegaard",
+          "team_id": "359",
+          "description_ar": "بطاقة صفراء"
+        },
+        {
+          "id": "56258734",
+          "minute": 66,
+          "type": "substitution",
+          "player_name": "Riccardo Calafiori",
+          "team_id": "359",
+          "description_ar": "تبديل • خروج Piero Hincapié"
+        },
+        {
+          "id": "56258735",
+          "minute": 66,
+          "type": "substitution",
+          "player_name": "Mikel Merino",
+          "team_id": "359",
+          "description_ar": "تبديل • خروج Martin Ødegaard"
         }
       ],
       "stats": [
         {
           "key": "possessionPct",
           "label_ar": "الاستحواذ",
-          "home": 51.6,
-          "away": 48.4,
+          "home": 48.7,
+          "away": 51.3,
           "unit": "%"
         },
         {
           "key": "totalShots",
           "label_ar": "التسديدات",
-          "home": 9.0,
-          "away": 8.0,
+          "home": 10.0,
+          "away": 9.0,
           "unit": ""
         },
         {
@@ -6005,15 +6117,15 @@
         {
           "key": "wonCorners",
           "label_ar": "الركنيات",
-          "home": 5.0,
+          "home": 7.0,
           "away": 3.0,
           "unit": ""
         },
         {
           "key": "foulsCommitted",
           "label_ar": "الأخطاء",
-          "home": 8.0,
-          "away": 3.0,
+          "home": 12.0,
+          "away": 4.0,
           "unit": ""
         }
       ],
@@ -6552,10 +6664,10 @@
       "kickoff_time_utc": "2026-12-09T20:00:00Z",
       "kickoff_time_local": "23:00",
       "kickoff_date_local": "2026-12-09",
-      "home_score": 0,
+      "home_score": 1,
       "away_score": 1,
-      "elapsed_time": 53,
-      "live_minute_label": "53'",
+      "elapsed_time": 67,
+      "live_minute_label": "67'",
       "countdown_seconds": null,
       "competition_subtitle": "دوري أبطال أوروبا",
       "is_admin_override": false,
@@ -6807,42 +6919,106 @@
           "player_name": "Joey Veerman",
           "team_id": "124",
           "description_ar": "بطاقة صفراء"
+        },
+        {
+          "id": "56258056",
+          "minute": 59,
+          "type": "substitution",
+          "player_name": "Maximilian Beier",
+          "team_id": "124",
+          "description_ar": "تبديل • خروج Ramy Bensebaini"
+        },
+        {
+          "id": "56258057",
+          "minute": 60,
+          "type": "substitution",
+          "player_name": "Jobe Bellingham",
+          "team_id": "124",
+          "description_ar": "تبديل • خروج Carney Chukwuemeka"
+        },
+        {
+          "id": "56258058",
+          "minute": 60,
+          "type": "substitution",
+          "player_name": "Fábio Silva",
+          "team_id": "124",
+          "description_ar": "تبديل • خروج Ethan Nwaneri"
+        },
+        {
+          "id": "56258255",
+          "minute": 60,
+          "type": "yellow_card",
+          "player_name": "Josep Martínez",
+          "team_id": "110",
+          "description_ar": "بطاقة صفراء"
+        },
+        {
+          "id": "56259044",
+          "minute": 63,
+          "type": "yellow_card",
+          "player_name": "Nicolò Barella",
+          "team_id": "110",
+          "description_ar": "بطاقة صفراء"
+        },
+        {
+          "id": "56258509",
+          "minute": 63,
+          "type": "goal",
+          "player_name": "Serhou Guirassy",
+          "team_id": "124",
+          "description_ar": "هدف"
+        },
+        {
+          "id": "56258818",
+          "minute": 64,
+          "type": "substitution",
+          "player_name": "Djed Spence",
+          "team_id": "110",
+          "description_ar": "تبديل • خروج Andy Diouf"
+        },
+        {
+          "id": "56258819",
+          "minute": 64,
+          "type": "substitution",
+          "player_name": "Francesco Pio Esposito",
+          "team_id": "110",
+          "description_ar": "تبديل • خروج Marcus Thuram"
         }
       ],
       "stats": [
         {
           "key": "possessionPct",
           "label_ar": "الاستحواذ",
-          "home": 63.5,
-          "away": 36.5,
+          "home": 58.2,
+          "away": 41.8,
           "unit": "%"
         },
         {
           "key": "totalShots",
           "label_ar": "التسديدات",
-          "home": 5.0,
+          "home": 6.0,
           "away": 5.0,
           "unit": ""
         },
         {
           "key": "shotsOnTarget",
           "label_ar": "على المرمى",
-          "home": 2.0,
+          "home": 3.0,
           "away": 1.0,
           "unit": ""
         },
         {
           "key": "wonCorners",
           "label_ar": "الركنيات",
-          "home": 2.0,
-          "away": 3.0,
+          "home": 3.0,
+          "away": 5.0,
           "unit": ""
         },
         {
           "key": "foulsCommitted",
           "label_ar": "الأخطاء",
-          "home": 8.0,
-          "away": 5.0,
+          "home": 9.0,
+          "away": 9.0,
           "unit": ""
         }
       ],
@@ -7359,10 +7535,10 @@
       "kickoff_time_utc": "2026-12-09T20:00:00Z",
       "kickoff_time_local": "23:00",
       "kickoff_date_local": "2026-12-09",
-      "home_score": 0,
+      "home_score": 1,
       "away_score": 0,
-      "elapsed_time": 57,
-      "live_minute_label": "57'",
+      "elapsed_time": 71,
+      "live_minute_label": "71'",
       "countdown_seconds": null,
       "competition_subtitle": "دوري أبطال أوروبا",
       "is_admin_override": false,
@@ -7607,41 +7783,81 @@
           "player_name": "Pablo Rosario",
           "team_id": "437",
           "description_ar": "بطاقة صفراء"
+        },
+        {
+          "id": "56257647",
+          "minute": 60,
+          "type": "goal",
+          "player_name": "Florian Wirtz",
+          "team_id": "364",
+          "description_ar": "هدف • صناعة Bradley Barcola"
+        },
+        {
+          "id": "56258326",
+          "minute": 63,
+          "type": "substitution",
+          "player_name": "Oskar Pietuszewski",
+          "team_id": "437",
+          "description_ar": "تبديل • خروج William Gomes"
+        },
+        {
+          "id": "56258246",
+          "minute": 64,
+          "type": "yellow_card",
+          "player_name": "Rio Ngumoha",
+          "team_id": "364",
+          "description_ar": "بطاقة صفراء"
+        },
+        {
+          "id": "56258392",
+          "minute": 65,
+          "type": "substitution",
+          "player_name": "Alexander Isak",
+          "team_id": "364",
+          "description_ar": "تبديل • خروج Lewis Koumas"
+        },
+        {
+          "id": "56258512",
+          "minute": 65,
+          "type": "substitution",
+          "player_name": "Víctor Muñoz",
+          "team_id": "364",
+          "description_ar": "تبديل • خروج Rio Ngumoha"
         }
       ],
       "stats": [
         {
           "key": "possessionPct",
           "label_ar": "الاستحواذ",
-          "home": 58.5,
-          "away": 41.5,
+          "home": 57.2,
+          "away": 42.8,
           "unit": "%"
         },
         {
           "key": "totalShots",
           "label_ar": "التسديدات",
-          "home": 15.0,
-          "away": 6.0,
+          "home": 19.0,
+          "away": 7.0,
           "unit": ""
         },
         {
           "key": "shotsOnTarget",
           "label_ar": "على المرمى",
-          "home": 6.0,
+          "home": 7.0,
           "away": 0.0,
           "unit": ""
         },
         {
           "key": "wonCorners",
           "label_ar": "الركنيات",
-          "home": 6.0,
+          "home": 7.0,
           "away": 2.0,
           "unit": ""
         },
         {
           "key": "foulsCommitted",
           "label_ar": "الأخطاء",
-          "home": 8.0,
+          "home": 11.0,
           "away": 7.0,
           "unit": ""
         }
@@ -8181,10 +8397,10 @@
       "kickoff_time_utc": "2026-12-09T20:00:00Z",
       "kickoff_time_local": "23:00",
       "kickoff_date_local": "2026-12-09",
-      "home_score": 2,
+      "home_score": 4,
       "away_score": 0,
-      "elapsed_time": 56,
-      "live_minute_label": "56'",
+      "elapsed_time": 72,
+      "live_minute_label": "72'",
       "countdown_seconds": null,
       "competition_subtitle": "دوري أبطال أوروبا",
       "is_admin_override": false,
@@ -8428,42 +8644,106 @@
           "player_name": "Odin Bjørtuft",
           "team_id": "2980",
           "description_ar": "بطاقة صفراء"
+        },
+        {
+          "id": "56257714",
+          "minute": 61,
+          "type": "goal",
+          "player_name": "Andrija Bulatovic",
+          "team_id": "175",
+          "description_ar": "هدف • صناعة Florian Thauvin"
+        },
+        {
+          "id": "56258274",
+          "minute": 64,
+          "type": "substitution",
+          "player_name": "Joshua Kitolano",
+          "team_id": "2980",
+          "description_ar": "تبديل • خروج Sondre Auklend"
+        },
+        {
+          "id": "56258425",
+          "minute": 64,
+          "type": "substitution",
+          "player_name": "Andreas Helmersen",
+          "team_id": "2980",
+          "description_ar": "تبديل • خروج Ola Brynhildsen"
+        },
+        {
+          "id": "56258426",
+          "minute": 64,
+          "type": "substitution",
+          "player_name": "Isak Määttä",
+          "team_id": "2980",
+          "description_ar": "تبديل • خروج Jens Petter Hauge"
+        },
+        {
+          "id": "56258510",
+          "minute": 66,
+          "type": "substitution",
+          "player_name": "Amadou Haidara",
+          "team_id": "175",
+          "description_ar": "تبديل • خروج Andrija Bulatovic"
+        },
+        {
+          "id": "56258627",
+          "minute": 66,
+          "type": "substitution",
+          "player_name": "Abdallah Sima",
+          "team_id": "175",
+          "description_ar": "تبديل • خروج Franjo Ivanovic"
+        },
+        {
+          "id": "56258511",
+          "minute": 66,
+          "type": "substitution",
+          "player_name": "Kyllian Antonio",
+          "team_id": "175",
+          "description_ar": "تبديل • خروج Jean-Clair Todibo"
+        },
+        {
+          "id": "56258760",
+          "minute": 68,
+          "type": "goal",
+          "player_name": "Florian Thauvin",
+          "team_id": "175",
+          "description_ar": "هدف • صناعة Matthieu Udol"
         }
       ],
       "stats": [
         {
           "key": "possessionPct",
           "label_ar": "الاستحواذ",
-          "home": 51.4,
-          "away": 48.6,
+          "home": 50.4,
+          "away": 49.6,
           "unit": "%"
         },
         {
           "key": "totalShots",
           "label_ar": "التسديدات",
-          "home": 10.0,
-          "away": 3.0,
+          "home": 13.0,
+          "away": 7.0,
           "unit": ""
         },
         {
           "key": "shotsOnTarget",
           "label_ar": "على المرمى",
-          "home": 5.0,
+          "home": 7.0,
           "away": 1.0,
           "unit": ""
         },
         {
           "key": "wonCorners",
           "label_ar": "الركنيات",
-          "home": 2.0,
-          "away": 3.0,
+          "home": 3.0,
+          "away": 4.0,
           "unit": ""
         },
         {
           "key": "foulsCommitted",
           "label_ar": "الأخطاء",
-          "home": 6.0,
-          "away": 10.0,
+          "home": 7.0,
+          "away": 11.0,
           "unit": ""
         }
       ],
@@ -8968,7 +9248,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 54874,
+      "countdown_seconds": 53966,
       "competition_subtitle": "دوري روشن السعودي",
       "is_admin_override": false,
       "channel": "SSC 1 HD",
@@ -9258,7 +9538,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 62974,
+      "countdown_seconds": 62066,
       "competition_subtitle": "دوري روشن السعودي",
       "is_admin_override": false,
       "channel": "SSC 1 HD",
@@ -9548,7 +9828,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 65674,
+      "countdown_seconds": 64766,
       "competition_subtitle": "دوري المؤتمر الأوروبي",
       "is_admin_override": false,
       "channel": "beIN SPORTS 4 HD",
@@ -10072,7 +10352,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 72874,
+      "countdown_seconds": 71966,
       "competition_subtitle": "دوري روشن السعودي",
       "is_admin_override": false,
       "channel": "SSC 1 HD",
@@ -10362,7 +10642,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 73774,
+      "countdown_seconds": 72866,
       "competition_subtitle": "الدوري الأوروبي",
       "is_admin_override": false,
       "channel": "beIN SPORTS 1 HD",
@@ -10886,7 +11166,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 73774,
+      "countdown_seconds": 72866,
       "competition_subtitle": "الدوري الأوروبي",
       "is_admin_override": false,
       "channel": "beIN SPORTS 2 HD",
@@ -11410,7 +11690,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 73774,
+      "countdown_seconds": 72866,
       "competition_subtitle": "الدوري الأوروبي",
       "is_admin_override": false,
       "channel": "beIN SPORTS 3 HD",
@@ -11934,7 +12214,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 73774,
+      "countdown_seconds": 72866,
       "competition_subtitle": "الدوري الأوروبي",
       "is_admin_override": false,
       "channel": "beIN SPORTS 1 HD",
@@ -12458,7 +12738,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 73774,
+      "countdown_seconds": 72866,
       "competition_subtitle": "الدوري الأوروبي",
       "is_admin_override": false,
       "channel": "beIN SPORTS 2 HD",
@@ -12982,7 +13262,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 73774,
+      "countdown_seconds": 72866,
       "competition_subtitle": "الدوري الأوروبي",
       "is_admin_override": false,
       "channel": "beIN SPORTS 3 HD",
@@ -13506,7 +13786,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 73774,
+      "countdown_seconds": 72866,
       "competition_subtitle": "الدوري الأوروبي",
       "is_admin_override": false,
       "channel": "beIN SPORTS 1 HD",
@@ -14030,7 +14310,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 73774,
+      "countdown_seconds": 72866,
       "competition_subtitle": "الدوري الأوروبي",
       "is_admin_override": false,
       "channel": "beIN SPORTS 2 HD",
@@ -14554,7 +14834,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 73774,
+      "countdown_seconds": 72866,
       "competition_subtitle": "الدوري الأوروبي",
       "is_admin_override": false,
       "channel": "beIN SPORTS 1 HD",
@@ -15078,7 +15358,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 73774,
+      "countdown_seconds": 72866,
       "competition_subtitle": "دوري المؤتمر الأوروبي",
       "is_admin_override": false,
       "channel": "beIN SPORTS 4 HD",
@@ -15602,7 +15882,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 73774,
+      "countdown_seconds": 72866,
       "competition_subtitle": "دوري المؤتمر الأوروبي",
       "is_admin_override": false,
       "channel": "beIN SPORTS 3 HD",
@@ -16126,7 +16406,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 73774,
+      "countdown_seconds": 72866,
       "competition_subtitle": "دوري المؤتمر الأوروبي",
       "is_admin_override": false,
       "channel": "beIN SPORTS 4 HD",
@@ -16650,7 +16930,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 73774,
+      "countdown_seconds": 72866,
       "competition_subtitle": "دوري المؤتمر الأوروبي",
       "is_admin_override": false,
       "channel": "beIN SPORTS 3 HD",
@@ -17174,7 +17454,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 73774,
+      "countdown_seconds": 72866,
       "competition_subtitle": "دوري المؤتمر الأوروبي",
       "is_admin_override": false,
       "channel": "beIN SPORTS 3 HD",
@@ -17698,7 +17978,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 73774,
+      "countdown_seconds": 72866,
       "competition_subtitle": "دوري المؤتمر الأوروبي",
       "is_admin_override": false,
       "channel": "beIN SPORTS 4 HD",
@@ -18222,7 +18502,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 73774,
+      "countdown_seconds": 72866,
       "competition_subtitle": "دوري المؤتمر الأوروبي",
       "is_admin_override": false,
       "channel": "beIN SPORTS 3 HD",
@@ -18746,7 +19026,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 73774,
+      "countdown_seconds": 72866,
       "competition_subtitle": "دوري المؤتمر الأوروبي",
       "is_admin_override": false,
       "channel": "beIN SPORTS 4 HD",
@@ -19270,7 +19550,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 73774,
+      "countdown_seconds": 72866,
       "competition_subtitle": "دوري المؤتمر الأوروبي",
       "is_admin_override": false,
       "channel": "beIN SPORTS 3 HD",
@@ -19794,7 +20074,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 81874,
+      "countdown_seconds": 80966,
       "competition_subtitle": "الدوري الأوروبي",
       "is_admin_override": false,
       "channel": "beIN SPORTS 2 HD",
@@ -20318,7 +20598,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 81874,
+      "countdown_seconds": 80966,
       "competition_subtitle": "الدوري الأوروبي",
       "is_admin_override": false,
       "channel": "beIN SPORTS 3 HD",
@@ -20842,7 +21122,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 81874,
+      "countdown_seconds": 80966,
       "competition_subtitle": "الدوري الأوروبي",
       "is_admin_override": false,
       "channel": "beIN SPORTS 2 HD",
@@ -21366,7 +21646,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 81874,
+      "countdown_seconds": 80966,
       "competition_subtitle": "الدوري الأوروبي",
       "is_admin_override": false,
       "channel": "beIN SPORTS 3 HD",
@@ -21890,7 +22170,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 81874,
+      "countdown_seconds": 80966,
       "competition_subtitle": "الدوري الأوروبي",
       "is_admin_override": false,
       "channel": "beIN SPORTS 1 HD",
@@ -22414,7 +22694,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 81874,
+      "countdown_seconds": 80966,
       "competition_subtitle": "الدوري الأوروبي",
       "is_admin_override": false,
       "channel": "beIN SPORTS 2 HD",
@@ -22938,7 +23218,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 81874,
+      "countdown_seconds": 80966,
       "competition_subtitle": "الدوري الأوروبي",
       "is_admin_override": false,
       "channel": "beIN SPORTS 3 HD",
@@ -23462,7 +23742,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 81874,
+      "countdown_seconds": 80966,
       "competition_subtitle": "الدوري الأوروبي",
       "is_admin_override": false,
       "channel": "beIN SPORTS 1 HD",
@@ -23986,7 +24266,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 81874,
+      "countdown_seconds": 80966,
       "competition_subtitle": "الدوري الأوروبي",
       "is_admin_override": false,
       "channel": "beIN SPORTS 3 HD",
@@ -24510,7 +24790,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 81874,
+      "countdown_seconds": 80966,
       "competition_subtitle": "دوري المؤتمر الأوروبي",
       "is_admin_override": false,
       "channel": "beIN SPORTS 3 HD",
@@ -25034,7 +25314,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 81874,
+      "countdown_seconds": 80966,
       "competition_subtitle": "دوري المؤتمر الأوروبي",
       "is_admin_override": false,
       "channel": "beIN SPORTS 4 HD",
@@ -25558,7 +25838,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 81874,
+      "countdown_seconds": 80966,
       "competition_subtitle": "دوري المؤتمر الأوروبي",
       "is_admin_override": false,
       "channel": "beIN SPORTS 4 HD",
@@ -26082,7 +26362,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 81874,
+      "countdown_seconds": 80966,
       "competition_subtitle": "دوري المؤتمر الأوروبي",
       "is_admin_override": false,
       "channel": "beIN SPORTS 3 HD",
@@ -26606,7 +26886,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 81874,
+      "countdown_seconds": 80966,
       "competition_subtitle": "دوري المؤتمر الأوروبي",
       "is_admin_override": false,
       "channel": "beIN SPORTS 3 HD",
@@ -27130,7 +27410,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 81874,
+      "countdown_seconds": 80966,
       "competition_subtitle": "دوري المؤتمر الأوروبي",
       "is_admin_override": false,
       "channel": "beIN SPORTS 4 HD",
@@ -27654,7 +27934,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 81874,
+      "countdown_seconds": 80966,
       "competition_subtitle": "دوري المؤتمر الأوروبي",
       "is_admin_override": false,
       "channel": "beIN SPORTS 3 HD",
@@ -28178,7 +28458,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 81874,
+      "countdown_seconds": 80966,
       "competition_subtitle": "دوري المؤتمر الأوروبي",
       "is_admin_override": false,
       "channel": "beIN SPORTS 4 HD",
@@ -28702,7 +28982,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 138274,
+      "countdown_seconds": 137366,
       "competition_subtitle": "دوري روشن السعودي",
       "is_admin_override": false,
       "channel": "SSC EXTRA 1 HD",
@@ -28749,7 +29029,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 149674,
+      "countdown_seconds": 148766,
       "competition_subtitle": "دوري روشن السعودي",
       "is_admin_override": false,
       "channel": "SSC 1 HD",
@@ -28796,7 +29076,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 157474,
+      "countdown_seconds": 156566,
       "competition_subtitle": "سوبر ليغ التركي",
       "is_admin_override": false,
       "channel": "beIN SPORTS 4 HD",
@@ -28843,7 +29123,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 159274,
+      "countdown_seconds": 158366,
       "competition_subtitle": "دوري روشن السعودي",
       "is_admin_override": false,
       "channel": "SSC 1 HD",
@@ -28890,7 +29170,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 166474,
+      "countdown_seconds": 165566,
       "competition_subtitle": "الدوري الألماني",
       "is_admin_override": false,
       "channel": "beIN SPORTS 5 HD",
@@ -28937,7 +29217,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 167374,
+      "countdown_seconds": 166466,
       "competition_subtitle": "الدوري الإيطالي",
       "is_admin_override": false,
       "channel": "AD SPORTS Premium 2",
@@ -28984,7 +29264,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 167374,
+      "countdown_seconds": 166466,
       "competition_subtitle": "الدوري الفرنسي",
       "is_admin_override": false,
       "channel": "beIN SPORTS 2 HD",
@@ -29031,7 +29311,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 168274,
+      "countdown_seconds": 167366,
       "competition_subtitle": "الدوري الإسباني",
       "is_admin_override": false,
       "channel": "beIN SPORTS 1 HD",

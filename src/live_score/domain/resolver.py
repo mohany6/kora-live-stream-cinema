@@ -944,11 +944,11 @@ class ChannelStreamMapper:
     and generates resilient multi-server stream embed configurations.
     """
 
-    ALBA_BASE_URL: str = "https://26.shootinggames1.com/albaplayer"
+    ALBA_BASE_URL: str = "https://27.shootinggames1.com/albaplayer"
     ALBA_MIRROR_URLS: tuple[str, ...] = (
+        "https://27.shootinggames1.com/albaplayer",
         "https://26.shootinggames1.com/albaplayer",
         "https://25.shootinggames1.com/albaplayer",
-        "https://1.shootinggames1.com/albaplayer",
     )
     SANDBOX_CONFIG: str = "allow-forms allow-same-origin allow-scripts allow-presentation"
 

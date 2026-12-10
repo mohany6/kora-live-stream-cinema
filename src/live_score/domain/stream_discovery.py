@@ -14,7 +14,7 @@ from live_score.domain.resolver import ChannelStreamMapper
 
 logger = logging.getLogger(__name__)
 
-PINKSHOOTERS_BASE_URL = "https://27.pinkshooters.com"
+PINKSHOOTERS_BASE_URL = "https://28.pinkshooters.com"
 DEFAULT_DISCOVERY_TIMEOUT = 4.0
 
 _BROWSER_HEADERS: dict[str, str] = {

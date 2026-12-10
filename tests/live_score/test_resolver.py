@@ -546,7 +546,7 @@ def test_channel_stream_mapper_be_in_sports():
     assert servers[0].type == "iframe"
     assert "allow-scripts" in servers[0].sandbox
     assert "allow-forms" in servers[0].sandbox
-    assert ChannelStreamMapper.ALBA_BASE_URL == "https://26.shootinggames1.com/albaplayer"
+    assert ChannelStreamMapper.ALBA_BASE_URL == "https://27.shootinggames1.com/albaplayer"
 
 
 def test_priority_resolver_timing_gate_and_hydration(sample_teams, sample_league):

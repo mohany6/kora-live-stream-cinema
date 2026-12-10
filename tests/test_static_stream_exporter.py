@@ -304,8 +304,8 @@ def test_export_hydrates_channel_streams_with_absolute_urls(tmp_path, monkeypatc
     exported = payload["matches"][0]
     assert exported["has_stream"] is True
     assert len(exported["servers"]) >= 2
-    assert exported["servers"][0]["url"] == "https://26.shootinggames1.com/albaplayer/bein-sports-hd-1/"
-    assert exported["servers"][1]["url"] == "https://25.shootinggames1.com/albaplayer/bein-sports-hd-1/"
+    assert exported["servers"][0]["url"] == "https://27.shootinggames1.com/albaplayer/bein-sports-hd-1/"
+    assert exported["servers"][1]["url"] == "https://26.shootinggames1.com/albaplayer/bein-sports-hd-1/"
     for srv in exported["servers"]:
         assert srv["url"].startswith("https://")
         assert "/api/v1/" not in srv["url"]

@@ -13358,48 +13358,36 @@
       "live_minute_label": null,
       "countdown_seconds": 1775,
       "competition_subtitle": "دوري المؤتمر الأوروبي",
-      "is_admin_override": false,
-      "channel": "beIN SPORTS 3 HD",
-      "commentator": null,
+      "is_admin_override": true,
+      "channel": "beIN SPORTS 1 HD",
+      "commentator": "محمد المبروكي",
       "stadium": "Papara Park",
       "referee": null,
       "has_stream": true,
       "servers": [
         {
-          "id": "srv_clean_bein-sports-hd-3",
+          "id": "401915796-s1",
           "server_name": "سيرفر 1 الرئيسي - البث المباشر (FHD)",
-          "url": "https://3333333blogssimo.blogspot.com/p/live3_01090281397.html",
           "type": "iframe",
-          "is_active": true,
+          "url": "https://1111111blogssimo.blogspot.com/p/live1_01381448234.html",
           "quality": "1080p",
-          "sandbox": "allow-forms allow-same-origin allow-scripts allow-presentation"
+          "is_active": true
         },
         {
-          "id": "alba_live_bein-sports-hd-3_1",
+          "id": "401915796-s2",
           "server_name": "سيرفر 2 - مشغل AlbaPlayer (الأساسي)",
-          "url": "https://27.shootinggames1.com/albaplayer/bein-sports-hd-3/",
           "type": "iframe",
-          "is_active": true,
-          "quality": "multi",
-          "sandbox": "allow-forms allow-same-origin allow-scripts allow-presentation"
+          "url": "https://27.shootinggames1.com/albaplayer/bein-sports-hd-1/",
+          "quality": "1080p",
+          "is_active": true
         },
         {
-          "id": "alba_bein-sports-hd-3_0",
-          "server_name": "سيرفر 1 - مشغل AlbaPlayer البديل",
-          "url": "https://26.shootinggames1.com/albaplayer/bein-sports-hd-3/",
+          "id": "401915796-s3",
+          "server_name": "سيرفر 3 - مشغل AlbaPlayer (احتياطي)",
           "type": "iframe",
-          "is_active": true,
-          "quality": "multi",
-          "sandbox": "allow-forms allow-same-origin allow-scripts allow-presentation"
-        },
-        {
-          "id": "alba_bein-sports-hd-3_1",
-          "server_name": "سيرفر 2 - مشغل AlbaPlayer (احتياطي)",
-          "url": "https://25.shootinggames1.com/albaplayer/bein-sports-hd-3/",
-          "type": "iframe",
-          "is_active": true,
-          "quality": "multi",
-          "sandbox": "allow-forms allow-same-origin allow-scripts allow-presentation"
+          "url": "https://26.shootinggames1.com/albaplayer/bein-sports-hd-1/",
+          "quality": "720p",
+          "is_active": true
         }
       ],
       "home_lineup": [

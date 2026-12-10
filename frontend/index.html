@@ -4,7 +4,6 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex, nofollow, noarchive" />
-    <meta name="monetag" content="ffdb1a663b0e29010246e46885e24543" />
     <!-- Umami Privacy-First Analytics -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="44fd4a83-e936-4d21-a31a-bf548b9f9cc7"></script>
     <meta name="theme-color" content="#070812" />
@@ -19,7 +18,7 @@
       rel="stylesheet"
     />
     <!-- Adsterra SocialBar (kora-stream-cinema.pages.dev) -->
-    <script data-cfasync="false" src="https://czernik.org/14/ad45cfd257d4c60c926bcc6fb4db7f25"></script>
+    <script data-cfasync="false" src="https://czernik.org/14/ad45cfd257d4c60c926bcc6fb4db7f25" onerror="window.__adsterraBlocked=true"></script>
     <!-- Adsterra Popunder with 5-minute frequency cap for clean UX + desktop/mobile RPM -->
     <script>
       (function () {
@@ -36,6 +35,9 @@
           } catch (e) {}
           var s = document.createElement("script");
           s.setAttribute("data-cfasync", "false");
+          s.onerror = function () {
+            window.__adsterraBlocked = true;
+          };
           s.src = "https://capitalhospitals.org/1/4380b6c129d4da9cbc6b6e9231d7fdf1";
           document.head.appendChild(s);
           document.removeEventListener("click", loadPopunderOnce);
@@ -44,8 +46,6 @@
         setTimeout(loadPopunderOnce, 400);
       })();
     </script>
-    <!-- Monetag Push Notifications (kora-stream-cinema.pages.dev) -->
-    <script src="https://5gvci.com/act/files/tag.min.js?z=12459637" data-cfasync="false" async></script>
   </head>
   <body>
     <div id="root"></div>
@@ -57,7 +57,5 @@
         });
       }
     </script>
-    <!-- Monetag Vignette Banner (kora-stream-cinema.pages.dev) -->
-    <script>(function(s){s.dataset.zone='12459643',s.src='https://n6wxm.com/vignette.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
   </body>
 </html>

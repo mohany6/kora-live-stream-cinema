@@ -1,12 +1,5 @@
-/* Kora Live Stream Cinema — Service Worker (Monetag Push + Network-First Cache) */
-self.options = {
-  domain: "5gvci.com",
-  zoneId: 12459637,
-};
-self.lary = "";
-importScripts("https://5gvci.com/act/files/service-worker.min.js?r=sw");
-
-const CACHE_NAME = "kora-live-v1";
+/* Kora Live Stream Cinema — Service Worker (Network-First Cache) */
+const CACHE_NAME = "kora-live-v2";
 const APP_SHELL = ["/", "/manifest.webmanifest"];
 
 self.addEventListener("install", (event) => {

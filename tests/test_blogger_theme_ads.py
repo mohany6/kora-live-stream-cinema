@@ -24,17 +24,17 @@ def test_adsterra_popunder_and_frequency_capping():
 
 
 def test_adsterra_socialbar_and_direct_link_bar():
-    """Verify SocialBar and Dual Direct Link Header Bar (Monetag + Adsterra) are active and dead 728x90/320x50 removed."""
+    """Verify SocialBar and Dual Adsterra Smartlink Header Bar are active and dead 728x90/320x50 removed."""
     html = build_preview_html()
     xml = build_blogger_xml()
     socialbar_url = "https://czernik.org/14/e5f4c29f3795b3634045942e07e2b75d"
-    monetag_direct = "https://uplcm.com/4/12459753"
     adsterra_smart = "https://budgetezy.org/4/989f99dfd43aed4e0eeaf0e91ce40a5b"
+    adsterra_secondary = "https://asiafilm.org/4/67d5c06c56eb1c96b2ff42f4dc88412e"
 
     for content in (html, xml):
         assert socialbar_url in content
-        assert monetag_direct in content
         assert adsterra_smart in content
+        assert adsterra_secondary in content
         assert "adsterra-header-billboard" in content
         assert "c120fb98254b000476cf5fd62278607a" not in content
         assert "5a60b9dbe6f8414f7fa7c9192d98f170" not in content
@@ -42,7 +42,7 @@ def test_adsterra_socialbar_and_direct_link_bar():
 
 
 def test_dead_skyscraper_and_native_banner_removed():
-    """Verify 0%-CTR skyscrapers and NativeBanner iframe scripts are removed and replaced by Direct Links."""
+    """Verify 0%-CTR skyscrapers and NativeBanner iframe scripts are removed and replaced by Adsterra Smartlinks."""
     html = build_preview_html()
     xml = build_blogger_xml()
     dead_tokens = (
@@ -58,8 +58,8 @@ def test_dead_skyscraper_and_native_banner_removed():
     for content in (html, xml):
         for token in dead_tokens:
             assert token not in content
-        assert "https://uplcm.com/4/12459753" in content
         assert "https://budgetezy.org/4/989f99dfd43aed4e0eeaf0e91ce40a5b" in content
+        assert "https://asiafilm.org/4/67d5c06c56eb1c96b2ff42f4dc88412e" in content
 
 
 def test_homepage_status_filter_chips_and_league_carousel():
@@ -125,49 +125,57 @@ def test_blogger_xml_has_single_canonical_and_crawler_ad_guard():
         assert "InspectionTool" in content
 
 
-def test_monetag_verification_meta_and_umami_preserved():
-    """Verify Monetag verification meta tag is in Blogger XML and SPA index.html, and Umami is preserved."""
+def test_monetag_removed_and_umami_preserved():
+    """Verify all Monetag tags/links are removed from Blogger XML, preview HTML, index.html, and sw.js, and Umami is preserved."""
+    html = build_preview_html()
     xml = build_blogger_xml()
-    assert '<meta name="monetag" content="623d44b4b6c0923299ca0f6b137c55cf"/>' in xml
+    monetag_tokens = ("monetag", "uplcm.com", "5gvci.com", "n6wxm.com", "nap5k.com", "12459646", "12459645", "12459637", "12459643")
+
+    for content in (html, xml):
+        for token in monetag_tokens:
+            assert token not in content.lower()
+
     assert "44fd4a83-e936-4d21-a31a-bf548b9f9cc7" in xml
 
-    index_html = (
-        Path(__file__).resolve().parents[1] / "frontend" / "index.html"
-    ).read_text(encoding="utf-8")
-    assert '<meta name="monetag" content="ffdb1a663b0e29010246e46885e24543" />' in index_html
+    root = Path(__file__).resolve().parents[1]
+    index_html = (root / "frontend" / "index.html").read_text(encoding="utf-8")
+    for token in monetag_tokens:
+        assert token not in index_html.lower()
     assert '<meta name="robots" content="noindex, nofollow, noarchive" />' in index_html
+    assert "5 * 60 * 1000" in index_html
+    assert "setTimeout(loadPopunderOnce, 400)" in index_html
+    assert "window.__adsterraBlocked=true" in index_html
+
+    sw_js = (root / "frontend" / "public" / "sw.js").read_text(encoding="utf-8")
+    for token in monetag_tokens:
+        assert token not in sw_js.lower()
+    assert "kora-live-v2" in sw_js
+    assert "تنبيه مباراة مهمة على وشك الانطلاق!" not in sw_js
 
 
-def test_monetag_ad_zones_wired_for_blogger_and_cinema():
-    """Verify Monetag Vignette, In-Page Push, and Push zones are wired cleanly with crawler guard."""
+def test_blogger_fb_iab_breakout_and_anti_adblock_crawler_guarded():
+    """Verify FB IAB Chrome breakout bar and two-signal Anti-AdBlock modal are present and crawler-guarded."""
     xml = build_blogger_xml()
-    guard_idx = xml.index("function loadHumanHeadAds()")
+    guard_idx = xml.index("if (window.__koraIsCrawler) return;")
     for snippet in (
-        "s.dataset.zone='12459646'",
-        "https://n6wxm.com/vignette.min.js",
-        "s.dataset.zone='12459645'",
-        "https://nap5k.com/tag.min.js",
+        "FBAN|FBAV|FB_IAB|Instagram",
+        "koraFbIabBar",
+        "package=com.android.chrome;end",
+        "koraAntiAdblockModal",
+        "window.__adsterraBlocked",
     ):
         assert snippet in xml
         assert xml.index(snippet) > guard_idx
 
-    root = Path(__file__).resolve().parents[1]
-    index_html = (root / "frontend" / "index.html").read_text(encoding="utf-8")
-    for snippet in (
-        "5 * 60 * 1000",
-        "setTimeout(loadPopunderOnce, 400)",
-        "https://5gvci.com/act/files/tag.min.js?z=12459637",
-        "s.dataset.zone='12459643'",
-        "https://n6wxm.com/vignette.min.js",
-        '<meta name="robots" content="noindex, nofollow, noarchive" />',
-        '<meta name="monetag" content="ffdb1a663b0e29010246e46885e24543" />',
-    ):
-        assert snippet in index_html
-
-    sw_js = (root / "frontend" / "public" / "sw.js").read_text(encoding="utf-8")
-    assert "zoneId: 12459637" in sw_js
-    assert 'domain: "5gvci.com"' in sw_js
-    assert "https://5gvci.com/act/files/service-worker.min.js?r=sw" in sw_js
-    assert "تنبيه مباراة مهمة على وشك الانطلاق!" not in sw_js
 
 
+
+def test_trabzonspor_salah_match_pinned_first():
+    """Verify match 401915796 (Trabzonspor vs Jablonec / Mohamed Salah) is pinned first in Today's Matches."""
+    html = build_preview_html()
+    xml = build_blogger_xml()
+    for content in (html, xml):
+        assert 'PINNED_TODAY_MATCH_IDS = ["401915796"]' in content
+        assert "score += 10000;" in content
+        assert 'data-pinned="1"' in content
+        assert "قمة اليوم • محمد صلاح" in content

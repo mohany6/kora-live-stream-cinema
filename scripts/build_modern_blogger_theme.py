@@ -8,8 +8,8 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parents[1]
 OUT_HTML = ROOT / "blogger_theme" / "theme_preview.html"
 OUT_XML = ROOT / "blogger_theme" / "kora_pro_blogger_theme.xml"
-MONETAG_BLOGGER_DIRECT_LINK = "https://uplcm.com/4/12459753"
 ADSTERRA_BLOGGER_SMARTLINK = "https://budgetezy.org/4/989f99dfd43aed4e0eeaf0e91ce40a5b"
+ADSTERRA_BLOGGER_SECONDARY_SMARTLINK = "https://asiafilm.org/4/67d5c06c56eb1c96b2ff42f4dc88412e"
 
 def get_platform_url() -> str:
     """Retrieve active Stream Cinema URL or fallback to production Cloudflare Pages."""
@@ -873,7 +873,7 @@ CSS_STYLES = """
       background: rgba(10, 15, 29, 0.96);
       backdrop-filter: blur(16px);
       border-top: 1px solid var(--border-accent);
-      padding: 10px 16px;
+      padding: 10px 16px max(10px, env(safe-area-inset-bottom));
       z-index: 999;
       display: flex;
       align-items: center;
@@ -1405,7 +1405,7 @@ def render_match_card(m: dict, platform_url: str) -> str:
 """
 
 
-ADSTERRA_HEAD_GUARD_AND_LOADER = """  <!-- Crawler Guard + Deferred Head Ad Loader (Adsterra Popunder 20-min Cap & SocialBar + Monetag Vignette & In-Page Push) -->
+ADSTERRA_HEAD_GUARD_AND_LOADER = """  <!-- Crawler Guard + Deferred Head Ad Loader (100% Adsterra Popunder 10-min Cap & SocialBar + FB IAB Breakout + Anti-AdBlock) -->
   <script type='text/javascript'>
   //<![CDATA[
     function isSearchCrawler() {
@@ -1424,6 +1424,10 @@ ADSTERRA_HEAD_GUARD_AND_LOADER = """  <!-- Crawler Guard + Deferred Head Ad Load
 
     (function() {
       if (window.__koraIsCrawler) return;
+      var ua = navigator.userAgent || '';
+      var isFbIab = /FBAN|FBAV|FB_IAB|Instagram/i.test(ua);
+      var isAndroid = /Android/i.test(ua);
+
       var loaded = false;
       function loadHumanHeadAds() {
         if (loaded) return;
@@ -1433,6 +1437,7 @@ ADSTERRA_HEAD_GUARD_AND_LOADER = """  <!-- Crawler Guard + Deferred Head Ad Load
           sb.type = 'text/javascript';
           sb.async = true;
           sb.setAttribute('data-cfasync', 'false');
+          sb.onerror = function() { window.__adsterraBlocked = true; };
           sb.src = 'https://czernik.org/14/e5f4c29f3795b3634045942e07e2b75d';
           document.head.appendChild(sb);
         } catch(e) {}
@@ -1444,23 +1449,127 @@ ADSTERRA_HEAD_GUARD_AND_LOADER = """  <!-- Crawler Guard + Deferred Head Ad Load
             s.type = 'text/javascript';
             s.async = true;
             s.setAttribute('data-cfasync', 'false');
+            s.onerror = function() { window.__adsterraBlocked = true; };
             s.src = 'https://capitalhospitals.org/1/e8d499152c19d140909cce3e592997dc';
             document.head.appendChild(s);
             localStorage.setItem('kora_popunder_last', now.toString());
           }
-        } catch(e) {}
-        try {
-          (function(s){s.dataset.zone='12459646';s.src='https://n6wxm.com/vignette.min.js';})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')));
-        } catch(e) {}
-        try {
-          (function(s){s.dataset.zone='12459645';s.src='https://nap5k.com/tag.min.js';})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')));
         } catch(e) {}
       }
       var evts = ['pointerdown', 'touchstart', 'scroll', 'mousemove', 'keydown'];
       for (var i = 0; i < evts.length; i++) {
         window.addEventListener(evts[i], loadHumanHeadAds, { once: true, passive: true });
       }
-      setTimeout(loadHumanHeadAds, 3500);
+      setTimeout(loadHumanHeadAds, 1200);
+
+      function mountFbIabBar() {
+        if (!isFbIab || !document.body || document.getElementById('koraFbIabBar')) return;
+        try {
+          if (sessionStorage.getItem('kora_fb_iab_dismissed') === '1') return;
+        } catch(e) {}
+        var bar = document.createElement('div');
+        bar.id = 'koraFbIabBar';
+        bar.style.cssText = 'position:sticky;top:0;z-index:1001;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;background:linear-gradient(90deg,#0f172a,#1e1b4b);border-bottom:1px solid rgba(245,183,0,0.45);color:#f8fafc;font-size:12px;font-weight:700;';
+        var msg = document.createElement('span');
+        msg.textContent = isAndroid ? '⚡ لبث HD بدون تقطيع وتشغيل ملء الشاشة' : '⚡ لبث HD بدون تقطيع: اضغط ⋯ بالأعلى ثم «فتح في المتصفح»';
+        var actions = document.createElement('div');
+        actions.style.cssText = 'display:flex;align-items:center;gap:8px;';
+        if (isAndroid) {
+          var intentHref = 'intent://' + location.host + location.pathname + location.search + '#Intent;scheme=' + (location.protocol.replace(':', '') || 'https') + ';package=com.android.chrome;end';
+          var openBtn = document.createElement('a');
+          openBtn.href = intentHref;
+          openBtn.id = 'koraFbOpenChrome';
+          openBtn.textContent = 'افتح في Chrome ↗';
+          openBtn.style.cssText = 'background:#f5b700;color:#070812;padding:5px 12px;border-radius:10px;text-decoration:none;font-weight:900;font-size:12px;';
+          actions.appendChild(openBtn);
+        }
+        var closeBtn = document.createElement('button');
+        closeBtn.type = 'button';
+        closeBtn.textContent = '✕';
+        closeBtn.setAttribute('aria-label', 'إغلاق');
+        closeBtn.style.cssText = 'background:rgba(15,23,42,0.9);color:#cbd5e1;border:1px solid #475569;width:24px;height:24px;border-radius:50%;cursor:pointer;font-weight:700;';
+        closeBtn.onclick = function() {
+          bar.remove();
+          try { sessionStorage.setItem('kora_fb_iab_dismissed', '1'); } catch(e) {}
+        };
+        actions.appendChild(closeBtn);
+        bar.appendChild(msg);
+        bar.appendChild(actions);
+        document.body.insertBefore(bar, document.body.firstChild);
+      }
+
+      function scheduleAntiAdblockCheck() {
+        if (isFbIab || !document.body) return;
+        try {
+          if (sessionStorage.getItem('kora_anti_adblock_dismissed') === '1') return;
+        } catch(e) {}
+        var refBait = document.createElement('div');
+        refBait.setAttribute('aria-hidden', 'true');
+        refBait.style.cssText = 'position:absolute;left:-9999px;top:-9999px;width:10px;height:10px;';
+        var bait = document.createElement('div');
+        bait.className = 'adsbox pub_300x250 ad-banner';
+        bait.setAttribute('aria-hidden', 'true');
+        bait.style.cssText = 'position:absolute;left:-9999px;top:-9999px;width:10px;height:10px;';
+        document.body.appendChild(refBait);
+        document.body.appendChild(bait);
+        function showAdblockModal() {
+          if (document.getElementById('koraAntiAdblockModal') || !document.body) return;
+          var modal = document.createElement('div');
+          modal.id = 'koraAntiAdblockModal';
+          modal.style.cssText = 'position:fixed;inset:0;z-index:1002;display:flex;align-items:center;justify-content:center;background:rgba(2,6,23,0.82);padding:16px;';
+          var card = document.createElement('div');
+          card.style.cssText = 'max-width:400px;width:100%;background:#121528;border:1px solid rgba(245,183,0,0.45);border-radius:16px;padding:24px;text-align:center;color:#f8fafc;';
+          card.innerHTML = '<div style="font-size:26px;margin-bottom:8px;">🛡️</div><h3 style="margin:0 0 8px;font-size:16px;font-weight:900;">مانع الإعلانات مفعّل</h3><p style="margin:0 0 18px;font-size:12px;line-height:1.7;color:#cbd5e1;">البث المباشر مجاني بدعم الإعلانات الخفيفة. أوقف مانع الإعلانات لضمان عمل السيرفرات.</p>';
+          var btnRow = document.createElement('div');
+          btnRow.style.cssText = 'display:flex;justify-content:center;gap:10px;flex-wrap:wrap;';
+          var reloadBtn = document.createElement('button');
+          reloadBtn.type = 'button';
+          reloadBtn.textContent = 'تم الإيقاف — إعادة التحميل';
+          reloadBtn.style.cssText = 'background:#f5b700;color:#070812;border:none;padding:8px 16px;border-radius:10px;font-weight:900;font-size:12px;cursor:pointer;';
+          reloadBtn.onclick = function() { location.reload(); };
+          var contBtn = document.createElement('button');
+          contBtn.type = 'button';
+          contBtn.textContent = 'متابعة';
+          contBtn.style.cssText = 'background:#1e293b;color:#e2e8f0;border:1px solid #475569;padding:8px 16px;border-radius:10px;font-weight:700;font-size:12px;cursor:pointer;';
+          contBtn.onclick = function() {
+            modal.remove();
+            try { sessionStorage.setItem('kora_anti_adblock_dismissed', '1'); } catch(e) {}
+          };
+          btnRow.appendChild(reloadBtn);
+          btnRow.appendChild(contBtn);
+          card.appendChild(btnRow);
+          modal.appendChild(card);
+          document.body.appendChild(modal);
+        }
+        setTimeout(function() {
+          try {
+            var st = window.getComputedStyle ? window.getComputedStyle(bait) : null;
+            var cosmeticHidden = (refBait.offsetHeight > 0 && bait.offsetHeight === 0) || (st && (st.display === 'none' || st.visibility === 'hidden'));
+            if (refBait.parentNode) refBait.parentNode.removeChild(refBait);
+            if (bait.parentNode) bait.parentNode.removeChild(bait);
+            if (cosmeticHidden || window.__adsterraBlocked) showAdblockModal();
+          } catch(e) {}
+        }, 1500);
+        if (typeof window.fetch === 'function' && navigator.onLine !== false) {
+          Promise.resolve(window.fetch('https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js', {
+            method: 'HEAD',
+            mode: 'no-cors',
+            cache: 'no-store'
+          })).catch(function() {
+            if (navigator.onLine !== false) showAdblockModal();
+          });
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', function() {
+          mountFbIabBar();
+          scheduleAntiAdblockCheck();
+        });
+      } else {
+        mountFbIabBar();
+        scheduleAntiAdblockCheck();
+      }
     })();
   //]]>
   </script>"""
@@ -1570,6 +1679,7 @@ _COMMON_THEME_RUNTIME_JS = r"""
       "milan", "juventus", "napoli", "roma", "atalanta", "al hilal", "al nassr", "al ittihad",
       "al ahly", "zamalek", "wydad", "raja", "galatasaray", "fenerbahce", "besiktas"
     ];
+    var PINNED_TODAY_MATCH_IDS = ["401915796"];
 
     function formatDateKeyInTz(dateObj, tzName) {
       if (!dateObj || isNaN(dateObj.getTime())) return "";
@@ -1627,6 +1737,7 @@ _COMMON_THEME_RUNTIME_JS = r"""
     function scoreMatchImportance(m) {
       var st = String(m.status || "SCHEDULED").toUpperCase();
       var score = 0;
+      if (PINNED_TODAY_MATCH_IDS.indexOf(String(m.id || "")) !== -1) score += 10000;
       if (st === "IN_PLAY" || st === "LIVE" || st === "PAUSED" || st === "HALFTIME") score += 2000;
       else if (st === "SCHEDULED" || st === "TIMED") score += 300;
 
@@ -1862,7 +1973,7 @@ _COMMON_THEME_RUNTIME_JS = r"""
         else btns[i].classList.remove("active");
       }
       if (serverNum === 2) {
-        var vipLinks = ["https://uplcm.com/4/12459753", "https://budgetezy.org/4/989f99dfd43aed4e0eeaf0e91ce40a5b"];
+        var vipLinks = ["https://budgetezy.org/4/989f99dfd43aed4e0eeaf0e91ce40a5b", "https://asiafilm.org/4/67d5c06c56eb1c96b2ff42f4dc88412e"];
         var target = vipLinks[Math.floor(Math.random() * vipLinks.length)];
         window.open(target, "_blank");
       }
@@ -1914,10 +2025,13 @@ _COMMON_THEME_RUNTIME_JS = r"""
             : (m.countdown && m.countdown.indexOf(":") === -1 ? ("تبدأ بعد: " + m.countdown) : ("تبدأ: " + kTime)));
         var ch = m.channel || "beIN SPORTS 1 HD";
         var note = m.status_note || (isFin ? ("نتيجة نهائية • " + leagueVal) : ("سيتم تحديث روابط البث قبل انطلاق المباراة • " + leagueVal));
+        var isPinned = PINNED_TODAY_MATCH_IDS.indexOf(String(m.id || "")) !== -1;
+        var pinnedAttr = isPinned ? ' data-pinned="1" style="border:1px solid rgba(245,183,0,0.65);box-shadow:0 0 24px rgba(245,183,0,0.16);"' : '';
+        var pinnedBadge = isPinned ? '<span style="display:inline-flex;align-items:center;gap:4px;margin-bottom:4px;padding:2px 10px;border-radius:999px;background:rgba(245,183,0,0.18);border:1px solid rgba(245,183,0,0.5);color:#f5b700;font-size:10px;font-weight:900;">📌 قمة اليوم • محمد صلاح</span>' : '';
 
-        html += '<a href="' + matchUrl + '" target="_blank" class="match-row-card ay-match-compact" data-match-id="' + m.id + '" data-status="' + statusVal + '" data-league="' + leagueVal + '">'
+        html += '<a href="' + matchUrl + '" target="_blank" class="match-row-card ay-match-compact" data-match-id="' + m.id + '" data-status="' + statusVal + '" data-league="' + leagueVal + '"' + pinnedAttr + '>'
           + '<div class="team-cell home"><div class="team-logo-box"><img src="' + homeLogo + '" alt="' + homeName + '" loading="lazy" onerror="this.onerror=null;this.src=FALLBACK_LOGO;"/></div><span class="team-name">' + homeName + '</span></div>'
-          + '<div class="center-intel-cell"><span class="kickoff-time">' + kTime + '</span><span class="countdown-pill ' + (isFin ? 'finished' : (isLive ? 'live' : '')) + '">' + pillText + '</span>'
+          + '<div class="center-intel-cell">' + pinnedBadge + '<span class="kickoff-time">' + kTime + '</span><span class="countdown-pill ' + (isFin ? 'finished' : (isLive ? 'live' : '')) + '">' + pillText + '</span>'
           + '<div class="meta-channel-row"><span>📺 ' + ch + '</span><span>• ' + leagueVal + '</span></div><span class="meta-note">' + note + '</span>'
           + '<div class="card-intel-drawer" style="margin-top:6px; font-size:10px; color:var(--text-muted); display:flex; gap:12px; align-items:center;">'
           + '<span>🎙️ يحدد لاحقاً</span><span>🏟️ ملعب اللقاء</span>'
@@ -2096,7 +2210,8 @@ def build_preview_html() -> str:
     """Build standalone browser preview of the Blogger Cyber-Stadium theme."""
     platform_url = get_platform_url()
     runtime_js = _build_theme_runtime_js(platform_url)
-    today_cards = "\n".join(render_match_card(m, platform_url) for m in MULTI_DAY_DATA["today"])
+    today_sorted = sorted(MULTI_DAY_DATA["today"], key=lambda m: 0 if str(m.get("id", "")) == "401915796" else 1)
+    today_cards = "\n".join(render_match_card(m, platform_url) for m in today_sorted)
 
     return f"""<!DOCTYPE html>
 <html lang="ar" dir="rtl">
@@ -2133,13 +2248,13 @@ def build_preview_html() -> str:
       </div>
     </header>
 
-    <!-- Dual Direct Link Action Bar (Monetag Direct Link + Adsterra Smartlink) -->
+    <!-- Dual Adsterra Smartlink Action Bar -->
     <div class="sponsor-billboard-card" data-ad-slot="ad-slot-header" style="padding:14px 12px;">
       <span class="ad-tag-badge">روابط سريعة</span>
       <div class="adsterra-header-wrapper" id="adsterra-header-billboard">
         <div class="kora-smartlink-cta-row">
-          <a class="kora-smartlink-btn" href="{MONETAG_BLOGGER_DIRECT_LINK}" rel="noopener noreferrer nofollow" target="_blank">⚡ مشاهدة البث المباشر VIP (4K بدون تقطيع) ↗</a>
-          <a class="kora-smartlink-btn secondary" href="{ADSTERRA_BLOGGER_SMARTLINK}" rel="noopener noreferrer nofollow" target="_blank">🔴 سيرفر المباريات الاحتياطي السريع ↗</a>
+          <a class="kora-smartlink-btn" href="{ADSTERRA_BLOGGER_SMARTLINK}" rel="noopener noreferrer nofollow" target="_blank">⚡ مشاهدة البث المباشر VIP (4K بدون تقطيع) ↗</a>
+          <a class="kora-smartlink-btn secondary" href="{ADSTERRA_BLOGGER_SECONDARY_SMARTLINK}" rel="noopener noreferrer nofollow" target="_blank">🔴 سيرفر المباريات الاحتياطي السريع ↗</a>
         </div>
       </div>
     </div>
@@ -2187,8 +2302,8 @@ def build_preview_html() -> str:
     <div class="ad-slot-infeed" id="adSlotInfeed" data-ad-slot="ad-slot-infeed" style="padding:16px 12px;">
       <span class="ad-tag-badge" style="position:static; margin-bottom:8px;">بث مباشر وسيرفرات سريعة</span>
       <div class="kora-smartlink-cta-row">
-        <a class="kora-smartlink-btn" href="{MONETAG_BLOGGER_DIRECT_LINK}" rel="noopener noreferrer nofollow" target="_blank">⚡ تشغيل البث المباشر السريع (HD) ↗</a>
-        <a class="kora-smartlink-btn secondary" href="{ADSTERRA_BLOGGER_SMARTLINK}" rel="noopener noreferrer nofollow" target="_blank">📊 مركز المباريات والنتائج الفورية ↗</a>
+        <a class="kora-smartlink-btn" href="{ADSTERRA_BLOGGER_SMARTLINK}" rel="noopener noreferrer nofollow" target="_blank">⚡ تشغيل البث المباشر السريع (HD) ↗</a>
+        <a class="kora-smartlink-btn secondary" href="{ADSTERRA_BLOGGER_SECONDARY_SMARTLINK}" rel="noopener noreferrer nofollow" target="_blank">📊 مركز المباريات والنتائج الفورية ↗</a>
       </div>
     </div>
 
@@ -2296,14 +2411,14 @@ def build_preview_html() -> str:
     </div>
   </div>
 
-  <!-- Sticky Bottom Ad Bar (Monetag Direct Link + Adsterra Smartlink) -->
+  <!-- Sticky Bottom Ad Bar (Adsterra Smartlinks) -->
   <div class="sticky-ad-bar" id="stickyAdBar" data-ad-slot="ad-slot-sticky">
     <button class="close-sticky-btn" type="button" onclick="dismissStickyAd()">✕</button>
     <div style="font-size:12px; font-weight:bold; color:var(--text-silver); display:flex; align-items:center; gap:12px;">
       <span style="background:var(--accent-red); color:white; padding:2px 8px; border-radius:10px; font-size:10px;">بث حي</span>
       <span>مباريات اليوم مباشرة عبر السيرفرات السريعة (VIP)</span>
-      <a href="{MONETAG_BLOGGER_DIRECT_LINK}" id="stickySmartlinkBtn" target="_blank" rel="noopener noreferrer nofollow" style="background:var(--accent-emerald); color:#070812; padding:4px 14px; border-radius:20px; text-decoration:none; font-weight:800;">شاهد الآن ⚡</a>
-      <a href="{ADSTERRA_BLOGGER_SMARTLINK}" id="stickySmartlinkVip" target="_blank" rel="noopener noreferrer nofollow" style="display:none;">سيرفر VIP بديل</a>
+      <a href="{ADSTERRA_BLOGGER_SMARTLINK}" id="stickySmartlinkBtn" target="_blank" rel="noopener noreferrer nofollow" style="background:var(--accent-emerald); color:#070812; padding:4px 14px; border-radius:20px; text-decoration:none; font-weight:800;">شاهد الآن ⚡</a>
+      <a href="{ADSTERRA_BLOGGER_SECONDARY_SMARTLINK}" id="stickySmartlinkVip" target="_blank" rel="noopener noreferrer nofollow" style="display:none;">سيرفر VIP بديل</a>
     </div>
   </div>
 
@@ -2319,7 +2434,8 @@ def build_blogger_xml() -> str:
     """Build strictly valid Blogger XML Theme with layout parity and deep links to /match/{id}."""
     platform_url = get_platform_url()
     runtime_js = _build_theme_runtime_js(platform_url)
-    today_cards = "\n".join(render_match_card(m, platform_url) for m in MULTI_DAY_DATA["today"])
+    today_sorted = sorted(MULTI_DAY_DATA["today"], key=lambda m: 0 if str(m.get("id", "")) == "401915796" else 1)
+    today_cards = "\n".join(render_match_card(m, platform_url) for m in today_sorted)
     import html as _html
     import os as _os
 
@@ -2376,7 +2492,6 @@ def build_blogger_xml() -> str:
   <meta content='width=device-width, initial-scale=1.0' name='viewport'/>
   <title><data:blog.pageTitle/></title>
   <b:include data='blog' name='all-head-content'/>
-  <meta name="monetag" content="623d44b4b6c0923299ca0f6b137c55cf"/>
 {bing_meta_tag}  <meta content='index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1' name='robots'/>
   <b:if cond='data:view.isHomepage'>
     <meta content='مدرج 360 - جدول مباريات اليوم وتغطية الأهداف لحظة بلحظة والتشكيلات الرسمية وتحليل الدوريات العالمية والعربية.' name='description'/>
@@ -2430,13 +2545,13 @@ def build_blogger_xml() -> str:
       </div>
     </header>
 
-    <!-- Dual Direct Link Action Bar (Monetag Direct Link + Adsterra Smartlink) -->
+    <!-- Dual Adsterra Smartlink Action Bar -->
     <div class='sponsor-billboard-card' id='adSlotHeader' data-ad-slot='ad-slot-header' style='padding:14px 12px;'>
       <span class='ad-tag-badge'>روابط سريعة</span>
       <div class='adsterra-header-wrapper' id='adsterra-header-billboard'>
         <div class='kora-smartlink-cta-row'>
-          <a class='kora-smartlink-btn' href='{MONETAG_BLOGGER_DIRECT_LINK}' rel='noopener noreferrer nofollow' target='_blank'>⚡ مشاهدة البث المباشر VIP (4K بدون تقطيع) ↗</a>
-          <a class='kora-smartlink-btn secondary' href='{ADSTERRA_BLOGGER_SMARTLINK}' rel='noopener noreferrer nofollow' target='_blank'>🔴 سيرفر المباريات الاحتياطي السريع ↗</a>
+          <a class='kora-smartlink-btn' href='{ADSTERRA_BLOGGER_SMARTLINK}' rel='noopener noreferrer nofollow' target='_blank'>⚡ مشاهدة البث المباشر VIP (4K بدون تقطيع) ↗</a>
+          <a class='kora-smartlink-btn secondary' href='{ADSTERRA_BLOGGER_SECONDARY_SMARTLINK}' rel='noopener noreferrer nofollow' target='_blank'>🔴 سيرفر المباريات الاحتياطي السريع ↗</a>
         </div>
       </div>
     </div>
@@ -2486,8 +2601,8 @@ def build_blogger_xml() -> str:
       <div class='ad-slot-infeed' id='adSlotInfeed' style='padding:16px 12px;'>
         <span class='ad-tag-badge' style='position:static; margin-bottom:8px;'>بث مباشر وسيرفرات سريعة</span>
         <div class='kora-smartlink-cta-row'>
-          <a class='kora-smartlink-btn' href='{MONETAG_BLOGGER_DIRECT_LINK}' rel='noopener noreferrer nofollow' target='_blank'>⚡ تشغيل البث المباشر السريع (HD) ↗</a>
-          <a class='kora-smartlink-btn secondary' href='{ADSTERRA_BLOGGER_SMARTLINK}' rel='noopener noreferrer nofollow' target='_blank'>📊 مركز المباريات والنتائج الفورية ↗</a>
+          <a class='kora-smartlink-btn' href='{ADSTERRA_BLOGGER_SMARTLINK}' rel='noopener noreferrer nofollow' target='_blank'>⚡ تشغيل البث المباشر السريع (HD) ↗</a>
+          <a class='kora-smartlink-btn secondary' href='{ADSTERRA_BLOGGER_SECONDARY_SMARTLINK}' rel='noopener noreferrer nofollow' target='_blank'>📊 مركز المباريات والنتائج الفورية ↗</a>
         </div>
       </div>
 
@@ -2595,12 +2710,12 @@ def build_blogger_xml() -> str:
                   <span class='ad-tag-badge' style='position:static;'>تغطية مباشرة</span>
                 </div>
 
-                <!-- In-Post Slot 3: Bottom High-Intent Monetag Direct Link & Adsterra Smartlink Zone -->
+                <!-- In-Post Slot 3: Bottom High-Intent Adsterra Smartlink Zone -->
                 <div class='kora-inpost-ad-slot' data-ad-zone='post-bottom' id='adsterra-post-bottom'>
                   <span class='ad-tag-badge' style='position:static;'>روابط المباراة السريعة</span>
                   <div class='kora-smartlink-cta-row'>
-                    <a class='kora-smartlink-btn' href='{MONETAG_BLOGGER_DIRECT_LINK}' rel='noopener noreferrer nofollow' target='_blank'>⚡ مشاهدة البث المباشر VIP (HD)</a>
-                    <a class='kora-smartlink-btn secondary' href='{ADSTERRA_BLOGGER_SMARTLINK}' rel='noopener noreferrer nofollow' target='_blank'>📊 مركز الإحصائيات والنتائج الحية</a>
+                    <a class='kora-smartlink-btn' href='{ADSTERRA_BLOGGER_SMARTLINK}' rel='noopener noreferrer nofollow' target='_blank'>⚡ مشاهدة البث المباشر VIP (HD)</a>
+                    <a class='kora-smartlink-btn secondary' href='{ADSTERRA_BLOGGER_SECONDARY_SMARTLINK}' rel='noopener noreferrer nofollow' target='_blank'>📊 مركز الإحصائيات والنتائج الحية</a>
                   </div>
                 </div>
 
@@ -2616,13 +2731,13 @@ def build_blogger_xml() -> str:
                       row.className = 'kora-smartlink-cta-row';
                       var a1 = document.createElement('a');
                       a1.className = 'kora-smartlink-btn';
-                      a1.href = '{MONETAG_BLOGGER_DIRECT_LINK}';
+                      a1.href = '{ADSTERRA_BLOGGER_SMARTLINK}';
                       a1.target = '_blank';
                       a1.rel = 'noopener noreferrer nofollow';
                       a1.textContent = primaryLabel;
                       var a2 = document.createElement('a');
                       a2.className = 'kora-smartlink-btn secondary';
-                      a2.href = '{ADSTERRA_BLOGGER_SMARTLINK}';
+                      a2.href = '{ADSTERRA_BLOGGER_SECONDARY_SMARTLINK}';
                       a2.target = '_blank';
                       a2.rel = 'noopener noreferrer nofollow';
                       a2.textContent = secondaryLabel;
@@ -2701,14 +2816,14 @@ def build_blogger_xml() -> str:
     </div>
   </div>
 
-  <!-- Sticky Bottom Ad Bar (Monetag Direct Link + Adsterra Smartlink) -->
+  <!-- Sticky Bottom Ad Bar (Adsterra Smartlinks) -->
   <div class='sticky-ad-bar' id='stickyAdBar' data-ad-slot='ad-slot-sticky'>
     <button class='close-sticky-btn' onclick="dismissStickyAd()" type='button'>✕</button>
     <div style='font-size:12px; font-weight:bold; color:var(--text-silver); display:flex; align-items:center; gap:12px;'>
       <span style='background:var(--accent-red); color:white; padding:2px 8px; border-radius:10px; font-size:10px;'>بث حي</span>
       <span>مباريات اليوم مباشرة عبر السيرفرات السريعة (VIP)</span>
-      <a href='{MONETAG_BLOGGER_DIRECT_LINK}' id='stickySmartlinkBtn' rel='noopener noreferrer nofollow' style='background:var(--accent-emerald); color:#070812; padding:4px 14px; border-radius:20px; text-decoration:none; font-weight:800;' target='_blank'>شاهد الآن ⚡</a>
-      <a href='{ADSTERRA_BLOGGER_SMARTLINK}' id='stickySmartlinkVip' rel='noopener noreferrer nofollow' style='display:none;' target='_blank'>سيرفر VIP بديل</a>
+      <a href='{ADSTERRA_BLOGGER_SMARTLINK}' id='stickySmartlinkBtn' rel='noopener noreferrer nofollow' style='background:var(--accent-emerald); color:#070812; padding:4px 14px; border-radius:20px; text-decoration:none; font-weight:800;' target='_blank'>شاهد الآن ⚡</a>
+      <a href='{ADSTERRA_BLOGGER_SECONDARY_SMARTLINK}' id='stickySmartlinkVip' rel='noopener noreferrer nofollow' style='display:none;' target='_blank'>سيرفر VIP بديل</a>
     </div>
   </div>
 

@@ -6,8 +6,11 @@ import { fetchTodayMatches, localDateForOffset } from "../lib/api";
 import StreamPlayerContainer from "./StreamPlayerContainer";
 import TacticalPitchView from "./TacticalPitchView";
 import {
+  BottomTabsBanner,
+  MediumRectBanner,
   MidMatchDirectLinkStrip,
   NativeBannerSlot,
+  PrePlayerBanner,
   SmartlinkVipButton,
 } from "./AdsterraCinemaAds";
 
@@ -952,6 +955,9 @@ export default function MatchDetailHybrid({
         matchChannel={match.channel}
       />
 
+      <PrePlayerBanner />
+      <NativeBannerSlot />
+
       <StreamPlayerContainer
         servers={
           selectedChannel
@@ -971,7 +977,6 @@ export default function MatchDetailHybrid({
 
       {/* High-RPM Non-Intrusive Monetization Below Player */}
       <SmartlinkVipButton />
-      <NativeBannerSlot />
 
       {/* 5. Match Description, Broadcast Details & Social Share */}
       <MatchDescriptionCard match={match} />
@@ -992,6 +997,8 @@ export default function MatchDetailHybrid({
           )}
         </div>
       )}
+
+      <MediumRectBanner />
 
       <MidMatchDirectLinkStrip />
 
@@ -1041,6 +1048,8 @@ export default function MatchDetailHybrid({
           {activeTab === "standings" && <StandingsTable rows={standings} />}
         </div>
       </section>
+
+      <BottomTabsBanner />
     </div>
   );
 }

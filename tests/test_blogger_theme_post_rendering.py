@@ -57,8 +57,9 @@ def test_homepage_internal_post_links_60_30_10_and_direct_link_slots():
     # Fixes 1-indexed-page issue: homepage must link directly to Blogger articles
     assert "<section class='home-articles-section'" in xml_text
     assert "<a class='home-article-card' expr:href='data:post.url'>" in xml_text
-    # Dead 0%-CTR display banners replaced with Monetag Direct Link + Adsterra Smartlink
-    assert "https://uplcm.com/4/12459753" in xml_text
+    # Dead 0%-CTR display banners replaced with 100% Adsterra Smartlinks
+    assert "https://uplcm.com/4/12459753" not in xml_text
+    assert "https://asiafilm.org/4/67d5c06c56eb1c96b2ff42f4dc88412e" in xml_text
     assert "https://budgetezy.org/4/989f99dfd43aed4e0eeaf0e91ce40a5b" in xml_text
     assert "mountDirectActionCard" in xml_text
     assert "czernik.org/22/" not in xml_text

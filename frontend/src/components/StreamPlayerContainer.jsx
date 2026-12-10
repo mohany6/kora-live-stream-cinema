@@ -1,9 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Hls from "hls.js";
-import {
-  ADSTERRA_CINEMA_UNITS,
-  MONETAG_CINEMA_DIRECT_LINK,
-} from "./AdsterraCinemaAds";
+import { ADSTERRA_CINEMA_UNITS } from "./AdsterraCinemaAds";
 
 const DEFAULT_SANDBOX = "allow-forms allow-scripts allow-same-origin allow-presentation";
 const IFRAME_WATCHDOG_MS = 10000;
@@ -21,14 +18,14 @@ function cleanStreamUrl(url) {
   return url.trim();
 }
 
-const VIP_MONETAG_DIRECT_LINK = MONETAG_CINEMA_DIRECT_LINK;
-const VIP_ADSTERRA_SMARTLINK = ADSTERRA_CINEMA_UNITS.smartlinkUrl;
+const VIP_PRIMARY_SMARTLINK = ADSTERRA_CINEMA_UNITS.smartlinkUrl;
+const VIP_BACKUP_SMARTLINK = ADSTERRA_CINEMA_UNITS.secondarySmartlinkUrl;
 
 function VipServerLink() {
   return (
     <>
       <a
-        href={VIP_MONETAG_DIRECT_LINK}
+        href={VIP_PRIMARY_SMARTLINK}
         target="_blank"
         rel="noopener noreferrer nofollow"
         data-testid="server-vip-link"
@@ -39,7 +36,7 @@ function VipServerLink() {
         <span className="rounded bg-amber-500/30 px-1 text-[9px] text-amber-800 dark:text-amber-200">سريع ↗</span>
       </a>
       <a
-        href={VIP_ADSTERRA_SMARTLINK}
+        href={VIP_BACKUP_SMARTLINK}
         target="_blank"
         rel="noopener noreferrer nofollow"
         data-testid="server-backup-smartlink"

@@ -191,31 +191,30 @@ describe("MatchDetailHybrid", () => {
     expect(screen.queryByTestId("stream-iframe")).not.toBeInTheDocument();
   });
 
-  it("removes dead 0%-CTR banners, restores NativeBannerSlot, and renders Monetag Direct Link + Adsterra Smartlink VIP actions", () => {
+  it("renders all restored Adsterra banners, NativeBannerSlot, and 100% Adsterra Smartlink VIP actions", () => {
     render(<MatchDetailHybrid detail={detailFixture} onBack={vi.fn()} />);
 
-    expect(screen.queryByTestId("cinema-pre-player-banner")).not.toBeInTheDocument();
+    expect(screen.getByTestId("cinema-pre-player-banner")).toBeInTheDocument();
     expect(screen.getByTestId("cinema-native-banner")).toBeInTheDocument();
-    expect(screen.queryByTestId("cinema-rect-300x250")).not.toBeInTheDocument();
-    expect(screen.queryByTestId("cinema-bottom-banner")).not.toBeInTheDocument();
-    expect(screen.queryByTestId("cinema-top-leaderboard")).not.toBeInTheDocument();
+    expect(screen.getByTestId("cinema-rect-300x250")).toBeInTheDocument();
+    expect(screen.getByTestId("cinema-bottom-banner")).toBeInTheDocument();
     expect(screen.queryByTestId("cinema-sticky-mobile")).not.toBeInTheDocument();
 
     expect(screen.getByTestId("cinema-smartlink-vip")).toHaveAttribute(
       "href",
-      "https://uplcm.com/4/12459750",
+      "https://budgetezy.org/4/650d3c460151fee926ac4c54a92c2f8a",
     );
     expect(screen.getByTestId("cinema-smartlink-vip-backup")).toHaveAttribute(
       "href",
-      "https://budgetezy.org/4/650d3c460151fee926ac4c54a92c2f8a",
+      "https://asiafilm.org/4/67d5c06c56eb1c96b2ff42f4dc88412e",
     );
     expect(screen.getByTestId("server-vip-link")).toHaveAttribute(
       "href",
-      "https://uplcm.com/4/12459750",
+      "https://budgetezy.org/4/650d3c460151fee926ac4c54a92c2f8a",
     );
     expect(screen.getByTestId("server-backup-smartlink")).toHaveAttribute(
       "href",
-      "https://budgetezy.org/4/650d3c460151fee926ac4c54a92c2f8a",
+      "https://asiafilm.org/4/67d5c06c56eb1c96b2ff42f4dc88412e",
     );
     expect(screen.getByTestId("cinema-mid-directlink-strip")).toBeInTheDocument();
   });
@@ -255,7 +254,7 @@ describe("MatchDetailHybrid", () => {
     expect(strip).toHaveTextContent("Robert Lewandowski");
   });
 
-  it("mounts zero dead banner iframes on desktop and mounts 1 single 320x50 StickyMobileBanner on mobile", () => {
+  it("mounts 1 responsive leaderboard iframe on desktop and mounts TopResponsiveBanner + StickyMobileBanner on mobile", () => {
     const prevWidth = window.innerWidth;
     window.innerWidth = 1280;
     try {
@@ -265,7 +264,8 @@ describe("MatchDetailHybrid", () => {
           <StickyMobileBanner />
         </>,
       );
-      expect(container.querySelectorAll("iframe")).toHaveLength(0);
+      expect(container.querySelectorAll("iframe")).toHaveLength(1);
+      expect(screen.getByTestId("cinema-top-leaderboard")).toBeInTheDocument();
       expect(screen.queryByTestId("cinema-sticky-mobile")).not.toBeInTheDocument();
       unmount();
 
@@ -276,8 +276,9 @@ describe("MatchDetailHybrid", () => {
           <StickyMobileBanner />
         </>,
       );
+      expect(screen.getByTestId("cinema-top-leaderboard")).toBeInTheDocument();
       expect(screen.getByTestId("cinema-sticky-mobile")).toBeInTheDocument();
-      expect(mobile.container.querySelectorAll("iframe")).toHaveLength(1);
+      expect(mobile.container.querySelectorAll("iframe")).toHaveLength(2);
     } finally {
       window.innerWidth = prevWidth;
     }

@@ -1,7 +1,13 @@
 import { useEffect, useState } from "react";
 
 import MatchDetailHybrid from "./components/MatchDetailHybrid";
-import { StickyMobileBanner } from "./components/AdsterraCinemaAds";
+import {
+  AntiAdblockPrompt,
+  DesktopSideRails,
+  FacebookInAppBrowserBar,
+  StickyMobileBanner,
+  TopResponsiveBanner,
+} from "./components/AdsterraCinemaAds";
 import {
   SUPPORTED_TIMEZONES,
   fetchMatchDetail,
@@ -211,6 +217,8 @@ export default function App() {
   // Match live cinema view
   return (
     <div className="app-shell pb-16 md:pb-0">
+      <DesktopSideRails />
+      <FacebookInAppBrowserBar />
       <header className="mb-5 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
           <span
@@ -275,6 +283,8 @@ export default function App() {
         </div>
       </header>
 
+      <TopResponsiveBanner />
+
       <main>
         {detailLoading && (
           <div className="glass-card rounded-3xl p-10 text-center text-sm font-bold text-slate-500 dark:text-slate-300">
@@ -320,6 +330,7 @@ export default function App() {
         مدرج 360 — تجربة عربية أولاً لكرة القدم.
       </footer>
       <StickyMobileBanner />
+      <AntiAdblockPrompt />
     </div>
   );
 }

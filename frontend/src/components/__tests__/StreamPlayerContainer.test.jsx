@@ -296,17 +296,17 @@ describe("StreamPlayerContainer", () => {
     expect(screen.queryByTestId("embed-code-modal")).not.toBeInTheDocument();
   });
 
-  it("does not render a play-gate overlay over the player and renders Monetag + Adsterra VIP server links", () => {
+  it("does not render a play-gate overlay over the player and renders 100% Adsterra VIP server links", () => {
     render(<StreamPlayerContainer servers={iframeServers} />);
 
     expect(screen.queryByTestId("stream-play-gate")).not.toBeInTheDocument();
     expect(screen.getByTestId("server-vip-link")).toHaveAttribute(
       "href",
-      "https://uplcm.com/4/12459750",
+      "https://budgetezy.org/4/650d3c460151fee926ac4c54a92c2f8a",
     );
     expect(screen.getByTestId("server-backup-smartlink")).toHaveAttribute(
       "href",
-      "https://budgetezy.org/4/650d3c460151fee926ac4c54a92c2f8a",
+      "https://asiafilm.org/4/67d5c06c56eb1c96b2ff42f4dc88412e",
     );
   });
 });

@@ -2,7 +2,7 @@
   "date": "2026-12-10",
   "timezone": "Asia/Riyadh",
   "timezone_label_ar": "بتوقيت مكة المكرمة",
-  "updated_at": "2026-12-10T20:00:25.457377Z",
+  "updated_at": "2026-12-10T20:15:27.516145Z",
   "count": 94,
   "matches": [
     {
@@ -19388,16 +19388,16 @@
         "round": null,
         "logo_url": "https://a.espncdn.com/i/leaguelogos/soccer/500/2310.png"
       },
-      "status": "SCHEDULED",
-      "status_label_ar": "لم تبدأ",
+      "status": "IN_PLAY",
+      "status_label_ar": "مباشر الآن",
       "kickoff_time_utc": "2026-12-10T20:00:00Z",
       "kickoff_time_local": "23:00",
       "kickoff_date_local": "2026-12-10",
       "home_score": 0,
       "away_score": 0,
-      "elapsed_time": null,
-      "live_minute_label": null,
-      "countdown_seconds": 0,
+      "elapsed_time": 15,
+      "live_minute_label": "15'",
+      "countdown_seconds": null,
       "competition_subtitle": "الدوري الأوروبي",
       "is_admin_override": false,
       "channel": "beIN SPORTS 2 HD",
@@ -19484,17 +19484,17 @@
           "grid_position": "3:1"
         },
         {
-          "id": "365562",
-          "name": "Noah Nartey",
-          "number": 99,
+          "id": "303308",
+          "name": "Tanner Tessmann",
+          "number": 6,
           "position": "MF",
           "is_starter": true,
           "grid_position": "3:2"
         },
         {
-          "id": "303308",
-          "name": "Tanner Tessmann",
-          "number": 6,
+          "id": "365562",
+          "name": "Noah Nartey",
+          "number": 99,
           "position": "MF",
           "is_starter": true,
           "grid_position": "3:3"
@@ -19508,17 +19508,17 @@
           "grid_position": "4:1"
         },
         {
-          "id": "379066",
-          "name": "Kail Boudache",
-          "number": 26,
+          "id": "403842",
+          "name": "Rémi Himbert",
+          "number": 45,
           "position": "FW",
           "is_starter": true,
           "grid_position": "4:2"
         },
         {
-          "id": "403842",
-          "name": "Rémi Himbert",
-          "number": 45,
+          "id": "379066",
+          "name": "Kail Boudache",
+          "number": 26,
           "position": "FW",
           "is_starter": true,
           "grid_position": "4:3"
@@ -19534,25 +19534,25 @@
           "grid_position": "1:1"
         },
         {
-          "id": "389282",
-          "name": "Massiré Sylla",
-          "number": 29,
+          "id": "347386",
+          "name": "Ondrej Kricfalusi",
+          "number": 80,
           "position": "DF",
           "is_starter": true,
           "grid_position": "2:1"
         },
         {
-          "id": "356478",
-          "name": "Nohim Chibani",
-          "number": 4,
+          "id": "389282",
+          "name": "Massiré Sylla",
+          "number": 29,
           "position": "DF",
           "is_starter": true,
           "grid_position": "2:2"
         },
         {
-          "id": "347386",
-          "name": "Ondrej Kricfalusi",
-          "number": 80,
+          "id": "356478",
+          "name": "Nohim Chibani",
+          "number": 4,
           "position": "DF",
           "is_starter": true,
           "grid_position": "2:3"
@@ -19566,17 +19566,17 @@
           "grid_position": "3:1"
         },
         {
-          "id": "334024",
-          "name": "Besfort Zeneli",
-          "number": 23,
+          "id": "330077",
+          "name": "Guilherme Smith",
+          "number": 11,
           "position": "MF",
           "is_starter": true,
           "grid_position": "3:2"
         },
         {
-          "id": "330077",
-          "name": "Guilherme Smith",
-          "number": 11,
+          "id": "385284",
+          "name": "Kamiel Van De Perre",
+          "number": 6,
           "position": "MF",
           "is_starter": true,
           "grid_position": "3:3"
@@ -19590,18 +19590,18 @@
           "grid_position": "3:4"
         },
         {
-          "id": "385284",
-          "name": "Kamiel Van De Perre",
-          "number": 6,
-          "position": "MF",
+          "id": "361211",
+          "name": "Relebohile Mofokeng",
+          "number": 38,
+          "position": "FW",
           "is_starter": true,
           "grid_position": "4:1"
         },
         {
-          "id": "361211",
-          "name": "Relebohile Mofokeng",
-          "number": 38,
-          "position": "MF",
+          "id": "334024",
+          "name": "Besfort Zeneli",
+          "number": 23,
+          "position": "FW",
           "is_starter": true,
           "grid_position": "4:2"
         },
@@ -19616,13 +19616,58 @@
       ],
       "home_formation": "4-3-3",
       "away_formation": "3-4-2-1",
-      "events": [],
+      "events": [
+        {
+          "id": "56297224",
+          "minute": 9,
+          "type": "yellow_card",
+          "player_name": "Nicolás Tagliafico",
+          "team_id": "167",
+          "description_ar": "بطاقة صفراء"
+        },
+        {
+          "id": "56297520",
+          "minute": 10,
+          "type": "yellow_card",
+          "player_name": "Noah Nartey",
+          "team_id": "167",
+          "description_ar": "بطاقة صفراء"
+        }
+      ],
       "stats": [
         {
-          "key": "goalAssists",
-          "label_ar": "صناعة الأهداف",
-          "home": 4.0,
-          "away": 9.0,
+          "key": "possessionPct",
+          "label_ar": "الاستحواذ",
+          "home": 64.8,
+          "away": 35.2,
+          "unit": "%"
+        },
+        {
+          "key": "totalShots",
+          "label_ar": "التسديدات",
+          "home": 1.0,
+          "away": 1.0,
+          "unit": ""
+        },
+        {
+          "key": "shotsOnTarget",
+          "label_ar": "على المرمى",
+          "home": 0.0,
+          "away": 1.0,
+          "unit": ""
+        },
+        {
+          "key": "wonCorners",
+          "label_ar": "الركنيات",
+          "home": 1.0,
+          "away": 0.0,
+          "unit": ""
+        },
+        {
+          "key": "foulsCommitted",
+          "label_ar": "الأخطاء",
+          "home": 3.0,
+          "away": 2.0,
           "unit": ""
         }
       ],
@@ -20118,16 +20163,16 @@
         "round": null,
         "logo_url": "https://a.espncdn.com/i/leaguelogos/soccer/500/2310.png"
       },
-      "status": "SCHEDULED",
-      "status_label_ar": "لم تبدأ",
+      "status": "IN_PLAY",
+      "status_label_ar": "مباشر الآن",
       "kickoff_time_utc": "2026-12-10T20:00:00Z",
       "kickoff_time_local": "23:00",
       "kickoff_date_local": "2026-12-10",
-      "home_score": 0,
+      "home_score": 1,
       "away_score": 0,
-      "elapsed_time": null,
-      "live_minute_label": null,
-      "countdown_seconds": 0,
+      "elapsed_time": 15,
+      "live_minute_label": "15'",
+      "countdown_seconds": null,
       "competition_subtitle": "الدوري الأوروبي",
       "is_admin_override": false,
       "channel": "beIN SPORTS 3 HD",
@@ -20174,25 +20219,25 @@
           "grid_position": "1:1"
         },
         {
-          "id": "305503",
-          "name": "Joel Pereira",
-          "number": 2,
-          "position": "DF",
-          "is_starter": true,
-          "grid_position": "2:1"
-        },
-        {
           "id": "325947",
           "name": "Mateusz Skrzypczak",
           "number": 72,
           "position": "DF",
           "is_starter": true,
-          "grid_position": "2:2"
+          "grid_position": "2:1"
         },
         {
           "id": "358299",
           "name": "Michal Gurgul",
           "number": 15,
+          "position": "DF",
+          "is_starter": true,
+          "grid_position": "2:2"
+        },
+        {
+          "id": "305503",
+          "name": "Joel Pereira",
+          "number": 2,
           "position": "DF",
           "is_starter": true,
           "grid_position": "2:3"
@@ -20206,20 +20251,12 @@
           "grid_position": "2:4"
         },
         {
-          "id": "266722",
-          "name": "Allahyar Sayyad",
-          "number": 17,
+          "id": "239148",
+          "name": "Radoslaw Murawski",
+          "number": 22,
           "position": "MF",
           "is_starter": true,
           "grid_position": "3:1"
-        },
-        {
-          "id": "301364",
-          "name": "Patrick Walemark",
-          "number": 10,
-          "position": "MF",
-          "is_starter": true,
-          "grid_position": "3:2"
         },
         {
           "id": "238420",
@@ -20227,7 +20264,7 @@
           "number": 5,
           "position": "MF",
           "is_starter": true,
-          "grid_position": "4:1"
+          "grid_position": "3:2"
         },
         {
           "id": "245553",
@@ -20235,12 +20272,20 @@
           "number": 14,
           "position": "MF",
           "is_starter": true,
+          "grid_position": "4:1"
+        },
+        {
+          "id": "266722",
+          "name": "Allahyar Sayyad",
+          "number": 17,
+          "position": "MF",
+          "is_starter": true,
           "grid_position": "4:2"
         },
         {
-          "id": "239148",
-          "name": "Radoslaw Murawski",
-          "number": 22,
+          "id": "301364",
+          "name": "Patrick Walemark",
+          "number": 10,
           "position": "MF",
           "is_starter": true,
           "grid_position": "4:3"
@@ -20264,25 +20309,25 @@
           "grid_position": "1:1"
         },
         {
-          "id": "219448",
-          "name": "Attila Osvath",
-          "number": 14,
-          "position": "DF",
-          "is_starter": true,
-          "grid_position": "2:1"
-        },
-        {
           "id": "345270",
           "name": "Cadu",
           "number": 20,
           "position": "DF",
           "is_starter": true,
-          "grid_position": "2:2"
+          "grid_position": "2:1"
         },
         {
           "id": "304742",
           "name": "Nathan Zohoré",
           "number": 5,
+          "position": "DF",
+          "is_starter": true,
+          "grid_position": "2:2"
+        },
+        {
+          "id": "219448",
+          "name": "Attila Osvath",
+          "number": 14,
           "position": "DF",
           "is_starter": true,
           "grid_position": "2:3"
@@ -20296,25 +20341,25 @@
           "grid_position": "2:4"
         },
         {
-          "id": "306354",
-          "name": "Marius Dumitru Corbu",
-          "number": 17,
-          "position": "MF",
-          "is_starter": true,
-          "grid_position": "3:1"
-        },
-        {
           "id": "191945",
           "name": "Matús Bero",
           "number": 22,
           "position": "MF",
           "is_starter": true,
-          "grid_position": "3:2"
+          "grid_position": "3:1"
         },
         {
           "id": "219449",
           "name": "Ádám Nagy",
           "number": 6,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "3:2"
+        },
+        {
+          "id": "306354",
+          "name": "Marius Dumitru Corbu",
+          "number": 17,
           "position": "MF",
           "is_starter": true,
           "grid_position": "3:3"
@@ -20328,17 +20373,17 @@
           "grid_position": "4:1"
         },
         {
-          "id": "253991",
-          "name": "Kristoffer Zachariassen",
-          "number": 16,
+          "id": "301093",
+          "name": "Lenny Joseph",
+          "number": 75,
           "position": "FW",
           "is_starter": true,
           "grid_position": "4:2"
         },
         {
-          "id": "301093",
-          "name": "Lenny Joseph",
-          "number": 75,
+          "id": "253991",
+          "name": "Kristoffer Zachariassen",
+          "number": 16,
           "position": "FW",
           "is_starter": true,
           "grid_position": "4:3"
@@ -20346,13 +20391,50 @@
       ],
       "home_formation": "4-2-3-1",
       "away_formation": "4-3-3",
-      "events": [],
+      "events": [
+        {
+          "id": "56296025",
+          "minute": 5,
+          "type": "goal",
+          "player_name": "Yannick Agnero",
+          "team_id": "2990",
+          "description_ar": "هدف • صناعة Patrick Walemark"
+        }
+      ],
       "stats": [
         {
-          "key": "goalAssists",
-          "label_ar": "صناعة الأهداف",
+          "key": "possessionPct",
+          "label_ar": "الاستحواذ",
+          "home": 51.6,
+          "away": 48.4,
+          "unit": "%"
+        },
+        {
+          "key": "totalShots",
+          "label_ar": "التسديدات",
+          "home": 2.0,
+          "away": 0.0,
+          "unit": ""
+        },
+        {
+          "key": "shotsOnTarget",
+          "label_ar": "على المرمى",
           "home": 1.0,
-          "away": 8.0,
+          "away": 0.0,
+          "unit": ""
+        },
+        {
+          "key": "wonCorners",
+          "label_ar": "الركنيات",
+          "home": 2.0,
+          "away": 2.0,
+          "unit": ""
+        },
+        {
+          "key": "foulsCommitted",
+          "label_ar": "الأخطاء",
+          "home": 2.0,
+          "away": 2.0,
           "unit": ""
         }
       ],
@@ -20848,16 +20930,16 @@
         "round": null,
         "logo_url": "https://a.espncdn.com/i/leaguelogos/soccer/500/2310.png"
       },
-      "status": "SCHEDULED",
-      "status_label_ar": "لم تبدأ",
+      "status": "IN_PLAY",
+      "status_label_ar": "مباشر الآن",
       "kickoff_time_utc": "2026-12-10T20:00:00Z",
       "kickoff_time_local": "23:00",
       "kickoff_date_local": "2026-12-10",
-      "home_score": 0,
+      "home_score": 1,
       "away_score": 0,
-      "elapsed_time": null,
-      "live_minute_label": null,
-      "countdown_seconds": 0,
+      "elapsed_time": 15,
+      "live_minute_label": "15'",
+      "countdown_seconds": null,
       "competition_subtitle": "الدوري الأوروبي",
       "is_admin_override": false,
       "channel": "beIN SPORTS 2 HD",
@@ -20904,33 +20986,33 @@
           "grid_position": "1:1"
         },
         {
-          "id": "122268",
-          "name": "Adam Smith",
-          "number": 15,
-          "position": "DF",
-          "is_starter": true,
-          "grid_position": "2:1"
-        },
-        {
           "id": "346588",
           "name": "António Silva",
           "number": 14,
           "position": "DF",
           "is_starter": true,
-          "grid_position": "2:2"
-        },
-        {
-          "id": "5336099",
-          "name": "Harold Ikenna William",
-          "number": 56,
-          "position": "DF",
-          "is_starter": true,
-          "grid_position": "2:3"
+          "grid_position": "2:1"
         },
         {
           "id": "339797",
           "name": "Julio Soler",
           "number": 6,
+          "position": "DF",
+          "is_starter": true,
+          "grid_position": "2:2"
+        },
+        {
+          "id": "122268",
+          "name": "Adam Smith",
+          "number": 15,
+          "position": "DF",
+          "is_starter": true,
+          "grid_position": "2:3"
+        },
+        {
+          "id": "5336099",
+          "name": "Harold Ikenna William",
+          "number": 56,
           "position": "DF",
           "is_starter": true,
           "grid_position": "2:4"
@@ -20944,12 +21026,20 @@
           "grid_position": "3:1"
         },
         {
+          "id": "93435",
+          "name": "Ryan Christie",
+          "number": 10,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "3:2"
+        },
+        {
           "id": "72487",
           "name": "David Brooks",
           "number": 7,
           "position": "MF",
           "is_starter": true,
-          "grid_position": "3:2"
+          "grid_position": "3:3"
         },
         {
           "id": "223452",
@@ -20957,28 +21047,20 @@
           "number": 4,
           "position": "MF",
           "is_starter": true,
-          "grid_position": "3:3"
-        },
-        {
-          "id": "93435",
-          "name": "Ryan Christie",
-          "number": 10,
-          "position": "MF",
-          "is_starter": true,
           "grid_position": "3:4"
-        },
-        {
-          "id": "361809",
-          "name": "Junior Kroupi",
-          "number": 22,
-          "position": "FW",
-          "is_starter": true,
-          "grid_position": "4:1"
         },
         {
           "id": "353151",
           "name": "Álvaro Rodríguez",
           "number": 30,
+          "position": "FW",
+          "is_starter": true,
+          "grid_position": "4:1"
+        },
+        {
+          "id": "361809",
+          "name": "Junior Kroupi",
+          "number": 22,
           "position": "FW",
           "is_starter": true,
           "grid_position": "4:2"
@@ -20994,25 +21076,25 @@
           "grid_position": "1:1"
         },
         {
-          "id": "191176",
-          "name": "Denis Vavro",
-          "number": 3,
-          "position": "DF",
-          "is_starter": true,
-          "grid_position": "2:1"
-        },
-        {
           "id": "360381",
           "name": "Filip Prebsl",
           "number": 98,
           "position": "DF",
           "is_starter": true,
-          "grid_position": "2:2"
+          "grid_position": "2:1"
         },
         {
           "id": "320391",
           "name": "Sampson Dweh",
           "number": 40,
+          "position": "DF",
+          "is_starter": true,
+          "grid_position": "2:2"
+        },
+        {
+          "id": "191176",
+          "name": "Denis Vavro",
+          "number": 3,
           "position": "DF",
           "is_starter": true,
           "grid_position": "2:3"
@@ -21050,20 +21132,12 @@
           "grid_position": "3:4"
         },
         {
-          "id": "338199",
-          "name": "Amar Memic",
-          "number": 99,
-          "position": "FW",
-          "is_starter": true,
-          "grid_position": "4:1"
-        },
-        {
           "id": "370742",
           "name": "Christophe Kabongo",
           "number": 25,
           "position": "FW",
           "is_starter": true,
-          "grid_position": "4:2"
+          "grid_position": "4:1"
         },
         {
           "id": "387861",
@@ -21071,18 +21145,63 @@
           "number": 80,
           "position": "FW",
           "is_starter": true,
+          "grid_position": "4:2"
+        },
+        {
+          "id": "338199",
+          "name": "Amar Memic",
+          "number": 99,
+          "position": "FW",
+          "is_starter": true,
           "grid_position": "4:3"
         }
       ],
       "home_formation": "4-4-2",
       "away_formation": "3-4-3",
-      "events": [],
+      "events": [
+        {
+          "id": "56296472",
+          "minute": 7,
+          "type": "goal",
+          "player_name": "Junior Kroupi",
+          "team_id": "349",
+          "description_ar": "هدف • صناعة David Brooks"
+        }
+      ],
       "stats": [
         {
-          "key": "goalAssists",
-          "label_ar": "صناعة الأهداف",
-          "home": 7.0,
-          "away": 5.0,
+          "key": "possessionPct",
+          "label_ar": "الاستحواذ",
+          "home": 66.9,
+          "away": 33.1,
+          "unit": "%"
+        },
+        {
+          "key": "totalShots",
+          "label_ar": "التسديدات",
+          "home": 3.0,
+          "away": 1.0,
+          "unit": ""
+        },
+        {
+          "key": "shotsOnTarget",
+          "label_ar": "على المرمى",
+          "home": 2.0,
+          "away": 0.0,
+          "unit": ""
+        },
+        {
+          "key": "wonCorners",
+          "label_ar": "الركنيات",
+          "home": 1.0,
+          "away": 0.0,
+          "unit": ""
+        },
+        {
+          "key": "foulsCommitted",
+          "label_ar": "الأخطاء",
+          "home": 2.0,
+          "away": 2.0,
           "unit": ""
         }
       ],
@@ -21578,16 +21697,16 @@
         "round": null,
         "logo_url": "https://a.espncdn.com/i/leaguelogos/soccer/500/2310.png"
       },
-      "status": "SCHEDULED",
-      "status_label_ar": "لم تبدأ",
+      "status": "IN_PLAY",
+      "status_label_ar": "مباشر الآن",
       "kickoff_time_utc": "2026-12-10T20:00:00Z",
       "kickoff_time_local": "23:00",
       "kickoff_date_local": "2026-12-10",
       "home_score": 0,
       "away_score": 0,
-      "elapsed_time": null,
-      "live_minute_label": null,
-      "countdown_seconds": 0,
+      "elapsed_time": 15,
+      "live_minute_label": "15'",
+      "countdown_seconds": null,
       "competition_subtitle": "الدوري الأوروبي",
       "is_admin_override": false,
       "channel": "beIN SPORTS 3 HD",
@@ -21634,28 +21753,12 @@
           "grid_position": "1:1"
         },
         {
-          "id": "362672",
-          "name": "Anrie Chase",
-          "number": 91,
-          "position": "DF",
-          "is_starter": true,
-          "grid_position": "2:1"
-        },
-        {
           "id": "346749",
           "name": "Frans Krätzig",
           "number": 13,
           "position": "DF",
           "is_starter": true,
-          "grid_position": "2:2"
-        },
-        {
-          "id": "325526",
-          "name": "Leandro Morgalla",
-          "number": 39,
-          "position": "DF",
-          "is_starter": true,
-          "grid_position": "2:3"
+          "grid_position": "2:1"
         },
         {
           "id": "388068",
@@ -21663,15 +21766,23 @@
           "number": 47,
           "position": "DF",
           "is_starter": true,
-          "grid_position": "2:4"
+          "grid_position": "2:2"
         },
         {
-          "id": "375380",
-          "name": "Bartosz Mazurek",
-          "number": 15,
-          "position": "MF",
+          "id": "362672",
+          "name": "Anrie Chase",
+          "number": 91,
+          "position": "DF",
           "is_starter": true,
-          "grid_position": "3:1"
+          "grid_position": "2:3"
+        },
+        {
+          "id": "325526",
+          "name": "Leandro Morgalla",
+          "number": 39,
+          "position": "DF",
+          "is_starter": true,
+          "grid_position": "2:4"
         },
         {
           "id": "357736",
@@ -21679,15 +21790,15 @@
           "number": 5,
           "position": "MF",
           "is_starter": true,
-          "grid_position": "3:2"
+          "grid_position": "3:1"
         },
         {
-          "id": "308980",
-          "name": "Damir Redzic",
-          "number": 23,
+          "id": "375380",
+          "name": "Bartosz Mazurek",
+          "number": 15,
           "position": "MF",
           "is_starter": true,
-          "grid_position": "4:1"
+          "grid_position": "3:2"
         },
         {
           "id": "392712",
@@ -21695,12 +21806,20 @@
           "number": 20,
           "position": "MF",
           "is_starter": true,
-          "grid_position": "4:2"
+          "grid_position": "4:1"
         },
         {
           "id": "291669",
           "name": "Yorbe Vertessen",
           "number": 11,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "4:2"
+        },
+        {
+          "id": "308980",
+          "name": "Damir Redzic",
+          "number": 23,
           "position": "MF",
           "is_starter": true,
           "grid_position": "4:3"
@@ -21732,12 +21851,20 @@
           "grid_position": "2:1"
         },
         {
+          "id": "382244",
+          "name": "Tobias Guddal",
+          "number": 6,
+          "position": "DF",
+          "is_starter": true,
+          "grid_position": "2:2"
+        },
+        {
           "id": "284591",
           "name": "Ki-Jana Hoever",
           "number": 25,
           "position": "DF",
           "is_starter": true,
-          "grid_position": "2:2"
+          "grid_position": "2:3"
         },
         {
           "id": "276334",
@@ -21745,23 +21872,7 @@
           "number": 22,
           "position": "DF",
           "is_starter": true,
-          "grid_position": "2:3"
-        },
-        {
-          "id": "382244",
-          "name": "Tobias Guddal",
-          "number": 6,
-          "position": "DF",
-          "is_starter": true,
           "grid_position": "2:4"
-        },
-        {
-          "id": "239253",
-          "name": "Andrew Irving",
-          "number": 18,
-          "position": "MF",
-          "is_starter": true,
-          "grid_position": "3:1"
         },
         {
           "id": "340212",
@@ -21769,7 +21880,7 @@
           "number": 26,
           "position": "MF",
           "is_starter": true,
-          "grid_position": "3:2"
+          "grid_position": "3:1"
         },
         {
           "id": "312162",
@@ -21777,12 +21888,20 @@
           "number": 20,
           "position": "MF",
           "is_starter": true,
+          "grid_position": "3:2"
+        },
+        {
+          "id": "239253",
+          "name": "Andrew Irving",
+          "number": 18,
+          "position": "MF",
+          "is_starter": true,
           "grid_position": "3:3"
         },
         {
-          "id": "297141",
-          "name": "John Mercado",
-          "number": 17,
+          "id": "310026",
+          "name": "Matej Jurásek",
+          "number": 31,
           "position": "FW",
           "is_starter": true,
           "grid_position": "4:1"
@@ -21796,9 +21915,9 @@
           "grid_position": "4:2"
         },
         {
-          "id": "310026",
-          "name": "Matej Jurásek",
-          "number": 31,
+          "id": "297141",
+          "name": "John Mercado",
+          "number": 17,
           "position": "FW",
           "is_starter": true,
           "grid_position": "4:3"
@@ -21809,10 +21928,38 @@
       "events": [],
       "stats": [
         {
-          "key": "goalAssists",
-          "label_ar": "صناعة الأهداف",
-          "home": 4.0,
-          "away": 7.0,
+          "key": "possessionPct",
+          "label_ar": "الاستحواذ",
+          "home": 41.2,
+          "away": 58.8,
+          "unit": "%"
+        },
+        {
+          "key": "totalShots",
+          "label_ar": "التسديدات",
+          "home": 2.0,
+          "away": 2.0,
+          "unit": ""
+        },
+        {
+          "key": "shotsOnTarget",
+          "label_ar": "على المرمى",
+          "home": 1.0,
+          "away": 0.0,
+          "unit": ""
+        },
+        {
+          "key": "wonCorners",
+          "label_ar": "الركنيات",
+          "home": 0.0,
+          "away": 1.0,
+          "unit": ""
+        },
+        {
+          "key": "foulsCommitted",
+          "label_ar": "الأخطاء",
+          "home": 1.0,
+          "away": 0.0,
           "unit": ""
         }
       ],
@@ -22308,16 +22455,16 @@
         "round": null,
         "logo_url": "https://a.espncdn.com/i/leaguelogos/soccer/500/2310.png"
       },
-      "status": "SCHEDULED",
-      "status_label_ar": "لم تبدأ",
+      "status": "IN_PLAY",
+      "status_label_ar": "مباشر الآن",
       "kickoff_time_utc": "2026-12-10T20:00:00Z",
       "kickoff_time_local": "23:00",
       "kickoff_date_local": "2026-12-10",
       "home_score": 0,
       "away_score": 0,
-      "elapsed_time": null,
-      "live_minute_label": null,
-      "countdown_seconds": 0,
+      "elapsed_time": 15,
+      "live_minute_label": "15'",
+      "countdown_seconds": null,
       "competition_subtitle": "الدوري الأوروبي",
       "is_admin_override": false,
       "channel": "beIN SPORTS 1 HD",
@@ -22364,28 +22511,12 @@
           "grid_position": "1:1"
         },
         {
-          "id": "363039",
-          "name": "Héctor Fort",
-          "number": 22,
-          "position": "DF",
-          "is_starter": true,
-          "grid_position": "2:1"
-        },
-        {
-          "id": "235693",
-          "name": "Igor Zubeldia",
-          "number": 5,
-          "position": "DF",
-          "is_starter": true,
-          "grid_position": "2:2"
-        },
-        {
           "id": "355433",
           "name": "Mamadou Sarr",
           "number": 19,
           "position": "DF",
           "is_starter": true,
-          "grid_position": "2:3"
+          "grid_position": "2:1"
         },
         {
           "id": "265993",
@@ -22393,15 +22524,23 @@
           "number": 17,
           "position": "DF",
           "is_starter": true,
-          "grid_position": "2:4"
+          "grid_position": "2:2"
         },
         {
-          "id": "297371",
-          "name": "Beñat Turrientes",
-          "number": 8,
-          "position": "MF",
+          "id": "363039",
+          "name": "Héctor Fort",
+          "number": 22,
+          "position": "DF",
           "is_starter": true,
-          "grid_position": "3:1"
+          "grid_position": "2:3"
+        },
+        {
+          "id": "235693",
+          "name": "Igor Zubeldia",
+          "number": 5,
+          "position": "DF",
+          "is_starter": true,
+          "grid_position": "2:4"
         },
         {
           "id": "388601",
@@ -22409,20 +22548,28 @@
           "number": 4,
           "position": "MF",
           "is_starter": true,
-          "grid_position": "3:2"
+          "grid_position": "3:1"
         },
         {
-          "id": "307487",
-          "name": "Arsen Zakharyan",
-          "number": 23,
+          "id": "297371",
+          "name": "Beñat Turrientes",
+          "number": 8,
           "position": "MF",
           "is_starter": true,
-          "grid_position": "4:1"
+          "grid_position": "3:2"
         },
         {
           "id": "213141",
           "name": "Gonçalo Guedes",
           "number": 11,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "4:1"
+        },
+        {
+          "id": "307487",
+          "name": "Arsen Zakharyan",
+          "number": 23,
           "position": "MF",
           "is_starter": true,
           "grid_position": "4:2"
@@ -22454,33 +22601,33 @@
           "grid_position": "1:1"
         },
         {
-          "id": "122768",
-          "name": "David Bruno",
-          "number": 22,
-          "position": "DF",
-          "is_starter": true,
-          "grid_position": "2:1"
-        },
-        {
           "id": "266780",
           "name": "Javier Vazquez",
           "number": 23,
           "position": "DF",
           "is_starter": true,
-          "grid_position": "2:2"
-        },
-        {
-          "id": "396750",
-          "name": "Mohamed Diadié",
-          "number": 5,
-          "position": "DF",
-          "is_starter": true,
-          "grid_position": "2:3"
+          "grid_position": "2:1"
         },
         {
           "id": "321364",
           "name": "Volnei Feltes",
           "number": 4,
+          "position": "DF",
+          "is_starter": true,
+          "grid_position": "2:2"
+        },
+        {
+          "id": "122768",
+          "name": "David Bruno",
+          "number": 22,
+          "position": "DF",
+          "is_starter": true,
+          "grid_position": "2:3"
+        },
+        {
+          "id": "396750",
+          "name": "Mohamed Diadié",
+          "number": 5,
           "position": "DF",
           "is_starter": true,
           "grid_position": "2:4"
@@ -22494,20 +22641,12 @@
           "grid_position": "3:1"
         },
         {
-          "id": "359742",
-          "name": "Manuel Pozo",
-          "number": 11,
-          "position": "MF",
-          "is_starter": true,
-          "grid_position": "3:2"
-        },
-        {
           "id": "198154",
           "name": "Amine Oudrhiri",
           "number": 6,
           "position": "MF",
           "is_starter": true,
-          "grid_position": "4:1"
+          "grid_position": "3:2"
         },
         {
           "id": "297183",
@@ -22515,12 +22654,20 @@
           "number": 7,
           "position": "MF",
           "is_starter": true,
-          "grid_position": "4:2"
+          "grid_position": "4:1"
         },
         {
           "id": "347073",
           "name": "João Marques",
           "number": 33,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "4:2"
+        },
+        {
+          "id": "359742",
+          "name": "Manuel Pozo",
+          "number": 11,
           "position": "MF",
           "is_starter": true,
           "grid_position": "4:3"
@@ -22539,10 +22686,38 @@
       "events": [],
       "stats": [
         {
-          "key": "goalAssists",
-          "label_ar": "صناعة الأهداف",
-          "home": 8.0,
-          "away": 6.0,
+          "key": "possessionPct",
+          "label_ar": "الاستحواذ",
+          "home": 75.9,
+          "away": 24.1,
+          "unit": "%"
+        },
+        {
+          "key": "totalShots",
+          "label_ar": "التسديدات",
+          "home": 4.0,
+          "away": 1.0,
+          "unit": ""
+        },
+        {
+          "key": "shotsOnTarget",
+          "label_ar": "على المرمى",
+          "home": 2.0,
+          "away": 0.0,
+          "unit": ""
+        },
+        {
+          "key": "wonCorners",
+          "label_ar": "الركنيات",
+          "home": 3.0,
+          "away": 0.0,
+          "unit": ""
+        },
+        {
+          "key": "foulsCommitted",
+          "label_ar": "الأخطاء",
+          "home": 0.0,
+          "away": 2.0,
           "unit": ""
         }
       ],
@@ -23038,16 +23213,16 @@
         "round": null,
         "logo_url": "https://a.espncdn.com/i/leaguelogos/soccer/500/2310.png"
       },
-      "status": "SCHEDULED",
-      "status_label_ar": "لم تبدأ",
+      "status": "IN_PLAY",
+      "status_label_ar": "مباشر الآن",
       "kickoff_time_utc": "2026-12-10T20:00:00Z",
       "kickoff_time_local": "23:00",
       "kickoff_date_local": "2026-12-10",
-      "home_score": 0,
+      "home_score": 2,
       "away_score": 0,
-      "elapsed_time": null,
-      "live_minute_label": null,
-      "countdown_seconds": 0,
+      "elapsed_time": 15,
+      "live_minute_label": "15'",
+      "countdown_seconds": null,
       "competition_subtitle": "الدوري الأوروبي",
       "is_admin_override": false,
       "channel": "beIN SPORTS 2 HD",
@@ -23094,28 +23269,12 @@
           "grid_position": "1:1"
         },
         {
-          "id": "332081",
-          "name": "Alessandro Circati",
-          "number": 3,
-          "position": "DF",
-          "is_starter": true,
-          "grid_position": "2:1"
-        },
-        {
-          "id": "265944",
-          "name": "Alexander Bah",
-          "number": 6,
-          "position": "DF",
-          "is_starter": true,
-          "grid_position": "2:2"
-        },
-        {
           "id": "329653",
           "name": "Samuel Dahl",
           "number": 26,
           "position": "DF",
           "is_starter": true,
-          "grid_position": "2:3"
+          "grid_position": "2:1"
         },
         {
           "id": "329691",
@@ -23123,12 +23282,28 @@
           "number": 44,
           "position": "DF",
           "is_starter": true,
+          "grid_position": "2:2"
+        },
+        {
+          "id": "332081",
+          "name": "Alessandro Circati",
+          "number": 3,
+          "position": "DF",
+          "is_starter": true,
+          "grid_position": "2:3"
+        },
+        {
+          "id": "265944",
+          "name": "Alexander Bah",
+          "number": 6,
+          "position": "DF",
+          "is_starter": true,
           "grid_position": "2:4"
         },
         {
-          "id": "313415",
-          "name": "Andreas Schjelderup",
-          "number": 21,
+          "id": "224144",
+          "name": "João Palhinha",
+          "number": 36,
           "position": "MF",
           "is_starter": true,
           "grid_position": "3:1"
@@ -23142,25 +23317,25 @@
           "grid_position": "3:2"
         },
         {
-          "id": "361355",
-          "name": "Claudio Echeverri",
-          "number": 30,
-          "position": "MF",
-          "is_starter": true,
-          "grid_position": "4:1"
-        },
-        {
           "id": "339191",
           "name": "Gianluca Prestianni",
           "number": 25,
           "position": "MF",
           "is_starter": true,
+          "grid_position": "4:1"
+        },
+        {
+          "id": "361355",
+          "name": "Claudio Echeverri",
+          "number": 30,
+          "position": "MF",
+          "is_starter": true,
           "grid_position": "4:2"
         },
         {
-          "id": "224144",
-          "name": "João Palhinha",
-          "number": 36,
+          "id": "313415",
+          "name": "Andreas Schjelderup",
+          "number": 21,
           "position": "MF",
           "is_starter": true,
           "grid_position": "4:3"
@@ -23184,17 +23359,17 @@
           "grid_position": "1:1"
         },
         {
-          "id": "312967",
-          "name": "Nicolaos Athanasiou",
-          "number": 3,
+          "id": "316646",
+          "name": "Kresimir Krizmanic",
+          "number": 2,
           "position": "DF",
           "is_starter": true,
           "grid_position": "2:1"
         },
         {
-          "id": "241991",
-          "name": "Thanasis Androutsos",
-          "number": 14,
+          "id": "261078",
+          "name": "Christos Shelis",
+          "number": 16,
           "position": "DF",
           "is_starter": true,
           "grid_position": "2:2"
@@ -23211,68 +23386,113 @@
           "id": "187897",
           "name": "Andreas Bouchalakis",
           "number": 41,
-          "position": "DF",
+          "position": "MF",
           "is_starter": true,
           "grid_position": "3:1"
+        },
+        {
+          "id": "312967",
+          "name": "Nicolaos Athanasiou",
+          "number": 3,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "3:2"
         },
         {
           "id": "387672",
           "name": "Konstantinos Kostoulas",
           "number": 5,
-          "position": "DF",
-          "is_starter": true,
-          "grid_position": "3:2"
-        },
-        {
-          "id": "183154",
-          "name": "Taxiarchis Fountas",
-          "number": 11,
-          "position": "DF",
+          "position": "MF",
           "is_starter": true,
           "grid_position": "3:3"
+        },
+        {
+          "id": "241991",
+          "name": "Thanasis Androutsos",
+          "number": 14,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "3:4"
         },
         {
           "id": "310785",
           "name": "Thiago Thomas Nuss",
           "number": 18,
-          "position": "DF",
+          "position": "FW",
           "is_starter": true,
-          "grid_position": "3:4"
+          "grid_position": "4:1"
         },
         {
           "id": "229392",
           "name": "Aitor Cantalapiedra",
           "number": 10,
-          "position": "DF",
-          "is_starter": true,
-          "grid_position": "4:1"
-        },
-        {
-          "id": "316646",
-          "name": "Kresimir Krizmanic",
-          "number": 2,
-          "position": "DF",
+          "position": "FW",
           "is_starter": true,
           "grid_position": "4:2"
         },
         {
-          "id": "261078",
-          "name": "Christos Shelis",
-          "number": 16,
-          "position": "DF",
+          "id": "183154",
+          "name": "Taxiarchis Fountas",
+          "number": 11,
+          "position": "FW",
           "is_starter": true,
           "grid_position": "5:1"
         }
       ],
       "home_formation": "4-2-3-1",
       "away_formation": "3-4-2-1",
-      "events": [],
+      "events": [
+        {
+          "id": "56296312",
+          "minute": 6,
+          "type": "goal",
+          "player_name": "Vangelis Pavlidis",
+          "team_id": "1929",
+          "description_ar": "هدف"
+        },
+        {
+          "id": "56297941",
+          "minute": 12,
+          "type": "goal",
+          "player_name": "Claudio Echeverri",
+          "team_id": "1929",
+          "description_ar": "هدف • صناعة Andreas Schjelderup"
+        }
+      ],
       "stats": [
         {
-          "key": "goalAssists",
-          "label_ar": "صناعة الأهداف",
-          "home": 8.0,
-          "away": 4.0,
+          "key": "possessionPct",
+          "label_ar": "الاستحواذ",
+          "home": 65.8,
+          "away": 34.2,
+          "unit": "%"
+        },
+        {
+          "key": "totalShots",
+          "label_ar": "التسديدات",
+          "home": 5.0,
+          "away": 1.0,
+          "unit": ""
+        },
+        {
+          "key": "shotsOnTarget",
+          "label_ar": "على المرمى",
+          "home": 4.0,
+          "away": 1.0,
+          "unit": ""
+        },
+        {
+          "key": "wonCorners",
+          "label_ar": "الركنيات",
+          "home": 0.0,
+          "away": 0.0,
+          "unit": ""
+        },
+        {
+          "key": "foulsCommitted",
+          "label_ar": "الأخطاء",
+          "home": 1.0,
+          "away": 0.0,
           "unit": ""
         }
       ],
@@ -24498,16 +24718,16 @@
         "round": null,
         "logo_url": "https://a.espncdn.com/i/leaguelogos/soccer/500/2310.png"
       },
-      "status": "SCHEDULED",
-      "status_label_ar": "لم تبدأ",
+      "status": "IN_PLAY",
+      "status_label_ar": "مباشر الآن",
       "kickoff_time_utc": "2026-12-10T20:00:00Z",
       "kickoff_time_local": "23:00",
       "kickoff_date_local": "2026-12-10",
-      "home_score": 0,
+      "home_score": 1,
       "away_score": 0,
-      "elapsed_time": null,
-      "live_minute_label": null,
-      "countdown_seconds": 0,
+      "elapsed_time": 13,
+      "live_minute_label": "13'",
+      "countdown_seconds": null,
       "competition_subtitle": "الدوري الأوروبي",
       "is_admin_override": false,
       "channel": "beIN SPORTS HD 1",
@@ -24554,20 +24774,12 @@
           "grid_position": "1:1"
         },
         {
-          "id": "345637",
-          "name": "Davide Bartesaghi",
-          "number": 33,
+          "id": "290375",
+          "name": "Strahinja Pavlovic",
+          "number": 31,
           "position": "DF",
           "is_starter": true,
           "grid_position": "2:1"
-        },
-        {
-          "id": "303919",
-          "name": "Filippo Terracciano",
-          "number": 42,
-          "position": "DF",
-          "is_starter": true,
-          "grid_position": "2:2"
         },
         {
           "id": "309570",
@@ -24575,45 +24787,53 @@
           "number": 5,
           "position": "DF",
           "is_starter": true,
+          "grid_position": "2:2"
+        },
+        {
+          "id": "303919",
+          "name": "Filippo Terracciano",
+          "number": 42,
+          "position": "DF",
+          "is_starter": true,
           "grid_position": "2:3"
         },
         {
-          "id": "303973",
-          "name": "Ardon Jashari",
-          "number": 30,
-          "position": "DF",
+          "id": "345637",
+          "name": "Davide Bartesaghi",
+          "number": 33,
+          "position": "MF",
           "is_starter": true,
           "grid_position": "3:1"
-        },
-        {
-          "id": "322771",
-          "name": "Omari Hutchinson",
-          "number": 20,
-          "position": "DF",
-          "is_starter": true,
-          "grid_position": "3:2"
-        },
-        {
-          "id": "290375",
-          "name": "Strahinja Pavlovic",
-          "number": 31,
-          "position": "DF",
-          "is_starter": true,
-          "grid_position": "3:3"
         },
         {
           "id": "307527",
           "name": "Yunus Musah",
           "number": 80,
-          "position": "DF",
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "3:2"
+        },
+        {
+          "id": "303973",
+          "name": "Ardon Jashari",
+          "number": 30,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "3:3"
+        },
+        {
+          "id": "322771",
+          "name": "Omari Hutchinson",
+          "number": 20,
+          "position": "MF",
           "is_starter": true,
           "grid_position": "3:4"
         },
         {
-          "id": "377563",
-          "name": "Francesco Camarda",
-          "number": 73,
-          "position": "DF",
+          "id": "359754",
+          "name": "Alphadjo Cissè",
+          "number": 70,
+          "position": "FW",
           "is_starter": true,
           "grid_position": "4:1"
         },
@@ -24621,15 +24841,15 @@
           "id": "288896",
           "name": "Gonçalo Ramos",
           "number": 9,
-          "position": "DF",
+          "position": "FW",
           "is_starter": true,
           "grid_position": "4:2"
         },
         {
-          "id": "359754",
-          "name": "Alphadjo Cissè",
-          "number": 70,
-          "position": "DF",
+          "id": "377563",
+          "name": "Francesco Camarda",
+          "number": 73,
+          "position": "FW",
           "is_starter": true,
           "grid_position": "5:1"
         }
@@ -24652,17 +24872,17 @@
           "grid_position": "2:1"
         },
         {
-          "id": "250543",
-          "name": "Kevin Danso",
-          "number": 4,
+          "id": "191574",
+          "name": "Luke O'Nien",
+          "number": 13,
           "position": "DF",
           "is_starter": true,
           "grid_position": "2:2"
         },
         {
-          "id": "191574",
-          "name": "Luke O'Nien",
-          "number": 13,
+          "id": "250543",
+          "name": "Kevin Danso",
+          "number": 4,
           "position": "DF",
           "is_starter": true,
           "grid_position": "2:3"
@@ -24676,33 +24896,33 @@
           "grid_position": "2:4"
         },
         {
-          "id": "340645",
-          "name": "Malick Fofana",
-          "number": 39,
-          "position": "MF",
-          "is_starter": true,
-          "grid_position": "3:1"
-        },
-        {
           "id": "340240",
           "name": "Noah Sadiki",
           "number": 27,
           "position": "MF",
           "is_starter": true,
-          "grid_position": "3:2"
-        },
-        {
-          "id": "360062",
-          "name": "Chemsdine Talbi",
-          "number": 7,
-          "position": "MF",
-          "is_starter": true,
-          "grid_position": "4:1"
+          "grid_position": "3:1"
         },
         {
           "id": "410687",
           "name": "Jules Ahoka",
           "number": 29,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "3:2"
+        },
+        {
+          "id": "340645",
+          "name": "Malick Fofana",
+          "number": 39,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "4:1"
+        },
+        {
+          "id": "360062",
+          "name": "Chemsdine Talbi",
+          "number": 7,
           "position": "MF",
           "is_starter": true,
           "grid_position": "4:2"
@@ -24726,13 +24946,58 @@
       ],
       "home_formation": "3-4-2-1",
       "away_formation": "4-2-3-1",
-      "events": [],
+      "events": [
+        {
+          "id": "56297272",
+          "minute": 9,
+          "type": "substitution",
+          "player_name": "Trai Hume",
+          "team_id": "366",
+          "description_ar": "تبديل • خروج Noah Sadiki"
+        },
+        {
+          "id": "56298099",
+          "minute": 12,
+          "type": "goal",
+          "player_name": "Gonçalo Ramos",
+          "team_id": "103",
+          "description_ar": "هدف • صناعة Ardon Jashari"
+        }
+      ],
       "stats": [
         {
-          "key": "goalAssists",
-          "label_ar": "صناعة الأهداف",
-          "home": 6.0,
-          "away": 4.0,
+          "key": "possessionPct",
+          "label_ar": "الاستحواذ",
+          "home": 66.3,
+          "away": 33.7,
+          "unit": "%"
+        },
+        {
+          "key": "totalShots",
+          "label_ar": "التسديدات",
+          "home": 3.0,
+          "away": 2.0,
+          "unit": ""
+        },
+        {
+          "key": "shotsOnTarget",
+          "label_ar": "على المرمى",
+          "home": 1.0,
+          "away": 1.0,
+          "unit": ""
+        },
+        {
+          "key": "wonCorners",
+          "label_ar": "الركنيات",
+          "home": 0.0,
+          "away": 0.0,
+          "unit": ""
+        },
+        {
+          "key": "foulsCommitted",
+          "label_ar": "الأخطاء",
+          "home": 1.0,
+          "away": 1.0,
           "unit": ""
         }
       ],
@@ -25228,16 +25493,16 @@
         "round": null,
         "logo_url": "https://a.espncdn.com/i/leaguelogos/soccer/500/2310.png"
       },
-      "status": "SCHEDULED",
-      "status_label_ar": "لم تبدأ",
+      "status": "IN_PLAY",
+      "status_label_ar": "مباشر الآن",
       "kickoff_time_utc": "2026-12-10T20:00:00Z",
       "kickoff_time_local": "23:00",
       "kickoff_date_local": "2026-12-10",
-      "home_score": 0,
+      "home_score": 1,
       "away_score": 0,
-      "elapsed_time": null,
-      "live_minute_label": null,
-      "countdown_seconds": 0,
+      "elapsed_time": 15,
+      "live_minute_label": "15'",
+      "countdown_seconds": null,
       "competition_subtitle": "الدوري الأوروبي",
       "is_admin_override": false,
       "channel": "beIN SPORTS 3 HD",
@@ -25284,28 +25549,12 @@
           "grid_position": "1:1"
         },
         {
-          "id": "345605",
-          "name": "Aldair",
-          "number": 21,
-          "position": "DF",
-          "is_starter": true,
-          "grid_position": "2:1"
-        },
-        {
-          "id": "257925",
-          "name": "Kristian Dimitrov",
-          "number": 50,
-          "position": "DF",
-          "is_starter": true,
-          "grid_position": "2:2"
-        },
-        {
           "id": "379245",
           "name": "Maicon",
           "number": 3,
           "position": "DF",
           "is_starter": true,
-          "grid_position": "2:3"
+          "grid_position": "2:1"
         },
         {
           "id": "326078",
@@ -25313,23 +25562,23 @@
           "number": 31,
           "position": "DF",
           "is_starter": true,
+          "grid_position": "2:2"
+        },
+        {
+          "id": "345605",
+          "name": "Aldair",
+          "number": 21,
+          "position": "DF",
+          "is_starter": true,
+          "grid_position": "2:3"
+        },
+        {
+          "id": "257925",
+          "name": "Kristian Dimitrov",
+          "number": 50,
+          "position": "DF",
+          "is_starter": true,
           "grid_position": "2:4"
-        },
-        {
-          "id": "286180",
-          "name": "Armstrong Oko-Flex",
-          "number": 11,
-          "position": "MF",
-          "is_starter": true,
-          "grid_position": "3:1"
-        },
-        {
-          "id": "351573",
-          "name": "Serginho",
-          "number": 35,
-          "position": "MF",
-          "is_starter": true,
-          "grid_position": "3:2"
         },
         {
           "id": "368957",
@@ -25337,7 +25586,15 @@
           "number": 19,
           "position": "MF",
           "is_starter": true,
-          "grid_position": "4:1"
+          "grid_position": "3:1"
+        },
+        {
+          "id": "219536",
+          "name": "Marko Grujic",
+          "number": 8,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "3:2"
         },
         {
           "id": "333970",
@@ -25345,12 +25602,20 @@
           "number": 17,
           "position": "MF",
           "is_starter": true,
+          "grid_position": "4:1"
+        },
+        {
+          "id": "351573",
+          "name": "Serginho",
+          "number": 35,
+          "position": "MF",
+          "is_starter": true,
           "grid_position": "4:2"
         },
         {
-          "id": "219536",
-          "name": "Marko Grujic",
-          "number": 8,
+          "id": "286180",
+          "name": "Armstrong Oko-Flex",
+          "number": 11,
           "position": "MF",
           "is_starter": true,
           "grid_position": "4:3"
@@ -25374,28 +25639,12 @@
           "grid_position": "1:1"
         },
         {
-          "id": "267062",
-          "name": "Lars Ranger",
-          "number": 2,
-          "position": "DF",
-          "is_starter": true,
-          "grid_position": "2:1"
-        },
-        {
-          "id": "133099",
-          "name": "Ruben Gabrielsen",
-          "number": 28,
-          "position": "DF",
-          "is_starter": true,
-          "grid_position": "2:2"
-        },
-        {
           "id": "368078",
           "name": "Stian Kristiansen",
           "number": 47,
           "position": "DF",
           "is_starter": true,
-          "grid_position": "2:3"
+          "grid_position": "2:1"
         },
         {
           "id": "358392",
@@ -25403,15 +25652,23 @@
           "number": 26,
           "position": "DF",
           "is_starter": true,
-          "grid_position": "2:4"
+          "grid_position": "2:2"
         },
         {
-          "id": "363494",
-          "name": "Camil Jebara",
-          "number": 19,
-          "position": "MF",
+          "id": "267062",
+          "name": "Lars Ranger",
+          "number": 2,
+          "position": "DF",
           "is_starter": true,
-          "grid_position": "3:1"
+          "grid_position": "2:3"
+        },
+        {
+          "id": "133099",
+          "name": "Ruben Gabrielsen",
+          "number": 28,
+          "position": "DF",
+          "is_starter": true,
+          "grid_position": "2:4"
         },
         {
           "id": "357025",
@@ -25419,7 +25676,7 @@
           "number": 21,
           "position": "MF",
           "is_starter": true,
-          "grid_position": "4:1"
+          "grid_position": "3:1"
         },
         {
           "id": "363001",
@@ -25427,12 +25684,20 @@
           "number": 14,
           "position": "MF",
           "is_starter": true,
-          "grid_position": "4:2"
+          "grid_position": "4:1"
         },
         {
           "id": "3108858",
           "name": "Seun Akanji",
           "number": 25,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "4:2"
+        },
+        {
+          "id": "363494",
+          "name": "Camil Jebara",
+          "number": 19,
           "position": "MF",
           "is_starter": true,
           "grid_position": "4:3"
@@ -25456,12 +25721,49 @@
       ],
       "home_formation": "4-2-3-1",
       "away_formation": "4-1-4-1",
-      "events": [],
+      "events": [
+        {
+          "id": "56296620",
+          "minute": 7,
+          "type": "goal",
+          "player_name": "Serginho",
+          "team_id": "490",
+          "description_ar": "هدف"
+        }
+      ],
       "stats": [
         {
-          "key": "goalAssists",
-          "label_ar": "صناعة الأهداف",
-          "home": 4.0,
+          "key": "possessionPct",
+          "label_ar": "الاستحواذ",
+          "home": 54.8,
+          "away": 45.2,
+          "unit": "%"
+        },
+        {
+          "key": "totalShots",
+          "label_ar": "التسديدات",
+          "home": 3.0,
+          "away": 1.0,
+          "unit": ""
+        },
+        {
+          "key": "shotsOnTarget",
+          "label_ar": "على المرمى",
+          "home": 2.0,
+          "away": 0.0,
+          "unit": ""
+        },
+        {
+          "key": "wonCorners",
+          "label_ar": "الركنيات",
+          "home": 0.0,
+          "away": 0.0,
+          "unit": ""
+        },
+        {
+          "key": "foulsCommitted",
+          "label_ar": "الأخطاء",
+          "home": 2.0,
           "away": 2.0,
           "unit": ""
         }
@@ -25958,16 +26260,16 @@
         "round": null,
         "logo_url": "https://a.espncdn.com/i/leaguelogos/soccer/500/20296.png"
       },
-      "status": "SCHEDULED",
-      "status_label_ar": "لم تبدأ",
+      "status": "IN_PLAY",
+      "status_label_ar": "مباشر الآن",
       "kickoff_time_utc": "2026-12-10T20:00:00Z",
       "kickoff_time_local": "23:00",
       "kickoff_date_local": "2026-12-10",
       "home_score": 0,
       "away_score": 0,
-      "elapsed_time": null,
-      "live_minute_label": null,
-      "countdown_seconds": 0,
+      "elapsed_time": 13,
+      "live_minute_label": "13'",
+      "countdown_seconds": null,
       "competition_subtitle": "دوري المؤتمر الأوروبي",
       "is_admin_override": false,
       "channel": "beIN SPORTS 3 HD",
@@ -26014,20 +26316,12 @@
           "grid_position": "1:1"
         },
         {
-          "id": "356281",
-          "name": "Abdullah Iqbal",
-          "number": 5,
+          "id": "305080",
+          "name": "Martin Agnarsson",
+          "number": 3,
           "position": "DF",
           "is_starter": true,
           "grid_position": "2:1"
-        },
-        {
-          "id": "306289",
-          "name": "Axel Norén",
-          "number": 4,
-          "position": "DF",
-          "is_starter": true,
-          "grid_position": "2:2"
         },
         {
           "id": "172917",
@@ -26035,23 +26329,31 @@
           "number": 24,
           "position": "DF",
           "is_starter": true,
+          "grid_position": "2:2"
+        },
+        {
+          "id": "306289",
+          "name": "Axel Norén",
+          "number": 4,
+          "position": "DF",
+          "is_starter": true,
           "grid_position": "2:3"
         },
         {
-          "id": "192793",
-          "name": "Jesper Gustavsson",
-          "number": 22,
-          "position": "MF",
+          "id": "356281",
+          "name": "Abdullah Iqbal",
+          "number": 5,
+          "position": "DF",
           "is_starter": true,
-          "grid_position": "3:1"
+          "grid_position": "2:4"
         },
         {
-          "id": "305080",
-          "name": "Martin Agnarsson",
-          "number": 3,
-          "position": "MF",
+          "id": "357140",
+          "name": "Villiam Granath",
+          "number": 14,
+          "position": "DF",
           "is_starter": true,
-          "grid_position": "3:2"
+          "grid_position": "2:5"
         },
         {
           "id": "303651",
@@ -26059,15 +26361,23 @@
           "number": 7,
           "position": "MF",
           "is_starter": true,
-          "grid_position": "3:3"
+          "grid_position": "3:1"
         },
         {
-          "id": "357140",
-          "name": "Villiam Granath",
-          "number": 14,
+          "id": "192793",
+          "name": "Jesper Gustavsson",
+          "number": 22,
           "position": "MF",
           "is_starter": true,
-          "grid_position": "3:4"
+          "grid_position": "3:2"
+        },
+        {
+          "id": "315621",
+          "name": "Mads Enggård",
+          "number": 6,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "3:3"
         },
         {
           "id": "282562",
@@ -26084,14 +26394,6 @@
           "position": "FW",
           "is_starter": true,
           "grid_position": "4:2"
-        },
-        {
-          "id": "315621",
-          "name": "Mads Enggård",
-          "number": 6,
-          "position": "FW",
-          "is_starter": true,
-          "grid_position": "4:3"
         }
       ],
       "away_lineup": [
@@ -26104,25 +26406,25 @@
           "grid_position": "1:1"
         },
         {
-          "id": "202422",
-          "name": "David Goldar",
-          "number": 5,
-          "position": "DF",
-          "is_starter": true,
-          "grid_position": "2:1"
-        },
-        {
           "id": "98398",
           "name": "David Luiz",
           "number": 4,
           "position": "DF",
           "is_starter": true,
-          "grid_position": "2:2"
+          "grid_position": "2:1"
         },
         {
           "id": "186004",
           "name": "Ken Sema",
           "number": 12,
+          "position": "DF",
+          "is_starter": true,
+          "grid_position": "2:2"
+        },
+        {
+          "id": "202422",
+          "name": "David Goldar",
+          "number": 5,
           "position": "DF",
           "is_starter": true,
           "grid_position": "2:3"
@@ -26136,12 +26438,20 @@
           "grid_position": "2:4"
         },
         {
+          "id": "155143",
+          "name": "Pêpê",
+          "number": 88,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "3:1"
+        },
+        {
           "id": "397119",
           "name": "Alexandre Brito",
           "number": 50,
           "position": "MF",
           "is_starter": true,
-          "grid_position": "3:1"
+          "grid_position": "3:2"
         },
         {
           "id": "314835",
@@ -26149,31 +26459,23 @@
           "number": 20,
           "position": "MF",
           "is_starter": true,
-          "grid_position": "3:2"
-        },
-        {
-          "id": "155143",
-          "name": "Pêpê",
-          "number": 88,
-          "position": "MF",
-          "is_starter": true,
-          "grid_position": "3:3"
+          "grid_position": "4:1"
         },
         {
           "id": "36807",
           "name": "Anderson Silva",
           "number": 33,
-          "position": "FW",
+          "position": "MF",
           "is_starter": true,
-          "grid_position": "4:1"
+          "grid_position": "4:2"
         },
         {
           "id": "107995",
           "name": "João Correia",
           "number": 77,
-          "position": "FW",
+          "position": "MF",
           "is_starter": true,
-          "grid_position": "4:2"
+          "grid_position": "4:3"
         },
         {
           "id": "333936",
@@ -26181,18 +26483,55 @@
           "number": 18,
           "position": "FW",
           "is_starter": true,
-          "grid_position": "4:3"
+          "grid_position": "5:1"
         }
       ],
-      "home_formation": "3-4-3",
-      "away_formation": "4-3-3",
-      "events": [],
+      "home_formation": "5-3-2",
+      "away_formation": "4-2-3-1",
+      "events": [
+        {
+          "id": "56297394",
+          "minute": 9,
+          "type": "yellow_card",
+          "player_name": "David Luiz",
+          "team_id": "22281",
+          "description_ar": "بطاقة صفراء"
+        }
+      ],
       "stats": [
         {
-          "key": "goalAssists",
-          "label_ar": "صناعة الأهداف",
+          "key": "possessionPct",
+          "label_ar": "الاستحواذ",
+          "home": 51.6,
+          "away": 48.4,
+          "unit": "%"
+        },
+        {
+          "key": "totalShots",
+          "label_ar": "التسديدات",
+          "home": 1.0,
+          "away": 6.0,
+          "unit": ""
+        },
+        {
+          "key": "shotsOnTarget",
+          "label_ar": "على المرمى",
+          "home": 0.0,
+          "away": 1.0,
+          "unit": ""
+        },
+        {
+          "key": "wonCorners",
+          "label_ar": "الركنيات",
           "home": 2.0,
           "away": 2.0,
+          "unit": ""
+        },
+        {
+          "key": "foulsCommitted",
+          "label_ar": "الأخطاء",
+          "home": 1.0,
+          "away": 1.0,
           "unit": ""
         }
       ],
@@ -26688,16 +27027,16 @@
         "round": null,
         "logo_url": "https://a.espncdn.com/i/leaguelogos/soccer/500/20296.png"
       },
-      "status": "SCHEDULED",
-      "status_label_ar": "لم تبدأ",
+      "status": "IN_PLAY",
+      "status_label_ar": "مباشر الآن",
       "kickoff_time_utc": "2026-12-10T20:00:00Z",
       "kickoff_time_local": "23:00",
       "kickoff_date_local": "2026-12-10",
       "home_score": 0,
       "away_score": 0,
-      "elapsed_time": null,
-      "live_minute_label": null,
-      "countdown_seconds": 0,
+      "elapsed_time": 15,
+      "live_minute_label": "15'",
+      "countdown_seconds": null,
       "competition_subtitle": "دوري المؤتمر الأوروبي",
       "is_admin_override": false,
       "channel": "beIN SPORTS 4 HD",
@@ -26752,12 +27091,20 @@
           "grid_position": "2:1"
         },
         {
+          "id": "406976",
+          "name": "Numan Ajetovikj",
+          "number": 24,
+          "position": "DF",
+          "is_starter": true,
+          "grid_position": "2:2"
+        },
+        {
           "id": "275672",
           "name": "Enea Bitri",
           "number": 33,
           "position": "DF",
           "is_starter": true,
-          "grid_position": "2:2"
+          "grid_position": "2:3"
         },
         {
           "id": "283819",
@@ -26765,15 +27112,15 @@
           "number": 22,
           "position": "DF",
           "is_starter": true,
-          "grid_position": "2:3"
+          "grid_position": "2:4"
         },
         {
-          "id": "406976",
-          "name": "Numan Ajetovikj",
-          "number": 24,
-          "position": "DF",
+          "id": "231325",
+          "name": "Fernando Medeiros",
+          "number": 7,
+          "position": "MF",
           "is_starter": true,
-          "grid_position": "2:4"
+          "grid_position": "3:1"
         },
         {
           "id": "271044",
@@ -26781,20 +27128,12 @@
           "number": 6,
           "position": "MF",
           "is_starter": true,
-          "grid_position": "3:1"
+          "grid_position": "3:2"
         },
         {
           "id": "298407",
           "name": "Altin Kryeziu",
           "number": 17,
-          "position": "MF",
-          "is_starter": true,
-          "grid_position": "3:2"
-        },
-        {
-          "id": "231325",
-          "name": "Fernando Medeiros",
-          "number": 7,
           "position": "MF",
           "is_starter": true,
           "grid_position": "3:3"
@@ -26842,17 +27181,17 @@
           "grid_position": "2:1"
         },
         {
-          "id": "257351",
-          "name": "Lirim Kastrati",
-          "number": 62,
+          "id": "305581",
+          "name": "Nosa Iyobosa Edokpolor",
+          "number": 37,
           "position": "DF",
           "is_starter": true,
           "grid_position": "2:2"
         },
         {
-          "id": "305581",
-          "name": "Nosa Iyobosa Edokpolor",
-          "number": 37,
+          "id": "257351",
+          "name": "Lirim Kastrati",
+          "number": 62,
           "position": "DF",
           "is_starter": true,
           "grid_position": "2:3"
@@ -26866,28 +27205,20 @@
           "grid_position": "2:4"
         },
         {
-          "id": "306197",
-          "name": "Motiejus Burba",
-          "number": 24,
+          "id": "359823",
+          "name": "Yukiyoshi Karashima",
+          "number": 8,
           "position": "MF",
           "is_starter": true,
           "grid_position": "3:1"
         },
         {
-          "id": "208767",
-          "name": "Anthony Kalik",
-          "number": 20,
+          "id": "306197",
+          "name": "Motiejus Burba",
+          "number": 24,
           "position": "MF",
           "is_starter": true,
           "grid_position": "4:1"
-        },
-        {
-          "id": "305774",
-          "name": "Joris Moutachy",
-          "number": 45,
-          "position": "MF",
-          "is_starter": true,
-          "grid_position": "4:2"
         },
         {
           "id": "181777",
@@ -26895,12 +27226,20 @@
           "number": 14,
           "position": "MF",
           "is_starter": true,
+          "grid_position": "4:2"
+        },
+        {
+          "id": "208767",
+          "name": "Anthony Kalik",
+          "number": 20,
+          "position": "MF",
+          "is_starter": true,
           "grid_position": "4:3"
         },
         {
-          "id": "359823",
-          "name": "Yukiyoshi Karashima",
-          "number": 8,
+          "id": "305774",
+          "name": "Joris Moutachy",
+          "number": 45,
           "position": "MF",
           "is_starter": true,
           "grid_position": "4:4"
@@ -26916,12 +27255,49 @@
       ],
       "home_formation": "4-3-3",
       "away_formation": "4-1-4-1",
-      "events": [],
+      "events": [
+        {
+          "id": "56296974",
+          "minute": 7,
+          "type": "red_card",
+          "player_name": "Lirim Kastrati",
+          "team_id": "20028",
+          "description_ar": "بطاقة حمراء"
+        }
+      ],
       "stats": [
         {
-          "key": "goalAssists",
-          "label_ar": "صناعة الأهداف",
-          "home": 4.0,
+          "key": "possessionPct",
+          "label_ar": "الاستحواذ",
+          "home": 41.2,
+          "away": 58.8,
+          "unit": "%"
+        },
+        {
+          "key": "totalShots",
+          "label_ar": "التسديدات",
+          "home": 1.0,
+          "away": 0.0,
+          "unit": ""
+        },
+        {
+          "key": "shotsOnTarget",
+          "label_ar": "على المرمى",
+          "home": 0.0,
+          "away": 0.0,
+          "unit": ""
+        },
+        {
+          "key": "wonCorners",
+          "label_ar": "الركنيات",
+          "home": 1.0,
+          "away": 1.0,
+          "unit": ""
+        },
+        {
+          "key": "foulsCommitted",
+          "label_ar": "الأخطاء",
+          "home": 3.0,
           "away": 1.0,
           "unit": ""
         }
@@ -27418,16 +27794,16 @@
         "round": null,
         "logo_url": "https://a.espncdn.com/i/leaguelogos/soccer/500/20296.png"
       },
-      "status": "SCHEDULED",
-      "status_label_ar": "لم تبدأ",
+      "status": "IN_PLAY",
+      "status_label_ar": "مباشر الآن",
       "kickoff_time_utc": "2026-12-10T20:00:00Z",
       "kickoff_time_local": "23:00",
       "kickoff_date_local": "2026-12-10",
       "home_score": 0,
       "away_score": 0,
-      "elapsed_time": null,
-      "live_minute_label": null,
-      "countdown_seconds": 0,
+      "elapsed_time": 15,
+      "live_minute_label": "15'",
+      "countdown_seconds": null,
       "competition_subtitle": "دوري المؤتمر الأوروبي",
       "is_admin_override": false,
       "channel": "beIN SPORTS 4 HD",
@@ -27506,17 +27882,17 @@
           "grid_position": "2:4"
         },
         {
-          "id": "241304",
-          "name": "Abdoulage Sissako",
-          "number": 8,
+          "id": "336494",
+          "name": "Nelson Ishiwatari",
+          "number": 18,
           "position": "MF",
           "is_starter": true,
           "grid_position": "3:1"
         },
         {
-          "id": "336494",
-          "name": "Nelson Ishiwatari",
-          "number": 18,
+          "id": "241304",
+          "name": "Abdoulage Sissako",
+          "number": 8,
           "position": "MF",
           "is_starter": true,
           "grid_position": "3:2"
@@ -27564,28 +27940,12 @@
           "grid_position": "1:1"
         },
         {
-          "id": "333312",
-          "name": "Anton Gaaei",
-          "number": 3,
-          "position": "DF",
-          "is_starter": true,
-          "grid_position": "2:1"
-        },
-        {
           "id": "403588",
           "name": "Jofre Torrents",
           "number": 21,
           "position": "DF",
           "is_starter": true,
-          "grid_position": "2:2"
-        },
-        {
-          "id": "214401",
-          "name": "Thilo Kehrer",
-          "number": 6,
-          "position": "DF",
-          "is_starter": true,
-          "grid_position": "2:3"
+          "grid_position": "2:1"
         },
         {
           "id": "305590",
@@ -27593,23 +27953,23 @@
           "number": 15,
           "position": "DF",
           "is_starter": true,
+          "grid_position": "2:2"
+        },
+        {
+          "id": "333312",
+          "name": "Anton Gaaei",
+          "number": 3,
+          "position": "DF",
+          "is_starter": true,
+          "grid_position": "2:3"
+        },
+        {
+          "id": "214401",
+          "name": "Thilo Kehrer",
+          "number": 6,
+          "position": "DF",
+          "is_starter": true,
           "grid_position": "2:4"
-        },
-        {
-          "id": "168993",
-          "name": "Davy Klaassen",
-          "number": 18,
-          "position": "MF",
-          "is_starter": true,
-          "grid_position": "3:1"
-        },
-        {
-          "id": "197628",
-          "name": "Julian Brandt",
-          "number": 8,
-          "position": "MF",
-          "is_starter": true,
-          "grid_position": "3:2"
         },
         {
           "id": "195226",
@@ -27617,21 +27977,29 @@
           "number": 4,
           "position": "MF",
           "is_starter": true,
-          "grid_position": "3:3"
+          "grid_position": "3:1"
+        },
+        {
+          "id": "168993",
+          "name": "Davy Klaassen",
+          "number": 18,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "3:2"
         },
         {
           "id": "403927",
           "name": "Abdellah Ouazane",
           "number": 68,
-          "position": "FW",
+          "position": "MF",
           "is_starter": true,
           "grid_position": "4:1"
         },
         {
-          "id": "305372",
-          "name": "Tolu Arokodare",
-          "number": 99,
-          "position": "FW",
+          "id": "197628",
+          "name": "Julian Brandt",
+          "number": 8,
+          "position": "MF",
           "is_starter": true,
           "grid_position": "4:2"
         },
@@ -27639,20 +28007,56 @@
           "id": "212231",
           "name": "Viktor Tsygankov",
           "number": 11,
-          "position": "FW",
+          "position": "MF",
           "is_starter": true,
           "grid_position": "4:3"
+        },
+        {
+          "id": "305372",
+          "name": "Tolu Arokodare",
+          "number": 99,
+          "position": "FW",
+          "is_starter": true,
+          "grid_position": "5:1"
         }
       ],
       "home_formation": "4-2-3-1",
-      "away_formation": "4-3-3",
+      "away_formation": "4-2-3-1",
       "events": [],
       "stats": [
         {
-          "key": "goalAssists",
-          "label_ar": "صناعة الأهداف",
-          "home": 4.0,
-          "away": 12.0,
+          "key": "possessionPct",
+          "label_ar": "الاستحواذ",
+          "home": 38.5,
+          "away": 61.5,
+          "unit": "%"
+        },
+        {
+          "key": "totalShots",
+          "label_ar": "التسديدات",
+          "home": 5.0,
+          "away": 0.0,
+          "unit": ""
+        },
+        {
+          "key": "shotsOnTarget",
+          "label_ar": "على المرمى",
+          "home": 2.0,
+          "away": 0.0,
+          "unit": ""
+        },
+        {
+          "key": "wonCorners",
+          "label_ar": "الركنيات",
+          "home": 0.0,
+          "away": 0.0,
+          "unit": ""
+        },
+        {
+          "key": "foulsCommitted",
+          "label_ar": "الأخطاء",
+          "home": 0.0,
+          "away": 4.0,
           "unit": ""
         }
       ],
@@ -28148,16 +28552,16 @@
         "round": null,
         "logo_url": "https://a.espncdn.com/i/leaguelogos/soccer/500/20296.png"
       },
-      "status": "SCHEDULED",
-      "status_label_ar": "لم تبدأ",
+      "status": "IN_PLAY",
+      "status_label_ar": "مباشر الآن",
       "kickoff_time_utc": "2026-12-10T20:00:00Z",
       "kickoff_time_local": "23:00",
       "kickoff_date_local": "2026-12-10",
-      "home_score": 0,
+      "home_score": 1,
       "away_score": 0,
-      "elapsed_time": null,
-      "live_minute_label": null,
-      "countdown_seconds": 0,
+      "elapsed_time": 15,
+      "live_minute_label": "15'",
+      "countdown_seconds": null,
       "competition_subtitle": "دوري المؤتمر الأوروبي",
       "is_admin_override": false,
       "channel": "beIN Sports 3 HD",
@@ -28204,28 +28608,12 @@
           "grid_position": "1:1"
         },
         {
-          "id": "238318",
-          "name": "Ferdi Kadioglu",
-          "number": 24,
-          "position": "DF",
-          "is_starter": true,
-          "grid_position": "2:1"
-        },
-        {
-          "id": "364962",
-          "name": "Luka Vuskovic",
-          "number": 44,
-          "position": "DF",
-          "is_starter": true,
-          "grid_position": "2:2"
-        },
-        {
           "id": "289942",
           "name": "Michael Svoboda",
           "number": 30,
           "position": "DF",
           "is_starter": true,
-          "grid_position": "2:3"
+          "grid_position": "2:1"
         },
         {
           "id": "216017",
@@ -28233,7 +28621,31 @@
           "number": 21,
           "position": "DF",
           "is_starter": true,
+          "grid_position": "2:2"
+        },
+        {
+          "id": "238318",
+          "name": "Ferdi Kadioglu",
+          "number": 24,
+          "position": "DF",
+          "is_starter": true,
+          "grid_position": "2:3"
+        },
+        {
+          "id": "364962",
+          "name": "Luka Vuskovic",
+          "number": 44,
+          "position": "DF",
+          "is_starter": true,
           "grid_position": "2:4"
+        },
+        {
+          "id": "132659",
+          "name": "Pascal Gross",
+          "number": 13,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "3:1"
         },
         {
           "id": "387489",
@@ -28241,7 +28653,7 @@
           "number": 14,
           "position": "MF",
           "is_starter": true,
-          "grid_position": "3:1"
+          "grid_position": "3:2"
         },
         {
           "id": "359400",
@@ -28249,20 +28661,12 @@
           "number": 15,
           "position": "MF",
           "is_starter": true,
-          "grid_position": "3:2"
+          "grid_position": "4:1"
         },
         {
           "id": "328011",
           "name": "Jack Hinshelwood",
           "number": 8,
-          "position": "MF",
-          "is_starter": true,
-          "grid_position": "4:1"
-        },
-        {
-          "id": "132659",
-          "name": "Pascal Gross",
-          "number": 13,
           "position": "MF",
           "is_starter": true,
           "grid_position": "4:2"
@@ -28318,25 +28722,25 @@
           "grid_position": "2:3"
         },
         {
-          "id": "3124795",
-          "name": "Anis Soubeir",
-          "number": 46,
+          "id": "222628",
+          "name": "Denis Zakaria",
+          "number": 6,
           "position": "MF",
           "is_starter": true,
           "grid_position": "3:1"
         },
         {
-          "id": "38721",
-          "name": "Lamine Camara",
-          "number": 8,
+          "id": "316559",
+          "name": "Názinho",
+          "number": 20,
           "position": "MF",
           "is_starter": true,
           "grid_position": "3:2"
         },
         {
-          "id": "318389",
-          "name": "Matthis Abline",
-          "number": 11,
+          "id": "38721",
+          "name": "Lamine Camara",
+          "number": 8,
           "position": "MF",
           "is_starter": true,
           "grid_position": "3:3"
@@ -28350,18 +28754,18 @@
           "grid_position": "3:4"
         },
         {
-          "id": "222628",
-          "name": "Denis Zakaria",
-          "number": 6,
-          "position": "MF",
+          "id": "318389",
+          "name": "Matthis Abline",
+          "number": 11,
+          "position": "FW",
           "is_starter": true,
           "grid_position": "4:1"
         },
         {
-          "id": "316559",
-          "name": "Názinho",
-          "number": 20,
-          "position": "MF",
+          "id": "3124795",
+          "name": "Anis Soubeir",
+          "number": 46,
+          "position": "FW",
           "is_starter": true,
           "grid_position": "4:2"
         },
@@ -28376,13 +28780,50 @@
       ],
       "home_formation": "4-2-3-1",
       "away_formation": "3-4-2-1",
-      "events": [],
+      "events": [
+        {
+          "id": "56296513",
+          "minute": 6,
+          "type": "goal",
+          "player_name": "Ibrahim Osman",
+          "team_id": "331",
+          "description_ar": "هدف • صناعة Georginio Rutter"
+        }
+      ],
       "stats": [
         {
-          "key": "goalAssists",
-          "label_ar": "صناعة الأهداف",
-          "home": 8.0,
-          "away": 8.0,
+          "key": "possessionPct",
+          "label_ar": "الاستحواذ",
+          "home": 67.5,
+          "away": 32.5,
+          "unit": "%"
+        },
+        {
+          "key": "totalShots",
+          "label_ar": "التسديدات",
+          "home": 4.0,
+          "away": 0.0,
+          "unit": ""
+        },
+        {
+          "key": "shotsOnTarget",
+          "label_ar": "على المرمى",
+          "home": 1.0,
+          "away": 0.0,
+          "unit": ""
+        },
+        {
+          "key": "wonCorners",
+          "label_ar": "الركنيات",
+          "home": 1.0,
+          "away": 1.0,
+          "unit": ""
+        },
+        {
+          "key": "foulsCommitted",
+          "label_ar": "الأخطاء",
+          "home": 2.0,
+          "away": 1.0,
           "unit": ""
         }
       ],
@@ -28878,16 +29319,16 @@
         "round": null,
         "logo_url": "https://a.espncdn.com/i/leaguelogos/soccer/500/20296.png"
       },
-      "status": "SCHEDULED",
-      "status_label_ar": "لم تبدأ",
+      "status": "IN_PLAY",
+      "status_label_ar": "مباشر الآن",
       "kickoff_time_utc": "2026-12-10T20:00:00Z",
       "kickoff_time_local": "23:00",
       "kickoff_date_local": "2026-12-10",
       "home_score": 0,
       "away_score": 0,
-      "elapsed_time": null,
-      "live_minute_label": null,
-      "countdown_seconds": 0,
+      "elapsed_time": 15,
+      "live_minute_label": "15'",
+      "countdown_seconds": null,
       "competition_subtitle": "دوري المؤتمر الأوروبي",
       "is_admin_override": false,
       "channel": "beIN SPORTS 3 HD",
@@ -28926,36 +29367,12 @@
       ],
       "home_lineup": [
         {
-          "id": "304749",
-          "name": "Abdoulie Sanyang",
-          "number": 7,
-          "position": "DF",
-          "is_starter": true,
-          "grid_position": "1:1"
-        },
-        {
-          "id": "300713",
-          "name": "Dali",
-          "number": 9,
-          "position": "DF",
-          "is_starter": true,
-          "grid_position": "1:2"
-        },
-        {
           "id": "191253",
           "name": "Dante Stipica",
           "number": 44,
-          "position": "DF",
+          "position": "GK",
           "is_starter": true,
-          "grid_position": "1:3"
-        },
-        {
-          "id": "345481",
-          "name": "Marin Soticek",
-          "number": 23,
-          "position": "DF",
-          "is_starter": true,
-          "grid_position": "1:4"
+          "grid_position": "1:1"
         },
         {
           "id": "238294",
@@ -28966,20 +29383,20 @@
           "grid_position": "2:1"
         },
         {
-          "id": "246836",
-          "name": "Dennis Hadzikadunic",
-          "number": 6,
+          "id": "363661",
+          "name": "Simun Hrgovic",
+          "number": 32,
           "position": "DF",
           "is_starter": true,
           "grid_position": "2:2"
         },
         {
-          "id": "299212",
-          "name": "Alberto Del Moral",
-          "number": 20,
+          "id": "246836",
+          "name": "Dennis Hadzikadunic",
+          "number": 6,
           "position": "DF",
           "is_starter": true,
-          "grid_position": "3:1"
+          "grid_position": "2:3"
         },
         {
           "id": "358699",
@@ -28987,31 +29404,55 @@
           "number": 22,
           "position": "DF",
           "is_starter": true,
-          "grid_position": "3:2"
+          "grid_position": "2:4"
         },
         {
-          "id": "363661",
-          "name": "Simun Hrgovic",
-          "number": 32,
-          "position": "DF",
+          "id": "299212",
+          "name": "Alberto Del Moral",
+          "number": 20,
+          "position": "MF",
           "is_starter": true,
-          "grid_position": "3:3"
+          "grid_position": "3:1"
         },
         {
           "id": "344231",
           "name": "Khalil Fayad",
           "number": 8,
-          "position": "DF",
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "3:2"
+        },
+        {
+          "id": "345481",
+          "name": "Marin Soticek",
+          "number": 23,
+          "position": "MF",
           "is_starter": true,
           "grid_position": "4:1"
+        },
+        {
+          "id": "300713",
+          "name": "Dali",
+          "number": 9,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "4:2"
+        },
+        {
+          "id": "304749",
+          "name": "Abdoulie Sanyang",
+          "number": 7,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "4:3"
         },
         {
           "id": "274574",
           "name": "Michele Sego",
           "number": 11,
-          "position": "DF",
+          "position": "FW",
           "is_starter": true,
-          "grid_position": "4:2"
+          "grid_position": "5:1"
         }
       ],
       "away_lineup": [
@@ -29032,17 +29473,17 @@
           "grid_position": "2:1"
         },
         {
-          "id": "238412",
-          "name": "Tobias Salquist",
-          "number": 3,
+          "id": "241138",
+          "name": "Victor Nelsson",
+          "number": 25,
           "position": "DF",
           "is_starter": true,
           "grid_position": "2:2"
         },
         {
-          "id": "241138",
-          "name": "Victor Nelsson",
-          "number": 25,
+          "id": "238412",
+          "name": "Tobias Salquist",
+          "number": 3,
           "position": "DF",
           "is_starter": true,
           "grid_position": "2:3"
@@ -29056,17 +29497,17 @@
           "grid_position": "3:1"
         },
         {
-          "id": "387494",
-          "name": "Justin Janssen",
-          "number": 18,
+          "id": "238401",
+          "name": "Mark Brink Christensen",
+          "number": 6,
           "position": "MF",
           "is_starter": true,
           "grid_position": "3:2"
         },
         {
-          "id": "238401",
-          "name": "Mark Brink Christensen",
-          "number": 6,
+          "id": "387494",
+          "name": "Justin Janssen",
+          "number": 18,
           "position": "MF",
           "is_starter": true,
           "grid_position": "3:3"
@@ -29080,17 +29521,17 @@
           "grid_position": "3:4"
         },
         {
-          "id": "402527",
-          "name": "Hjalte Boe Rasmussen",
-          "number": 40,
+          "id": "299619",
+          "name": "Ibrahim Adel",
+          "number": 14,
           "position": "FW",
           "is_starter": true,
           "grid_position": "4:1"
         },
         {
-          "id": "299619",
-          "name": "Ibrahim Adel",
-          "number": 14,
+          "id": "402527",
+          "name": "Hjalte Boe Rasmussen",
+          "number": 40,
           "position": "FW",
           "is_starter": true,
           "grid_position": "4:2"
@@ -29109,10 +29550,38 @@
       "events": [],
       "stats": [
         {
-          "key": "goalAssists",
-          "label_ar": "صناعة الأهداف",
+          "key": "possessionPct",
+          "label_ar": "الاستحواذ",
+          "home": 47.6,
+          "away": 52.4,
+          "unit": "%"
+        },
+        {
+          "key": "totalShots",
+          "label_ar": "التسديدات",
           "home": 2.0,
-          "away": 5.0,
+          "away": 0.0,
+          "unit": ""
+        },
+        {
+          "key": "shotsOnTarget",
+          "label_ar": "على المرمى",
+          "home": 1.0,
+          "away": 0.0,
+          "unit": ""
+        },
+        {
+          "key": "wonCorners",
+          "label_ar": "الركنيات",
+          "home": 0.0,
+          "away": 1.0,
+          "unit": ""
+        },
+        {
+          "key": "foulsCommitted",
+          "label_ar": "الأخطاء",
+          "home": 4.0,
+          "away": 1.0,
           "unit": ""
         }
       ],
@@ -29608,16 +30077,16 @@
         "round": null,
         "logo_url": "https://a.espncdn.com/i/leaguelogos/soccer/500/20296.png"
       },
-      "status": "SCHEDULED",
-      "status_label_ar": "لم تبدأ",
+      "status": "IN_PLAY",
+      "status_label_ar": "مباشر الآن",
       "kickoff_time_utc": "2026-12-10T20:00:00Z",
       "kickoff_time_local": "23:00",
       "kickoff_date_local": "2026-12-10",
       "home_score": 0,
       "away_score": 0,
-      "elapsed_time": null,
-      "live_minute_label": null,
-      "countdown_seconds": 0,
+      "elapsed_time": 15,
+      "live_minute_label": "15'",
+      "countdown_seconds": null,
       "competition_subtitle": "دوري المؤتمر الأوروبي",
       "is_admin_override": false,
       "channel": "beIN SPORTS 4 HD",
@@ -29656,36 +30125,12 @@
       ],
       "home_lineup": [
         {
-          "id": "178894",
-          "name": "Blair Spittal",
-          "number": 16,
-          "position": "DF",
+          "id": "277882",
+          "name": "Beau Reus",
+          "number": 1,
+          "position": "GK",
           "is_starter": true,
           "grid_position": "1:1"
-        },
-        {
-          "id": "405624",
-          "name": "Cláudio Braga",
-          "number": 10,
-          "position": "DF",
-          "is_starter": true,
-          "grid_position": "1:2"
-        },
-        {
-          "id": "367663",
-          "name": "Jordi Altena",
-          "number": 23,
-          "position": "DF",
-          "is_starter": true,
-          "grid_position": "1:3"
-        },
-        {
-          "id": "198906",
-          "name": "Stuart Findlay",
-          "number": 17,
-          "position": "DF",
-          "is_starter": true,
-          "grid_position": "1:4"
         },
         {
           "id": "252741",
@@ -29696,52 +30141,76 @@
           "grid_position": "2:1"
         },
         {
-          "id": "225632",
-          "name": "Jamie McCart",
-          "number": 5,
+          "id": "198906",
+          "name": "Stuart Findlay",
+          "number": 17,
           "position": "DF",
           "is_starter": true,
           "grid_position": "2:2"
         },
         {
-          "id": "315335",
-          "name": "Pierre Landry Kabore",
-          "number": 11,
+          "id": "225632",
+          "name": "Jamie McCart",
+          "number": 5,
           "position": "DF",
           "is_starter": true,
           "grid_position": "2:3"
         },
         {
-          "id": "407780",
-          "name": "Sabah Kerjota",
-          "number": 29,
+          "id": "367663",
+          "name": "Jordi Altena",
+          "number": 23,
           "position": "DF",
           "is_starter": true,
           "grid_position": "2:4"
         },
         {
-          "id": "277882",
-          "name": "Beau Reus",
-          "number": 1,
-          "position": "DF",
-          "is_starter": true,
-          "grid_position": "3:1"
-        },
-        {
           "id": "271194",
           "name": "Joshua McPake",
           "number": 15,
-          "position": "DF",
+          "position": "MF",
           "is_starter": true,
-          "grid_position": "3:2"
+          "grid_position": "3:1"
         },
         {
           "id": "408614",
           "name": "Laurent Mendy",
           "number": 78,
-          "position": "DF",
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "3:2"
+        },
+        {
+          "id": "178894",
+          "name": "Blair Spittal",
+          "number": 16,
+          "position": "MF",
           "is_starter": true,
           "grid_position": "3:3"
+        },
+        {
+          "id": "407780",
+          "name": "Sabah Kerjota",
+          "number": 29,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "3:4"
+        },
+        {
+          "id": "315335",
+          "name": "Pierre Landry Kabore",
+          "number": 11,
+          "position": "FW",
+          "is_starter": true,
+          "grid_position": "4:1"
+        },
+        {
+          "id": "405624",
+          "name": "Cláudio Braga",
+          "number": 10,
+          "position": "FW",
+          "is_starter": true,
+          "grid_position": "4:2"
         }
       ],
       "away_lineup": [
@@ -29754,28 +30223,12 @@
           "grid_position": "1:1"
         },
         {
-          "id": "226123",
-          "name": "Bart Meijers",
-          "number": 2,
-          "position": "DF",
-          "is_starter": true,
-          "grid_position": "2:1"
-        },
-        {
-          "id": "289600",
-          "name": "Branimir Cipetic",
-          "number": 4,
-          "position": "DF",
-          "is_starter": true,
-          "grid_position": "2:2"
-        },
-        {
           "id": "3098715",
           "name": "Erik Riđan",
           "number": 20,
           "position": "DF",
           "is_starter": true,
-          "grid_position": "2:3"
+          "grid_position": "2:1"
         },
         {
           "id": "306809",
@@ -29783,23 +30236,23 @@
           "number": 6,
           "position": "DF",
           "is_starter": true,
+          "grid_position": "2:2"
+        },
+        {
+          "id": "226123",
+          "name": "Bart Meijers",
+          "number": 2,
+          "position": "DF",
+          "is_starter": true,
+          "grid_position": "2:3"
+        },
+        {
+          "id": "289600",
+          "name": "Branimir Cipetic",
+          "number": 4,
+          "position": "DF",
+          "is_starter": true,
           "grid_position": "2:4"
-        },
-        {
-          "id": "222967",
-          "name": "Amer Hiros",
-          "number": 12,
-          "position": "MF",
-          "is_starter": true,
-          "grid_position": "3:1"
-        },
-        {
-          "id": "420872",
-          "name": "Matej Deket",
-          "number": 89,
-          "position": "MF",
-          "is_starter": true,
-          "grid_position": "3:2"
         },
         {
           "id": "178607",
@@ -29807,20 +30260,36 @@
           "number": 18,
           "position": "MF",
           "is_starter": true,
-          "grid_position": "3:3"
+          "grid_position": "3:1"
+        },
+        {
+          "id": "222967",
+          "name": "Amer Hiros",
+          "number": 12,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "3:2"
         },
         {
           "id": "194772",
           "name": "Ante Roguljic",
           "number": 44,
-          "position": "FW",
+          "position": "MF",
           "is_starter": true,
-          "grid_position": "4:1"
+          "grid_position": "3:3"
         },
         {
           "id": "344608",
           "name": "David Vukovic",
           "number": 10,
+          "position": "FW",
+          "is_starter": true,
+          "grid_position": "4:1"
+        },
+        {
+          "id": "420872",
+          "name": "Matej Deket",
+          "number": 89,
           "position": "FW",
           "is_starter": true,
           "grid_position": "4:2"
@@ -29836,13 +30305,50 @@
       ],
       "home_formation": "4-4-2",
       "away_formation": "4-3-3",
-      "events": [],
+      "events": [
+        {
+          "id": "56296433",
+          "minute": 6,
+          "type": "substitution",
+          "player_name": "Sandi Ogrinec",
+          "team_id": "20710",
+          "description_ar": "تبديل • خروج Luka Juricic"
+        }
+      ],
       "stats": [
         {
-          "key": "goalAssists",
-          "label_ar": "صناعة الأهداف",
+          "key": "possessionPct",
+          "label_ar": "الاستحواذ",
+          "home": 47.0,
+          "away": 53.0,
+          "unit": "%"
+        },
+        {
+          "key": "totalShots",
+          "label_ar": "التسديدات",
+          "home": 1.0,
+          "away": 0.0,
+          "unit": ""
+        },
+        {
+          "key": "shotsOnTarget",
+          "label_ar": "على المرمى",
+          "home": 1.0,
+          "away": 0.0,
+          "unit": ""
+        },
+        {
+          "key": "wonCorners",
+          "label_ar": "الركنيات",
           "home": 3.0,
-          "away": 3.0,
+          "away": 0.0,
+          "unit": ""
+        },
+        {
+          "key": "foulsCommitted",
+          "label_ar": "الأخطاء",
+          "home": 1.0,
+          "away": 2.0,
           "unit": ""
         }
       ],
@@ -30338,16 +30844,16 @@
         "round": null,
         "logo_url": "https://a.espncdn.com/i/leaguelogos/soccer/500/20296.png"
       },
-      "status": "SCHEDULED",
-      "status_label_ar": "لم تبدأ",
+      "status": "IN_PLAY",
+      "status_label_ar": "مباشر الآن",
       "kickoff_time_utc": "2026-12-10T20:00:00Z",
       "kickoff_time_local": "23:00",
       "kickoff_date_local": "2026-12-10",
       "home_score": 0,
       "away_score": 0,
-      "elapsed_time": null,
-      "live_minute_label": null,
-      "countdown_seconds": 0,
+      "elapsed_time": 15,
+      "live_minute_label": "15'",
+      "countdown_seconds": null,
       "competition_subtitle": "دوري المؤتمر الأوروبي",
       "is_admin_override": false,
       "channel": "beIN SPORTS 3 HD",
@@ -30394,28 +30900,12 @@
           "grid_position": "1:1"
         },
         {
-          "id": "320852",
-          "name": "Fabio Fehr",
-          "number": 47,
-          "position": "DF",
-          "is_starter": true,
-          "grid_position": "2:1"
-        },
-        {
           "id": "199382",
           "name": "Marco Bürki",
           "number": 23,
           "position": "DF",
           "is_starter": true,
-          "grid_position": "2:2"
-        },
-        {
-          "id": "214527",
-          "name": "Nicolas Bürgy",
-          "number": 5,
-          "position": "DF",
-          "is_starter": true,
-          "grid_position": "2:3"
+          "grid_position": "2:1"
         },
         {
           "id": "298020",
@@ -30423,15 +30913,23 @@
           "number": 18,
           "position": "DF",
           "is_starter": true,
-          "grid_position": "2:4"
+          "grid_position": "2:2"
         },
         {
-          "id": "271429",
-          "name": "Justin Roth",
-          "number": 16,
-          "position": "MF",
+          "id": "320852",
+          "name": "Fabio Fehr",
+          "number": 47,
+          "position": "DF",
           "is_starter": true,
-          "grid_position": "3:1"
+          "grid_position": "2:3"
+        },
+        {
+          "id": "214527",
+          "name": "Nicolas Bürgy",
+          "number": 5,
+          "position": "DF",
+          "is_starter": true,
+          "grid_position": "2:4"
         },
         {
           "id": "334167",
@@ -30439,12 +30937,20 @@
           "number": 13,
           "position": "MF",
           "is_starter": true,
-          "grid_position": "3:2"
+          "grid_position": "3:1"
         },
         {
           "id": "305610",
           "name": "Nico Maier",
           "number": 30,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "3:2"
+        },
+        {
+          "id": "271429",
+          "name": "Justin Roth",
+          "number": 16,
           "position": "MF",
           "is_starter": true,
           "grid_position": "3:3"
@@ -30458,17 +30964,17 @@
           "grid_position": "3:4"
         },
         {
-          "id": "259023",
-          "name": "Brighton Labeau",
-          "number": 96,
+          "id": "380351",
+          "name": "Furkan Dursun",
+          "number": 9,
           "position": "FW",
           "is_starter": true,
           "grid_position": "4:1"
         },
         {
-          "id": "380351",
-          "name": "Furkan Dursun",
-          "number": 9,
+          "id": "259023",
+          "name": "Brighton Labeau",
+          "number": 96,
           "position": "FW",
           "is_starter": true,
           "grid_position": "4:2"
@@ -30484,28 +30990,12 @@
           "grid_position": "1:1"
         },
         {
-          "id": "305459",
-          "name": "Maksim Paskotši",
-          "number": 3,
-          "position": "DF",
-          "is_starter": true,
-          "grid_position": "2:1"
-        },
-        {
-          "id": "308143",
-          "name": "Matisse Samoise",
-          "number": 18,
-          "position": "DF",
-          "is_starter": true,
-          "grid_position": "2:2"
-        },
-        {
           "id": "240517",
           "name": "Siebe van der Heyden",
           "number": 44,
           "position": "DF",
           "is_starter": true,
-          "grid_position": "2:3"
+          "grid_position": "2:1"
         },
         {
           "id": "310801",
@@ -30513,12 +31003,28 @@
           "number": 20,
           "position": "DF",
           "is_starter": true,
+          "grid_position": "2:2"
+        },
+        {
+          "id": "305459",
+          "name": "Maksim Paskotši",
+          "number": 3,
+          "position": "DF",
+          "is_starter": true,
+          "grid_position": "2:3"
+        },
+        {
+          "id": "308143",
+          "name": "Matisse Samoise",
+          "number": 18,
+          "position": "DF",
+          "is_starter": true,
           "grid_position": "2:4"
         },
         {
-          "id": "299294",
-          "name": "Abdelkahar Kadri",
-          "number": 37,
+          "id": "313240",
+          "name": "Mathias Delorge-Knieper",
+          "number": 17,
           "position": "MF",
           "is_starter": true,
           "grid_position": "3:1"
@@ -30532,17 +31038,17 @@
           "grid_position": "3:2"
         },
         {
-          "id": "313240",
-          "name": "Mathias Delorge-Knieper",
-          "number": 17,
+          "id": "299294",
+          "name": "Abdelkahar Kadri",
+          "number": 37,
           "position": "MF",
           "is_starter": true,
           "grid_position": "3:3"
         },
         {
-          "id": "399631",
-          "name": "Hyllarion Goore",
-          "number": 45,
+          "id": "325338",
+          "name": "Momodou Sonko",
+          "number": 11,
           "position": "FW",
           "is_starter": true,
           "grid_position": "4:1"
@@ -30556,9 +31062,9 @@
           "grid_position": "4:2"
         },
         {
-          "id": "325338",
-          "name": "Momodou Sonko",
-          "number": 11,
+          "id": "399631",
+          "name": "Hyllarion Goore",
+          "number": 45,
           "position": "FW",
           "is_starter": true,
           "grid_position": "4:3"
@@ -30569,10 +31075,38 @@
       "events": [],
       "stats": [
         {
-          "key": "goalAssists",
-          "label_ar": "صناعة الأهداف",
-          "home": 1.0,
+          "key": "possessionPct",
+          "label_ar": "الاستحواذ",
+          "home": 29.5,
+          "away": 70.5,
+          "unit": "%"
+        },
+        {
+          "key": "totalShots",
+          "label_ar": "التسديدات",
+          "home": 0.0,
+          "away": 7.0,
+          "unit": ""
+        },
+        {
+          "key": "shotsOnTarget",
+          "label_ar": "على المرمى",
+          "home": 0.0,
+          "away": 3.0,
+          "unit": ""
+        },
+        {
+          "key": "wonCorners",
+          "label_ar": "الركنيات",
+          "home": 0.0,
           "away": 2.0,
+          "unit": ""
+        },
+        {
+          "key": "foulsCommitted",
+          "label_ar": "الأخطاء",
+          "home": 4.0,
+          "away": 0.0,
           "unit": ""
         }
       ],
@@ -31068,16 +31602,16 @@
         "round": null,
         "logo_url": "https://a.espncdn.com/i/leaguelogos/soccer/500/20296.png"
       },
-      "status": "SCHEDULED",
-      "status_label_ar": "لم تبدأ",
+      "status": "IN_PLAY",
+      "status_label_ar": "مباشر الآن",
       "kickoff_time_utc": "2026-12-10T20:00:00Z",
       "kickoff_time_local": "23:00",
       "kickoff_date_local": "2026-12-10",
       "home_score": 0,
       "away_score": 0,
-      "elapsed_time": null,
-      "live_minute_label": null,
-      "countdown_seconds": 0,
+      "elapsed_time": 15,
+      "live_minute_label": "15'",
+      "countdown_seconds": null,
       "competition_subtitle": "دوري المؤتمر الأوروبي",
       "is_admin_override": false,
       "channel": "beIN SPORTS 4 HD",
@@ -31124,25 +31658,25 @@
           "grid_position": "1:1"
         },
         {
-          "id": "214373",
-          "name": "Jacob Andersen",
-          "number": 26,
-          "position": "DF",
-          "is_starter": true,
-          "grid_position": "2:1"
-        },
-        {
           "id": "279135",
           "name": "Colin Rösler",
           "number": 25,
           "position": "DF",
           "is_starter": true,
-          "grid_position": "2:2"
+          "grid_position": "2:1"
         },
         {
           "id": "383942",
           "name": "Luka Callo",
           "number": 33,
+          "position": "DF",
+          "is_starter": true,
+          "grid_position": "2:2"
+        },
+        {
+          "id": "214373",
+          "name": "Jacob Andersen",
+          "number": 26,
           "position": "DF",
           "is_starter": true,
           "grid_position": "2:3"
@@ -31156,17 +31690,17 @@
           "grid_position": "3:1"
         },
         {
-          "id": "287274",
-          "name": "Magnus Knudsen",
-          "number": 4,
+          "id": "265366",
+          "name": "Gift Links",
+          "number": 11,
           "position": "MF",
           "is_starter": true,
           "grid_position": "3:2"
         },
         {
-          "id": "265366",
-          "name": "Gift Links",
-          "number": 11,
+          "id": "287274",
+          "name": "Magnus Knudsen",
+          "number": 4,
           "position": "MF",
           "is_starter": true,
           "grid_position": "3:3"
@@ -31180,17 +31714,17 @@
           "grid_position": "3:4"
         },
         {
-          "id": "398701",
-          "name": "James Bogere",
-          "number": 28,
+          "id": "307481",
+          "name": "Kristian Malt Arnstad",
+          "number": 10,
           "position": "FW",
           "is_starter": true,
           "grid_position": "4:1"
         },
         {
-          "id": "307481",
-          "name": "Kristian Malt Arnstad",
-          "number": 10,
+          "id": "398701",
+          "name": "James Bogere",
+          "number": 28,
           "position": "FW",
           "is_starter": true,
           "grid_position": "4:2"
@@ -31222,17 +31756,17 @@
           "grid_position": "2:1"
         },
         {
-          "id": "358436",
-          "name": "Michal Rosiak",
-          "number": 2,
+          "id": "169050",
+          "name": "Robin Pröpper",
+          "number": 3,
           "position": "DF",
           "is_starter": true,
           "grid_position": "2:2"
         },
         {
-          "id": "169050",
-          "name": "Robin Pröpper",
-          "number": 3,
+          "id": "358436",
+          "name": "Michal Rosiak",
+          "number": 2,
           "position": "DF",
           "is_starter": true,
           "grid_position": "2:3"
@@ -31246,12 +31780,28 @@
           "grid_position": "2:4"
         },
         {
+          "id": "345579",
+          "name": "Daouda Weidmann",
+          "number": 8,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "3:1"
+        },
+        {
           "id": "290517",
           "name": "Ramiz Zerrouki",
           "number": 6,
           "position": "MF",
           "is_starter": true,
-          "grid_position": "3:1"
+          "grid_position": "3:2"
+        },
+        {
+          "id": "379956",
+          "name": "Sondre Ørjasaeter",
+          "number": 27,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "4:1"
         },
         {
           "id": "324583",
@@ -31259,28 +31809,12 @@
           "number": 10,
           "position": "MF",
           "is_starter": true,
-          "grid_position": "3:2"
+          "grid_position": "4:2"
         },
         {
           "id": "304905",
           "name": "Daan Rots",
           "number": 11,
-          "position": "MF",
-          "is_starter": true,
-          "grid_position": "4:1"
-        },
-        {
-          "id": "345579",
-          "name": "Daouda Weidmann",
-          "number": 8,
-          "position": "MF",
-          "is_starter": true,
-          "grid_position": "4:2"
-        },
-        {
-          "id": "379956",
-          "name": "Sondre Ørjasaeter",
-          "number": 27,
           "position": "MF",
           "is_starter": true,
           "grid_position": "4:3"
@@ -31296,13 +31830,50 @@
       ],
       "home_formation": "3-4-3",
       "away_formation": "4-2-3-1",
-      "events": [],
+      "events": [
+        {
+          "id": "56296847",
+          "minute": 7,
+          "type": "yellow_card",
+          "player_name": "Robin Pröpper",
+          "team_id": "152",
+          "description_ar": "بطاقة صفراء"
+        }
+      ],
       "stats": [
         {
-          "key": "goalAssists",
-          "label_ar": "صناعة الأهداف",
-          "home": 3.0,
-          "away": 8.0,
+          "key": "possessionPct",
+          "label_ar": "الاستحواذ",
+          "home": 44.9,
+          "away": 55.1,
+          "unit": "%"
+        },
+        {
+          "key": "totalShots",
+          "label_ar": "التسديدات",
+          "home": 0.0,
+          "away": 3.0,
+          "unit": ""
+        },
+        {
+          "key": "shotsOnTarget",
+          "label_ar": "على المرمى",
+          "home": 0.0,
+          "away": 3.0,
+          "unit": ""
+        },
+        {
+          "key": "wonCorners",
+          "label_ar": "الركنيات",
+          "home": 0.0,
+          "away": 0.0,
+          "unit": ""
+        },
+        {
+          "key": "foulsCommitted",
+          "label_ar": "الأخطاء",
+          "home": 1.0,
+          "away": 4.0,
           "unit": ""
         }
       ],
@@ -31807,7 +32378,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 56374,
+      "countdown_seconds": 55472,
       "competition_subtitle": "دوري روشن السعودي",
       "is_admin_override": false,
       "channel": "SSC EXTRA 1 HD",
@@ -32097,7 +32668,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 67774,
+      "countdown_seconds": 66872,
       "competition_subtitle": "دوري روشن السعودي",
       "is_admin_override": false,
       "channel": "SSC 1 HD",
@@ -32387,7 +32958,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 75574,
+      "countdown_seconds": 74672,
       "competition_subtitle": "سوبر ليغ التركي",
       "is_admin_override": false,
       "channel": "beIN SPORTS 4 HD",
@@ -32677,7 +33248,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 77374,
+      "countdown_seconds": 76472,
       "competition_subtitle": "دوري روشن السعودي",
       "is_admin_override": false,
       "channel": "SSC 1 HD",
@@ -32967,7 +33538,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 84574,
+      "countdown_seconds": 83672,
       "competition_subtitle": "الدوري الألماني",
       "is_admin_override": false,
       "channel": "beIN SPORTS 5 HD",
@@ -33257,7 +33828,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 85474,
+      "countdown_seconds": 84572,
       "competition_subtitle": "الدوري الإيطالي",
       "is_admin_override": false,
       "channel": "AD SPORTS Premium 2",
@@ -33573,7 +34144,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 85474,
+      "countdown_seconds": 84572,
       "competition_subtitle": "الدوري الفرنسي",
       "is_admin_override": false,
       "channel": "beIN SPORTS 2 HD",
@@ -33863,7 +34434,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 86374,
+      "countdown_seconds": 85472,
       "competition_subtitle": "الدوري الإسباني",
       "is_admin_override": false,
       "channel": "beIN SPORTS 1 HD",
@@ -34179,7 +34750,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 138574,
+      "countdown_seconds": 137672,
       "competition_subtitle": "سوبر ليغ التركي",
       "is_admin_override": false,
       "channel": "beIN CONNECT",
@@ -34226,7 +34797,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 146374,
+      "countdown_seconds": 145472,
       "competition_subtitle": "دوري روشن السعودي",
       "is_admin_override": false,
       "channel": "SSC 2 HD",
@@ -34273,7 +34844,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 147574,
+      "countdown_seconds": 146672,
       "competition_subtitle": "الدوري الإسباني",
       "is_admin_override": false,
       "channel": "beIN SPORTS 2 HD",
@@ -34320,7 +34891,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 147574,
+      "countdown_seconds": 146672,
       "competition_subtitle": "سوبر ليغ التركي",
       "is_admin_override": false,
       "channel": "beIN SPORTS 4 HD",
@@ -34367,7 +34938,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 151174,
+      "countdown_seconds": 150272,
       "competition_subtitle": "الدوري الإيطالي",
       "is_admin_override": false,
       "channel": "AD SPORTS Premium 2",
@@ -34414,7 +34985,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 152674,
+      "countdown_seconds": 151772,
       "competition_subtitle": "دوري روشن السعودي",
       "is_admin_override": false,
       "channel": "SSC 2 HD",
@@ -34461,7 +35032,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 152974,
+      "countdown_seconds": 152072,
       "competition_subtitle": "الدوري الألماني",
       "is_admin_override": false,
       "channel": "beIN SPORTS 4 HD",
@@ -34524,7 +35095,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 152974,
+      "countdown_seconds": 152072,
       "competition_subtitle": "الدوري الألماني",
       "is_admin_override": false,
       "channel": "beIN SPORTS 4 HD",
@@ -34571,7 +35142,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 152974,
+      "countdown_seconds": 152072,
       "competition_subtitle": "الدوري الألماني",
       "is_admin_override": false,
       "channel": "beIN SPORTS 5 HD",
@@ -34618,7 +35189,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 152974,
+      "countdown_seconds": 152072,
       "competition_subtitle": "الدوري الألماني",
       "is_admin_override": false,
       "channel": "beIN SPORTS 4 HD",
@@ -34681,7 +35252,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 154774,
+      "countdown_seconds": 153872,
       "competition_subtitle": "الدوري الإنجليزي الممتاز",
       "is_admin_override": false,
       "channel": "beIN SPORTS 1 HD",
@@ -34766,7 +35337,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 154774,
+      "countdown_seconds": 153872,
       "competition_subtitle": "الدوري الإنجليزي الممتاز",
       "is_admin_override": false,
       "channel": "beIN SPORTS 2 HD",
@@ -34813,7 +35384,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 154774,
+      "countdown_seconds": 153872,
       "competition_subtitle": "الدوري الإنجليزي الممتاز",
       "is_admin_override": false,
       "channel": "beIN SPORTS 2 HD",
@@ -34860,7 +35431,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 155674,
+      "countdown_seconds": 154772,
       "competition_subtitle": "الدوري الإسباني",
       "is_admin_override": false,
       "channel": "beIN SPORTS 1 HD",
@@ -34907,7 +35478,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 158374,
+      "countdown_seconds": 157472,
       "competition_subtitle": "سوبر ليغ التركي",
       "is_admin_override": false,
       "channel": "beIN SPORTS 4 HD",
@@ -34954,7 +35525,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 159274,
+      "countdown_seconds": 158372,
       "competition_subtitle": "الدوري الفرنسي",
       "is_admin_override": false,
       "channel": "beIN SPORTS 4 HD",
@@ -35039,7 +35610,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 161974,
+      "countdown_seconds": 161072,
       "competition_subtitle": "الدوري الإيطالي",
       "is_admin_override": false,
       "channel": "AD SPORTS Premium 2",
@@ -35086,7 +35657,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 163774,
+      "countdown_seconds": 162872,
       "competition_subtitle": "الدوري الإنجليزي الممتاز",
       "is_admin_override": false,
       "channel": "beIN SPORTS 1 HD",
@@ -35171,7 +35742,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 163774,
+      "countdown_seconds": 162872,
       "competition_subtitle": "الدوري الإسباني",
       "is_admin_override": false,
       "channel": "beIN SPORTS 3 HD",
@@ -35234,7 +35805,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 163774,
+      "countdown_seconds": 162872,
       "competition_subtitle": "الدوري الألماني",
       "is_admin_override": false,
       "channel": "beIN SPORTS 4 HD",
@@ -35281,7 +35852,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 163774,
+      "countdown_seconds": 162872,
       "competition_subtitle": "دوري روشن السعودي",
       "is_admin_override": false,
       "channel": "SSC 1 HD",
@@ -35328,7 +35899,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 169174,
+      "countdown_seconds": 168272,
       "competition_subtitle": "كأس الكونفيدرالية الأفريقية",
       "is_admin_override": false,
       "channel": "beIN SPORTS HD 2",
@@ -35375,7 +35946,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 171874,
+      "countdown_seconds": 170972,
       "competition_subtitle": "الدوري الإيطالي",
       "is_admin_override": false,
       "channel": "StarzPlay",
@@ -35422,7 +35993,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 171874,
+      "countdown_seconds": 170972,
       "competition_subtitle": "الدوري الفرنسي",
       "is_admin_override": false,
       "channel": "beIN SPORTS 2 HD",
@@ -35469,7 +36040,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 171874,
+      "countdown_seconds": 170972,
       "competition_subtitle": "الدوري الفرنسي",
       "is_admin_override": false,
       "channel": "beIN SPORTS 2 HD",
@@ -35516,7 +36087,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 171874,
+      "countdown_seconds": 170972,
       "competition_subtitle": "الدوري الفرنسي",
       "is_admin_override": false,
       "channel": "beIN SPORTS 4 HD",
@@ -35563,7 +36134,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 171874,
+      "countdown_seconds": 170972,
       "competition_subtitle": "الدوري الفرنسي",
       "is_admin_override": false,
       "channel": "beIN SPORTS 4 HD",
@@ -35610,7 +36181,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 172774,
+      "countdown_seconds": 171872,
       "competition_subtitle": "الدوري الإسباني",
       "is_admin_override": false,
       "channel": "beIN SPORTS 3 HD",

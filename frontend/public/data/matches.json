@@ -2,7 +2,7 @@
   "date": "2026-12-11",
   "timezone": "Asia/Riyadh",
   "timezone_label_ar": "بتوقيت مكة المكرمة",
-  "updated_at": "2026-12-11T19:00:24.680191Z",
+  "updated_at": "2026-12-11T19:15:28.678576Z",
   "count": 108,
   "matches": [
     {
@@ -362,28 +362,6 @@
       "standings": [],
       "highlight_videos": [
         {
-          "video_id": "gg-D8NRSNlI",
-          "title": "GOALS | Arsenal 2-4 Real Madrid | Champions League",
-          "channel_name": "Real Madrid",
-          "channel_handle": "@realmadrid",
-          "embeddable": true,
-          "embed_url": "https://www.youtube.com/embed/gg-D8NRSNlI",
-          "watch_url": "https://www.youtube.com/watch?v=gg-D8NRSNlI",
-          "thumbnail_url": "https://i4.ytimg.com/vi/gg-D8NRSNlI/hqdefault.jpg",
-          "published_at": "2026-12-10T18:00:35+00:00"
-        },
-        {
-          "video_id": "ijx6_HKCjB4",
-          "title": "HIGHLIGHTS | Arsenal 2-4 Real Madrid | Champions League",
-          "channel_name": "Real Madrid",
-          "channel_handle": "@realmadrid",
-          "embeddable": true,
-          "embed_url": "https://www.youtube.com/embed/ijx6_HKCjB4",
-          "watch_url": "https://www.youtube.com/watch?v=ijx6_HKCjB4",
-          "thumbnail_url": "https://i2.ytimg.com/vi/ijx6_HKCjB4/hqdefault.jpg",
-          "published_at": "2026-12-09T23:51:17+00:00"
-        },
-        {
           "video_id": "qH465jazen0",
           "title": "Highlights l Arsenal vs Real Madrid (2-4) l Champions League",
           "channel_name": "Arsenal",
@@ -393,11 +371,33 @@
           "watch_url": "https://www.youtube.com/watch?v=qH465jazen0",
           "thumbnail_url": "https://i2.ytimg.com/vi/qH465jazen0/hqdefault.jpg",
           "published_at": "2026-12-10T00:01:00+00:00"
+        },
+        {
+          "video_id": "6l0RtE1w1gk",
+          "title": "AMAZING ARSENAL GOAL VS REAL MADRID",
+          "channel_name": "Arsenal",
+          "channel_handle": "@Arsenal",
+          "embeddable": true,
+          "embed_url": "https://www.youtube.com/embed/6l0RtE1w1gk",
+          "watch_url": "https://www.youtube.com/watch?v=6l0RtE1w1gk",
+          "thumbnail_url": "https://i3.ytimg.com/vi/6l0RtE1w1gk/hqdefault.jpg",
+          "published_at": "2026-12-09T09:19:22+00:00"
+        },
+        {
+          "video_id": "gg-D8NRSNlI",
+          "title": "GOALS | Arsenal 2-4 Real Madrid | Champions League",
+          "channel_name": "Real Madrid",
+          "channel_handle": "@realmadrid",
+          "embeddable": true,
+          "embed_url": "https://www.youtube.com/embed/gg-D8NRSNlI",
+          "watch_url": "https://www.youtube.com/watch?v=gg-D8NRSNlI",
+          "thumbnail_url": "https://i4.ytimg.com/vi/gg-D8NRSNlI/hqdefault.jpg",
+          "published_at": "2026-12-10T18:00:35+00:00"
         }
       ],
-      "highlight_embed_url": "https://www.youtube.com/embed/gg-D8NRSNlI",
-      "highlight_thumbnail_url": "https://i4.ytimg.com/vi/gg-D8NRSNlI/hqdefault.jpg",
-      "highlight_published_at": "2026-12-10T18:00:35+00:00"
+      "highlight_embed_url": "https://www.youtube.com/embed/qH465jazen0",
+      "highlight_thumbnail_url": "https://i2.ytimg.com/vi/qH465jazen0/hqdefault.jpg",
+      "highlight_published_at": "2026-12-10T00:01:00+00:00"
     },
     {
       "id": "401915368",
@@ -4442,10 +4442,10 @@
       "kickoff_time_utc": "2026-12-11T17:30:00Z",
       "kickoff_time_local": "20:30",
       "kickoff_date_local": "2026-12-11",
-      "home_score": 0,
+      "home_score": 1,
       "away_score": 1,
-      "elapsed_time": 67,
-      "live_minute_label": "67'",
+      "elapsed_time": 82,
+      "live_minute_label": "82'",
       "countdown_seconds": null,
       "competition_subtitle": "دوري روشن السعودي",
       "is_admin_override": false,
@@ -4701,42 +4701,74 @@
           "player_name": "Steven Bergwijn",
           "team_id": "2276",
           "description_ar": "بطاقة صفراء"
+        },
+        {
+          "id": "56327823",
+          "minute": 69,
+          "type": "yellow_card",
+          "player_name": "Ahmed Sharahili",
+          "team_id": "2276",
+          "description_ar": "بطاقة صفراء"
+        },
+        {
+          "id": "56327847",
+          "minute": 69,
+          "type": "substitution",
+          "player_name": "Youssef En-Nesyri",
+          "team_id": "2276",
+          "description_ar": "تبديل • خروج George Ilenikhena"
+        },
+        {
+          "id": "56328205",
+          "minute": 80,
+          "type": "goal",
+          "player_name": "Steven Bergwijn",
+          "team_id": "2276",
+          "description_ar": "هدف"
+        },
+        {
+          "id": "56328246",
+          "minute": 81,
+          "type": "substitution",
+          "player_name": "Jan-Carlo Simic",
+          "team_id": "2276",
+          "description_ar": "تبديل • خروج Ahmed Sharahili"
         }
       ],
       "stats": [
         {
           "key": "possessionPct",
           "label_ar": "الاستحواذ",
-          "home": 67.7,
-          "away": 32.3,
+          "home": 64.9,
+          "away": 35.1,
           "unit": "%"
         },
         {
           "key": "totalShots",
           "label_ar": "التسديدات",
-          "home": 16.0,
-          "away": 7.0,
+          "home": 19.0,
+          "away": 10.0,
           "unit": ""
         },
         {
           "key": "shotsOnTarget",
           "label_ar": "على المرمى",
-          "home": 4.0,
-          "away": 3.0,
+          "home": 5.0,
+          "away": 4.0,
           "unit": ""
         },
         {
           "key": "wonCorners",
           "label_ar": "الركنيات",
-          "home": 11.0,
-          "away": 2.0,
+          "home": 14.0,
+          "away": 4.0,
           "unit": ""
         },
         {
           "key": "foulsCommitted",
           "label_ar": "الأخطاء",
-          "home": 9.0,
-          "away": 14.0,
+          "home": 10.0,
+          "away": 15.0,
           "unit": ""
         }
       ],
@@ -5023,7 +5055,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 1775,
+      "countdown_seconds": 871,
       "competition_subtitle": "الدوري الألماني",
       "is_admin_override": false,
       "channel": "beIN SPORTS 5 HD",
@@ -5042,7 +5074,7 @@
           "sandbox": "allow-forms allow-same-origin allow-scripts allow-presentation"
         },
         {
-          "id": "alba_live_bein-sports-hd-5_2",
+          "id": "alba_bein-sports-hd-5_1",
           "server_name": "سيرفر 2 - مشغل AlbaPlayer (احتياطي)",
           "url": "https://26.shootinggames1.com/albaplayer/bein-sports-hd-5/",
           "type": "iframe",
@@ -5510,7 +5542,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 2675,
+      "countdown_seconds": 1771,
       "competition_subtitle": "الدوري الإيطالي",
       "is_admin_override": false,
       "channel": "AD SPORTS Premium 2",
@@ -5521,20 +5553,12 @@
       "servers": [],
       "home_lineup": [
         {
-          "id": "263508",
-          "name": "Bayo Youssouf",
-          "number": 15,
-          "position": "DF",
-          "is_starter": true,
-          "grid_position": "1:1"
-        },
-        {
           "id": "295476",
           "name": "Maduka Okoye",
           "number": 40,
-          "position": "DF",
+          "position": "GK",
           "is_starter": true,
-          "grid_position": "1:2"
+          "grid_position": "1:1"
         },
         {
           "id": "261066",
@@ -5542,47 +5566,7 @@
           "number": 28,
           "position": "DF",
           "is_starter": true,
-          "grid_position": "1:3"
-        },
-        {
-          "id": "193919",
-          "name": "Hassane Kamara",
-          "number": 11,
-          "position": "DF",
-          "is_starter": true,
           "grid_position": "2:1"
-        },
-        {
-          "id": "270817",
-          "name": "Jurgen Ekkelenkamp",
-          "number": 32,
-          "position": "DF",
-          "is_starter": true,
-          "grid_position": "2:2"
-        },
-        {
-          "id": "221436",
-          "name": "Mërgim Vojvoda",
-          "number": 23,
-          "position": "DF",
-          "is_starter": true,
-          "grid_position": "2:3"
-        },
-        {
-          "id": "251388",
-          "name": "Nicolò Zaniolo",
-          "number": 10,
-          "position": "DF",
-          "is_starter": true,
-          "grid_position": "2:4"
-        },
-        {
-          "id": "219725",
-          "name": "Sandi Lovric",
-          "number": 4,
-          "position": "DF",
-          "is_starter": true,
-          "grid_position": "2:5"
         },
         {
           "id": "118444",
@@ -5590,7 +5574,7 @@
           "number": 5,
           "position": "DF",
           "is_starter": true,
-          "grid_position": "3:1"
+          "grid_position": "2:2"
         },
         {
           "id": "342837",
@@ -5598,20 +5582,157 @@
           "number": 14,
           "position": "DF",
           "is_starter": true,
+          "grid_position": "2:3"
+        },
+        {
+          "id": "193919",
+          "name": "Hassane Kamara",
+          "number": 11,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "3:1"
+        },
+        {
+          "id": "270817",
+          "name": "Jurgen Ekkelenkamp",
+          "number": 32,
+          "position": "MF",
+          "is_starter": true,
           "grid_position": "3:2"
         },
         {
           "id": "237055",
           "name": "Jesper Karlström",
           "number": 8,
-          "position": "DF",
+          "position": "MF",
           "is_starter": true,
           "grid_position": "3:3"
+        },
+        {
+          "id": "221436",
+          "name": "Mërgim Vojvoda",
+          "number": 23,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "3:4"
+        },
+        {
+          "id": "219725",
+          "name": "Sandi Lovric",
+          "number": 4,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "3:5"
+        },
+        {
+          "id": "263508",
+          "name": "Bayo Youssouf",
+          "number": 15,
+          "position": "FW",
+          "is_starter": true,
+          "grid_position": "4:1"
+        },
+        {
+          "id": "251388",
+          "name": "Nicolò Zaniolo",
+          "number": 10,
+          "position": "FW",
+          "is_starter": true,
+          "grid_position": "4:2"
         }
       ],
-      "away_lineup": [],
+      "away_lineup": [
+        {
+          "id": "325056",
+          "name": "Lorenzo Palmisani",
+          "number": 22,
+          "position": "GK",
+          "is_starter": true,
+          "grid_position": "1:1"
+        },
+        {
+          "id": "315213",
+          "name": "Anthony Oyono",
+          "number": 20,
+          "position": "DF",
+          "is_starter": true,
+          "grid_position": "2:1"
+        },
+        {
+          "id": "346974",
+          "name": "Gabriele Bracaglia",
+          "number": 79,
+          "position": "DF",
+          "is_starter": true,
+          "grid_position": "2:2"
+        },
+        {
+          "id": "333598",
+          "name": "Giorgio Cittadini",
+          "number": 2,
+          "position": "DF",
+          "is_starter": true,
+          "grid_position": "2:3"
+        },
+        {
+          "id": "300001",
+          "name": "Ilario Monterisi",
+          "number": 30,
+          "position": "DF",
+          "is_starter": true,
+          "grid_position": "2:4"
+        },
+        {
+          "id": "346840",
+          "name": "Patrizio Masini",
+          "number": 73,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "3:1"
+        },
+        {
+          "id": "238296",
+          "name": "Romano Schmid",
+          "number": 10,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "3:2"
+        },
+        {
+          "id": "252447",
+          "name": "Alessio Zerbin",
+          "number": 24,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "4:1"
+        },
+        {
+          "id": "356536",
+          "name": "Farès Ghedjemis",
+          "number": 7,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "4:2"
+        },
+        {
+          "id": "236038",
+          "name": "Giacomo Calo",
+          "number": 14,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "4:3"
+        },
+        {
+          "id": "306390",
+          "name": "Tomas Bobcek",
+          "number": 89,
+          "position": "FW",
+          "is_starter": true,
+          "grid_position": "5:1"
+        }
+      ],
       "home_formation": "3-5-2",
-      "away_formation": null,
+      "away_formation": "4-2-3-1",
       "events": [],
       "stats": [
         {
@@ -5915,7 +6036,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 2675,
+      "countdown_seconds": 1771,
       "competition_subtitle": "الدوري الفرنسي",
       "is_admin_override": false,
       "channel": "Bein Sports HD2",
@@ -5925,8 +6046,17 @@
       "has_stream": true,
       "servers": [
         {
+          "id": "srv_clean_bein-sports-hd-2",
+          "server_name": "سيرفر 1 الرئيسي - البث المباشر (FHD)",
+          "url": "https://22222222blogssimo.blogspot.com/p/live2.html",
+          "type": "iframe",
+          "is_active": true,
+          "quality": "1080p",
+          "sandbox": "allow-forms allow-same-origin allow-scripts allow-presentation"
+        },
+        {
           "id": "alba_live_bein-sports-hd-2_1",
-          "server_name": "سيرفر 1 - مشغل AlbaPlayer (الأساسي)",
+          "server_name": "سيرفر 2 - مشغل AlbaPlayer (الأساسي)",
           "url": "https://27.shootinggames1.com/albaplayer/bein-sports-hd-2/",
           "type": "iframe",
           "is_active": true,
@@ -5934,7 +6064,7 @@
           "sandbox": "allow-forms allow-same-origin allow-scripts allow-presentation"
         },
         {
-          "id": "alba_live_bein-sports-hd-2_2",
+          "id": "alba_bein-sports-hd-2_1",
           "server_name": "سيرفر 2 - مشغل AlbaPlayer (احتياطي)",
           "url": "https://26.shootinggames1.com/albaplayer/bein-sports-hd-2/",
           "type": "iframe",
@@ -6402,7 +6532,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 3575,
+      "countdown_seconds": 2671,
       "competition_subtitle": "الدوري الإسباني",
       "is_admin_override": false,
       "channel": "beIN SPORTS HD 1",
@@ -6430,8 +6560,8 @@
           "sandbox": "allow-forms allow-same-origin allow-scripts allow-presentation"
         },
         {
-          "id": "alba_live_bein-sports-hd-1_2",
-          "server_name": "سيرفر 3 - مشغل AlbaPlayer (احتياطي)",
+          "id": "alba_bein-sports-hd-1_1",
+          "server_name": "سيرفر 2 - مشغل AlbaPlayer (احتياطي)",
           "url": "https://26.shootinggames1.com/albaplayer/bein-sports-hd-1/",
           "type": "iframe",
           "is_active": true,
@@ -6439,10 +6569,188 @@
           "sandbox": "allow-forms allow-same-origin allow-scripts allow-presentation"
         }
       ],
-      "home_lineup": [],
-      "away_lineup": [],
-      "home_formation": null,
-      "away_formation": null,
+      "home_lineup": [
+        {
+          "id": "173749",
+          "name": "Matías Dituro",
+          "number": 1,
+          "position": "GK",
+          "is_starter": true,
+          "grid_position": "1:1"
+        },
+        {
+          "id": "371608",
+          "name": "Buba Sangaré",
+          "number": 2,
+          "position": "DF",
+          "is_starter": true,
+          "grid_position": "2:1"
+        },
+        {
+          "id": "167297",
+          "name": "Pedro Bigas",
+          "number": 6,
+          "position": "DF",
+          "is_starter": true,
+          "grid_position": "2:2"
+        },
+        {
+          "id": "323286",
+          "name": "Roy Revivo",
+          "number": 3,
+          "position": "DF",
+          "is_starter": true,
+          "grid_position": "2:3"
+        },
+        {
+          "id": "265995",
+          "name": "Víctor Chust",
+          "number": 23,
+          "position": "DF",
+          "is_starter": true,
+          "grid_position": "2:4"
+        },
+        {
+          "id": "273424",
+          "name": "Gonzalo Villar",
+          "number": 12,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "3:1"
+        },
+        {
+          "id": "301406",
+          "name": "Marc Aguado",
+          "number": 8,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "3:2"
+        },
+        {
+          "id": "340677",
+          "name": "Martim Neto",
+          "number": 16,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "3:3"
+        },
+        {
+          "id": "301684",
+          "name": "Fer Niño",
+          "number": 14,
+          "position": "FW",
+          "is_starter": true,
+          "grid_position": "4:1"
+        },
+        {
+          "id": "297358",
+          "name": "Germán Valera",
+          "number": 11,
+          "position": "FW",
+          "is_starter": true,
+          "grid_position": "4:2"
+        },
+        {
+          "id": "259916",
+          "name": "José Antonio Morente",
+          "number": 20,
+          "position": "FW",
+          "is_starter": true,
+          "grid_position": "4:3"
+        }
+      ],
+      "away_lineup": [
+        {
+          "id": "159135",
+          "name": "Odisseas Vlachodimos",
+          "number": 1,
+          "position": "GK",
+          "is_starter": true,
+          "grid_position": "1:1"
+        },
+        {
+          "id": "332246",
+          "name": "Andrés Castrín",
+          "number": 5,
+          "position": "DF",
+          "is_starter": true,
+          "grid_position": "2:1"
+        },
+        {
+          "id": "334163",
+          "name": "Enrique Salas",
+          "number": 4,
+          "position": "DF",
+          "is_starter": true,
+          "grid_position": "2:2"
+        },
+        {
+          "id": "222037",
+          "name": "Gabriel Suazo",
+          "number": 17,
+          "position": "DF",
+          "is_starter": true,
+          "grid_position": "2:3"
+        },
+        {
+          "id": "279738",
+          "name": "Juan Iglesias",
+          "number": 2,
+          "position": "DF",
+          "is_starter": true,
+          "grid_position": "2:4"
+        },
+        {
+          "id": "288900",
+          "name": "Felix Correia",
+          "number": 20,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "3:1"
+        },
+        {
+          "id": "277307",
+          "name": "Youssouf Fofana",
+          "number": 24,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "3:2"
+        },
+        {
+          "id": "258923",
+          "name": "Giorgi Kochorashvili",
+          "number": 8,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "4:1"
+        },
+        {
+          "id": "282289",
+          "name": "Lucien Agoumé",
+          "number": 6,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "4:2"
+        },
+        {
+          "id": "259513",
+          "name": "Rubén Vargas",
+          "number": 11,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "4:3"
+        },
+        {
+          "id": "323033",
+          "name": "Lucas Stassin",
+          "number": 19,
+          "position": "FW",
+          "is_starter": true,
+          "grid_position": "5:1"
+        }
+      ],
+      "home_formation": "4-3-3",
+      "away_formation": "4-2-3-1",
       "events": [],
       "stats": [
         {
@@ -6773,7 +7081,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 55775,
+      "countdown_seconds": 54871,
       "competition_subtitle": "سوبر ليغ التركي",
       "is_admin_override": false,
       "channel": "beIN CONNECT",
@@ -7063,7 +7371,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 63575,
+      "countdown_seconds": 62671,
       "competition_subtitle": "دوري روشن السعودي",
       "is_admin_override": false,
       "channel": "SSC 2 HD",
@@ -7353,7 +7661,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 64775,
+      "countdown_seconds": 63871,
       "competition_subtitle": "الدوري الإسباني",
       "is_admin_override": false,
       "channel": "beIN SPORTS 2 HD",
@@ -7669,7 +7977,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 64775,
+      "countdown_seconds": 63871,
       "competition_subtitle": "سوبر ليغ التركي",
       "is_admin_override": false,
       "channel": "beIN SPORTS 4 HD",
@@ -7959,7 +8267,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 68375,
+      "countdown_seconds": 67471,
       "competition_subtitle": "الدوري الإيطالي",
       "is_admin_override": false,
       "channel": "AD SPORTS Premium 2",
@@ -8275,7 +8583,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 69875,
+      "countdown_seconds": 68971,
       "competition_subtitle": "دوري روشن السعودي",
       "is_admin_override": false,
       "channel": "SSC 2 HD",
@@ -8565,7 +8873,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 70175,
+      "countdown_seconds": 69271,
       "competition_subtitle": "الدوري الألماني",
       "is_admin_override": false,
       "channel": "beIN SPORTS 4 HD",
@@ -8855,7 +9163,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 70175,
+      "countdown_seconds": 69271,
       "competition_subtitle": "الدوري الألماني",
       "is_admin_override": false,
       "channel": "beIN SPORTS 4 HD",
@@ -9145,7 +9453,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 70175,
+      "countdown_seconds": 69271,
       "competition_subtitle": "الدوري الألماني",
       "is_admin_override": false,
       "channel": "beIN SPORTS 5 HD",
@@ -9435,7 +9743,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 70175,
+      "countdown_seconds": 69271,
       "competition_subtitle": "الدوري الألماني",
       "is_admin_override": false,
       "channel": "beIN SPORTS 4 HD",
@@ -9741,7 +10049,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 71975,
+      "countdown_seconds": 71071,
       "competition_subtitle": "الدوري الإنجليزي الممتاز",
       "is_admin_override": false,
       "channel": "beIN SPORTS 1 HD",
@@ -10073,7 +10381,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 71975,
+      "countdown_seconds": 71071,
       "competition_subtitle": "الدوري الإنجليزي الممتاز",
       "is_admin_override": false,
       "channel": "beIN SPORTS 2 HD",
@@ -10389,7 +10697,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 71975,
+      "countdown_seconds": 71071,
       "competition_subtitle": "الدوري الإنجليزي الممتاز",
       "is_admin_override": false,
       "channel": "beIN SPORTS 2 HD",
@@ -10705,7 +11013,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 72875,
+      "countdown_seconds": 71971,
       "competition_subtitle": "الدوري الإسباني",
       "is_admin_override": false,
       "channel": "beIN SPORTS 1 HD",
@@ -11021,7 +11329,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 75575,
+      "countdown_seconds": 74671,
       "competition_subtitle": "سوبر ليغ التركي",
       "is_admin_override": false,
       "channel": "beIN SPORTS 4 HD",
@@ -11311,7 +11619,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 76475,
+      "countdown_seconds": 75571,
       "competition_subtitle": "الدوري الفرنسي",
       "is_admin_override": false,
       "channel": "beIN SPORTS 4 HD",
@@ -11639,7 +11947,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 79175,
+      "countdown_seconds": 78271,
       "competition_subtitle": "الدوري الإيطالي",
       "is_admin_override": false,
       "channel": "AD SPORTS Premium 2",
@@ -11955,7 +12263,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 80975,
+      "countdown_seconds": 80071,
       "competition_subtitle": "الدوري الإنجليزي الممتاز",
       "is_admin_override": false,
       "channel": "beIN SPORTS 1 HD",
@@ -12309,7 +12617,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 80975,
+      "countdown_seconds": 80071,
       "competition_subtitle": "الدوري الإسباني",
       "is_admin_override": false,
       "channel": "beIN SPORTS 3 HD",
@@ -12663,7 +12971,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 80975,
+      "countdown_seconds": 80071,
       "competition_subtitle": "الدوري الألماني",
       "is_admin_override": false,
       "channel": "beIN SPORTS 4 HD",
@@ -12969,7 +13277,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 80975,
+      "countdown_seconds": 80071,
       "competition_subtitle": "دوري روشن السعودي",
       "is_admin_override": false,
       "channel": "SSC 1 HD",
@@ -13259,7 +13567,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 86375,
+      "countdown_seconds": 85471,
       "competition_subtitle": "كأس الكونفيدرالية الأفريقية",
       "is_admin_override": false,
       "channel": "beIN SPORTS HD 2",
@@ -13367,7 +13675,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 89075,
+      "countdown_seconds": 88171,
       "competition_subtitle": "الدوري الإيطالي",
       "is_admin_override": false,
       "channel": "StarzPlay",
@@ -13414,7 +13722,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 89075,
+      "countdown_seconds": 88171,
       "competition_subtitle": "الدوري الفرنسي",
       "is_admin_override": false,
       "channel": "beIN SPORTS 2 HD",
@@ -13461,7 +13769,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 89075,
+      "countdown_seconds": 88171,
       "competition_subtitle": "الدوري الفرنسي",
       "is_admin_override": false,
       "channel": "beIN SPORTS 2 HD",
@@ -13508,7 +13816,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 89075,
+      "countdown_seconds": 88171,
       "competition_subtitle": "الدوري الفرنسي",
       "is_admin_override": false,
       "channel": "beIN SPORTS 4 HD",
@@ -13555,7 +13863,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 89075,
+      "countdown_seconds": 88171,
       "competition_subtitle": "الدوري الفرنسي",
       "is_admin_override": false,
       "channel": "beIN SPORTS 4 HD",
@@ -13602,7 +13910,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 89975,
+      "countdown_seconds": 89071,
       "competition_subtitle": "الدوري الإسباني",
       "is_admin_override": false,
       "channel": "beIN SPORTS 3 HD",
@@ -13649,7 +13957,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 142175,
+      "countdown_seconds": 141271,
       "competition_subtitle": "سوبر ليغ التركي",
       "is_admin_override": false,
       "channel": "beIN SPORTS 2 HD",
@@ -13696,7 +14004,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 145775,
+      "countdown_seconds": 144871,
       "competition_subtitle": "الدوري الإيطالي",
       "is_admin_override": false,
       "channel": "StarzPlay",
@@ -13743,7 +14051,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 151175,
+      "countdown_seconds": 150271,
       "competition_subtitle": "الدوري الإسباني",
       "is_admin_override": false,
       "channel": "beIN SPORTS 1 HD",
@@ -13817,7 +14125,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 151175,
+      "countdown_seconds": 150271,
       "competition_subtitle": "سوبر ليغ التركي",
       "is_admin_override": false,
       "channel": "beIN CONNECT",
@@ -13864,7 +14172,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 151175,
+      "countdown_seconds": 150271,
       "competition_subtitle": "سوبر ليغ التركي",
       "is_admin_override": false,
       "channel": "beIN SPORTS 2 HD",
@@ -13911,7 +14219,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 154775,
+      "countdown_seconds": 153871,
       "competition_subtitle": "الدوري الإيطالي",
       "is_admin_override": false,
       "channel": "AD SPORTS Premium 2",
@@ -13958,7 +14266,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 154775,
+      "countdown_seconds": 153871,
       "competition_subtitle": "الدوري الفرنسي",
       "is_admin_override": false,
       "channel": "beIN SPORTS 4 HD",
@@ -14005,7 +14313,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 154775,
+      "countdown_seconds": 153871,
       "competition_subtitle": "الدوري الإنجليزي الممتاز",
       "is_admin_override": false,
       "channel": "beIN SPORTS 2 HD",
@@ -14052,7 +14360,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 154775,
+      "countdown_seconds": 153871,
       "competition_subtitle": "الدوري الإنجليزي الممتاز",
       "is_admin_override": false,
       "channel": "beIN SPORTS Xtra 1",
@@ -14099,7 +14407,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 154775,
+      "countdown_seconds": 153871,
       "competition_subtitle": "الدوري الإنجليزي الممتاز",
       "is_admin_override": false,
       "channel": "beIN SPORTS 1 HD",
@@ -14173,7 +14481,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 156575,
+      "countdown_seconds": 155671,
       "competition_subtitle": "الدوري الألماني",
       "is_admin_override": false,
       "channel": "beIN SPORTS 5 HD",
@@ -14220,7 +14528,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 159275,
+      "countdown_seconds": 158371,
       "competition_subtitle": "الدوري الإسباني",
       "is_admin_override": false,
       "channel": "beIN SPORTS 2 HD",
@@ -14267,7 +14575,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 161975,
+      "countdown_seconds": 161071,
       "competition_subtitle": "سوبر ليغ التركي",
       "is_admin_override": false,
       "channel": "beIN SPORTS 4 HD",
@@ -14314,7 +14622,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 162875,
+      "countdown_seconds": 161971,
       "competition_subtitle": "الدوري الفرنسي",
       "is_admin_override": false,
       "channel": "beIN SPORTS 4 HD",
@@ -14361,7 +14669,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 163775,
+      "countdown_seconds": 162871,
       "competition_subtitle": "الدوري الإنجليزي الممتاز",
       "is_admin_override": false,
       "channel": "beIN SPORTS 1 HD",
@@ -14446,7 +14754,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 163775,
+      "countdown_seconds": 162871,
       "competition_subtitle": "الدوري الألماني",
       "is_admin_override": false,
       "channel": "beIN SPORTS 5 HD",
@@ -14520,7 +14828,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 165575,
+      "countdown_seconds": 164671,
       "competition_subtitle": "الدوري الإيطالي",
       "is_admin_override": false,
       "channel": "StarzPlay",
@@ -14567,7 +14875,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 167375,
+      "countdown_seconds": 166471,
       "competition_subtitle": "الدوري الإسباني",
       "is_admin_override": false,
       "channel": "beIN SPORTS 2 HD",
@@ -14614,7 +14922,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 170975,
+      "countdown_seconds": 170071,
       "competition_subtitle": "الدوري الألماني",
       "is_admin_override": false,
       "channel": "beIN SPORTS 5 HD",
@@ -14661,7 +14969,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 172775,
+      "countdown_seconds": 171871,
       "competition_subtitle": "الدوري الإنجليزي الممتاز",
       "is_admin_override": false,
       "channel": "beIN SPORTS 1 HD",
@@ -14708,7 +15016,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 175475,
+      "countdown_seconds": 174571,
       "competition_subtitle": "الدوري الإيطالي",
       "is_admin_override": false,
       "channel": "StarzPlay",
@@ -14755,7 +15063,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 175475,
+      "countdown_seconds": 174571,
       "competition_subtitle": "الدوري الفرنسي",
       "is_admin_override": false,
       "channel": "beIN SPORTS 2 HD",
@@ -14802,7 +15110,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 176375,
+      "countdown_seconds": 175471,
       "competition_subtitle": "الدوري الإسباني",
       "is_admin_override": false,
       "channel": "beIN SPORTS 3 HD",

@@ -2,7 +2,7 @@
   "date": "2026-12-12",
   "timezone": "Asia/Riyadh",
   "timezone_label_ar": "بتوقيت مكة المكرمة",
-  "updated_at": "2026-12-12T20:00:26.421090Z",
+  "updated_at": "2026-12-12T20:15:30.589948Z",
   "count": 103,
   "matches": [
     {
@@ -13438,6 +13438,17 @@
       ],
       "highlight_videos": [
         {
+          "video_id": "wsyishZOt8Y",
+          "title": "ملخص مباراة باريس سان جيرمان وباريس إف سي | الدوري الفرنسي - الجولة 14",
+          "channel_name": "beIN SPORTS",
+          "channel_handle": "@beINSPORTS",
+          "embeddable": false,
+          "embed_url": null,
+          "watch_url": "https://www.youtube.com/watch?v=wsyishZOt8Y",
+          "thumbnail_url": "https://i4.ytimg.com/vi/wsyishZOt8Y/hqdefault.jpg",
+          "published_at": "2026-12-12T19:51:19+00:00"
+        },
+        {
           "video_id": "-pkEH1kOhl8",
           "title": "THE PARIS DERBY 🔥⚔️ #football #ligue1 #psg #foot #soccer #footballshorts #sports #shorts",
           "channel_name": "Ligue 1",
@@ -13458,17 +13469,6 @@
           "watch_url": "https://www.youtube.com/watch?v=7YOFU_YacKg",
           "thumbnail_url": "https://i4.ytimg.com/vi/7YOFU_YacKg/hqdefault.jpg",
           "published_at": "2026-12-12T09:00:07+00:00"
-        },
-        {
-          "video_id": "1ZgOJZrVTBk",
-          "title": "BLOND NEYMAR ALERT 🚨‼️🇦🇴 #football #ligue1 #psg #foot #footballshorts #soccer #sports #neymar",
-          "channel_name": "Ligue 1",
-          "channel_handle": "@Ligue1",
-          "embeddable": true,
-          "embed_url": "https://www.youtube.com/embed/1ZgOJZrVTBk",
-          "watch_url": "https://www.youtube.com/watch?v=1ZgOJZrVTBk",
-          "thumbnail_url": "https://i2.ytimg.com/vi/1ZgOJZrVTBk/hqdefault.jpg",
-          "published_at": "2026-12-11T14:00:24+00:00"
         }
       ],
       "highlight_embed_url": "https://www.youtube.com/embed/-pkEH1kOhl8",
@@ -16238,15 +16238,15 @@
         "round": null,
         "logo_url": "https://a.espncdn.com/combiner/i?img=/i/teamlogos/soccer/500/default-team-logo-500.png&w=100&h=100"
       },
-      "status": "HALFTIME",
-      "status_label_ar": "استراحة",
+      "status": "IN_PLAY",
+      "status_label_ar": "مباشر الآن",
       "kickoff_time_utc": "2026-12-12T19:00:00Z",
       "kickoff_time_local": "22:00",
       "kickoff_date_local": "2026-12-12",
       "home_score": 2,
       "away_score": 0,
-      "elapsed_time": 45,
-      "live_minute_label": "استراحة",
+      "elapsed_time": 51,
+      "live_minute_label": "51'",
       "countdown_seconds": null,
       "competition_subtitle": "كأس الكونفيدرالية الأفريقية",
       "is_admin_override": false,
@@ -16268,25 +16268,16 @@
         {
           "id": "alba_live_bein-sports-hd-2_1",
           "server_name": "سيرفر 2 - مشغل AlbaPlayer (الأساسي)",
-          "url": "https://28.shootinggames1.com/albaplayer/bein-sports-hd-2/",
-          "type": "iframe",
-          "is_active": true,
-          "quality": "multi",
-          "sandbox": "allow-forms allow-same-origin allow-scripts allow-presentation"
-        },
-        {
-          "id": "alba_live_bein-sports-hd-2_2",
-          "server_name": "سيرفر 3 - مشغل AlbaPlayer (احتياطي)",
-          "url": "https://27.shootinggames1.com/albaplayer/bein-sports-hd-2/",
-          "type": "iframe",
-          "is_active": true,
-          "quality": "multi",
-          "sandbox": "allow-forms allow-same-origin allow-scripts allow-presentation"
-        },
-        {
-          "id": "alba_bein-sports-hd-2_1",
-          "server_name": "سيرفر 2 - مشغل AlbaPlayer (احتياطي)",
           "url": "https://26.shootinggames1.com/albaplayer/bein-sports-hd-2/",
+          "type": "iframe",
+          "is_active": true,
+          "quality": "multi",
+          "sandbox": "allow-forms allow-same-origin allow-scripts allow-presentation"
+        },
+        {
+          "id": "alba_bein-sports-hd-2_0",
+          "server_name": "سيرفر 1 - مشغل AlbaPlayer البديل",
+          "url": "https://27.shootinggames1.com/albaplayer/bein-sports-hd-2/",
           "type": "iframe",
           "is_active": true,
           "quality": "multi",
@@ -16499,14 +16490,22 @@
           "player_name": "Ricky Banda",
           "team_id": "8062",
           "description_ar": "بطاقة حمراء"
+        },
+        {
+          "id": "56395183",
+          "minute": 45,
+          "type": "substitution",
+          "player_name": "Eliya Mandanji",
+          "team_id": "8062",
+          "description_ar": "تبديل • خروج John Kabwe"
         }
       ],
       "stats": [
         {
           "key": "possessionPct",
           "label_ar": "الاستحواذ",
-          "home": 62.5,
-          "away": 37.5,
+          "home": 63.9,
+          "away": 36.1,
           "unit": "%"
         },
         {
@@ -16526,7 +16525,7 @@
         {
           "key": "wonCorners",
           "label_ar": "الركنيات",
-          "home": 1.0,
+          "home": 2.0,
           "away": 1.0,
           "unit": ""
         },
@@ -16621,8 +16620,8 @@
       "kickoff_date_local": "2026-12-12",
       "home_score": 0,
       "away_score": 0,
-      "elapsed_time": 14,
-      "live_minute_label": "14'",
+      "elapsed_time": 29,
+      "live_minute_label": "29'",
       "countdown_seconds": null,
       "competition_subtitle": "الدوري الإيطالي",
       "is_admin_override": false,
@@ -16633,8 +16632,17 @@
       "has_stream": true,
       "servers": [
         {
+          "id": "srv_clean_bein-sports-hd-9",
+          "server_name": "سيرفر 1 الرئيسي - البث المباشر (FHD)",
+          "url": "https://10000000blogssimo.blogspot.com/p/live10.html",
+          "type": "iframe",
+          "is_active": true,
+          "quality": "1080p",
+          "sandbox": "allow-forms allow-same-origin allow-scripts allow-presentation"
+        },
+        {
           "id": "alba_live_bein-sports-hd-9_1",
-          "server_name": "سيرفر 1 - مشغل AlbaPlayer (الأساسي)",
+          "server_name": "سيرفر 2 - مشغل AlbaPlayer (الأساسي)",
           "url": "https://28.shootinggames1.com/albaplayer/bein-sports-hd-9/",
           "type": "iframe",
           "is_active": true,
@@ -16643,7 +16651,7 @@
         },
         {
           "id": "alba_live_bein-sports-hd-9_2",
-          "server_name": "سيرفر 2 - مشغل AlbaPlayer (احتياطي)",
+          "server_name": "سيرفر 3 - مشغل AlbaPlayer (احتياطي)",
           "url": "https://27.shootinggames1.com/albaplayer/bein-sports-hd-9/",
           "type": "iframe",
           "is_active": true,
@@ -16847,15 +16855,15 @@
         {
           "key": "possessionPct",
           "label_ar": "الاستحواذ",
-          "home": 70.7,
-          "away": 29.3,
+          "home": 70.5,
+          "away": 29.5,
           "unit": "%"
         },
         {
           "key": "totalShots",
           "label_ar": "التسديدات",
           "home": 1.0,
-          "away": 3.0,
+          "away": 4.0,
           "unit": ""
         },
         {
@@ -16869,14 +16877,14 @@
           "key": "wonCorners",
           "label_ar": "الركنيات",
           "home": 0.0,
-          "away": 0.0,
+          "away": 1.0,
           "unit": ""
         },
         {
           "key": "foulsCommitted",
           "label_ar": "الأخطاء",
-          "home": 1.0,
-          "away": 2.0,
+          "home": 6.0,
+          "away": 4.0,
           "unit": ""
         }
       ],
@@ -17171,8 +17179,8 @@
       "kickoff_date_local": "2026-12-12",
       "home_score": 0,
       "away_score": 1,
-      "elapsed_time": 16,
-      "live_minute_label": "16'",
+      "elapsed_time": 31,
+      "live_minute_label": "31'",
       "countdown_seconds": null,
       "competition_subtitle": "الدوري الفرنسي",
       "is_admin_override": false,
@@ -17203,16 +17211,16 @@
         {
           "id": "alba_live_bein-sports-hd-3_2",
           "server_name": "سيرفر 3 - مشغل AlbaPlayer (احتياطي)",
-          "url": "https://27.shootinggames1.com/albaplayer/bein-sports-hd-3/",
+          "url": "https://26.shootinggames1.com/albaplayer/bein-sports-hd-3/",
           "type": "iframe",
           "is_active": true,
           "quality": "multi",
           "sandbox": "allow-forms allow-same-origin allow-scripts allow-presentation"
         },
         {
-          "id": "alba_bein-sports-hd-3_1",
-          "server_name": "سيرفر 2 - مشغل AlbaPlayer (احتياطي)",
-          "url": "https://26.shootinggames1.com/albaplayer/bein-sports-hd-3/",
+          "id": "alba_bein-sports-hd-3_0",
+          "server_name": "سيرفر 1 - مشغل AlbaPlayer البديل",
+          "url": "https://27.shootinggames1.com/albaplayer/bein-sports-hd-3/",
           "type": "iframe",
           "is_active": true,
           "quality": "multi",
@@ -17415,15 +17423,15 @@
         {
           "key": "possessionPct",
           "label_ar": "الاستحواذ",
-          "home": 46.7,
-          "away": 53.3,
+          "home": 54.3,
+          "away": 45.7,
           "unit": "%"
         },
         {
           "key": "totalShots",
           "label_ar": "التسديدات",
           "home": 2.0,
-          "away": 3.0,
+          "away": 5.0,
           "unit": ""
         },
         {
@@ -17443,8 +17451,8 @@
         {
           "key": "foulsCommitted",
           "label_ar": "الأخطاء",
-          "home": 1.0,
-          "away": 2.0,
+          "home": 2.0,
+          "away": 4.0,
           "unit": ""
         }
       ],
@@ -17711,10 +17719,10 @@
       "kickoff_time_utc": "2026-12-12T19:45:00Z",
       "kickoff_time_local": "22:45",
       "kickoff_date_local": "2026-12-12",
-      "home_score": 0,
+      "home_score": 1,
       "away_score": 0,
-      "elapsed_time": 15,
-      "live_minute_label": "15'",
+      "elapsed_time": 30,
+      "live_minute_label": "30'",
       "countdown_seconds": null,
       "competition_subtitle": "الدوري الفرنسي",
       "is_admin_override": false,
@@ -17736,25 +17744,16 @@
         {
           "id": "alba_live_bein-sports-hd-2_1",
           "server_name": "سيرفر 2 - مشغل AlbaPlayer (الأساسي)",
-          "url": "https://28.shootinggames1.com/albaplayer/bein-sports-hd-2/",
-          "type": "iframe",
-          "is_active": true,
-          "quality": "multi",
-          "sandbox": "allow-forms allow-same-origin allow-scripts allow-presentation"
-        },
-        {
-          "id": "alba_live_bein-sports-hd-2_2",
-          "server_name": "سيرفر 3 - مشغل AlbaPlayer (احتياطي)",
-          "url": "https://27.shootinggames1.com/albaplayer/bein-sports-hd-2/",
-          "type": "iframe",
-          "is_active": true,
-          "quality": "multi",
-          "sandbox": "allow-forms allow-same-origin allow-scripts allow-presentation"
-        },
-        {
-          "id": "alba_bein-sports-hd-2_1",
-          "server_name": "سيرفر 2 - مشغل AlbaPlayer (احتياطي)",
           "url": "https://26.shootinggames1.com/albaplayer/bein-sports-hd-2/",
+          "type": "iframe",
+          "is_active": true,
+          "quality": "multi",
+          "sandbox": "allow-forms allow-same-origin allow-scripts allow-presentation"
+        },
+        {
+          "id": "alba_bein-sports-hd-2_0",
+          "server_name": "سيرفر 1 - مشغل AlbaPlayer البديل",
+          "url": "https://27.shootinggames1.com/albaplayer/bein-sports-hd-2/",
           "type": "iframe",
           "is_active": true,
           "quality": "multi",
@@ -17943,40 +17942,57 @@
       ],
       "home_formation": "4-2-3-1",
       "away_formation": "3-1-4-2",
-      "events": [],
+      "events": [
+        {
+          "id": "56394404",
+          "minute": 18,
+          "type": "goal",
+          "player_name": "Josh Maja",
+          "team_id": "3236",
+          "description_ar": "هدف • صناعة Kaito Mizuta"
+        },
+        {
+          "id": "56394998",
+          "minute": 22,
+          "type": "yellow_card",
+          "player_name": "Ahmed Touba",
+          "team_id": "3236",
+          "description_ar": "بطاقة صفراء"
+        }
+      ],
       "stats": [
         {
           "key": "possessionPct",
           "label_ar": "الاستحواذ",
-          "home": 24.3,
-          "away": 75.7,
+          "home": 24.7,
+          "away": 75.3,
           "unit": "%"
         },
         {
           "key": "totalShots",
           "label_ar": "التسديدات",
-          "home": 0.0,
-          "away": 3.0,
+          "home": 3.0,
+          "away": 6.0,
           "unit": ""
         },
         {
           "key": "shotsOnTarget",
           "label_ar": "على المرمى",
-          "home": 0.0,
-          "away": 0.0,
+          "home": 2.0,
+          "away": 1.0,
           "unit": ""
         },
         {
           "key": "wonCorners",
           "label_ar": "الركنيات",
           "home": 1.0,
-          "away": 2.0,
+          "away": 5.0,
           "unit": ""
         },
         {
           "key": "foulsCommitted",
           "label_ar": "الأخطاء",
-          "home": 3.0,
+          "home": 7.0,
           "away": 1.0,
           "unit": ""
         }
@@ -18246,8 +18262,8 @@
       "kickoff_date_local": "2026-12-12",
       "home_score": 0,
       "away_score": 0,
-      "elapsed_time": 15,
-      "live_minute_label": "15'",
+      "elapsed_time": 30,
+      "live_minute_label": "30'",
       "countdown_seconds": null,
       "competition_subtitle": "الدوري الفرنسي",
       "is_admin_override": false,
@@ -18276,8 +18292,8 @@
           "sandbox": "allow-forms allow-same-origin allow-scripts allow-presentation"
         },
         {
-          "id": "alba_live_bein-sports-hd-5_2",
-          "server_name": "سيرفر 3 - مشغل AlbaPlayer (احتياطي)",
+          "id": "alba_bein-sports-hd-5_0",
+          "server_name": "سيرفر 1 - مشغل AlbaPlayer البديل",
           "url": "https://27.shootinggames1.com/albaplayer/bein-sports-hd-5/",
           "type": "iframe",
           "is_active": true,
@@ -18484,42 +18500,50 @@
           "player_name": "Michel Diaz",
           "team_id": "170",
           "description_ar": "بطاقة صفراء"
+        },
+        {
+          "id": "56394743",
+          "minute": 21,
+          "type": "yellow_card",
+          "player_name": "Luc Zogbe",
+          "team_id": "6997",
+          "description_ar": "بطاقة صفراء"
         }
       ],
       "stats": [
         {
           "key": "possessionPct",
           "label_ar": "الاستحواذ",
-          "home": 47.3,
-          "away": 52.7,
+          "home": 46.8,
+          "away": 53.2,
           "unit": "%"
         },
         {
           "key": "totalShots",
           "label_ar": "التسديدات",
-          "home": 1.0,
-          "away": 2.0,
+          "home": 4.0,
+          "away": 4.0,
           "unit": ""
         },
         {
           "key": "shotsOnTarget",
           "label_ar": "على المرمى",
-          "home": 0.0,
+          "home": 1.0,
           "away": 0.0,
           "unit": ""
         },
         {
           "key": "wonCorners",
           "label_ar": "الركنيات",
-          "home": 0.0,
-          "away": 3.0,
+          "home": 1.0,
+          "away": 4.0,
           "unit": ""
         },
         {
           "key": "foulsCommitted",
           "label_ar": "الأخطاء",
-          "home": 1.0,
-          "away": 1.0,
+          "home": 3.0,
+          "away": 3.0,
           "unit": ""
         }
       ],
@@ -18788,8 +18812,8 @@
       "kickoff_date_local": "2026-12-12",
       "home_score": 0,
       "away_score": 0,
-      "elapsed_time": 16,
-      "live_minute_label": "16'",
+      "elapsed_time": 30,
+      "live_minute_label": "30'",
       "countdown_seconds": null,
       "competition_subtitle": "الدوري الفرنسي",
       "is_admin_override": false,
@@ -18818,8 +18842,8 @@
           "sandbox": "allow-forms allow-same-origin allow-scripts allow-presentation"
         },
         {
-          "id": "alba_live_bein-sports-hd-7_2",
-          "server_name": "سيرفر 3 - مشغل AlbaPlayer (احتياطي)",
+          "id": "alba_bein-sports-hd-7_0",
+          "server_name": "سيرفر 1 - مشغل AlbaPlayer البديل",
           "url": "https://27.shootinggames1.com/albaplayer/bein-sports-hd-7/",
           "type": "iframe",
           "is_active": true,
@@ -19026,14 +19050,22 @@
           "player_name": "Emmanuel Biumla",
           "team_id": "7868",
           "description_ar": "بطاقة صفراء"
+        },
+        {
+          "id": "56395431",
+          "minute": 28,
+          "type": "substitution",
+          "player_name": "Marius Louër",
+          "team_id": "7868",
+          "description_ar": "تبديل • خروج Emmanuel Biumla"
         }
       ],
       "stats": [
         {
           "key": "possessionPct",
           "label_ar": "الاستحواذ",
-          "home": 22.0,
-          "away": 78.0,
+          "home": 29.1,
+          "away": 70.9,
           "unit": "%"
         },
         {
@@ -19053,15 +19085,15 @@
         {
           "key": "wonCorners",
           "label_ar": "الركنيات",
-          "home": 0.0,
+          "home": 1.0,
           "away": 1.0,
           "unit": ""
         },
         {
           "key": "foulsCommitted",
           "label_ar": "الأخطاء",
-          "home": 3.0,
-          "away": 1.0,
+          "home": 5.0,
+          "away": 2.0,
           "unit": ""
         }
       ],
@@ -19323,16 +19355,16 @@
         "round": null,
         "logo_url": "https://a.espncdn.com/i/leaguelogos/soccer/500/15.png"
       },
-      "status": "SCHEDULED",
-      "status_label_ar": "لم تبدأ",
+      "status": "IN_PLAY",
+      "status_label_ar": "مباشر الآن",
       "kickoff_time_utc": "2026-12-12T20:00:00Z",
       "kickoff_time_local": "23:00",
       "kickoff_date_local": "2026-12-12",
       "home_score": 0,
       "away_score": 0,
-      "elapsed_time": null,
-      "live_minute_label": null,
-      "countdown_seconds": 0,
+      "elapsed_time": 12,
+      "live_minute_label": "12'",
+      "countdown_seconds": null,
       "competition_subtitle": "الدوري الإسباني",
       "is_admin_override": false,
       "channel": "beIN SPORTS 3 HD",
@@ -19362,16 +19394,16 @@
         {
           "id": "alba_live_bein-sports-hd-3_2",
           "server_name": "سيرفر 3 - مشغل AlbaPlayer (احتياطي)",
-          "url": "https://27.shootinggames1.com/albaplayer/bein-sports-hd-3/",
+          "url": "https://26.shootinggames1.com/albaplayer/bein-sports-hd-3/",
           "type": "iframe",
           "is_active": true,
           "quality": "multi",
           "sandbox": "allow-forms allow-same-origin allow-scripts allow-presentation"
         },
         {
-          "id": "alba_bein-sports-hd-3_1",
-          "server_name": "سيرفر 2 - مشغل AlbaPlayer (احتياطي)",
-          "url": "https://26.shootinggames1.com/albaplayer/bein-sports-hd-3/",
+          "id": "alba_bein-sports-hd-3_0",
+          "server_name": "سيرفر 1 - مشغل AlbaPlayer البديل",
+          "url": "https://27.shootinggames1.com/albaplayer/bein-sports-hd-3/",
           "type": "iframe",
           "is_active": true,
           "quality": "multi",
@@ -19420,17 +19452,17 @@
           "grid_position": "2:4"
         },
         {
-          "id": "322908",
-          "name": "Nelson Deossa",
-          "number": 18,
+          "id": "242008",
+          "name": "Marc Roca",
+          "number": 21,
           "position": "MF",
           "is_starter": true,
           "grid_position": "3:1"
         },
         {
-          "id": "242008",
-          "name": "Marc Roca",
-          "number": 21,
+          "id": "322908",
+          "name": "Nelson Deossa",
+          "number": 18,
           "position": "MF",
           "is_starter": true,
           "grid_position": "3:2"
@@ -19563,10 +19595,38 @@
       "events": [],
       "stats": [
         {
-          "key": "goalAssists",
-          "label_ar": "صناعة الأهداف",
-          "home": 18.0,
-          "away": 12.0,
+          "key": "possessionPct",
+          "label_ar": "الاستحواذ",
+          "home": 46.2,
+          "away": 53.8,
+          "unit": "%"
+        },
+        {
+          "key": "totalShots",
+          "label_ar": "التسديدات",
+          "home": 2.0,
+          "away": 2.0,
+          "unit": ""
+        },
+        {
+          "key": "shotsOnTarget",
+          "label_ar": "على المرمى",
+          "home": 1.0,
+          "away": 1.0,
+          "unit": ""
+        },
+        {
+          "key": "wonCorners",
+          "label_ar": "الركنيات",
+          "home": 1.0,
+          "away": 0.0,
+          "unit": ""
+        },
+        {
+          "key": "foulsCommitted",
+          "label_ar": "الأخطاء",
+          "home": 0.0,
+          "away": 0.0,
           "unit": ""
         }
       ],
@@ -19863,7 +19923,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 52173,
+      "countdown_seconds": 51269,
       "competition_subtitle": "سوبر ليغ التركي",
       "is_admin_override": false,
       "channel": "beIN SPORTS 2 HD",
@@ -20153,7 +20213,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 55773,
+      "countdown_seconds": 54869,
       "competition_subtitle": "الدوري الإيطالي",
       "is_admin_override": false,
       "channel": "StarzPlay",
@@ -20469,7 +20529,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 61173,
+      "countdown_seconds": 60269,
       "competition_subtitle": "الدوري الإسباني",
       "is_admin_override": false,
       "channel": "beIN SPORTS 1 HD",
@@ -20812,7 +20872,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 61173,
+      "countdown_seconds": 60269,
       "competition_subtitle": "سوبر ليغ التركي",
       "is_admin_override": false,
       "channel": "beIN CONNECT",
@@ -21102,7 +21162,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 61173,
+      "countdown_seconds": 60269,
       "competition_subtitle": "سوبر ليغ التركي",
       "is_admin_override": false,
       "channel": "beIN SPORTS 2 HD",
@@ -21392,7 +21452,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 64773,
+      "countdown_seconds": 63869,
       "competition_subtitle": "الدوري الإيطالي",
       "is_admin_override": false,
       "channel": "AD SPORTS Premium 2",
@@ -21708,7 +21768,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 64773,
+      "countdown_seconds": 63869,
       "competition_subtitle": "الدوري الفرنسي",
       "is_admin_override": false,
       "channel": "beIN SPORTS 4 HD",
@@ -21998,7 +22058,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 64773,
+      "countdown_seconds": 63869,
       "competition_subtitle": "الدوري الإنجليزي الممتاز",
       "is_admin_override": false,
       "channel": "beIN SPORTS 2 HD",
@@ -22314,7 +22374,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 64773,
+      "countdown_seconds": 63869,
       "competition_subtitle": "الدوري الإنجليزي الممتاز",
       "is_admin_override": false,
       "channel": "beIN SPORTS Xtra 1",
@@ -22630,7 +22690,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 64773,
+      "countdown_seconds": 63869,
       "competition_subtitle": "الدوري الإنجليزي الممتاز",
       "is_admin_override": false,
       "channel": "beIN SPORTS 1 HD",
@@ -22973,7 +23033,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 66573,
+      "countdown_seconds": 65669,
       "competition_subtitle": "الدوري الألماني",
       "is_admin_override": false,
       "channel": "beIN SPORTS 5 HD",
@@ -23263,7 +23323,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 69273,
+      "countdown_seconds": 68369,
       "competition_subtitle": "الدوري الإسباني",
       "is_admin_override": false,
       "channel": "beIN SPORTS 2 HD",
@@ -23579,7 +23639,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 71973,
+      "countdown_seconds": 71069,
       "competition_subtitle": "سوبر ليغ التركي",
       "is_admin_override": false,
       "channel": "beIN SPORTS 4 HD",
@@ -23869,7 +23929,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 72873,
+      "countdown_seconds": 71969,
       "competition_subtitle": "الدوري الفرنسي",
       "is_admin_override": false,
       "channel": "beIN SPORTS 4 HD",
@@ -24159,7 +24219,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 73773,
+      "countdown_seconds": 72869,
       "competition_subtitle": "الدوري الإنجليزي الممتاز",
       "is_admin_override": false,
       "channel": "beIN SPORTS 1 HD",
@@ -24513,7 +24573,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 73773,
+      "countdown_seconds": 72869,
       "competition_subtitle": "الدوري الألماني",
       "is_admin_override": false,
       "channel": "beIN SPORTS 5 HD",
@@ -24841,7 +24901,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 75573,
+      "countdown_seconds": 74669,
       "competition_subtitle": "الدوري الإيطالي",
       "is_admin_override": false,
       "channel": "StarzPlay",
@@ -25157,7 +25217,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 77373,
+      "countdown_seconds": 76469,
       "competition_subtitle": "الدوري الإسباني",
       "is_admin_override": false,
       "channel": "beIN SPORTS 2 HD",
@@ -25473,7 +25533,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 80973,
+      "countdown_seconds": 80069,
       "competition_subtitle": "الدوري الألماني",
       "is_admin_override": false,
       "channel": "beIN SPORTS 5 HD",
@@ -25763,7 +25823,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 82773,
+      "countdown_seconds": 81869,
       "competition_subtitle": "الدوري الإنجليزي الممتاز",
       "is_admin_override": false,
       "channel": "beIN SPORTS 1 HD",
@@ -26079,7 +26139,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 85473,
+      "countdown_seconds": 84569,
       "competition_subtitle": "الدوري الإيطالي",
       "is_admin_override": false,
       "channel": "StarzPlay",
@@ -26395,7 +26455,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 85473,
+      "countdown_seconds": 84569,
       "competition_subtitle": "الدوري الفرنسي",
       "is_admin_override": false,
       "channel": "beIN SPORTS 2 HD",
@@ -26685,7 +26745,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 86373,
+      "countdown_seconds": 85469,
       "competition_subtitle": "الدوري الإسباني",
       "is_admin_override": false,
       "channel": "beIN SPORTS 3 HD",
@@ -27039,7 +27099,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 161973,
+      "countdown_seconds": 161069,
       "competition_subtitle": "سوبر ليغ التركي",
       "is_admin_override": false,
       "channel": "beIN SPORTS 2 HD",
@@ -27086,7 +27146,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 163773,
+      "countdown_seconds": 162869,
       "competition_subtitle": "الدوري الإيطالي",
       "is_admin_override": false,
       "channel": "AD SPORTS Premium 1",
@@ -27133,7 +27193,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 171873,
+      "countdown_seconds": 170969,
       "competition_subtitle": "الدوري الإيطالي",
       "is_admin_override": false,
       "channel": "AD SPORTS Premium 1",
@@ -27180,7 +27240,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 172773,
+      "countdown_seconds": 171869,
       "competition_subtitle": "الدوري الإنجليزي الممتاز",
       "is_admin_override": false,
       "channel": "beIN SPORTS 1 HD",
@@ -27265,7 +27325,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 172773,
+      "countdown_seconds": 171869,
       "competition_subtitle": "الدوري الإسباني",
       "is_admin_override": false,
       "channel": "beIN SPORTS 3 HD",

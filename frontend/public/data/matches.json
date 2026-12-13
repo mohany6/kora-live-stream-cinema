@@ -2,7 +2,7 @@
   "date": "2026-12-14",
   "timezone": "Asia/Riyadh",
   "timezone_label_ar": "بتوقيت مكة المكرمة",
-  "updated_at": "2026-12-13T21:15:25.751947Z",
+  "updated_at": "2026-12-13T21:30:23.159472Z",
   "count": 66,
   "matches": [
     {
@@ -9873,17 +9873,6 @@
       ],
       "highlight_videos": [
         {
-          "video_id": "K3Mgvzhjaqg",
-          "title": "RC DEPORTIVO 1 - 1 ATHLETIC CLUB | RESUMEN LALIGA EA SPORTS",
-          "channel_name": "LaLiga",
-          "channel_handle": "@LaLiga",
-          "embeddable": true,
-          "embed_url": "https://www.youtube.com/embed/K3Mgvzhjaqg",
-          "watch_url": "https://www.youtube.com/watch?v=K3Mgvzhjaqg",
-          "thumbnail_url": "https://i4.ytimg.com/vi/K3Mgvzhjaqg/hqdefault.jpg",
-          "published_at": "2026-12-13T17:24:23+00:00"
-        },
-        {
           "video_id": "wJh_Qg1U2q4",
           "title": "RC DEPORTIVO vs ATHLETIC CLUB | RUEDA DE PRENSA",
           "channel_name": "LaLiga",
@@ -9893,22 +9882,11 @@
           "watch_url": "https://www.youtube.com/watch?v=wJh_Qg1U2q4",
           "thumbnail_url": "https://i4.ytimg.com/vi/wJh_Qg1U2q4/hqdefault.jpg",
           "published_at": "2026-12-13T19:20:09+00:00"
-        },
-        {
-          "video_id": "9tauHVob1AY",
-          "title": "🔴 RC DEPORTIVO vs ATHLETIC CLUB - PREVIA DEL PARTIDO",
-          "channel_name": "LaLiga",
-          "channel_handle": "@LaLiga",
-          "embeddable": true,
-          "embed_url": "https://www.youtube.com/embed/9tauHVob1AY",
-          "watch_url": "https://www.youtube.com/watch?v=9tauHVob1AY",
-          "thumbnail_url": "https://i2.ytimg.com/vi/9tauHVob1AY/hqdefault.jpg",
-          "published_at": "2026-12-13T17:57:47+00:00"
         }
       ],
-      "highlight_embed_url": "https://www.youtube.com/embed/K3Mgvzhjaqg",
-      "highlight_thumbnail_url": "https://i4.ytimg.com/vi/K3Mgvzhjaqg/hqdefault.jpg",
-      "highlight_published_at": "2026-12-13T17:24:23+00:00"
+      "highlight_embed_url": "https://www.youtube.com/embed/wJh_Qg1U2q4",
+      "highlight_thumbnail_url": "https://i4.ytimg.com/vi/wJh_Qg1U2q4/hqdefault.jpg",
+      "highlight_published_at": "2026-12-13T19:20:09+00:00"
     },
     {
       "id": "401888223",
@@ -14602,7 +14580,7 @@
       "highlight_videos": [
         {
           "video_id": "Aw18JRIHk30",
-          "title": "KOFANE Sends Bayer Second! | WERDER BREMEN - BAYER LEVERKUSEN | Highlights | MD 13 – Bundesliga",
+          "title": "Kofane Sends Bayer Second! | WERDER BREMEN - BAYER LEVERKUSEN | Highlights | MD 13 – Bundesliga",
           "channel_name": "Bundesliga",
           "channel_handle": "@bundesliga",
           "embeddable": true,
@@ -15279,8 +15257,8 @@
       "kickoff_date_local": "2026-12-13",
       "home_score": 1,
       "away_score": 1,
-      "elapsed_time": 72,
-      "live_minute_label": "72'",
+      "elapsed_time": 87,
+      "live_minute_label": "87'",
       "countdown_seconds": null,
       "competition_subtitle": "الدوري الإيطالي",
       "is_admin_override": false,
@@ -15556,42 +15534,82 @@
           "player_name": "Davide Bartesaghi",
           "team_id": "103",
           "description_ar": "تبديل • خروج Fikayo Tomori"
+        },
+        {
+          "id": "56461326",
+          "minute": 72,
+          "type": "substitution",
+          "player_name": "Alisson Santos",
+          "team_id": "114",
+          "description_ar": "تبديل • خروج Noa Lang"
+        },
+        {
+          "id": "56461178",
+          "minute": 72,
+          "type": "substitution",
+          "player_name": "Stanislav Lobotka",
+          "team_id": "114",
+          "description_ar": "تبديل • خروج Billy Gilmour"
+        },
+        {
+          "id": "56461403",
+          "minute": 73,
+          "type": "yellow_card",
+          "player_name": "Mathías Olivera",
+          "team_id": "114",
+          "description_ar": "بطاقة صفراء"
+        },
+        {
+          "id": "56461848",
+          "minute": 80,
+          "type": "substitution",
+          "player_name": "Sankhoun Diawara",
+          "team_id": "103",
+          "description_ar": "تبديل • خروج Mario Gila"
+        },
+        {
+          "id": "56461849",
+          "minute": 80,
+          "type": "substitution",
+          "player_name": "Ardon Jashari",
+          "team_id": "103",
+          "description_ar": "تبديل • خروج Yunus Musah"
         }
       ],
       "stats": [
         {
           "key": "possessionPct",
           "label_ar": "الاستحواذ",
-          "home": 54.9,
-          "away": 45.1,
+          "home": 52.6,
+          "away": 47.4,
           "unit": "%"
         },
         {
           "key": "totalShots",
           "label_ar": "التسديدات",
-          "home": 10.0,
-          "away": 9.0,
+          "home": 11.0,
+          "away": 12.0,
           "unit": ""
         },
         {
           "key": "shotsOnTarget",
           "label_ar": "على المرمى",
-          "home": 5.0,
-          "away": 6.0,
+          "home": 6.0,
+          "away": 7.0,
           "unit": ""
         },
         {
           "key": "wonCorners",
           "label_ar": "الركنيات",
           "home": 3.0,
-          "away": 4.0,
+          "away": 5.0,
           "unit": ""
         },
         {
           "key": "foulsCommitted",
           "label_ar": "الأخطاء",
-          "home": 6.0,
-          "away": 1.0,
+          "home": 7.0,
+          "away": 4.0,
           "unit": ""
         }
       ],
@@ -15886,8 +15904,8 @@
       "kickoff_date_local": "2026-12-13",
       "home_score": 1,
       "away_score": 2,
-      "elapsed_time": 70,
-      "live_minute_label": "70'",
+      "elapsed_time": 85,
+      "live_minute_label": "85'",
       "countdown_seconds": null,
       "competition_subtitle": "الدوري الفرنسي",
       "is_admin_override": false,
@@ -16155,20 +16173,44 @@
           "player_name": "Alexi Koum",
           "team_id": "176",
           "description_ar": "تبديل • خروج Ulisses Garcia"
+        },
+        {
+          "id": "56461330",
+          "minute": 71,
+          "type": "substitution",
+          "player_name": "Kaïl Boudache",
+          "team_id": "167",
+          "description_ar": "تبديل • خروج Ernest Nuamah"
+        },
+        {
+          "id": "56461420",
+          "minute": 71,
+          "type": "substitution",
+          "player_name": "Ruben Kluivert",
+          "team_id": "167",
+          "description_ar": "تبديل • خروج Felix Bacher"
+        },
+        {
+          "id": "56462075",
+          "minute": 83,
+          "type": "substitution",
+          "player_name": "Rémi Himbert",
+          "team_id": "167",
+          "description_ar": "تبديل • خروج Khalis Merah"
         }
       ],
       "stats": [
         {
           "key": "possessionPct",
           "label_ar": "الاستحواذ",
-          "home": 54.8,
-          "away": 45.2,
+          "home": 59.5,
+          "away": 40.5,
           "unit": "%"
         },
         {
           "key": "totalShots",
           "label_ar": "التسديدات",
-          "home": 19.0,
+          "home": 20.0,
           "away": 6.0,
           "unit": ""
         },
@@ -16182,15 +16224,15 @@
         {
           "key": "wonCorners",
           "label_ar": "الركنيات",
-          "home": 5.0,
+          "home": 6.0,
           "away": 2.0,
           "unit": ""
         },
         {
           "key": "foulsCommitted",
           "label_ar": "الأخطاء",
-          "home": 9.0,
-          "away": 10.0,
+          "home": 11.0,
+          "away": 12.0,
           "unit": ""
         }
       ],
@@ -16457,10 +16499,10 @@
       "kickoff_time_utc": "2026-12-13T20:00:00Z",
       "kickoff_time_local": "23:00",
       "kickoff_date_local": "2026-12-13",
-      "home_score": 2,
+      "home_score": 3,
       "away_score": 0,
-      "elapsed_time": 55,
-      "live_minute_label": "55'",
+      "elapsed_time": 70,
+      "live_minute_label": "70'",
       "countdown_seconds": null,
       "competition_subtitle": "الدوري الإسباني",
       "is_admin_override": false,
@@ -16720,42 +16762,58 @@
           "player_name": "Bernardo Silva",
           "team_id": "86",
           "description_ar": "هدف • صناعة Arda Güler"
+        },
+        {
+          "id": "56461548",
+          "minute": 58,
+          "type": "substitution",
+          "player_name": "Romain Del Castillo",
+          "team_id": "97",
+          "description_ar": "تبديل • خروج Jon Moncayola"
+        },
+        {
+          "id": "56462138",
+          "minute": 69,
+          "type": "goal",
+          "player_name": "Arda Güler",
+          "team_id": "86",
+          "description_ar": "هدف"
         }
       ],
       "stats": [
         {
           "key": "possessionPct",
           "label_ar": "الاستحواذ",
-          "home": 69.6,
-          "away": 30.4,
+          "home": 66.9,
+          "away": 33.1,
           "unit": "%"
         },
         {
           "key": "totalShots",
           "label_ar": "التسديدات",
-          "home": 18.0,
-          "away": 4.0,
+          "home": 22.0,
+          "away": 6.0,
           "unit": ""
         },
         {
           "key": "shotsOnTarget",
           "label_ar": "على المرمى",
-          "home": 6.0,
+          "home": 7.0,
           "away": 0.0,
           "unit": ""
         },
         {
           "key": "wonCorners",
           "label_ar": "الركنيات",
-          "home": 9.0,
+          "home": 10.0,
           "away": 0.0,
           "unit": ""
         },
         {
           "key": "foulsCommitted",
           "label_ar": "الأخطاء",
-          "home": 6.0,
-          "away": 12.0,
+          "home": 8.0,
+          "away": 15.0,
           "unit": ""
         }
       ],
@@ -17023,6 +17081,17 @@
       ],
       "highlight_videos": [
         {
+          "video_id": "QYHPvHKJI9E",
+          "title": "Risas en el descanso del #RealMadridOsasuna 🍬",
+          "channel_name": "LaLiga",
+          "channel_handle": "@LaLiga",
+          "embeddable": true,
+          "embed_url": "https://www.youtube.com/embed/QYHPvHKJI9E",
+          "watch_url": "https://www.youtube.com/watch?v=QYHPvHKJI9E",
+          "thumbnail_url": "https://i2.ytimg.com/vi/QYHPvHKJI9E/hqdefault.jpg",
+          "published_at": "2026-12-13T21:15:08+00:00"
+        },
+        {
           "video_id": "ejOKRCvdlpQ",
           "title": "¡Imágenes de la #RefCam del saludo previo al #RealMadridOsasuna! 🎥",
           "channel_name": "LaLiga",
@@ -17043,22 +17112,11 @@
           "watch_url": "https://www.youtube.com/watch?v=LL5vc1j-xuw",
           "thumbnail_url": "https://i1.ytimg.com/vi/LL5vc1j-xuw/hqdefault.jpg",
           "published_at": "2026-12-13T20:02:31+00:00"
-        },
-        {
-          "video_id": "n1D4nVQdVj0",
-          "title": "⏱️ MINUTO A MINUTO | Real Madrid vs Osasuna | LaLiga",
-          "channel_name": "Real Madrid",
-          "channel_handle": "@realmadrid",
-          "embeddable": true,
-          "embed_url": "https://www.youtube.com/embed/n1D4nVQdVj0",
-          "watch_url": "https://www.youtube.com/watch?v=n1D4nVQdVj0",
-          "thumbnail_url": "https://i3.ytimg.com/vi/n1D4nVQdVj0/hqdefault.jpg",
-          "published_at": "2026-12-13T18:08:35+00:00"
         }
       ],
-      "highlight_embed_url": "https://www.youtube.com/embed/ejOKRCvdlpQ",
-      "highlight_thumbnail_url": "https://i2.ytimg.com/vi/ejOKRCvdlpQ/hqdefault.jpg",
-      "highlight_published_at": "2026-12-13T20:13:43+00:00"
+      "highlight_embed_url": "https://www.youtube.com/embed/QYHPvHKJI9E",
+      "highlight_thumbnail_url": "https://i2.ytimg.com/vi/QYHPvHKJI9E/hqdefault.jpg",
+      "highlight_published_at": "2026-12-13T21:15:08+00:00"
     },
     {
       "id": "401888228",
@@ -17090,7 +17148,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 71074,
+      "countdown_seconds": 70176,
       "competition_subtitle": "سوبر ليغ التركي",
       "is_admin_override": false,
       "channel": "beIN SPORTS 2 HD",
@@ -17380,7 +17438,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 72874,
+      "countdown_seconds": 71976,
       "competition_subtitle": "الدوري الإيطالي",
       "is_admin_override": false,
       "channel": "AD SPORTS Premium 1",
@@ -17696,7 +17754,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 80974,
+      "countdown_seconds": 80076,
       "competition_subtitle": "الدوري الإيطالي",
       "is_admin_override": false,
       "channel": "AD SPORTS Premium 1",
@@ -18012,7 +18070,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 81874,
+      "countdown_seconds": 80976,
       "competition_subtitle": "الدوري الإنجليزي الممتاز",
       "is_admin_override": false,
       "channel": "beIN SPORTS 1 HD",
@@ -18366,7 +18424,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 81874,
+      "countdown_seconds": 80976,
       "competition_subtitle": "الدوري الإسباني",
       "is_admin_override": false,
       "channel": "beIN SPORTS 3 HD",
@@ -18682,7 +18740,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 149674,
+      "countdown_seconds": 148776,
       "competition_subtitle": "دوري روشن السعودي",
       "is_admin_override": false,
       "channel": "SSC EXTRA 1 HD",
@@ -18729,7 +18787,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 159274,
+      "countdown_seconds": 158376,
       "competition_subtitle": "دوري روشن السعودي",
       "is_admin_override": false,
       "channel": "SSC EXTRA 1 HD",

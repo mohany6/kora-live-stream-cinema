@@ -2,7 +2,7 @@
   "date": "2026-12-13",
   "timezone": "Asia/Riyadh",
   "timezone_label_ar": "بتوقيت مكة المكرمة",
-  "updated_at": "2026-12-13T20:30:21.135844Z",
+  "updated_at": "2026-12-13T20:45:22.040453Z",
   "count": 66,
   "matches": [
     {
@@ -3996,17 +3996,6 @@
           "published_at": "2026-12-13T15:12:00+00:00"
         },
         {
-          "video_id": "cMsdhwy-1ek",
-          "title": "ATLÉTICO DE MADRID vs VALENCIA CF | RUEDA DE PRENSA",
-          "channel_name": "LaLiga",
-          "channel_handle": "@LaLiga",
-          "embeddable": true,
-          "embed_url": "https://www.youtube.com/embed/cMsdhwy-1ek",
-          "watch_url": "https://www.youtube.com/watch?v=cMsdhwy-1ek",
-          "thumbnail_url": "https://i4.ytimg.com/vi/cMsdhwy-1ek/hqdefault.jpg",
-          "published_at": "2026-12-13T15:49:14+00:00"
-        },
-        {
           "video_id": "gg-D8NRSNlI",
           "title": "GOALS | Arsenal 2-4 Real Madrid | Champions League",
           "channel_name": "Real Madrid",
@@ -4016,11 +4005,22 @@
           "watch_url": "https://www.youtube.com/watch?v=gg-D8NRSNlI",
           "thumbnail_url": "https://i4.ytimg.com/vi/gg-D8NRSNlI/hqdefault.jpg",
           "published_at": "2026-12-10T18:00:35+00:00"
+        },
+        {
+          "video_id": "ijx6_HKCjB4",
+          "title": "HIGHLIGHTS | Arsenal 2-4 Real Madrid | Champions League",
+          "channel_name": "Real Madrid",
+          "channel_handle": "@realmadrid",
+          "embeddable": true,
+          "embed_url": "https://www.youtube.com/embed/ijx6_HKCjB4",
+          "watch_url": "https://www.youtube.com/watch?v=ijx6_HKCjB4",
+          "thumbnail_url": "https://i2.ytimg.com/vi/ijx6_HKCjB4/hqdefault.jpg",
+          "published_at": "2026-12-09T23:51:17+00:00"
         }
       ],
-      "highlight_embed_url": "https://www.youtube.com/embed/cMsdhwy-1ek",
-      "highlight_thumbnail_url": "https://i4.ytimg.com/vi/cMsdhwy-1ek/hqdefault.jpg",
-      "highlight_published_at": "2026-12-13T15:49:14+00:00"
+      "highlight_embed_url": "https://www.youtube.com/embed/gg-D8NRSNlI",
+      "highlight_thumbnail_url": "https://i4.ytimg.com/vi/gg-D8NRSNlI/hqdefault.jpg",
+      "highlight_published_at": "2026-12-10T18:00:35+00:00"
     },
     {
       "id": "401888224",
@@ -14335,8 +14335,8 @@
         {
           "key": "possessionPct",
           "label_ar": "الاستحواذ",
-          "home": 39.5,
-          "away": 60.5,
+          "home": 39.4,
+          "away": 60.6,
           "unit": "%"
         },
         {
@@ -14632,9 +14632,9 @@
       "kickoff_time_local": "22:00",
       "kickoff_date_local": "2026-12-13",
       "home_score": 2,
-      "away_score": 0,
-      "elapsed_time": 73,
-      "live_minute_label": "73'",
+      "away_score": 1,
+      "elapsed_time": 88,
+      "live_minute_label": "88'",
       "countdown_seconds": null,
       "competition_subtitle": "الدوري الإنجليزي الممتاز",
       "is_admin_override": false,
@@ -14918,42 +14918,82 @@
           "player_name": "Shea Lacey",
           "team_id": "360",
           "description_ar": "تبديل • خروج Andrey Santos"
+        },
+        {
+          "id": "56457972",
+          "minute": 72,
+          "type": "substitution",
+          "player_name": "Anan Khalaili",
+          "team_id": "384",
+          "description_ar": "تبديل • خروج Óscar Mingueza"
+        },
+        {
+          "id": "56458277",
+          "minute": 77,
+          "type": "substitution",
+          "player_name": "Jefferson Lerma",
+          "team_id": "384",
+          "description_ar": "تبديل • خروج Darío Osorio"
+        },
+        {
+          "id": "56458438",
+          "minute": 81,
+          "type": "goal",
+          "player_name": "Bryan Mbeumo",
+          "team_id": "360",
+          "description_ar": "هدف • صناعة Marcus Rashford"
+        },
+        {
+          "id": "56458894",
+          "minute": 86,
+          "type": "substitution",
+          "player_name": "Dwight McNeil",
+          "team_id": "384",
+          "description_ar": "تبديل • خروج Yéremy Pino"
+        },
+        {
+          "id": "56458895",
+          "minute": 87,
+          "type": "substitution",
+          "player_name": "Amad Diallo",
+          "team_id": "360",
+          "description_ar": "تبديل • خروج Diogo Dalot"
         }
       ],
       "stats": [
         {
           "key": "possessionPct",
           "label_ar": "الاستحواذ",
-          "home": 41.1,
-          "away": 58.9,
+          "home": 37.8,
+          "away": 62.2,
           "unit": "%"
         },
         {
           "key": "totalShots",
           "label_ar": "التسديدات",
           "home": 9.0,
-          "away": 13.0,
+          "away": 18.0,
           "unit": ""
         },
         {
           "key": "shotsOnTarget",
           "label_ar": "على المرمى",
           "home": 4.0,
-          "away": 5.0,
+          "away": 8.0,
           "unit": ""
         },
         {
           "key": "wonCorners",
           "label_ar": "الركنيات",
           "home": 0.0,
-          "away": 4.0,
+          "away": 7.0,
           "unit": ""
         },
         {
           "key": "foulsCommitted",
           "label_ar": "الأخطاء",
-          "home": 5.0,
-          "away": 8.0,
+          "home": 9.0,
+          "away": 11.0,
           "unit": ""
         }
       ],
@@ -15241,15 +15281,15 @@
         "round": null,
         "logo_url": "https://a.espncdn.com/i/leaguelogos/soccer/500/12.png"
       },
-      "status": "IN_PLAY",
-      "status_label_ar": "مباشر الآن",
+      "status": "HALFTIME",
+      "status_label_ar": "استراحة",
       "kickoff_time_utc": "2026-12-13T19:45:00Z",
       "kickoff_time_local": "22:45",
       "kickoff_date_local": "2026-12-13",
       "home_score": 0,
       "away_score": 0,
       "elapsed_time": 45,
-      "live_minute_label": "45'",
+      "live_minute_label": "استراحة",
       "countdown_seconds": null,
       "competition_subtitle": "الدوري الإيطالي",
       "is_admin_override": false,
@@ -15483,8 +15523,8 @@
         {
           "key": "possessionPct",
           "label_ar": "الاستحواذ",
-          "home": 56.2,
-          "away": 43.8,
+          "home": 57.7,
+          "away": 42.3,
           "unit": "%"
         },
         {
@@ -15511,7 +15551,7 @@
         {
           "key": "foulsCommitted",
           "label_ar": "الأخطاء",
-          "home": 4.0,
+          "home": 5.0,
           "away": 1.0,
           "unit": ""
         }
@@ -15816,15 +15856,15 @@
         "round": null,
         "logo_url": "https://a.espncdn.com/i/leaguelogos/soccer/500/9.png"
       },
-      "status": "IN_PLAY",
-      "status_label_ar": "مباشر الآن",
+      "status": "HALFTIME",
+      "status_label_ar": "استراحة",
       "kickoff_time_utc": "2026-12-13T19:45:00Z",
       "kickoff_time_local": "22:45",
       "kickoff_date_local": "2026-12-13",
       "home_score": 1,
       "away_score": 2,
       "elapsed_time": 45,
-      "live_minute_label": "45'",
+      "live_minute_label": "استراحة",
       "countdown_seconds": null,
       "competition_subtitle": "الدوري الفرنسي",
       "is_admin_override": false,
@@ -16082,14 +16122,14 @@
         {
           "key": "possessionPct",
           "label_ar": "الاستحواذ",
-          "home": 61.7,
-          "away": 38.3,
+          "home": 59.9,
+          "away": 40.1,
           "unit": "%"
         },
         {
           "key": "totalShots",
           "label_ar": "التسديدات",
-          "home": 14.0,
+          "home": 15.0,
           "away": 3.0,
           "unit": ""
         },
@@ -16380,8 +16420,8 @@
       "kickoff_date_local": "2026-12-13",
       "home_score": 1,
       "away_score": 0,
-      "elapsed_time": 28,
-      "live_minute_label": "28'",
+      "elapsed_time": 43,
+      "live_minute_label": "43'",
       "countdown_seconds": null,
       "competition_subtitle": "الدوري الإسباني",
       "is_admin_override": false,
@@ -16631,36 +16671,36 @@
         {
           "key": "possessionPct",
           "label_ar": "الاستحواذ",
-          "home": 66.9,
-          "away": 33.1,
+          "home": 71.0,
+          "away": 29.0,
           "unit": "%"
         },
         {
           "key": "totalShots",
           "label_ar": "التسديدات",
-          "home": 6.0,
-          "away": 1.0,
+          "home": 12.0,
+          "away": 2.0,
           "unit": ""
         },
         {
           "key": "shotsOnTarget",
           "label_ar": "على المرمى",
-          "home": 3.0,
+          "home": 4.0,
           "away": 0.0,
           "unit": ""
         },
         {
           "key": "wonCorners",
           "label_ar": "الركنيات",
-          "home": 5.0,
+          "home": 8.0,
           "away": 0.0,
           "unit": ""
         },
         {
           "key": "foulsCommitted",
           "label_ar": "الأخطاء",
-          "home": 1.0,
-          "away": 8.0,
+          "home": 4.0,
+          "away": 12.0,
           "unit": ""
         }
       ],
@@ -16995,7 +17035,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 73778,
+      "countdown_seconds": 72877,
       "competition_subtitle": "سوبر ليغ التركي",
       "is_admin_override": false,
       "channel": "beIN SPORTS 2 HD",
@@ -17285,7 +17325,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 75578,
+      "countdown_seconds": 74677,
       "competition_subtitle": "الدوري الإيطالي",
       "is_admin_override": false,
       "channel": "AD SPORTS Premium 1",
@@ -17601,7 +17641,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 83678,
+      "countdown_seconds": 82777,
       "competition_subtitle": "الدوري الإيطالي",
       "is_admin_override": false,
       "channel": "AD SPORTS Premium 1",
@@ -17917,7 +17957,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 84578,
+      "countdown_seconds": 83677,
       "competition_subtitle": "الدوري الإنجليزي الممتاز",
       "is_admin_override": false,
       "channel": "beIN SPORTS 1 HD",
@@ -18271,7 +18311,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 84578,
+      "countdown_seconds": 83677,
       "competition_subtitle": "الدوري الإسباني",
       "is_admin_override": false,
       "channel": "beIN SPORTS 3 HD",
@@ -18587,7 +18627,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 152378,
+      "countdown_seconds": 151477,
       "competition_subtitle": "دوري روشن السعودي",
       "is_admin_override": false,
       "channel": "SSC EXTRA 1 HD",
@@ -18634,7 +18674,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 161978,
+      "countdown_seconds": 161077,
       "competition_subtitle": "دوري روشن السعودي",
       "is_admin_override": false,
       "channel": "SSC EXTRA 1 HD",

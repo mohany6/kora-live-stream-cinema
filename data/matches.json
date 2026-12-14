@@ -2,7 +2,7 @@
   "date": "2026-12-14",
   "timezone": "Asia/Riyadh",
   "timezone_label_ar": "بتوقيت مكة المكرمة",
-  "updated_at": "2026-12-14T16:45:26.664728Z",
+  "updated_at": "2026-12-14T17:00:34.035872Z",
   "count": 61,
   "matches": [
     {
@@ -2994,7 +2994,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 873,
+      "countdown_seconds": 0,
       "competition_subtitle": "سوبر ليغ التركي",
       "is_admin_override": false,
       "channel": "Bein Sports HD2",
@@ -3481,7 +3481,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 2673,
+      "countdown_seconds": 1765,
       "competition_subtitle": "الدوري الإيطالي",
       "is_admin_override": false,
       "channel": "Starzplay",
@@ -3490,6 +3490,24 @@
       "referee": null,
       "has_stream": true,
       "servers": [
+        {
+          "id": "srv_clean_bein-sports-hd-3",
+          "server_name": "سيرفر 1 الرئيسي - البث المباشر (FHD)",
+          "url": "https://3superkpra.blogspot.com/p/live3_01090281397.html",
+          "type": "iframe",
+          "is_active": true,
+          "quality": "1080p",
+          "sandbox": "allow-forms allow-same-origin allow-scripts allow-presentation"
+        },
+        {
+          "id": "alba_live_bein-sports-hd-3_1",
+          "server_name": "سيرفر 2 - مشغل AlbaPlayer (الأساسي)",
+          "url": "https://28.shootinggames1.com/albaplayer/bein-sports-hd-3/",
+          "type": "iframe",
+          "is_active": true,
+          "quality": "multi",
+          "sandbox": "allow-forms allow-same-origin allow-scripts allow-presentation"
+        },
         {
           "id": "alba_bein-sports-hd-3_0",
           "server_name": "سيرفر 1 - مشغل AlbaPlayer البديل",
@@ -3609,9 +3627,9 @@
           "grid_position": "1:1"
         },
         {
-          "id": "364761",
-          "name": "Alessandro Marcandalli",
-          "number": 27,
+          "id": "222446",
+          "name": "Djibril Sow",
+          "number": 97,
           "position": "DF",
           "is_starter": true,
           "grid_position": "2:1"
@@ -3625,33 +3643,25 @@
           "grid_position": "2:2"
         },
         {
-          "id": "212476",
-          "name": "Kingsley Ehizibue",
-          "number": 3,
+          "id": "364761",
+          "name": "Alessandro Marcandalli",
+          "number": 27,
           "position": "DF",
           "is_starter": true,
           "grid_position": "2:3"
         },
         {
-          "id": "324256",
-          "name": "Mikael Ellertsson",
-          "number": 77,
-          "position": "DF",
-          "is_starter": true,
-          "grid_position": "2:4"
-        },
-        {
-          "id": "222446",
-          "name": "Djibril Sow",
-          "number": 97,
+          "id": "257058",
+          "name": "Hamed Traoré",
+          "number": 25,
           "position": "MF",
           "is_starter": true,
           "grid_position": "3:1"
         },
         {
-          "id": "257058",
-          "name": "Hamed Traoré",
-          "number": 25,
+          "id": "324256",
+          "name": "Mikael Ellertsson",
+          "number": 77,
           "position": "MF",
           "is_starter": true,
           "grid_position": "3:2"
@@ -3665,12 +3675,20 @@
           "grid_position": "3:3"
         },
         {
+          "id": "212476",
+          "name": "Kingsley Ehizibue",
+          "number": 3,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "3:4"
+        },
+        {
           "id": "270884",
           "name": "Morten Frendrup",
           "number": 32,
           "position": "MF",
           "is_starter": true,
-          "grid_position": "3:4"
+          "grid_position": "3:5"
         },
         {
           "id": "261054",
@@ -3686,11 +3704,11 @@
           "number": 18,
           "position": "FW",
           "is_starter": true,
-          "grid_position": "4:2"
+          "grid_position": "5:1"
         }
       ],
       "home_formation": "4-2-3-1",
-      "away_formation": "4-4-2",
+      "away_formation": "3-5-1-1",
       "events": [],
       "stats": [
         {
@@ -3994,7 +4012,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 10773,
+      "countdown_seconds": 9865,
       "competition_subtitle": "الدوري الإيطالي",
       "is_admin_override": false,
       "channel": "Starzplay",
@@ -4310,7 +4328,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 11673,
+      "countdown_seconds": 10765,
       "competition_subtitle": "الدوري الإنجليزي الممتاز",
       "is_admin_override": false,
       "channel": "beIN SPORTS HD 1",
@@ -4664,7 +4682,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 11673,
+      "countdown_seconds": 10765,
       "competition_subtitle": "الدوري الإسباني",
       "is_admin_override": false,
       "channel": "Bein Sports HD2",
@@ -4980,7 +4998,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 79473,
+      "countdown_seconds": 78565,
       "competition_subtitle": "دوري روشن السعودي",
       "is_admin_override": false,
       "channel": "SSC EXTRA 1 HD",
@@ -5270,7 +5288,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 89073,
+      "countdown_seconds": 88165,
       "competition_subtitle": "دوري روشن السعودي",
       "is_admin_override": false,
       "channel": "SSC EXTRA 1 HD",
@@ -5317,7 +5335,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 164673,
+      "countdown_seconds": 163765,
       "competition_subtitle": "دوري روشن السعودي",
       "is_admin_override": false,
       "channel": "SSC 1 HD",
@@ -5364,7 +5382,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 165573,
+      "countdown_seconds": 164665,
       "competition_subtitle": "دوري روشن السعودي",
       "is_admin_override": false,
       "channel": "SSC 1 HD",
@@ -5411,7 +5429,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 175473,
+      "countdown_seconds": 174565,
       "competition_subtitle": "دوري روشن السعودي",
       "is_admin_override": false,
       "channel": "SSC 1 HD",

@@ -2,7 +2,7 @@
   "date": "2026-12-14",
   "timezone": "Asia/Riyadh",
   "timezone_label_ar": "بتوقيت مكة المكرمة",
-  "updated_at": "2026-12-14T18:15:22.799544Z",
+  "updated_at": "2026-12-14T18:30:27.840601Z",
   "count": 61,
   "matches": [
     {
@@ -2900,28 +2900,6 @@
       "standings": [],
       "highlight_videos": [
         {
-          "video_id": "-lc3gc9MUNc",
-          "title": "HIGHLIGHTS | Real Madrid 5-0 Osasuna | LaLiga",
-          "channel_name": "Real Madrid",
-          "channel_handle": "@realmadrid",
-          "embeddable": true,
-          "embed_url": "https://www.youtube.com/embed/-lc3gc9MUNc",
-          "watch_url": "https://www.youtube.com/watch?v=-lc3gc9MUNc",
-          "thumbnail_url": "https://i2.ytimg.com/vi/-lc3gc9MUNc/hqdefault.jpg",
-          "published_at": "2026-12-13T23:11:48+00:00"
-        },
-        {
-          "video_id": "an9PI50Rtns",
-          "title": "HIGHLIGHTS | Real Madrid 5-0 Osasuna | LaLiga",
-          "channel_name": "Real Madrid",
-          "channel_handle": "@realmadrid",
-          "embeddable": true,
-          "embed_url": "https://www.youtube.com/embed/an9PI50Rtns",
-          "watch_url": "https://www.youtube.com/watch?v=an9PI50Rtns",
-          "thumbnail_url": "https://i2.ytimg.com/vi/an9PI50Rtns/hqdefault.jpg",
-          "published_at": "2026-12-13T23:05:17+00:00"
-        },
-        {
           "video_id": "3IX-3s6ZbK4",
           "title": "REAL MADRID 5 - 0 CA OSASUNA | RESUMEN LALIGA EA SPORTS",
           "channel_name": "LaLiga",
@@ -2931,11 +2909,33 @@
           "watch_url": "https://www.youtube.com/watch?v=3IX-3s6ZbK4",
           "thumbnail_url": "https://i4.ytimg.com/vi/3IX-3s6ZbK4/hqdefault.jpg",
           "published_at": "2026-12-13T23:00:04+00:00"
+        },
+        {
+          "video_id": "TmGONcyqqrc",
+          "title": "REAL MADRID 5 - 0 CA OSASUNA | RESUMEN LALIGA EA SPORTS",
+          "channel_name": "LaLiga",
+          "channel_handle": "@LaLiga",
+          "embeddable": true,
+          "embed_url": "https://www.youtube.com/embed/TmGONcyqqrc",
+          "watch_url": "https://www.youtube.com/watch?v=TmGONcyqqrc",
+          "thumbnail_url": "https://i1.ytimg.com/vi/TmGONcyqqrc/hqdefault.jpg",
+          "published_at": "2026-12-13T22:12:02+00:00"
+        },
+        {
+          "video_id": "-lc3gc9MUNc",
+          "title": "HIGHLIGHTS | Real Madrid 5-0 Osasuna | LaLiga",
+          "channel_name": "Real Madrid",
+          "channel_handle": "@realmadrid",
+          "embeddable": true,
+          "embed_url": "https://www.youtube.com/embed/-lc3gc9MUNc",
+          "watch_url": "https://www.youtube.com/watch?v=-lc3gc9MUNc",
+          "thumbnail_url": "https://i2.ytimg.com/vi/-lc3gc9MUNc/hqdefault.jpg",
+          "published_at": "2026-12-13T23:11:48+00:00"
         }
       ],
-      "highlight_embed_url": "https://www.youtube.com/embed/-lc3gc9MUNc",
-      "highlight_thumbnail_url": "https://i2.ytimg.com/vi/-lc3gc9MUNc/hqdefault.jpg",
-      "highlight_published_at": "2026-12-13T23:11:48+00:00"
+      "highlight_embed_url": "https://www.youtube.com/embed/3IX-3s6ZbK4",
+      "highlight_thumbnail_url": "https://i4.ytimg.com/vi/3IX-3s6ZbK4/hqdefault.jpg",
+      "highlight_published_at": "2026-12-13T23:00:04+00:00"
     },
     {
       "id": "401888228",
@@ -2965,8 +2965,8 @@
       "kickoff_date_local": "2026-12-14",
       "home_score": 0,
       "away_score": 0,
-      "elapsed_time": 54,
-      "live_minute_label": "54'",
+      "elapsed_time": 69,
+      "live_minute_label": "69'",
       "countdown_seconds": null,
       "competition_subtitle": "سوبر ليغ التركي",
       "is_admin_override": false,
@@ -3185,6 +3185,22 @@
           "player_name": "Myenty Abena",
           "team_id": "20070",
           "description_ar": "بطاقة صفراء"
+        },
+        {
+          "id": "56468313",
+          "minute": 57,
+          "type": "substitution",
+          "player_name": "Fabio Miretti",
+          "team_id": "1895",
+          "description_ar": "تبديل • خروج Junior Olaitan"
+        },
+        {
+          "id": "56468314",
+          "minute": 57,
+          "type": "substitution",
+          "player_name": "Milot Rashica",
+          "team_id": "1895",
+          "description_ar": "تبديل • خروج Václav Cerný"
         }
       ],
       "stats": [
@@ -3199,28 +3215,28 @@
           "key": "totalShots",
           "label_ar": "التسديدات",
           "home": 4.0,
-          "away": 10.0,
+          "away": 13.0,
           "unit": ""
         },
         {
           "key": "shotsOnTarget",
           "label_ar": "على المرمى",
           "home": 1.0,
-          "away": 5.0,
+          "away": 4.0,
           "unit": ""
         },
         {
           "key": "wonCorners",
           "label_ar": "الركنيات",
           "home": 1.0,
-          "away": 3.0,
+          "away": 5.0,
           "unit": ""
         },
         {
           "key": "foulsCommitted",
           "label_ar": "الأخطاء",
-          "home": 4.0,
-          "away": 8.0,
+          "home": 6.0,
+          "away": 11.0,
           "unit": ""
         }
       ],
@@ -3482,15 +3498,15 @@
         "round": null,
         "logo_url": "https://a.espncdn.com/i/leaguelogos/soccer/500/12.png"
       },
-      "status": "IN_PLAY",
-      "status_label_ar": "مباشر الآن",
+      "status": "HALFTIME",
+      "status_label_ar": "استراحة",
       "kickoff_time_utc": "2026-12-14T17:30:00Z",
       "kickoff_time_local": "20:30",
       "kickoff_date_local": "2026-12-14",
       "home_score": 1,
       "away_score": 0,
       "elapsed_time": 45,
-      "live_minute_label": "45'",
+      "live_minute_label": "استراحة",
       "countdown_seconds": null,
       "competition_subtitle": "الدوري الإيطالي",
       "is_admin_override": false,
@@ -3519,8 +3535,8 @@
           "sandbox": "allow-forms allow-same-origin allow-scripts allow-presentation"
         },
         {
-          "id": "alba_bein-sports-hd-3_0",
-          "server_name": "سيرفر 1 - مشغل AlbaPlayer البديل",
+          "id": "alba_live_bein-sports-hd-3_2",
+          "server_name": "سيرفر 3 - مشغل AlbaPlayer (احتياطي)",
           "url": "https://27.shootinggames1.com/albaplayer/bein-sports-hd-3/",
           "type": "iframe",
           "is_active": true,
@@ -3735,21 +3751,29 @@
           "player_name": "Mario Mitaj",
           "team_id": "3263",
           "description_ar": "بطاقة صفراء"
+        },
+        {
+          "id": "56468308",
+          "minute": 45,
+          "type": "yellow_card",
+          "player_name": "Giorgio Scalvini",
+          "team_id": "105",
+          "description_ar": "بطاقة صفراء"
         }
       ],
       "stats": [
         {
           "key": "possessionPct",
           "label_ar": "الاستحواذ",
-          "home": 47.6,
-          "away": 52.4,
+          "home": 46.7,
+          "away": 53.3,
           "unit": "%"
         },
         {
           "key": "totalShots",
           "label_ar": "التسديدات",
           "home": 9.0,
-          "away": 7.0,
+          "away": 8.0,
           "unit": ""
         },
         {
@@ -3769,7 +3793,7 @@
         {
           "key": "foulsCommitted",
           "label_ar": "الأخطاء",
-          "home": 6.0,
+          "home": 7.0,
           "away": 5.0,
           "unit": ""
         }
@@ -4067,7 +4091,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 5377,
+      "countdown_seconds": 4472,
       "competition_subtitle": "الدوري الإيطالي",
       "is_admin_override": false,
       "channel": "Starzplay",
@@ -4383,7 +4407,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 6277,
+      "countdown_seconds": 5372,
       "competition_subtitle": "الدوري الإنجليزي الممتاز",
       "is_admin_override": false,
       "channel": "beIN SPORTS HD 1",
@@ -4737,7 +4761,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 6277,
+      "countdown_seconds": 5372,
       "competition_subtitle": "الدوري الإسباني",
       "is_admin_override": false,
       "channel": "Bein Sports HD2",
@@ -5053,7 +5077,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 74077,
+      "countdown_seconds": 73172,
       "competition_subtitle": "دوري روشن السعودي",
       "is_admin_override": false,
       "channel": "SSC EXTRA 1 HD",
@@ -5343,7 +5367,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 83677,
+      "countdown_seconds": 82772,
       "competition_subtitle": "دوري روشن السعودي",
       "is_admin_override": false,
       "channel": "SSC EXTRA 1 HD",
@@ -5633,7 +5657,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 159277,
+      "countdown_seconds": 158372,
       "competition_subtitle": "دوري روشن السعودي",
       "is_admin_override": false,
       "channel": "SSC 1 HD",
@@ -5680,7 +5704,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 160177,
+      "countdown_seconds": 159272,
       "competition_subtitle": "دوري روشن السعودي",
       "is_admin_override": false,
       "channel": "SSC 1 HD",
@@ -5727,7 +5751,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 170077,
+      "countdown_seconds": 169172,
       "competition_subtitle": "دوري روشن السعودي",
       "is_admin_override": false,
       "channel": "SSC 1 HD",

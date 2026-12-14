@@ -2,7 +2,7 @@
   "date": "2026-12-15",
   "timezone": "Asia/Riyadh",
   "timezone_label_ar": "بتوقيت مكة المكرمة",
-  "updated_at": "2026-12-14T21:30:24.242985Z",
+  "updated_at": "2026-12-14T21:45:25.642214Z",
   "count": 61,
   "matches": [
     {
@@ -3964,12 +3964,12 @@
         {
           "position": 7,
           "team_name_ar": "يوفنتوس",
-          "played": 14,
+          "played": 15,
           "won": 7,
           "drawn": 3,
-          "lost": 4,
-          "goals_for": 23,
-          "goals_against": 15,
+          "lost": 5,
+          "goals_for": 24,
+          "goals_against": 17,
           "points": 24,
           "is_home": false,
           "is_away": false
@@ -4055,13 +4055,13 @@
         {
           "position": 14,
           "team_name_ar": "مونزا",
-          "played": 14,
-          "won": 4,
+          "played": 15,
+          "won": 5,
           "drawn": 1,
           "lost": 9,
-          "goals_for": 22,
-          "goals_against": 29,
-          "points": 13,
+          "goals_for": 24,
+          "goals_against": 30,
+          "points": 16,
           "is_home": false,
           "is_away": false
         },
@@ -4193,15 +4193,15 @@
         "round": null,
         "logo_url": "https://a.espncdn.com/i/leaguelogos/soccer/500/12.png"
       },
-      "status": "IN_PLAY",
-      "status_label_ar": "مباشر الآن",
+      "status": "FINISHED",
+      "status_label_ar": "انتهت",
       "kickoff_time_utc": "2026-12-14T19:45:00Z",
       "kickoff_time_local": "22:45",
       "kickoff_date_local": "2026-12-14",
       "home_score": 1,
-      "away_score": 1,
-      "elapsed_time": 88,
-      "live_minute_label": "88'",
+      "away_score": 2,
+      "elapsed_time": null,
+      "live_minute_label": null,
       "countdown_seconds": null,
       "competition_subtitle": "الدوري الإيطالي",
       "is_admin_override": false,
@@ -4209,45 +4209,8 @@
       "commentator": null,
       "stadium": "Allianz Stadium",
       "referee": null,
-      "has_stream": true,
-      "servers": [
-        {
-          "id": "srv_clean_bein-sports-hd-3",
-          "server_name": "سيرفر 1 الرئيسي - البث المباشر (FHD)",
-          "url": "https://3superkpra.blogspot.com/p/live3_01090281397.html",
-          "type": "iframe",
-          "is_active": true,
-          "quality": "1080p",
-          "sandbox": "allow-forms allow-same-origin allow-scripts allow-presentation"
-        },
-        {
-          "id": "alba_live_bein-sports-hd-3_1",
-          "server_name": "سيرفر 2 - مشغل AlbaPlayer (الأساسي)",
-          "url": "https://28.shootinggames1.com/albaplayer/bein-sports-hd-3/",
-          "type": "iframe",
-          "is_active": true,
-          "quality": "multi",
-          "sandbox": "allow-forms allow-same-origin allow-scripts allow-presentation"
-        },
-        {
-          "id": "alba_bein-sports-hd-3_0",
-          "server_name": "سيرفر 1 - مشغل AlbaPlayer البديل",
-          "url": "https://27.shootinggames1.com/albaplayer/bein-sports-hd-3/",
-          "type": "iframe",
-          "is_active": true,
-          "quality": "multi",
-          "sandbox": "allow-forms allow-same-origin allow-scripts allow-presentation"
-        },
-        {
-          "id": "alba_bein-sports-hd-3_1",
-          "server_name": "سيرفر 2 - مشغل AlbaPlayer (احتياطي)",
-          "url": "https://26.shootinggames1.com/albaplayer/bein-sports-hd-3/",
-          "type": "iframe",
-          "is_active": true,
-          "quality": "multi",
-          "sandbox": "allow-forms allow-same-origin allow-scripts allow-presentation"
-        }
-      ],
+      "has_stream": false,
+      "servers": [],
       "home_lineup": [
         {
           "id": "204082",
@@ -4542,20 +4505,36 @@
           "player_name": "Kenan Yildiz",
           "team_id": "111",
           "description_ar": "تبديل • خروج Andrea Cambiaso"
+        },
+        {
+          "id": "56473613",
+          "minute": 87,
+          "type": "goal",
+          "player_name": "Federico Gatti",
+          "team_id": "4007",
+          "description_ar": "هدف"
+        },
+        {
+          "id": "56473690",
+          "minute": 89,
+          "type": "substitution",
+          "player_name": "Manga Foe Ondoa",
+          "team_id": "4007",
+          "description_ar": "تبديل • خروج Gustavo Varela"
         }
       ],
       "stats": [
         {
           "key": "possessionPct",
           "label_ar": "الاستحواذ",
-          "home": 53.5,
-          "away": 46.5,
+          "home": 55.2,
+          "away": 44.8,
           "unit": "%"
         },
         {
           "key": "totalShots",
           "label_ar": "التسديدات",
-          "home": 12.0,
+          "home": 13.0,
           "away": 5.0,
           "unit": ""
         },
@@ -4576,7 +4555,7 @@
         {
           "key": "foulsCommitted",
           "label_ar": "الأخطاء",
-          "home": 6.0,
+          "home": 7.0,
           "away": 9.0,
           "unit": ""
         }
@@ -4663,12 +4642,12 @@
         {
           "position": 7,
           "team_name_ar": "يوفنتوس",
-          "played": 14,
+          "played": 15,
           "won": 7,
           "drawn": 3,
-          "lost": 4,
-          "goals_for": 23,
-          "goals_against": 15,
+          "lost": 5,
+          "goals_for": 24,
+          "goals_against": 17,
           "points": 24,
           "is_home": true,
           "is_away": false
@@ -4754,13 +4733,13 @@
         {
           "position": 14,
           "team_name_ar": "مونزا",
-          "played": 14,
-          "won": 4,
+          "played": 15,
+          "won": 5,
           "drawn": 1,
           "lost": 9,
-          "goals_for": 22,
-          "goals_against": 29,
-          "points": 13,
+          "goals_for": 24,
+          "goals_against": 30,
+          "points": 16,
           "is_home": false,
           "is_away": true
         },
@@ -4872,8 +4851,8 @@
       "kickoff_date_local": "2026-12-14",
       "home_score": 2,
       "away_score": 0,
-      "elapsed_time": 70,
-      "live_minute_label": "70'",
+      "elapsed_time": 85,
+      "live_minute_label": "85'",
       "countdown_seconds": null,
       "competition_subtitle": "الدوري الإنجليزي الممتاز",
       "is_admin_override": false,
@@ -5181,42 +5160,90 @@
           "player_name": "Brooke Norton-Cuffy",
           "team_id": "306",
           "description_ar": "تبديل • خروج Sorba Thomas"
+        },
+        {
+          "id": "56473713",
+          "minute": 71,
+          "type": "substitution",
+          "player_name": "Destiny Udogie",
+          "team_id": "367",
+          "description_ar": "تبديل • خروج Andy Robertson"
+        },
+        {
+          "id": "56473714",
+          "minute": 72,
+          "type": "substitution",
+          "player_name": "Mathys Tel",
+          "team_id": "367",
+          "description_ar": "تبديل • خروج Luca Williams-Barnett"
+        },
+        {
+          "id": "56474094",
+          "minute": 78,
+          "type": "substitution",
+          "player_name": "Lucas Herrington",
+          "team_id": "306",
+          "description_ar": "تبديل • خروج Lewie Coyle"
+        },
+        {
+          "id": "56474095",
+          "minute": 78,
+          "type": "substitution",
+          "player_name": "Jens Hjertø-Dahl",
+          "team_id": "306",
+          "description_ar": "تبديل • خروج Matt Crooks"
+        },
+        {
+          "id": "56474157",
+          "minute": 80,
+          "type": "substitution",
+          "player_name": "Dejan Kulusevski",
+          "team_id": "367",
+          "description_ar": "تبديل • خروج Archie Gray"
+        },
+        {
+          "id": "56474158",
+          "minute": 80,
+          "type": "substitution",
+          "player_name": "Omar Marmoush",
+          "team_id": "367",
+          "description_ar": "تبديل • خروج James Maddison"
         }
       ],
       "stats": [
         {
           "key": "possessionPct",
           "label_ar": "الاستحواذ",
-          "home": 21.8,
-          "away": 78.2,
+          "home": 20.8,
+          "away": 79.2,
           "unit": "%"
         },
         {
           "key": "totalShots",
           "label_ar": "التسديدات",
-          "home": 8.0,
-          "away": 10.0,
+          "home": 9.0,
+          "away": 16.0,
           "unit": ""
         },
         {
           "key": "shotsOnTarget",
           "label_ar": "على المرمى",
-          "home": 2.0,
-          "away": 1.0,
+          "home": 3.0,
+          "away": 4.0,
           "unit": ""
         },
         {
           "key": "wonCorners",
           "label_ar": "الركنيات",
           "home": 5.0,
-          "away": 8.0,
+          "away": 11.0,
           "unit": ""
         },
         {
           "key": "foulsCommitted",
           "label_ar": "الأخطاء",
-          "home": 11.0,
-          "away": 5.0,
+          "home": 14.0,
+          "away": 6.0,
           "unit": ""
         }
       ],
@@ -5548,9 +5575,9 @@
       "kickoff_time_local": "23:00",
       "kickoff_date_local": "2026-12-14",
       "home_score": 1,
-      "away_score": 0,
-      "elapsed_time": 71,
-      "live_minute_label": "71'",
+      "away_score": 1,
+      "elapsed_time": 86,
+      "live_minute_label": "86'",
       "countdown_seconds": null,
       "competition_subtitle": "الدوري الإسباني",
       "is_admin_override": false,
@@ -5561,17 +5588,8 @@
       "has_stream": true,
       "servers": [
         {
-          "id": "srv_clean_bein-sports-hd-2",
-          "server_name": "سيرفر 1 الرئيسي - البث المباشر (FHD)",
-          "url": "https://2superkpra.blogspot.com/p/live2_0462878566.html",
-          "type": "iframe",
-          "is_active": true,
-          "quality": "1080p",
-          "sandbox": "allow-forms allow-same-origin allow-scripts allow-presentation"
-        },
-        {
           "id": "alba_live_bein-sports-hd-2_1",
-          "server_name": "سيرفر 2 - مشغل AlbaPlayer (الأساسي)",
+          "server_name": "سيرفر 1 - مشغل AlbaPlayer (الأساسي)",
           "url": "https://28.shootinggames1.com/albaplayer/bein-sports-hd-2/",
           "type": "iframe",
           "is_active": true,
@@ -5579,8 +5597,8 @@
           "sandbox": "allow-forms allow-same-origin allow-scripts allow-presentation"
         },
         {
-          "id": "alba_live_bein-sports-hd-2_2",
-          "server_name": "سيرفر 3 - مشغل AlbaPlayer (احتياطي)",
+          "id": "alba_bein-sports-hd-2_0",
+          "server_name": "سيرفر 1 - مشغل AlbaPlayer البديل",
           "url": "https://27.shootinggames1.com/albaplayer/bein-sports-hd-2/",
           "type": "iframe",
           "is_active": true,
@@ -5821,48 +5839,88 @@
           "description_ar": "تبديل • خروج Javi Galán"
         },
         {
+          "id": "56473614",
+          "minute": 70,
+          "type": "substitution",
+          "player_name": "Jofre Carreras",
+          "team_id": "88",
+          "description_ar": "تبديل • خروج Marcos Fernández"
+        },
+        {
           "id": "56473559",
           "minute": 70,
           "type": "substitution",
           "player_name": "Pol Lozano",
           "team_id": "88",
           "description_ar": "تبديل • خروج Alejandro Santiago"
+        },
+        {
+          "id": "56474077",
+          "minute": 79,
+          "type": "substitution",
+          "player_name": "Ilaix Moriba",
+          "team_id": "85",
+          "description_ar": "تبديل • خروج Marcos Alonso"
+        },
+        {
+          "id": "56474318",
+          "minute": 83,
+          "type": "substitution",
+          "player_name": "Tyrhys Dolan",
+          "team_id": "88",
+          "description_ar": "تبديل • خروج Bryan Zaragoza"
+        },
+        {
+          "id": "56474319",
+          "minute": 83,
+          "type": "substitution",
+          "player_name": "Leandro Cabrera",
+          "team_id": "88",
+          "description_ar": "تبديل • خروج Javi Hernández"
+        },
+        {
+          "id": "56474341",
+          "minute": 84,
+          "type": "goal",
+          "player_name": "Ilaix Moriba",
+          "team_id": "85",
+          "description_ar": "هدف • صناعة Williot Swedberg"
         }
       ],
       "stats": [
         {
           "key": "possessionPct",
           "label_ar": "الاستحواذ",
-          "home": 54.6,
-          "away": 45.4,
+          "home": 51.7,
+          "away": 48.3,
           "unit": "%"
         },
         {
           "key": "totalShots",
           "label_ar": "التسديدات",
-          "home": 16.0,
-          "away": 10.0,
+          "home": 20.0,
+          "away": 13.0,
           "unit": ""
         },
         {
           "key": "shotsOnTarget",
           "label_ar": "على المرمى",
-          "home": 4.0,
-          "away": 1.0,
+          "home": 6.0,
+          "away": 4.0,
           "unit": ""
         },
         {
           "key": "wonCorners",
           "label_ar": "الركنيات",
-          "home": 7.0,
-          "away": 6.0,
+          "home": 9.0,
+          "away": 7.0,
           "unit": ""
         },
         {
           "key": "foulsCommitted",
           "label_ar": "الأخطاء",
-          "home": 13.0,
-          "away": 8.0,
+          "home": 16.0,
+          "away": 9.0,
           "unit": ""
         }
       ],
@@ -6159,7 +6217,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 62375,
+      "countdown_seconds": 61474,
       "competition_subtitle": "دوري روشن السعودي",
       "is_admin_override": false,
       "channel": "SSC EXTRA 1 HD",
@@ -6449,7 +6507,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 71975,
+      "countdown_seconds": 71074,
       "competition_subtitle": "دوري روشن السعودي",
       "is_admin_override": false,
       "channel": "SSC EXTRA 1 HD",
@@ -6739,7 +6797,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 147575,
+      "countdown_seconds": 146674,
       "competition_subtitle": "دوري روشن السعودي",
       "is_admin_override": false,
       "channel": "SSC 1 HD",
@@ -6786,7 +6844,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 148475,
+      "countdown_seconds": 147574,
       "competition_subtitle": "دوري روشن السعودي",
       "is_admin_override": false,
       "channel": "SSC 1 HD",
@@ -6833,7 +6891,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 158375,
+      "countdown_seconds": 157474,
       "competition_subtitle": "دوري روشن السعودي",
       "is_admin_override": false,
       "channel": "SSC 1 HD",

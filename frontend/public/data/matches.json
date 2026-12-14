@@ -2,7 +2,7 @@
   "date": "2026-12-14",
   "timezone": "Asia/Riyadh",
   "timezone_label_ar": "بتوقيت مكة المكرمة",
-  "updated_at": "2026-12-14T16:30:27.679324Z",
+  "updated_at": "2026-12-14T16:45:26.664728Z",
   "count": 61,
   "matches": [
     {
@@ -2994,7 +2994,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 1772,
+      "countdown_seconds": 873,
       "competition_subtitle": "سوبر ليغ التركي",
       "is_admin_override": false,
       "channel": "Bein Sports HD2",
@@ -3481,7 +3481,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 3572,
+      "countdown_seconds": 2673,
       "competition_subtitle": "الدوري الإيطالي",
       "is_admin_override": false,
       "channel": "Starzplay",
@@ -3509,10 +3509,188 @@
           "sandbox": "allow-forms allow-same-origin allow-scripts allow-presentation"
         }
       ],
-      "home_lineup": [],
-      "away_lineup": [],
-      "home_formation": null,
-      "away_formation": null,
+      "home_lineup": [
+        {
+          "id": "174915",
+          "name": "Marco Sportiello",
+          "number": 57,
+          "position": "GK",
+          "is_starter": true,
+          "grid_position": "1:1"
+        },
+        {
+          "id": "182627",
+          "name": "Davide Zappacosta",
+          "number": 77,
+          "position": "DF",
+          "is_starter": true,
+          "grid_position": "2:1"
+        },
+        {
+          "id": "309812",
+          "name": "Giorgio Scalvini",
+          "number": 42,
+          "position": "DF",
+          "is_starter": true,
+          "grid_position": "2:2"
+        },
+        {
+          "id": "268452",
+          "name": "Raoul Bellanova",
+          "number": 16,
+          "position": "DF",
+          "is_starter": true,
+          "grid_position": "2:3"
+        },
+        {
+          "id": "99909",
+          "name": "Thomas Kristensen",
+          "number": 31,
+          "position": "DF",
+          "is_starter": true,
+          "grid_position": "2:4"
+        },
+        {
+          "id": "189668",
+          "name": "Mario Pasalic",
+          "number": 8,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "3:1"
+        },
+        {
+          "id": "194711",
+          "name": "Franck Kessié",
+          "number": 19,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "3:2"
+        },
+        {
+          "id": "288488",
+          "name": "Nicola Zalewski",
+          "number": 59,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "4:1"
+        },
+        {
+          "id": "296319",
+          "name": "Charles De Ketelaere",
+          "number": 17,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "4:2"
+        },
+        {
+          "id": "237435",
+          "name": "Eljif Elmas",
+          "number": 99,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "4:3"
+        },
+        {
+          "id": "258158",
+          "name": "Nikola Krstovic",
+          "number": 90,
+          "position": "FW",
+          "is_starter": true,
+          "grid_position": "5:1"
+        }
+      ],
+      "away_lineup": [
+        {
+          "id": "205653",
+          "name": "Justin Bijlow",
+          "number": 1,
+          "position": "GK",
+          "is_starter": true,
+          "grid_position": "1:1"
+        },
+        {
+          "id": "364761",
+          "name": "Alessandro Marcandalli",
+          "number": 27,
+          "position": "DF",
+          "is_starter": true,
+          "grid_position": "2:1"
+        },
+        {
+          "id": "259975",
+          "name": "Johan Vásquez",
+          "number": 22,
+          "position": "DF",
+          "is_starter": true,
+          "grid_position": "2:2"
+        },
+        {
+          "id": "212476",
+          "name": "Kingsley Ehizibue",
+          "number": 3,
+          "position": "DF",
+          "is_starter": true,
+          "grid_position": "2:3"
+        },
+        {
+          "id": "324256",
+          "name": "Mikael Ellertsson",
+          "number": 77,
+          "position": "DF",
+          "is_starter": true,
+          "grid_position": "2:4"
+        },
+        {
+          "id": "222446",
+          "name": "Djibril Sow",
+          "number": 97,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "3:1"
+        },
+        {
+          "id": "257058",
+          "name": "Hamed Traoré",
+          "number": 25,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "3:2"
+        },
+        {
+          "id": "306935",
+          "name": "Mario Mitaj",
+          "number": 2,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "3:3"
+        },
+        {
+          "id": "270884",
+          "name": "Morten Frendrup",
+          "number": 32,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "3:4"
+        },
+        {
+          "id": "261054",
+          "name": "Junior Messias",
+          "number": 10,
+          "position": "FW",
+          "is_starter": true,
+          "grid_position": "4:1"
+        },
+        {
+          "id": "275444",
+          "name": "Milutin Osmajic",
+          "number": 18,
+          "position": "FW",
+          "is_starter": true,
+          "grid_position": "4:2"
+        }
+      ],
+      "home_formation": "4-2-3-1",
+      "away_formation": "4-4-2",
       "events": [],
       "stats": [
         {
@@ -3816,7 +3994,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 11672,
+      "countdown_seconds": 10773,
       "competition_subtitle": "الدوري الإيطالي",
       "is_admin_override": false,
       "channel": "Starzplay",
@@ -4132,7 +4310,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 12572,
+      "countdown_seconds": 11673,
       "competition_subtitle": "الدوري الإنجليزي الممتاز",
       "is_admin_override": false,
       "channel": "beIN SPORTS HD 1",
@@ -4486,7 +4664,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 12572,
+      "countdown_seconds": 11673,
       "competition_subtitle": "الدوري الإسباني",
       "is_admin_override": false,
       "channel": "Bein Sports HD2",
@@ -4802,7 +4980,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 80372,
+      "countdown_seconds": 79473,
       "competition_subtitle": "دوري روشن السعودي",
       "is_admin_override": false,
       "channel": "SSC EXTRA 1 HD",
@@ -5092,7 +5270,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 89972,
+      "countdown_seconds": 89073,
       "competition_subtitle": "دوري روشن السعودي",
       "is_admin_override": false,
       "channel": "SSC EXTRA 1 HD",
@@ -5139,7 +5317,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 165572,
+      "countdown_seconds": 164673,
       "competition_subtitle": "دوري روشن السعودي",
       "is_admin_override": false,
       "channel": "SSC 1 HD",
@@ -5186,7 +5364,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 166472,
+      "countdown_seconds": 165573,
       "competition_subtitle": "دوري روشن السعودي",
       "is_admin_override": false,
       "channel": "SSC 1 HD",
@@ -5233,7 +5411,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 176372,
+      "countdown_seconds": 175473,
       "competition_subtitle": "دوري روشن السعودي",
       "is_admin_override": false,
       "channel": "SSC 1 HD",

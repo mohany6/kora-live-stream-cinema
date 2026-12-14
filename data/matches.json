@@ -2,7 +2,7 @@
   "date": "2026-12-14",
   "timezone": "Asia/Riyadh",
   "timezone_label_ar": "بتوقيت مكة المكرمة",
-  "updated_at": "2026-12-14T19:30:28.369060Z",
+  "updated_at": "2026-12-14T19:45:28.099845Z",
   "count": 61,
   "matches": [
     {
@@ -2421,17 +2421,6 @@
           "published_at": "2026-12-13T23:00:19+00:00"
         },
         {
-          "video_id": "XDEHqry40_E",
-          "title": "Pressekonferenz vor TSG Hoffenheim - FC Bayern | 13. Spieltag Bundesliga",
-          "channel_name": "FC Bayern Munich",
-          "channel_handle": "@fcbayern",
-          "embeddable": true,
-          "embed_url": "https://www.youtube.com/embed/XDEHqry40_E",
-          "watch_url": "https://www.youtube.com/watch?v=XDEHqry40_E",
-          "thumbnail_url": "https://i1.ytimg.com/vi/XDEHqry40_E/hqdefault.jpg",
-          "published_at": "2026-12-12T09:25:16+00:00"
-        },
-        {
           "video_id": "wshX4udye4E",
           "title": "TSG Hoffenheim vs. FC Bayern München | Matchday 13 - Bundesliga 2026/27",
           "channel_name": "Bundesliga",
@@ -2441,6 +2430,17 @@
           "watch_url": "https://www.youtube.com/watch?v=wshX4udye4E",
           "thumbnail_url": "https://i4.ytimg.com/vi/wshX4udye4E/hqdefault.jpg",
           "published_at": "2026-12-13T18:43:07+00:00"
+        },
+        {
+          "video_id": "XDEHqry40_E",
+          "title": "Pressekonferenz vor TSG Hoffenheim - FC Bayern | 13. Spieltag Bundesliga",
+          "channel_name": "FC Bayern Munich",
+          "channel_handle": "@fcbayern",
+          "embeddable": true,
+          "embed_url": "https://www.youtube.com/embed/XDEHqry40_E",
+          "watch_url": "https://www.youtube.com/watch?v=XDEHqry40_E",
+          "thumbnail_url": "https://i1.ytimg.com/vi/XDEHqry40_E/hqdefault.jpg",
+          "published_at": "2026-12-12T09:25:16+00:00"
         }
       ],
       "highlight_embed_url": "https://www.youtube.com/embed/Ie2yJw0FK-8",
@@ -4232,7 +4232,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 871,
+      "countdown_seconds": 0,
       "competition_subtitle": "الدوري الإيطالي",
       "is_admin_override": false,
       "channel": "Starzplay",
@@ -4260,8 +4260,8 @@
           "sandbox": "allow-forms allow-same-origin allow-scripts allow-presentation"
         },
         {
-          "id": "alba_bein-sports-hd-3_0",
-          "server_name": "سيرفر 1 - مشغل AlbaPlayer البديل",
+          "id": "alba_live_bein-sports-hd-3_2",
+          "server_name": "سيرفر 3 - مشغل AlbaPlayer (احتياطي)",
           "url": "https://27.shootinggames1.com/albaplayer/bein-sports-hd-3/",
           "type": "iframe",
           "is_active": true,
@@ -4283,7 +4283,7 @@
           "id": "204082",
           "name": "Guglielmo Vicario",
           "number": 25,
-          "position": "DF",
+          "position": "GK",
           "is_starter": true,
           "grid_position": "1:1"
         },
@@ -4293,63 +4293,7 @@
           "number": 26,
           "position": "DF",
           "is_starter": true,
-          "grid_position": "1:2"
-        },
-        {
-          "id": "271873",
-          "name": "Zeki Çelik",
-          "number": 2,
-          "position": "DF",
-          "is_starter": true,
-          "grid_position": "1:3"
-        },
-        {
-          "id": "312659",
-          "name": "Francisco Conceição",
-          "number": 7,
-          "position": "DF",
-          "is_starter": true,
           "grid_position": "2:1"
-        },
-        {
-          "id": "391034",
-          "name": "Kerim Alajbegovic",
-          "number": 17,
-          "position": "DF",
-          "is_starter": true,
-          "grid_position": "2:2"
-        },
-        {
-          "id": "298349",
-          "name": "Nick Woltemade",
-          "number": 27,
-          "position": "DF",
-          "is_starter": true,
-          "grid_position": "2:3"
-        },
-        {
-          "id": "258968",
-          "name": "Teun Koopmeiners",
-          "number": 8,
-          "position": "DF",
-          "is_starter": true,
-          "grid_position": "2:4"
-        },
-        {
-          "id": "308029",
-          "name": "Andrea Cambiaso",
-          "number": 20,
-          "position": "DF",
-          "is_starter": true,
-          "grid_position": "3:1"
-        },
-        {
-          "id": "290129",
-          "name": "Pierre Kalulu",
-          "number": 15,
-          "position": "DF",
-          "is_starter": true,
-          "grid_position": "3:2"
         },
         {
           "id": "258307",
@@ -4357,15 +4301,71 @@
           "number": 3,
           "position": "DF",
           "is_starter": true,
-          "grid_position": "4:1"
+          "grid_position": "2:2"
+        },
+        {
+          "id": "290129",
+          "name": "Pierre Kalulu",
+          "number": 15,
+          "position": "DF",
+          "is_starter": true,
+          "grid_position": "2:3"
+        },
+        {
+          "id": "308029",
+          "name": "Andrea Cambiaso",
+          "number": 20,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "3:1"
+        },
+        {
+          "id": "258968",
+          "name": "Teun Koopmeiners",
+          "number": 8,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "3:2"
         },
         {
           "id": "256715",
           "name": "Weston McKennie",
           "number": 22,
-          "position": "DF",
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "3:3"
+        },
+        {
+          "id": "271873",
+          "name": "Zeki Çelik",
+          "number": 2,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "3:4"
+        },
+        {
+          "id": "391034",
+          "name": "Kerim Alajbegovic",
+          "number": 17,
+          "position": "FW",
+          "is_starter": true,
+          "grid_position": "4:1"
+        },
+        {
+          "id": "312659",
+          "name": "Francisco Conceição",
+          "number": 7,
+          "position": "FW",
           "is_starter": true,
           "grid_position": "4:2"
+        },
+        {
+          "id": "298349",
+          "name": "Nick Woltemade",
+          "number": 27,
+          "position": "FW",
+          "is_starter": true,
+          "grid_position": "5:1"
         }
       ],
       "away_lineup": [
@@ -4386,41 +4386,41 @@
           "grid_position": "2:1"
         },
         {
-          "id": "390673",
-          "name": "Eddy Kouadio",
-          "number": 60,
-          "position": "DF",
-          "is_starter": true,
-          "grid_position": "2:2"
-        },
-        {
           "id": "364223",
           "name": "Jan Ziólkowski",
           "number": 4,
           "position": "DF",
           "is_starter": true,
+          "grid_position": "2:2"
+        },
+        {
+          "id": "390673",
+          "name": "Eddy Kouadio",
+          "number": 60,
+          "position": "DF",
+          "is_starter": true,
           "grid_position": "2:3"
         },
         {
-          "id": "235453",
-          "name": "Dany Mota",
-          "number": 47,
+          "id": "224455",
+          "name": "Matteo Pessina",
+          "number": 32,
           "position": "MF",
           "is_starter": true,
           "grid_position": "3:1"
         },
         {
-          "id": "234951",
-          "name": "Idrissa Touré",
-          "number": 27,
+          "id": "259871",
+          "name": "Ricardo Mangas",
+          "number": 7,
           "position": "MF",
           "is_starter": true,
           "grid_position": "3:2"
         },
         {
-          "id": "355359",
-          "name": "Jay Robinson",
-          "number": 46,
+          "id": "234951",
+          "name": "Idrissa Touré",
+          "number": 27,
           "position": "MF",
           "is_starter": true,
           "grid_position": "3:3"
@@ -4434,18 +4434,18 @@
           "grid_position": "3:4"
         },
         {
-          "id": "224455",
-          "name": "Matteo Pessina",
-          "number": 32,
-          "position": "MF",
+          "id": "355359",
+          "name": "Jay Robinson",
+          "number": 46,
+          "position": "FW",
           "is_starter": true,
           "grid_position": "4:1"
         },
         {
-          "id": "259871",
-          "name": "Ricardo Mangas",
-          "number": 7,
-          "position": "MF",
+          "id": "235453",
+          "name": "Dany Mota",
+          "number": 47,
+          "position": "FW",
           "is_starter": true,
           "grid_position": "4:2"
         },
@@ -4763,7 +4763,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 1771,
+      "countdown_seconds": 871,
       "competition_subtitle": "الدوري الإنجليزي الممتاز",
       "is_admin_override": false,
       "channel": "beIN SPORTS HD 1",
@@ -5332,7 +5332,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 1771,
+      "countdown_seconds": 871,
       "competition_subtitle": "الدوري الإسباني",
       "is_admin_override": false,
       "channel": "Bein Sports HD2",
@@ -5845,7 +5845,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 69571,
+      "countdown_seconds": 68671,
       "competition_subtitle": "دوري روشن السعودي",
       "is_admin_override": false,
       "channel": "SSC EXTRA 1 HD",
@@ -6135,7 +6135,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 79171,
+      "countdown_seconds": 78271,
       "competition_subtitle": "دوري روشن السعودي",
       "is_admin_override": false,
       "channel": "SSC EXTRA 1 HD",
@@ -6425,7 +6425,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 154771,
+      "countdown_seconds": 153871,
       "competition_subtitle": "دوري روشن السعودي",
       "is_admin_override": false,
       "channel": "SSC 1 HD",
@@ -6472,7 +6472,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 155671,
+      "countdown_seconds": 154771,
       "competition_subtitle": "دوري روشن السعودي",
       "is_admin_override": false,
       "channel": "SSC 1 HD",
@@ -6519,7 +6519,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 165571,
+      "countdown_seconds": 164671,
       "competition_subtitle": "دوري روشن السعودي",
       "is_admin_override": false,
       "channel": "SSC 1 HD",

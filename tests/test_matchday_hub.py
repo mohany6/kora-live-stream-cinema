@@ -61,7 +61,7 @@ def test_generate_matchday_hub_emits_graph_jsonld_cards_and_table() -> None:
     )
     assert hub["slug"] == "2026-12-09-todays-matches-schedule-news"
     assert "أرسنال" in hub["title"]
-    assert "m360-ucl-wrap" in hub["content"]
+    assert "m360-article" in hub["content"]
     assert "<table" in hub["content"]
     assert "https://modaraj360.blogspot.com/2026/12/ucl-table.html" in hub["content"]
 
@@ -69,7 +69,7 @@ def test_generate_matchday_hub_emits_graph_jsonld_cards_and_table() -> None:
     assert m is not None
     ld = json.loads(m.group(1))
     types = {node["@type"] for node in ld["@graph"]}
-    assert {"NewsArticle", "ItemList", "FAQPage"} <= types
+    assert {"NewsArticle", "ItemList", "BreadcrumbList"} <= types
 
 
 def test_compute_hub_hash_changes_when_score_changes() -> None:

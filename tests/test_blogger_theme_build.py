@@ -13,10 +13,10 @@ def test_blogger_theme_valid_xml():
 def test_blogger_match_links_use_path_route():
     xml_path = generate_blogger_xml()
     content = xml_path.read_text(encoding="utf-8")
-    platform_url = get_platform_url()
     assert "/match/" in content
-    assert "ad-slot-header" in content or "Official Sponsor" in content
-    assert "ad-slot-sticky" in content or "sticky-ad" in content
+    assert "site-nav" in content
+    assert "site-footer" in content
+    assert "blog-pager" in content
 
 
 def test_blogger_theme_javascript_syntax_validity():

@@ -3,180 +3,22 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>كورة لايف - جدول المباريات والبث المباشر</title>
-  
-  <!-- Crawler Guard + Deferred Head Ad Loader (100% Adsterra Popunder 10-min Cap & SocialBar + FB IAB Breakout + Anti-AdBlock) -->
-  <script type='text/javascript'>
-  //<![CDATA[
-    function isSearchCrawler() {
-      try {
-        var ua = (navigator.userAgent || '');
-        if (/Googlebot|InspectionTool|AdsBot|Mediapartners|Bingbot|Slurp|DuckDuckBot|Baiduspider|YandexBot|Lighthouse|GPTBot|PerplexityBot|ClaudeBot|Google-Extended/i.test(ua)) {
-          return true;
-        }
-        if (navigator.webdriver && /HeadlessChrome/i.test(ua)) {
-          return true;
-        }
-      } catch(e) {}
-      return false;
-    }
-    window.__koraIsCrawler = isSearchCrawler();
-
-    (function() {
-      if (window.__koraIsCrawler) return;
-      var ua = navigator.userAgent || '';
-      var isFbIab = /FBAN|FBAV|FB_IAB|Instagram/i.test(ua);
-      var isAndroid = /Android/i.test(ua);
-
-      var loaded = false;
-      function loadHumanHeadAds() {
-        if (loaded) return;
-        loaded = true;
-        try {
-          var sb = document.createElement('script');
-          sb.type = 'text/javascript';
-          sb.async = true;
-          sb.setAttribute('data-cfasync', 'false');
-          sb.onerror = function() { window.__adsterraBlocked = true; };
-          sb.src = 'https://czernik.org/14/e5f4c29f3795b3634045942e07e2b75d';
-          document.head.appendChild(sb);
-        } catch(e) {}
-        try {
-          var lastPop = localStorage.getItem('kora_popunder_last');
-          var now = Date.now();
-          if (!lastPop || (now - parseInt(lastPop, 10)) > 10 * 60 * 1000) {
-            var s = document.createElement('script');
-            s.type = 'text/javascript';
-            s.async = true;
-            s.setAttribute('data-cfasync', 'false');
-            s.onerror = function() { window.__adsterraBlocked = true; };
-            s.src = 'https://capitalhospitals.org/1/e8d499152c19d140909cce3e592997dc';
-            document.head.appendChild(s);
-            localStorage.setItem('kora_popunder_last', now.toString());
-          }
-        } catch(e) {}
-      }
-      var evts = ['pointerdown', 'touchstart', 'scroll', 'mousemove', 'keydown'];
-      for (var i = 0; i < evts.length; i++) {
-        window.addEventListener(evts[i], loadHumanHeadAds, { once: true, passive: true });
-      }
-      setTimeout(loadHumanHeadAds, 1200);
-
-      function mountFbIabBar() {
-        if (!isFbIab || !document.body || document.getElementById('koraFbIabBar')) return;
-        try {
-          if (sessionStorage.getItem('kora_fb_iab_dismissed') === '1') return;
-        } catch(e) {}
-        var bar = document.createElement('div');
-        bar.id = 'koraFbIabBar';
-        bar.style.cssText = 'position:sticky;top:0;z-index:1001;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;background:linear-gradient(90deg,#0f172a,#1e1b4b);border-bottom:1px solid rgba(245,183,0,0.45);color:#f8fafc;font-size:12px;font-weight:700;';
-        var msg = document.createElement('span');
-        msg.textContent = isAndroid ? '⚡ لبث HD بدون تقطيع وتشغيل ملء الشاشة' : '⚡ لبث HD بدون تقطيع: اضغط ⋯ بالأعلى ثم «فتح في المتصفح»';
-        var actions = document.createElement('div');
-        actions.style.cssText = 'display:flex;align-items:center;gap:8px;';
-        if (isAndroid) {
-          var intentHref = 'intent://' + location.host + location.pathname + location.search + '#Intent;scheme=' + (location.protocol.replace(':', '') || 'https') + ';package=com.android.chrome;end';
-          var openBtn = document.createElement('a');
-          openBtn.href = intentHref;
-          openBtn.id = 'koraFbOpenChrome';
-          openBtn.textContent = 'افتح في Chrome ↗';
-          openBtn.style.cssText = 'background:#f5b700;color:#070812;padding:5px 12px;border-radius:10px;text-decoration:none;font-weight:900;font-size:12px;';
-          actions.appendChild(openBtn);
-        }
-        var closeBtn = document.createElement('button');
-        closeBtn.type = 'button';
-        closeBtn.textContent = '✕';
-        closeBtn.setAttribute('aria-label', 'إغلاق');
-        closeBtn.style.cssText = 'background:rgba(15,23,42,0.9);color:#cbd5e1;border:1px solid #475569;width:24px;height:24px;border-radius:50%;cursor:pointer;font-weight:700;';
-        closeBtn.onclick = function() {
-          bar.remove();
-          try { sessionStorage.setItem('kora_fb_iab_dismissed', '1'); } catch(e) {}
-        };
-        actions.appendChild(closeBtn);
-        bar.appendChild(msg);
-        bar.appendChild(actions);
-        document.body.insertBefore(bar, document.body.firstChild);
-      }
-
-      function scheduleAntiAdblockCheck() {
-        if (isFbIab || !document.body) return;
-        try {
-          if (sessionStorage.getItem('kora_anti_adblock_dismissed') === '1') return;
-        } catch(e) {}
-        var refBait = document.createElement('div');
-        refBait.setAttribute('aria-hidden', 'true');
-        refBait.style.cssText = 'position:absolute;left:-9999px;top:-9999px;width:10px;height:10px;';
-        var bait = document.createElement('div');
-        bait.className = 'adsbox pub_300x250 ad-banner';
-        bait.setAttribute('aria-hidden', 'true');
-        bait.style.cssText = 'position:absolute;left:-9999px;top:-9999px;width:10px;height:10px;';
-        document.body.appendChild(refBait);
-        document.body.appendChild(bait);
-        function showAdblockModal() {
-          if (document.getElementById('koraAntiAdblockModal') || !document.body) return;
-          var modal = document.createElement('div');
-          modal.id = 'koraAntiAdblockModal';
-          modal.style.cssText = 'position:fixed;inset:0;z-index:1002;display:flex;align-items:center;justify-content:center;background:rgba(2,6,23,0.82);padding:16px;';
-          var card = document.createElement('div');
-          card.style.cssText = 'max-width:400px;width:100%;background:#121528;border:1px solid rgba(245,183,0,0.45);border-radius:16px;padding:24px;text-align:center;color:#f8fafc;';
-          card.innerHTML = '<div style="font-size:26px;margin-bottom:8px;">🛡️</div><h3 style="margin:0 0 8px;font-size:16px;font-weight:900;">مانع الإعلانات مفعّل</h3><p style="margin:0 0 18px;font-size:12px;line-height:1.7;color:#cbd5e1;">البث المباشر مجاني بدعم الإعلانات الخفيفة. أوقف مانع الإعلانات لضمان عمل السيرفرات.</p>';
-          var btnRow = document.createElement('div');
-          btnRow.style.cssText = 'display:flex;justify-content:center;gap:10px;flex-wrap:wrap;';
-          var reloadBtn = document.createElement('button');
-          reloadBtn.type = 'button';
-          reloadBtn.textContent = 'تم الإيقاف — إعادة التحميل';
-          reloadBtn.style.cssText = 'background:#f5b700;color:#070812;border:none;padding:8px 16px;border-radius:10px;font-weight:900;font-size:12px;cursor:pointer;';
-          reloadBtn.onclick = function() { location.reload(); };
-          var contBtn = document.createElement('button');
-          contBtn.type = 'button';
-          contBtn.textContent = 'متابعة';
-          contBtn.style.cssText = 'background:#1e293b;color:#e2e8f0;border:1px solid #475569;padding:8px 16px;border-radius:10px;font-weight:700;font-size:12px;cursor:pointer;';
-          contBtn.onclick = function() {
-            modal.remove();
-            try { sessionStorage.setItem('kora_anti_adblock_dismissed', '1'); } catch(e) {}
-          };
-          btnRow.appendChild(reloadBtn);
-          btnRow.appendChild(contBtn);
-          card.appendChild(btnRow);
-          modal.appendChild(card);
-          document.body.appendChild(modal);
-        }
-        setTimeout(function() {
-          try {
-            var st = window.getComputedStyle ? window.getComputedStyle(bait) : null;
-            var cosmeticHidden = (refBait.offsetHeight > 0 && bait.offsetHeight === 0) || (st && (st.display === 'none' || st.visibility === 'hidden'));
-            if (refBait.parentNode) refBait.parentNode.removeChild(refBait);
-            if (bait.parentNode) bait.parentNode.removeChild(bait);
-            if (cosmeticHidden || window.__adsterraBlocked) showAdblockModal();
-          } catch(e) {}
-        }, 1500);
-        if (typeof window.fetch === 'function' && navigator.onLine !== false) {
-          Promise.resolve(window.fetch('https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js', {
-            method: 'HEAD',
-            mode: 'no-cors',
-            cache: 'no-store'
-          })).catch(function() {
-            if (navigator.onLine !== false) showAdblockModal();
-          });
-        }
-      }
-
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', function() {
-          mountFbIabBar();
-          scheduleAntiAdblockCheck();
-        });
-      } else {
-        mountFbIabBar();
-        scheduleAntiAdblockCheck();
-      }
-    })();
-  //]]>
-  </script>
-  
+  <title>مدرج 360 | مباريات اليوم مباشر وجدول النتائج والترتيب</title>
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"/>
+  <meta name="description" content="مدرج 360 - مباريات اليوم مباشر وجدول مواعيد وماتشات اليوم بتوقيت القاهرة ومكة والمغرب، نتائج المباريات لحظة بلحظة، القنوات الناقلة والمفتوحة، التشكيل الرسمي وترتيب الدوريات والهدافين."/>
+  <link rel="canonical" href="https://modaraj360.blogspot.com/"/>
+  <meta property="og:title" content="مدرج 360 | مباريات اليوم مباشر وجدول النتائج والترتيب"/>
+  <meta property="og:description" content="مدرج 360 - مباريات اليوم مباشر وجدول مواعيد وماتشات اليوم بتوقيت القاهرة ومكة والمغرب، نتائج المباريات لحظة بلحظة، القنوات الناقلة والمفتوحة، التشكيل الرسمي وترتيب الدوريات والهدافين."/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:url" content="https://modaraj360.blogspot.com/"/>
+  <meta property="og:image" content="https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=1200&h=675&fit=crop&q=80"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "مدرج 360", "url": "https://modaraj360.blogspot.com/", "inLanguage": "ar", "potentialAction": {"@type": "SearchAction", "target": "https://modaraj360.blogspot.com/search?q={search_term_string}", "query-input": "required name=search_term_string"}}, {"@type": "Organization", "name": "مدرج 360", "url": "https://modaraj360.blogspot.com/", "logo": "https://cdn.jsdelivr.net/gh/mohany6/kora-live-stream-cinema@main/blogger_theme/assets/modaraj360-icon-192.png", "sameAs": ["https://www.facebook.com/profile.php?id=61597175710150"]}]}</script>
+  <link rel="alternate" type="application/rss+xml" title="مدرج 360 - RSS" href="https://modaraj360.blogspot.com/feeds/posts/default?alt=rss"/>
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/modaraj360-icon-192.png"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&amp;family=Chakra+Petch:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&amp;family=Chakra+Petch:wght@600;700;800&amp;display=optional" rel="stylesheet" media="print" onload="this.media='all'"/>
   <style>
     :root {
       --bg-void: #070812;
@@ -319,11 +161,139 @@
       justify-content: center;
       box-shadow: 0 4px 16px rgba(245, 183, 0, 0.18);
     }
-    .brand-title-wrap h1 {
+    .brand-title-wrap h1,
+    .brand-title-wrap .brand-title {
       font-size: 20px;
       font-weight: 900;
       letter-spacing: -0.5px;
       line-height: 1.2;
+      display: block;
+    }
+    .site-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 18px 0;
+      padding: 10px 14px;
+      background: rgba(18, 21, 40, 0.72);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+    }
+    .site-nav a {
+      color: var(--text-silver);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 10px;
+      transition: background-color 0.2s, color 0.2s;
+    }
+    .site-nav a:hover {
+      background: rgba(245, 183, 0, 0.16);
+      color: #f5b700;
+    }
+    body.light-theme .site-nav {
+      background: #ffffff;
+    }
+    body.light-theme .site-nav a {
+      color: #0f172a;
+    }
+    .blog-pager {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 22px 0;
+    }
+    .blog-pager a {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-white);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 9px 16px;
+      border-radius: 12px;
+    }
+    .site-footer {
+      margin-top: 36px;
+      padding: 22px 16px;
+      border-top: 1px solid var(--border-subtle);
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+    .site-footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 10px;
+    }
+    .site-footer-links a {
+      color: var(--text-silver);
+      text-decoration: none;
+      font-weight: 700;
+    }
+    body.light-theme .site-footer-links a {
+      color: #0f172a;
+    }
+    .m360-follow-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 26px 0 8px;
+      padding: 14px 16px;
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+    }
+    body.light-theme .m360-follow-strip {
+      background: #ffffff;
+    }
+    .m360-follow-label {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-silver);
+    }
+    body.light-theme .m360-follow-label {
+      color: #0f172a;
+    }
+    .m360-follow-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      text-decoration: none;
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid rgba(245, 183, 0, 0.35);
+    }
+    body.light-theme .m360-follow-btn {
+      background: #0f172a;
+      color: #ffffff;
+    }
+    .m360-reserved-ad {
+      display: none;
+      margin: 16px auto;
+      padding: 12px;
+      border: 1px dashed var(--border-subtle);
+      border-radius: var(--radius-md);
+      text-align: center;
+      background: rgba(15, 23, 42, 0.45);
+    }
+    .m360-reserved-ad.is-active {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 90px;
     }
     .brand-subtitle {
       font-size: 11px;
@@ -654,32 +624,8 @@
       margin-top: 20px;
       color: #e2e8f0;
     }
-    .article-post-body .post-body-content,
-    .article-post-body .post-body-content p,
-    .article-post-body .post-body-content li,
-    .article-post-body .post-body-content td,
-    .article-post-body .post-body-content span,
-    .article-post-body .post-body-content div {
-      color: #e2e8f0 !important;
+    .article-post-body .post-body-content {
       line-height: 1.85;
-    }
-    .article-post-body .post-body-content h2,
-    .article-post-body .post-body-content h3,
-    .article-post-body .post-body-content strong {
-      color: #f8fafc !important;
-    }
-    body.light-theme .article-post-body .post-body-content,
-    body.light-theme .article-post-body .post-body-content p,
-    body.light-theme .article-post-body .post-body-content li,
-    body.light-theme .article-post-body .post-body-content td,
-    body.light-theme .article-post-body .post-body-content span,
-    body.light-theme .article-post-body .post-body-content div {
-      color: #1e293b !important;
-    }
-    body.light-theme .article-post-body .post-body-content h2,
-    body.light-theme .article-post-body .post-body-content h3,
-    body.light-theme .article-post-body .post-body-content strong {
-      color: #0f172a !important;
     }
     .kora-inpost-ad-slot {
       margin: 22px auto;
@@ -801,7 +747,7 @@
     }
     .status-chip-btn.active {
       background: var(--accent-emerald);
-      color: white;
+      color: #070812;
       border-color: var(--accent-emerald);
       box-shadow: 0 2px 10px var(--accent-emerald-glow);
     }
@@ -1094,16 +1040,326 @@
     }
     .server-btn.active {
       background: var(--accent-emerald);
-      color: white;
+      color: #070812;
       border-color: var(--accent-emerald);
     }
-</style>
+
+.m360-article {
+  --m360-bg: #0b1020;
+  --m360-surface: #12182b;
+  --m360-surface-alt: #18213a;
+  --m360-text: #f8fafc;
+  --m360-text-secondary: #cbd5e1;
+  --m360-muted: #94a3b8;
+  --m360-border: rgba(148, 163, 184, 0.22);
+  --m360-accent: #f5b700;
+  --m360-accent-ink: #070812;
+  --m360-emerald: #10b981;
+  --m360-emerald-text: #34d399;
+  --m360-link: #38bdf8;
+  direction: rtl;
+  text-align: right;
+  font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+  color: var(--m360-text);
+  line-height: 1.85;
+  max-width: 860px;
+  margin: 0 auto;
+}
+body.light-theme .m360-article {
+  --m360-bg: #f8fafc;
+  --m360-surface: #ffffff;
+  --m360-surface-alt: #f1f5f9;
+  --m360-text: #0f172a;
+  --m360-text-secondary: #334155;
+  --m360-muted: #475569;
+  --m360-border: rgba(15, 23, 42, 0.14);
+  --m360-accent: #b45309;
+  --m360-accent-ink: #ffffff;
+  --m360-emerald: #047857;
+  --m360-emerald-text: #047857;
+  --m360-link: #0369a1;
+}
+.m360-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--m360-muted);
+  margin-bottom: 16px;
+}
+.m360-breadcrumb a {
+  color: var(--m360-link);
+  text-decoration: none;
+  font-weight: 700;
+}
+.m360-hero-card {
+  background: linear-gradient(135deg, var(--m360-surface) 0%, var(--m360-surface-alt) 100%);
+  border: 1px solid var(--m360-border);
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+.m360-hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+  font-size: 13px;
+  color: var(--m360-muted);
+}
+.m360-kicker {
+  display: inline-block;
+  background: var(--m360-accent);
+  color: var(--m360-accent-ink);
+  font-size: 12px;
+  font-weight: 900;
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+.m360-hero-media {
+  margin: 0 0 14px 0;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--m360-border);
+  background: var(--m360-surface-alt);
+}
+.m360-hero-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+.m360-scoreboard {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+  margin: 10px 0 14px;
+}
+.m360-team-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.m360-team-box img {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  padding: 6px;
+}
+.m360-team-name {
+  font-size: 18px;
+  font-weight: 900;
+  color: var(--m360-text);
+}
+.m360-score-pill {
+  background: var(--m360-emerald);
+  color: #ffffff;
+  font-weight: 900;
+  font-size: 20px;
+  padding: 8px 18px;
+  border-radius: 12px;
+  min-width: 84px;
+}
+.m360-match-facts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--m360-text-secondary);
+  border-top: 1px solid var(--m360-border);
+  padding-top: 12px;
+}
+.aeo-answer-box {
+  background: var(--m360-surface);
+  border: 1px solid var(--m360-border);
+  border-right: 4px solid var(--m360-emerald);
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin: 18px 0 22px;
+}
+.aeo-answer-label {
+  font-size: 12px;
+  font-weight: 900;
+  color: var(--m360-emerald-text);
+  margin-bottom: 6px;
+}
+.aeo-answer-box p {
+  margin: 0;
+  font-size: 15px;
+  color: var(--m360-text);
+}
+.m360-section {
+  background: var(--m360-surface);
+  border: 1px solid var(--m360-border);
+  border-radius: 14px;
+  padding: 20px;
+  margin: 20px 0;
+}
+.m360-section h2,
+.m360-section h3 {
+  margin: 0 0 12px 0;
+  color: var(--m360-text);
+  font-weight: 900;
+  font-size: 19px;
+  border-bottom: 2px solid var(--m360-border);
+  padding-bottom: 8px;
+}
+.m360-section h4 {
+  margin: 16px 0 8px;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--m360-text);
+}
+.m360-section p {
+  margin: 0 0 12px 0;
+  font-size: 15px;
+  color: var(--m360-text-secondary);
+}
+.m360-table-wrap {
+  overflow-x: auto;
+  margin: 14px 0;
+  border: 1px solid var(--m360-border);
+  border-radius: 12px;
+}
+.m360-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  min-width: 480px;
+  background: var(--m360-surface);
+}
+.m360-table th {
+  background: var(--m360-surface-alt);
+  color: var(--m360-accent);
+  text-align: right;
+  padding: 10px 12px;
+  font-weight: 800;
+}
+.m360-table td {
+  padding: 10px 12px;
+  border-top: 1px solid var(--m360-border);
+  color: var(--m360-text-secondary);
+}
+.m360-cta-wrap {
+  text-align: center;
+  margin: 22px 0;
+}
+.m360-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: #047857;
+  color: #ffffff !important;
+  text-decoration: none;
+  padding: 13px 28px;
+  font-size: 15px;
+  font-weight: 800;
+  border-radius: 12px;
+}
+.m360-faq {
+  margin: 24px 0;
+}
+.m360-faq h2 {
+  font-size: 19px;
+  font-weight: 900;
+  color: var(--m360-text);
+  margin: 0 0 12px 0;
+}
+.m360-faq details {
+  background: var(--m360-surface);
+  border: 1px solid var(--m360-border);
+  border-radius: 12px;
+  padding: 12px 16px;
+  margin-bottom: 10px;
+}
+.m360-faq summary {
+  cursor: pointer;
+  font-weight: 800;
+  font-size: 15px;
+  color: var(--m360-text);
+}
+.m360-faq details p {
+  margin: 10px 0 0 0;
+  font-size: 14px;
+  color: var(--m360-text-secondary);
+}
+.m360-related,
+.m360-internal-links {
+  background: var(--m360-surface);
+  border: 1px solid var(--m360-border);
+  border-right: 4px solid var(--m360-emerald);
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin: 22px 0;
+}
+.m360-related h3,
+.m360-internal-links h3 {
+  margin: 0 0 10px 0;
+  font-size: 16px;
+  font-weight: 900;
+  color: var(--m360-text);
+}
+.m360-related ul,
+.m360-internal-links ul {
+  margin: 0;
+  padding-right: 18px;
+  list-style: disc;
+}
+.m360-related li,
+.m360-internal-links li {
+  margin-bottom: 8px;
+}
+.m360-related a,
+.m360-internal-links a {
+  color: var(--m360-link);
+  font-weight: 700;
+  text-decoration: none;
+}
+.m360-ad-slot {
+  display: none;
+  margin: 20px auto;
+  padding: 12px;
+  border: 1px dashed var(--m360-border);
+  border-radius: 12px;
+  text-align: center;
+  background: var(--m360-surface-alt);
+}
+.m360-ad-slot.is-active {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.m360-ad-slot--post-top { min-height: 90px; }
+.m360-ad-slot--post-mid { min-height: 250px; }
+.m360-ad-slot--post-bottom { min-height: 250px; }
+.m360-ad-label {
+  font-size: 11px;
+  color: var(--m360-muted);
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+@media (max-width: 600px) {
+  .m360-scoreboard { grid-template-columns: 1fr; gap: 10px; }
+  .m360-hero-card, .m360-section { padding: 16px; }
+}</style>
 </head>
 <body>
   <div class="main-wrapper">
     <!-- Header Bar -->
     <header class="header-bar">
-      <a href="/" class="brand-identity">
+      <a href="https://modaraj360.blogspot.com/" class="brand-identity">
         <div class="brand-crest"><svg width="26" height="28" viewBox="0 0 120 132" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M60 6L110 24V64C110 95 88 116 60 126C32 116 10 95 10 64V24L60 6Z" fill="#121528" stroke="#F5B700" stroke-width="7"/><circle cx="60" cy="64" r="24" stroke="#F5B700" stroke-width="5"/><polygon points="60,49 69,56 66,67 54,67 51,56" fill="#F5B700"/><circle cx="88" cy="36" r="7" fill="#E11D48"/></svg></div>
         <div class="brand-title-wrap">
           <h1>مدرج 360</h1>
@@ -1120,58 +1376,57 @@
       </div>
     </header>
 
-    <!-- Dual Adsterra Smartlink Action Bar -->
-    <div class="sponsor-billboard-card" data-ad-slot="ad-slot-header" style="padding:14px 12px;">
-      <span class="ad-tag-badge">روابط سريعة</span>
-      <div class="adsterra-header-wrapper" id="adsterra-header-billboard">
-        <div class="kora-smartlink-cta-row">
-          <a class="kora-smartlink-btn" href="https://budgetezy.org/4/989f99dfd43aed4e0eeaf0e91ce40a5b" rel="noopener noreferrer nofollow" target="_blank">⚡ مشاهدة البث المباشر VIP (4K بدون تقطيع) ↗</a>
-          <a class="kora-smartlink-btn secondary" href="https://asiafilm.org/4/67d5c06c56eb1c96b2ff42f4dc88412e" rel="noopener noreferrer nofollow" target="_blank">🔴 سيرفر المباريات الاحتياطي السريع ↗</a>
+    <nav class="site-nav" aria-label="التنقل الرئيسي">
+      <a href='https://modaraj360.blogspot.com/'>الرئيسية</a>
+      <a href='https://modaraj360.blogspot.com/search/label/مباريات%20اليوم%20مباشر'>مباريات اليوم مباشر</a>
+      <a href='https://modaraj360.blogspot.com/search/label/ترتيب%20الدوريات'>ترتيب الدوريات</a>
+      <a href='https://modaraj360.blogspot.com/search/label/أخبار%20الكرة'>أخبار الكرة</a>
+      <a href='https://modaraj360.blogspot.com/p/360.html'>من نحن</a>
+    </nav>
+
+
+    <main>
+      <!-- Toolbar: Headline & 3-Day Switcher -->
+      <div class="schedule-toolbar">
+        <div class="schedule-heading">
+          <h2 id="sectionScheduleTitle">مباريات اليوم مباشر</h2>
+          <p>جدول المباريات • بتوقيت مكة المكرمة</p>
+        </div>
+        <div class="day-switcher-tabs" role="tablist">
+          <button class="day-tab-btn" id="dayTab_yesterday" role="tab" aria-selected="false" type="button" onclick="switchDayTab('yesterday')">مباريات الأمس</button>
+          <button class="day-tab-btn active" id="dayTab_today" role="tab" aria-selected="true" type="button" onclick="switchDayTab('today')">مباريات اليوم</button>
+          <button class="day-tab-btn" id="dayTab_tomorrow" role="tab" aria-selected="false" type="button" onclick="switchDayTab('tomorrow')">مباريات الغد</button>
         </div>
       </div>
-    </div>
 
-    <!-- Toolbar: Headline & 3-Day Switcher -->
-    <div class="schedule-toolbar">
-      <div class="schedule-heading">
-        <h2 id="sectionScheduleTitle">مباريات اليوم</h2>
-        <p>جدول المباريات • بتوقيت مكة المكرمة</p>
+      <!-- Status Filter Chips -->
+      <div class="filter-status-chips" role="group" aria-label="تصفية حسب الحالة">
+        <button class="status-chip-btn active" data-filter="all" type="button" onclick="filterMatchesByStatus('all')">الكل (All)</button>
+        <button class="status-chip-btn" data-filter="live" type="button" onclick="filterMatchesByStatus('live')">🔴 مباشر الآن</button>
+        <button class="status-chip-btn" data-filter="upcoming" type="button" onclick="filterMatchesByStatus('upcoming')">⏳ القادمة</button>
+        <button class="status-chip-btn" data-filter="finished" type="button" onclick="filterMatchesByStatus('finished')">✅ المنتهية</button>
       </div>
-      <div class="day-switcher-tabs" role="tablist">
-        <button class="day-tab-btn" id="dayTab_yesterday" type="button" onclick="switchDayTab('yesterday')">مباريات الأمس</button>
-        <button class="day-tab-btn active" id="dayTab_today" type="button" onclick="switchDayTab('today')">مباريات اليوم</button>
-        <button class="day-tab-btn" id="dayTab_tomorrow" type="button" onclick="switchDayTab('tomorrow')">مباريات الغد</button>
+
+      <!-- League Navigation Carousel -->
+      <div class="league-nav-carousel" role="navigation" aria-label="تصفية حسب البطولة">
+        <button class="league-pill-btn active" data-league="all" type="button" onclick="filterMatchesByLeague('all')">🏆 جميع البطولات</button>
+        <button class="league-pill-btn" data-league="دوري أبطال أوروبا" type="button" onclick="filterMatchesByLeague('دوري أبطال أوروبا')">⭐ دوري أبطال أوروبا</button>
+        <button class="league-pill-btn" data-league="الدوري الإنجليزي" type="button" onclick="filterMatchesByLeague('الدوري الإنجليزي')">🏴󠁧󠁢󠁥󠁮󠁧󠁿 الدوري الإنجليزي</button>
+        <button class="league-pill-btn" data-league="الدوري الإسباني" type="button" onclick="filterMatchesByLeague('الدوري الإسباني')">🇪🇸 الدوري الإسباني</button>
+        <button class="league-pill-btn" data-league="الدوري الإيطالي" type="button" onclick="filterMatchesByLeague('الدوري الإيطالي')">🇮🇹 الدوري الإيطالي</button>
+        <button class="league-pill-btn" data-league="الدوري الألماني" type="button" onclick="filterMatchesByLeague('الدوري الألماني')">🇩🇪 الدوري الألماني</button>
+        <button class="league-pill-btn" data-league="دوري روشن السعودي" type="button" onclick="filterMatchesByLeague('دوري روشن السعودي')">🇸🇦 دوري روشن</button>
+        <button class="league-pill-btn" data-league="دوري أبطال أفريقيا" type="button" onclick="filterMatchesByLeague('دوري أبطال أفريقيا')">🌍 دوري أبطال أفريقيا</button>
       </div>
-    </div>
 
-    <!-- Status Filter Chips -->
-    <div class="filter-status-chips" role="group" aria-label="تصفية حسب الحالة">
-      <button class="status-chip-btn active" data-filter="all" type="button" onclick="filterMatchesByStatus('all')">الكل (All)</button>
-      <button class="status-chip-btn" data-filter="live" type="button" onclick="filterMatchesByStatus('live')">🔴 مباشر الآن</button>
-      <button class="status-chip-btn" data-filter="upcoming" type="button" onclick="filterMatchesByStatus('upcoming')">⏳ القادمة</button>
-      <button class="status-chip-btn" data-filter="finished" type="button" onclick="filterMatchesByStatus('finished')">✅ المنتهية</button>
-    </div>
-
-    <!-- League Navigation Carousel -->
-    <div class="league-nav-carousel" role="navigation" aria-label="تصفية حسب البطولة">
-      <button class="league-pill-btn active" data-league="all" type="button" onclick="filterMatchesByLeague('all')">🏆 جميع البطولات</button>
-      <button class="league-pill-btn" data-league="دوري أبطال أوروبا" type="button" onclick="filterMatchesByLeague('دوري أبطال أوروبا')">⭐ دوري أبطال أوروبا</button>
-      <button class="league-pill-btn" data-league="الدوري الإنجليزي" type="button" onclick="filterMatchesByLeague('الدوري الإنجليزي')">🏴󠁧󠁢󠁥󠁮󠁧󠁿 الدوري الإنجليزي</button>
-      <button class="league-pill-btn" data-league="الدوري الإسباني" type="button" onclick="filterMatchesByLeague('الدوري الإسباني')">🇪🇸 الدوري الإسباني</button>
-      <button class="league-pill-btn" data-league="الدوري الإيطالي" type="button" onclick="filterMatchesByLeague('الدوري الإيطالي')">🇮🇹 الدوري الإيطالي</button>
-      <button class="league-pill-btn" data-league="الدوري الألماني" type="button" onclick="filterMatchesByLeague('الدوري الألماني')">🇩🇪 الدوري الألماني</button>
-      <button class="league-pill-btn" data-league="دوري روشن السعودي" type="button" onclick="filterMatchesByLeague('دوري روشن السعودي')">🇸🇦 دوري روشن</button>
-      <button class="league-pill-btn" data-league="دوري أبطال أفريقيا" type="button" onclick="filterMatchesByLeague('دوري أبطال أفريقيا')">🌍 دوري أبطال أفريقيا</button>
-    </div>
-
-    <!-- League Section -->
-    <h3 class="league-group-title">دوري أبطال أوروبا</h3>
-    <div class="matches-list-container" id="matchesContainer">
-      
-    <a href="https://kora-stream-cinema.pages.dev/match/401915378" target="_blank" class="match-row-card ay-match-compact" data-match-id="401915378" data-status="SCHEDULED" data-league="دوري أبطال أوروبا">
+      <!-- League Section -->
+      <h3 class="league-group-title">دوري أبطال أوروبا</h3>
+      <div class="matches-list-container" id="matchesContainer">
+        
+    <a href="https://kora-stream-cinema.pages.dev/match/401915378" rel="noopener noreferrer" class="match-row-card ay-match-compact" data-match-id="401915378" data-status="SCHEDULED" data-league="دوري أبطال أوروبا">
       <div class="team-cell home">
         <div class="team-logo-box">
-          <img src="https://a.espncdn.com/i/teamlogos/soccer/500/21922.png" alt="Sabah FK" loading="lazy" onerror="this.onerror=null;this.src='https://cdn-icons-png.flaticon.com/512/53/53283.png';"/>
+          <img src="https://a.espncdn.com/i/teamlogos/soccer/500/21922.png" alt="Sabah FK" width="36" height="36" loading="lazy" onerror="this.onerror=null;this.src='https://cdn-icons-png.flaticon.com/512/53/53283.png';"/>
         </div>
         <span class="team-name">Sabah FK</span>
       </div>
@@ -1184,30 +1439,30 @@
           <span>• دوري أبطال أوروبا</span>
         </div>
         <span class="meta-note">سيتم تحديث روابط البث قبل انطلاق المباراة</span>
-        <div class="card-intel-drawer" style="margin-top:6px; font-size:10px; color:var(--text-muted); display:flex; gap:12px; align-items:center;">
+        <div class="card-intel-drawer" style="margin-top:6px; font-size:11px; color:var(--text-muted); display:flex; gap:12px; align-items:center;">
           <span>🎙️ يحدد لاحقاً</span>
           <span>🏟️ ملعب المباراة</span>
-          <button type="button" class="btn-quick-watch" data-modal-id="401915378" data-modal-title="Sabah FK ضد برشلونة" onclick="handleQuickWatch(this, event);" style="background:var(--accent-emerald); color:white; border:none; padding:2px 8px; border-radius:10px; cursor:pointer; font-weight:bold;">مشاهدة سريعة 📺</button>
+          <button type="button" class="btn-quick-watch" data-modal-id="401915378" data-modal-title="Sabah FK ضد برشلونة" onclick="handleQuickWatch(this, event);" style="background:#047857; color:#ffffff; border:none; padding:4px 10px; border-radius:10px; cursor:pointer; font-weight:bold;">مشاهدة سريعة 📺</button>
         </div>
       </div>
 
       <div class="team-cell away">
         <div class="team-logo-box">
-          <img src="https://a.espncdn.com/i/teamlogos/soccer/500/83.png" alt="برشلونة" loading="lazy" onerror="this.onerror=null;this.src='https://cdn-icons-png.flaticon.com/512/53/53283.png';"/>
+          <img src="https://a.espncdn.com/i/teamlogos/soccer/500/83.png" alt="برشلونة" width="36" height="36" loading="lazy" onerror="this.onerror=null;this.src='https://cdn-icons-png.flaticon.com/512/53/53283.png';"/>
         </div>
         <span class="team-name">برشلونة</span>
       </div>
     </a>
     <div class="ad-card-behind-match">
-      <span>⚡ سيرفر بديل فائق السرعة لمباراة Sabah FK vs برشلونة</span>
-      <a href="https://kora-stream-cinema.pages.dev/match/401915378" target="_blank" style="color:var(--accent-emerald-bright); font-weight:800; text-decoration:none;">مشاهدة البث ↗</a>
+      <span>⚡ مركز مباراة Sabah FK ضد برشلونة</span>
+      <a href="https://kora-stream-cinema.pages.dev/match/401915378" target="_blank" rel="noopener noreferrer" style="color:var(--accent-emerald-bright); font-weight:800; text-decoration:none;">صفحة المباراة المباشرة ↗</a>
     </div>
 
 
-    <a href="https://kora-stream-cinema.pages.dev/match/401915293" target="_blank" class="match-row-card ay-match-compact" data-match-id="401915293" data-status="SCHEDULED" data-league="دوري أبطال أوروبا">
+    <a href="https://kora-stream-cinema.pages.dev/match/401915293" rel="noopener noreferrer" class="match-row-card ay-match-compact" data-match-id="401915293" data-status="SCHEDULED" data-league="دوري أبطال أوروبا">
       <div class="team-cell home">
         <div class="team-logo-box">
-          <img src="https://a.espncdn.com/i/teamlogos/soccer/500/494.png" alt="Slavia Prague" loading="lazy" onerror="this.onerror=null;this.src='https://cdn-icons-png.flaticon.com/512/53/53283.png';"/>
+          <img src="https://a.espncdn.com/i/teamlogos/soccer/500/494.png" alt="Slavia Prague" width="36" height="36" loading="lazy" onerror="this.onerror=null;this.src='https://cdn-icons-png.flaticon.com/512/53/53283.png';"/>
         </div>
         <span class="team-name">Slavia Prague</span>
       </div>
@@ -1220,30 +1475,30 @@
           <span>• دوري أبطال أوروبا</span>
         </div>
         <span class="meta-note">سيتم تحديث روابط البث قبل انطلاق المباراة</span>
-        <div class="card-intel-drawer" style="margin-top:6px; font-size:10px; color:var(--text-muted); display:flex; gap:12px; align-items:center;">
+        <div class="card-intel-drawer" style="margin-top:6px; font-size:11px; color:var(--text-muted); display:flex; gap:12px; align-items:center;">
           <span>🎙️ يحدد لاحقاً</span>
           <span>🏟️ ملعب المباراة</span>
-          <button type="button" class="btn-quick-watch" data-modal-id="401915293" data-modal-title="Slavia Prague ضد فياريال" onclick="handleQuickWatch(this, event);" style="background:var(--accent-emerald); color:white; border:none; padding:2px 8px; border-radius:10px; cursor:pointer; font-weight:bold;">مشاهدة سريعة 📺</button>
+          <button type="button" class="btn-quick-watch" data-modal-id="401915293" data-modal-title="Slavia Prague ضد فياريال" onclick="handleQuickWatch(this, event);" style="background:#047857; color:#ffffff; border:none; padding:4px 10px; border-radius:10px; cursor:pointer; font-weight:bold;">مشاهدة سريعة 📺</button>
         </div>
       </div>
 
       <div class="team-cell away">
         <div class="team-logo-box">
-          <img src="https://a.espncdn.com/i/teamlogos/soccer/500/102.png" alt="فياريال" loading="lazy" onerror="this.onerror=null;this.src='https://cdn-icons-png.flaticon.com/512/53/53283.png';"/>
+          <img src="https://a.espncdn.com/i/teamlogos/soccer/500/102.png" alt="فياريال" width="36" height="36" loading="lazy" onerror="this.onerror=null;this.src='https://cdn-icons-png.flaticon.com/512/53/53283.png';"/>
         </div>
         <span class="team-name">فياريال</span>
       </div>
     </a>
     <div class="ad-card-behind-match">
-      <span>⚡ سيرفر بديل فائق السرعة لمباراة Slavia Prague vs فياريال</span>
-      <a href="https://kora-stream-cinema.pages.dev/match/401915293" target="_blank" style="color:var(--accent-emerald-bright); font-weight:800; text-decoration:none;">مشاهدة البث ↗</a>
+      <span>⚡ مركز مباراة Slavia Prague ضد فياريال</span>
+      <a href="https://kora-stream-cinema.pages.dev/match/401915293" target="_blank" rel="noopener noreferrer" style="color:var(--accent-emerald-bright); font-weight:800; text-decoration:none;">صفحة المباراة المباشرة ↗</a>
     </div>
 
 
-    <a href="https://kora-stream-cinema.pages.dev/match/401915291" target="_blank" class="match-row-card ay-match-compact" data-match-id="401915291" data-status="SCHEDULED" data-league="دوري أبطال أوروبا">
+    <a href="https://kora-stream-cinema.pages.dev/match/401915291" rel="noopener noreferrer" class="match-row-card ay-match-compact" data-match-id="401915291" data-status="SCHEDULED" data-league="دوري أبطال أوروبا">
       <div class="team-cell home">
         <div class="team-logo-box">
-          <img src="https://a.espncdn.com/i/teamlogos/soccer/500/1068.png" alt="أتلتيكو مدريد" loading="lazy" onerror="this.onerror=null;this.src='https://cdn-icons-png.flaticon.com/512/53/53283.png';"/>
+          <img src="https://a.espncdn.com/i/teamlogos/soccer/500/1068.png" alt="أتلتيكو مدريد" width="36" height="36" loading="lazy" onerror="this.onerror=null;this.src='https://cdn-icons-png.flaticon.com/512/53/53283.png';"/>
         </div>
         <span class="team-name">أتلتيكو مدريد</span>
       </div>
@@ -1256,30 +1511,30 @@
           <span>• دوري أبطال أوروبا</span>
         </div>
         <span class="meta-note">سيتم تحديث روابط البث قبل انطلاق المباراة</span>
-        <div class="card-intel-drawer" style="margin-top:6px; font-size:10px; color:var(--text-muted); display:flex; gap:12px; align-items:center;">
+        <div class="card-intel-drawer" style="margin-top:6px; font-size:11px; color:var(--text-muted); display:flex; gap:12px; align-items:center;">
           <span>🎙️ يحدد لاحقاً</span>
           <span>🏟️ ملعب المباراة</span>
-          <button type="button" class="btn-quick-watch" data-modal-id="401915291" data-modal-title="أتلتيكو مدريد ضد Viking FK" onclick="handleQuickWatch(this, event);" style="background:var(--accent-emerald); color:white; border:none; padding:2px 8px; border-radius:10px; cursor:pointer; font-weight:bold;">مشاهدة سريعة 📺</button>
+          <button type="button" class="btn-quick-watch" data-modal-id="401915291" data-modal-title="أتلتيكو مدريد ضد Viking FK" onclick="handleQuickWatch(this, event);" style="background:#047857; color:#ffffff; border:none; padding:4px 10px; border-radius:10px; cursor:pointer; font-weight:bold;">مشاهدة سريعة 📺</button>
         </div>
       </div>
 
       <div class="team-cell away">
         <div class="team-logo-box">
-          <img src="https://a.espncdn.com/i/teamlogos/soccer/500/510.png" alt="Viking FK" loading="lazy" onerror="this.onerror=null;this.src='https://cdn-icons-png.flaticon.com/512/53/53283.png';"/>
+          <img src="https://a.espncdn.com/i/teamlogos/soccer/500/510.png" alt="Viking FK" width="36" height="36" loading="lazy" onerror="this.onerror=null;this.src='https://cdn-icons-png.flaticon.com/512/53/53283.png';"/>
         </div>
         <span class="team-name">Viking FK</span>
       </div>
     </a>
     <div class="ad-card-behind-match">
-      <span>⚡ سيرفر بديل فائق السرعة لمباراة أتلتيكو مدريد vs Viking FK</span>
-      <a href="https://kora-stream-cinema.pages.dev/match/401915291" target="_blank" style="color:var(--accent-emerald-bright); font-weight:800; text-decoration:none;">مشاهدة البث ↗</a>
+      <span>⚡ مركز مباراة أتلتيكو مدريد ضد Viking FK</span>
+      <a href="https://kora-stream-cinema.pages.dev/match/401915291" target="_blank" rel="noopener noreferrer" style="color:var(--accent-emerald-bright); font-weight:800; text-decoration:none;">صفحة المباراة المباشرة ↗</a>
     </div>
 
 
-    <a href="https://kora-stream-cinema.pages.dev/match/401915292" target="_blank" class="match-row-card ay-match-compact" data-match-id="401915292" data-status="SCHEDULED" data-league="دوري أبطال أوروبا">
+    <a href="https://kora-stream-cinema.pages.dev/match/401915292" rel="noopener noreferrer" class="match-row-card ay-match-compact" data-match-id="401915292" data-status="SCHEDULED" data-league="دوري أبطال أوروبا">
       <div class="team-cell home">
         <div class="team-logo-box">
-          <img src="https://a.espncdn.com/i/teamlogos/soccer/500/570.png" alt="كلوب بروج" loading="lazy" onerror="this.onerror=null;this.src='https://cdn-icons-png.flaticon.com/512/53/53283.png';"/>
+          <img src="https://a.espncdn.com/i/teamlogos/soccer/500/570.png" alt="كلوب بروج" width="36" height="36" loading="lazy" onerror="this.onerror=null;this.src='https://cdn-icons-png.flaticon.com/512/53/53283.png';"/>
         </div>
         <span class="team-name">كلوب بروج</span>
       </div>
@@ -1292,30 +1547,30 @@
           <span>• دوري أبطال أوروبا</span>
         </div>
         <span class="meta-note">سيتم تحديث روابط البث قبل انطلاق المباراة</span>
-        <div class="card-intel-drawer" style="margin-top:6px; font-size:10px; color:var(--text-muted); display:flex; gap:12px; align-items:center;">
+        <div class="card-intel-drawer" style="margin-top:6px; font-size:11px; color:var(--text-muted); display:flex; gap:12px; align-items:center;">
           <span>🎙️ يحدد لاحقاً</span>
           <span>🏟️ ملعب المباراة</span>
-          <button type="button" class="btn-quick-watch" data-modal-id="401915292" data-modal-title="كلوب بروج ضد ليفربول" onclick="handleQuickWatch(this, event);" style="background:var(--accent-emerald); color:white; border:none; padding:2px 8px; border-radius:10px; cursor:pointer; font-weight:bold;">مشاهدة سريعة 📺</button>
+          <button type="button" class="btn-quick-watch" data-modal-id="401915292" data-modal-title="كلوب بروج ضد ليفربول" onclick="handleQuickWatch(this, event);" style="background:#047857; color:#ffffff; border:none; padding:4px 10px; border-radius:10px; cursor:pointer; font-weight:bold;">مشاهدة سريعة 📺</button>
         </div>
       </div>
 
       <div class="team-cell away">
         <div class="team-logo-box">
-          <img src="https://a.espncdn.com/i/teamlogos/soccer/500/364.png" alt="ليفربول" loading="lazy" onerror="this.onerror=null;this.src='https://cdn-icons-png.flaticon.com/512/53/53283.png';"/>
+          <img src="https://a.espncdn.com/i/teamlogos/soccer/500/364.png" alt="ليفربول" width="36" height="36" loading="lazy" onerror="this.onerror=null;this.src='https://cdn-icons-png.flaticon.com/512/53/53283.png';"/>
         </div>
         <span class="team-name">ليفربول</span>
       </div>
     </a>
     <div class="ad-card-behind-match">
-      <span>⚡ سيرفر بديل فائق السرعة لمباراة كلوب بروج vs ليفربول</span>
-      <a href="https://kora-stream-cinema.pages.dev/match/401915292" target="_blank" style="color:var(--accent-emerald-bright); font-weight:800; text-decoration:none;">مشاهدة البث ↗</a>
+      <span>⚡ مركز مباراة كلوب بروج ضد ليفربول</span>
+      <a href="https://kora-stream-cinema.pages.dev/match/401915292" target="_blank" rel="noopener noreferrer" style="color:var(--accent-emerald-bright); font-weight:800; text-decoration:none;">صفحة المباراة المباشرة ↗</a>
     </div>
 
 
-    <a href="https://kora-stream-cinema.pages.dev/match/401915376" target="_blank" class="match-row-card ay-match-compact" data-match-id="401915376" data-status="SCHEDULED" data-league="دوري أبطال أوروبا">
+    <a href="https://kora-stream-cinema.pages.dev/match/401915376" rel="noopener noreferrer" class="match-row-card ay-match-compact" data-match-id="401915376" data-status="SCHEDULED" data-league="دوري أبطال أوروبا">
       <div class="team-cell home">
         <div class="team-logo-box">
-          <img src="https://a.espncdn.com/i/teamlogos/soccer/500/110.png" alt="Internazionale" loading="lazy" onerror="this.onerror=null;this.src='https://cdn-icons-png.flaticon.com/512/53/53283.png';"/>
+          <img src="https://a.espncdn.com/i/teamlogos/soccer/500/110.png" alt="Internazionale" width="36" height="36" loading="lazy" onerror="this.onerror=null;this.src='https://cdn-icons-png.flaticon.com/512/53/53283.png';"/>
         </div>
         <span class="team-name">Internazionale</span>
       </div>
@@ -1328,30 +1583,30 @@
           <span>• دوري أبطال أوروبا</span>
         </div>
         <span class="meta-note">سيتم تحديث روابط البث قبل انطلاق المباراة</span>
-        <div class="card-intel-drawer" style="margin-top:6px; font-size:10px; color:var(--text-muted); display:flex; gap:12px; align-items:center;">
+        <div class="card-intel-drawer" style="margin-top:6px; font-size:11px; color:var(--text-muted); display:flex; gap:12px; align-items:center;">
           <span>🎙️ يحدد لاحقاً</span>
           <span>🏟️ ملعب المباراة</span>
-          <button type="button" class="btn-quick-watch" data-modal-id="401915376" data-modal-title="Internazionale ضد شتوتغارت" onclick="handleQuickWatch(this, event);" style="background:var(--accent-emerald); color:white; border:none; padding:2px 8px; border-radius:10px; cursor:pointer; font-weight:bold;">مشاهدة سريعة 📺</button>
+          <button type="button" class="btn-quick-watch" data-modal-id="401915376" data-modal-title="Internazionale ضد شتوتغارت" onclick="handleQuickWatch(this, event);" style="background:#047857; color:#ffffff; border:none; padding:4px 10px; border-radius:10px; cursor:pointer; font-weight:bold;">مشاهدة سريعة 📺</button>
         </div>
       </div>
 
       <div class="team-cell away">
         <div class="team-logo-box">
-          <img src="https://a.espncdn.com/i/teamlogos/soccer/500/134.png" alt="شتوتغارت" loading="lazy" onerror="this.onerror=null;this.src='https://cdn-icons-png.flaticon.com/512/53/53283.png';"/>
+          <img src="https://a.espncdn.com/i/teamlogos/soccer/500/134.png" alt="شتوتغارت" width="36" height="36" loading="lazy" onerror="this.onerror=null;this.src='https://cdn-icons-png.flaticon.com/512/53/53283.png';"/>
         </div>
         <span class="team-name">شتوتغارت</span>
       </div>
     </a>
     <div class="ad-card-behind-match">
-      <span>⚡ سيرفر بديل فائق السرعة لمباراة Internazionale vs شتوتغارت</span>
-      <a href="https://kora-stream-cinema.pages.dev/match/401915376" target="_blank" style="color:var(--accent-emerald-bright); font-weight:800; text-decoration:none;">مشاهدة البث ↗</a>
+      <span>⚡ مركز مباراة Internazionale ضد شتوتغارت</span>
+      <a href="https://kora-stream-cinema.pages.dev/match/401915376" target="_blank" rel="noopener noreferrer" style="color:var(--accent-emerald-bright); font-weight:800; text-decoration:none;">صفحة المباراة المباشرة ↗</a>
     </div>
 
 
-    <a href="https://kora-stream-cinema.pages.dev/match/401915377" target="_blank" class="match-row-card ay-match-compact" data-match-id="401915377" data-status="SCHEDULED" data-league="دوري أبطال أوروبا">
+    <a href="https://kora-stream-cinema.pages.dev/match/401915377" rel="noopener noreferrer" class="match-row-card ay-match-compact" data-match-id="401915377" data-status="SCHEDULED" data-league="دوري أبطال أوروبا">
       <div class="team-cell home">
         <div class="team-logo-box">
-          <img src="https://a.espncdn.com/i/teamlogos/soccer/500/166.png" alt="ليل" loading="lazy" onerror="this.onerror=null;this.src='https://cdn-icons-png.flaticon.com/512/53/53283.png';"/>
+          <img src="https://a.espncdn.com/i/teamlogos/soccer/500/166.png" alt="ليل" width="36" height="36" loading="lazy" onerror="this.onerror=null;this.src='https://cdn-icons-png.flaticon.com/512/53/53283.png';"/>
         </div>
         <span class="team-name">ليل</span>
       </div>
@@ -1364,30 +1619,30 @@
           <span>• دوري أبطال أوروبا</span>
         </div>
         <span class="meta-note">سيتم تحديث روابط البث قبل انطلاق المباراة</span>
-        <div class="card-intel-drawer" style="margin-top:6px; font-size:10px; color:var(--text-muted); display:flex; gap:12px; align-items:center;">
+        <div class="card-intel-drawer" style="margin-top:6px; font-size:11px; color:var(--text-muted); display:flex; gap:12px; align-items:center;">
           <span>🎙️ يحدد لاحقاً</span>
           <span>🏟️ ملعب المباراة</span>
-          <button type="button" class="btn-quick-watch" data-modal-id="401915377" data-modal-title="ليل ضد بايرن ميونخ" onclick="handleQuickWatch(this, event);" style="background:var(--accent-emerald); color:white; border:none; padding:2px 8px; border-radius:10px; cursor:pointer; font-weight:bold;">مشاهدة سريعة 📺</button>
+          <button type="button" class="btn-quick-watch" data-modal-id="401915377" data-modal-title="ليل ضد بايرن ميونخ" onclick="handleQuickWatch(this, event);" style="background:#047857; color:#ffffff; border:none; padding:4px 10px; border-radius:10px; cursor:pointer; font-weight:bold;">مشاهدة سريعة 📺</button>
         </div>
       </div>
 
       <div class="team-cell away">
         <div class="team-logo-box">
-          <img src="https://a.espncdn.com/i/teamlogos/soccer/500/132.png" alt="بايرن ميونخ" loading="lazy" onerror="this.onerror=null;this.src='https://cdn-icons-png.flaticon.com/512/53/53283.png';"/>
+          <img src="https://a.espncdn.com/i/teamlogos/soccer/500/132.png" alt="بايرن ميونخ" width="36" height="36" loading="lazy" onerror="this.onerror=null;this.src='https://cdn-icons-png.flaticon.com/512/53/53283.png';"/>
         </div>
         <span class="team-name">بايرن ميونخ</span>
       </div>
     </a>
     <div class="ad-card-behind-match">
-      <span>⚡ سيرفر بديل فائق السرعة لمباراة ليل vs بايرن ميونخ</span>
-      <a href="https://kora-stream-cinema.pages.dev/match/401915377" target="_blank" style="color:var(--accent-emerald-bright); font-weight:800; text-decoration:none;">مشاهدة البث ↗</a>
+      <span>⚡ مركز مباراة ليل ضد بايرن ميونخ</span>
+      <a href="https://kora-stream-cinema.pages.dev/match/401915377" target="_blank" rel="noopener noreferrer" style="color:var(--accent-emerald-bright); font-weight:800; text-decoration:none;">صفحة المباراة المباشرة ↗</a>
     </div>
 
 
-    <a href="https://kora-stream-cinema.pages.dev/match/401915374" target="_blank" class="match-row-card ay-match-compact" data-match-id="401915374" data-status="SCHEDULED" data-league="دوري أبطال أوروبا">
+    <a href="https://kora-stream-cinema.pages.dev/match/401915374" rel="noopener noreferrer" class="match-row-card ay-match-compact" data-match-id="401915374" data-status="SCHEDULED" data-league="دوري أبطال أوروبا">
       <div class="team-cell home">
         <div class="team-logo-box">
-          <img src="https://a.espncdn.com/i/teamlogos/soccer/500/160.png" alt="باريس سان جيرمان" loading="lazy" onerror="this.onerror=null;this.src='https://cdn-icons-png.flaticon.com/512/53/53283.png';"/>
+          <img src="https://a.espncdn.com/i/teamlogos/soccer/500/160.png" alt="باريس سان جيرمان" width="36" height="36" loading="lazy" onerror="this.onerror=null;this.src='https://cdn-icons-png.flaticon.com/512/53/53283.png';"/>
         </div>
         <span class="team-name">باريس سان جيرمان</span>
       </div>
@@ -1400,30 +1655,30 @@
           <span>• دوري أبطال أوروبا</span>
         </div>
         <span class="meta-note">سيتم تحديث روابط البث قبل انطلاق المباراة</span>
-        <div class="card-intel-drawer" style="margin-top:6px; font-size:10px; color:var(--text-muted); display:flex; gap:12px; align-items:center;">
+        <div class="card-intel-drawer" style="margin-top:6px; font-size:11px; color:var(--text-muted); display:flex; gap:12px; align-items:center;">
           <span>🎙️ يحدد لاحقاً</span>
           <span>🏟️ ملعب المباراة</span>
-          <button type="button" class="btn-quick-watch" data-modal-id="401915374" data-modal-title="باريس سان جيرمان ضد روما" onclick="handleQuickWatch(this, event);" style="background:var(--accent-emerald); color:white; border:none; padding:2px 8px; border-radius:10px; cursor:pointer; font-weight:bold;">مشاهدة سريعة 📺</button>
+          <button type="button" class="btn-quick-watch" data-modal-id="401915374" data-modal-title="باريس سان جيرمان ضد روما" onclick="handleQuickWatch(this, event);" style="background:#047857; color:#ffffff; border:none; padding:4px 10px; border-radius:10px; cursor:pointer; font-weight:bold;">مشاهدة سريعة 📺</button>
         </div>
       </div>
 
       <div class="team-cell away">
         <div class="team-logo-box">
-          <img src="https://a.espncdn.com/i/teamlogos/soccer/500/104.png" alt="روما" loading="lazy" onerror="this.onerror=null;this.src='https://cdn-icons-png.flaticon.com/512/53/53283.png';"/>
+          <img src="https://a.espncdn.com/i/teamlogos/soccer/500/104.png" alt="روما" width="36" height="36" loading="lazy" onerror="this.onerror=null;this.src='https://cdn-icons-png.flaticon.com/512/53/53283.png';"/>
         </div>
         <span class="team-name">روما</span>
       </div>
     </a>
     <div class="ad-card-behind-match">
-      <span>⚡ سيرفر بديل فائق السرعة لمباراة باريس سان جيرمان vs روما</span>
-      <a href="https://kora-stream-cinema.pages.dev/match/401915374" target="_blank" style="color:var(--accent-emerald-bright); font-weight:800; text-decoration:none;">مشاهدة البث ↗</a>
+      <span>⚡ مركز مباراة باريس سان جيرمان ضد روما</span>
+      <a href="https://kora-stream-cinema.pages.dev/match/401915374" target="_blank" rel="noopener noreferrer" style="color:var(--accent-emerald-bright); font-weight:800; text-decoration:none;">صفحة المباراة المباشرة ↗</a>
     </div>
 
 
-    <a href="https://kora-stream-cinema.pages.dev/match/401915375" target="_blank" class="match-row-card ay-match-compact" data-match-id="401915375" data-status="SCHEDULED" data-league="دوري أبطال أوروبا">
+    <a href="https://kora-stream-cinema.pages.dev/match/401915375" rel="noopener noreferrer" class="match-row-card ay-match-compact" data-match-id="401915375" data-status="SCHEDULED" data-league="دوري أبطال أوروبا">
       <div class="team-cell home">
         <div class="team-logo-box">
-          <img src="https://a.espncdn.com/i/teamlogos/soccer/500/493.png" alt="Shakhtar Donetsk" loading="lazy" onerror="this.onerror=null;this.src='https://cdn-icons-png.flaticon.com/512/53/53283.png';"/>
+          <img src="https://a.espncdn.com/i/teamlogos/soccer/500/493.png" alt="Shakhtar Donetsk" width="36" height="36" loading="lazy" onerror="this.onerror=null;this.src='https://cdn-icons-png.flaticon.com/512/53/53283.png';"/>
         </div>
         <span class="team-name">Shakhtar Donetsk</span>
       </div>
@@ -1436,30 +1691,30 @@
           <span>• دوري أبطال أوروبا</span>
         </div>
         <span class="meta-note">سيتم تحديث روابط البث قبل انطلاق المباراة</span>
-        <div class="card-intel-drawer" style="margin-top:6px; font-size:10px; color:var(--text-muted); display:flex; gap:12px; align-items:center;">
+        <div class="card-intel-drawer" style="margin-top:6px; font-size:11px; color:var(--text-muted); display:flex; gap:12px; align-items:center;">
           <span>🎙️ يحدد لاحقاً</span>
           <span>🏟️ ملعب المباراة</span>
-          <button type="button" class="btn-quick-watch" data-modal-id="401915375" data-modal-title="Shakhtar Donetsk ضد فنربخشة" onclick="handleQuickWatch(this, event);" style="background:var(--accent-emerald); color:white; border:none; padding:2px 8px; border-radius:10px; cursor:pointer; font-weight:bold;">مشاهدة سريعة 📺</button>
+          <button type="button" class="btn-quick-watch" data-modal-id="401915375" data-modal-title="Shakhtar Donetsk ضد فنربخشة" onclick="handleQuickWatch(this, event);" style="background:#047857; color:#ffffff; border:none; padding:4px 10px; border-radius:10px; cursor:pointer; font-weight:bold;">مشاهدة سريعة 📺</button>
         </div>
       </div>
 
       <div class="team-cell away">
         <div class="team-logo-box">
-          <img src="https://a.espncdn.com/i/teamlogos/soccer/500/436.png" alt="فنربخشة" loading="lazy" onerror="this.onerror=null;this.src='https://cdn-icons-png.flaticon.com/512/53/53283.png';"/>
+          <img src="https://a.espncdn.com/i/teamlogos/soccer/500/436.png" alt="فنربخشة" width="36" height="36" loading="lazy" onerror="this.onerror=null;this.src='https://cdn-icons-png.flaticon.com/512/53/53283.png';"/>
         </div>
         <span class="team-name">فنربخشة</span>
       </div>
     </a>
     <div class="ad-card-behind-match">
-      <span>⚡ سيرفر بديل فائق السرعة لمباراة Shakhtar Donetsk vs فنربخشة</span>
-      <a href="https://kora-stream-cinema.pages.dev/match/401915375" target="_blank" style="color:var(--accent-emerald-bright); font-weight:800; text-decoration:none;">مشاهدة البث ↗</a>
+      <span>⚡ مركز مباراة Shakhtar Donetsk ضد فنربخشة</span>
+      <a href="https://kora-stream-cinema.pages.dev/match/401915375" target="_blank" rel="noopener noreferrer" style="color:var(--accent-emerald-bright); font-weight:800; text-decoration:none;">صفحة المباراة المباشرة ↗</a>
     </div>
 
 
-    <a href="https://kora-stream-cinema.pages.dev/match/401915373" target="_blank" class="match-row-card ay-match-compact" data-match-id="401915373" data-status="SCHEDULED" data-league="دوري أبطال أوروبا">
+    <a href="https://kora-stream-cinema.pages.dev/match/401915373" rel="noopener noreferrer" class="match-row-card ay-match-compact" data-match-id="401915373" data-status="SCHEDULED" data-league="دوري أبطال أوروبا">
       <div class="team-cell home">
         <div class="team-logo-box">
-          <img src="https://a.espncdn.com/i/teamlogos/soccer/500/2250.png" alt="سبورتنغ لشبونة" loading="lazy" onerror="this.onerror=null;this.src='https://cdn-icons-png.flaticon.com/512/53/53283.png';"/>
+          <img src="https://a.espncdn.com/i/teamlogos/soccer/500/2250.png" alt="سبورتنغ لشبونة" width="36" height="36" loading="lazy" onerror="this.onerror=null;this.src='https://cdn-icons-png.flaticon.com/512/53/53283.png';"/>
         </div>
         <span class="team-name">سبورتنغ لشبونة</span>
       </div>
@@ -1472,117 +1727,70 @@
           <span>• دوري أبطال أوروبا</span>
         </div>
         <span class="meta-note">سيتم تحديث روابط البث قبل انطلاق المباراة</span>
-        <div class="card-intel-drawer" style="margin-top:6px; font-size:10px; color:var(--text-muted); display:flex; gap:12px; align-items:center;">
+        <div class="card-intel-drawer" style="margin-top:6px; font-size:11px; color:var(--text-muted); display:flex; gap:12px; align-items:center;">
           <span>🎙️ يحدد لاحقاً</span>
           <span>🏟️ ملعب المباراة</span>
-          <button type="button" class="btn-quick-watch" data-modal-id="401915373" data-modal-title="سبورتنغ لشبونة ضد مانشستر يونايتد" onclick="handleQuickWatch(this, event);" style="background:var(--accent-emerald); color:white; border:none; padding:2px 8px; border-radius:10px; cursor:pointer; font-weight:bold;">مشاهدة سريعة 📺</button>
+          <button type="button" class="btn-quick-watch" data-modal-id="401915373" data-modal-title="سبورتنغ لشبونة ضد مانشستر يونايتد" onclick="handleQuickWatch(this, event);" style="background:#047857; color:#ffffff; border:none; padding:4px 10px; border-radius:10px; cursor:pointer; font-weight:bold;">مشاهدة سريعة 📺</button>
         </div>
       </div>
 
       <div class="team-cell away">
         <div class="team-logo-box">
-          <img src="https://a.espncdn.com/i/teamlogos/soccer/500/360.png" alt="مانشستر يونايتد" loading="lazy" onerror="this.onerror=null;this.src='https://cdn-icons-png.flaticon.com/512/53/53283.png';"/>
+          <img src="https://a.espncdn.com/i/teamlogos/soccer/500/360.png" alt="مانشستر يونايتد" width="36" height="36" loading="lazy" onerror="this.onerror=null;this.src='https://cdn-icons-png.flaticon.com/512/53/53283.png';"/>
         </div>
         <span class="team-name">مانشستر يونايتد</span>
       </div>
     </a>
     <div class="ad-card-behind-match">
-      <span>⚡ سيرفر بديل فائق السرعة لمباراة سبورتنغ لشبونة vs مانشستر يونايتد</span>
-      <a href="https://kora-stream-cinema.pages.dev/match/401915373" target="_blank" style="color:var(--accent-emerald-bright); font-weight:800; text-decoration:none;">مشاهدة البث ↗</a>
+      <span>⚡ مركز مباراة سبورتنغ لشبونة ضد مانشستر يونايتد</span>
+      <a href="https://kora-stream-cinema.pages.dev/match/401915373" target="_blank" rel="noopener noreferrer" style="color:var(--accent-emerald-bright); font-weight:800; text-decoration:none;">صفحة المباراة المباشرة ↗</a>
     </div>
 
-    </div>
-
-    <!-- In-feed Dual Direct Link Action Card -->
-    <div class="ad-slot-infeed" id="adSlotInfeed" data-ad-slot="ad-slot-infeed" style="padding:16px 12px;">
-      <span class="ad-tag-badge" style="position:static; margin-bottom:8px;">بث مباشر وسيرفرات سريعة</span>
-      <div class="kora-smartlink-cta-row">
-        <a class="kora-smartlink-btn" href="https://budgetezy.org/4/989f99dfd43aed4e0eeaf0e91ce40a5b" rel="noopener noreferrer nofollow" target="_blank">⚡ تشغيل البث المباشر السريع (HD) ↗</a>
-        <a class="kora-smartlink-btn secondary" href="https://asiafilm.org/4/67d5c06c56eb1c96b2ff42f4dc88412e" rel="noopener noreferrer nofollow" target="_blank">📊 مركز المباريات والنتائج الفورية ↗</a>
       </div>
-    </div>
 
-    <!-- Semantic SEO Evergreen Article Block (400+ words) -->
-    <section class="seo-content-block">
-      <h2 class="seo-block-title">كورة لايف - بث مباشر مباريات اليوم وجدول النتائج المباشرة</h2>
-      <div class="seo-text-body">
-        <p>مرحباً بكم في منصة <strong>كورة لايف (Kora Live)</strong>، الوجهة الرياضية الأولى لعشاق كرة القدم في الوطن العربي وشمال أفريقيا لمتابعة جدول مباريات اليوم بث مباشر لحظة بلحظة دون تقطيع. نقدم تغطية شاملة لجميع المباريات والبطولات الكبرى مثل دوري أبطال أوروبا والدوري الإنجليزي الممتاز والدوري الإسباني والدوري الإيطالي والدوري الألماني بالإضافة إلى البطولات العربية كدوري روشن السعودي ودوري أبطال أفريقيا وكأس آسيا وكأس العرب.</p>
-        <p>نعمل من خلال خوادمنا الذكية وتقنيات التحديث الفوري على تزويدكم بنتائج حية، تشكيلات الفرق الرسمية، القنوات الناقلة والمعلقين، وتفاصيل الأهداف والبطاقات الصفراء والحمراء فور حدوثها على أرضية الملعب. تتيح لكم منصتنا الرياضية متابعة أحدث تفاصيل المواجهات الرياضية الكبرى بدقة متناهية وسرعة فائقة تلبي تطلعات جماهير الساحرة المستديرة، مع توفير خيارات متعددة للجودة لتناسب جميع سرعات الإنترنت المختلفة على الهواتف الذكية وأجهزة الكمبيوتر والأجهزة اللوحية.</p>
-        <p>يقدم موقع <strong>كورة لايف تو</strong> تجربة مستخدم سلسة وعصرية مع جدول مباريات الأمس لنتائج المواجهات السابقة، وجدول مباريات اليوم الحية، وجدول مباريات الغد للاطلاع على مواعيد القمم الكروية المنتظرة والقنوات الصوتية لمعلقي قنوات بي إن سبورتس وقنوات SSC الرياضية وقنوات أبوظبي الرياضية. كما نوفر تحليلات فنية وتكتيكية وإحصائيات دقيقة عن نسب الاستحواذ والتسديدات على المرمى وتاريخ المواجهات المباشرة بين الأندية المتنافسة لنضمن لكم تجربة كروية متكاملة واحترافية.</p>
-        <p>تابعوا معنا عبر موقعكم الرياضي المفضل ملخصات الأهداف، تصريحات المدربين، وآخر أخبار الانتقالات الصيفية والشتوية، وترتيب الهدافين في الدوريات العالمية الكبرى. نحرص دائماً على الالتزام بأعلى معايير السرعة والأمان وحماية خصوصية الزوار لضمان تصفح مريح وآمن على مدار الساعة لكل عشاق الرياضة ومتابعي الكرة العالمية والعربية في كل مكان.</p>
-      </div>
+
+
+      <!-- Semantic SEO Evergreen Article Block -->
+      <section class="seo-content-block">
+        <h2 class="seo-block-title">مدرج 360 — جدول مباريات اليوم مباشر ونتائج ماتشات اليوم والترتيب</h2>
+        <div class="seo-text-body">
+          <p>مرحباً بكم في منصة <strong>مدرج 360</strong>، دليلكم الرياضي العربي لمتابعة <strong>مباريات اليوم مباشر</strong> و<strong>نتائج مباريات اليوم</strong> لحظة بلحظة، ومعرفة موعد وماتش اليوم وتوقيت مقابلات اليوم بتوقيت مصر والسعودية والمغرب في الدوري المصري الممتاز ودوري روشن السعودي ودوري أبطال أوروبا والدوري الإنجليزي والإسباني ودوري أبطال أفريقيا.</p>
+          <p>نوفر لكم <strong>القنوات الناقلة والمفتوحة</strong> وأسماء المعلقين والحكام، تشكيل وتشكيلة الفرق الرسمية، ملخص وأهداف المباريات، جدول <strong>ترتيب الدوريات</strong> و<strong>ترتيب الهدافين</strong>، بالإضافة إلى جدول مباريات الغد ونتائج مباريات الأمس.</p>
+        </div>
+      </section>
+
+      <!-- FAQ Accordion Section -->
+      <section class="faq-accordion-section">
+        <h2 class="faq-section-title">❓ الأسئلة الشائعة حول مدرج 360</h2>
+        <div class="faq-item">
+          <details>
+            <summary>كيف يمكنني متابعة مباريات اليوم والأهداف على مدرج 360؟</summary>
+            <p>يمكنك الدخول إلى الصفحة الرئيسية لموقع مدرج 360 واختيار المباراة المطلوبة من جدول المباريات أو من أحدث التغطيات لمتابعة النتيجة وتفاصيل القناة والمعلق.</p>
+          </details>
+        </div>
+        <div class="faq-item">
+          <details>
+            <summary>هل تتوفر نتائج مباريات الأمس ومواعيد مباريات الغد؟</summary>
+            <p>نعم، يتيح مبدل الأيام في أعلى الجدول الانتقال بين مباريات الأمس واليوم والغد بضغطة زر واحدة بتوقيت مكة والقاهرة.</p>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <section class="m360-follow-strip" aria-label="تابع مدرج 360">
+      <span class="m360-follow-label">تابع تحديثات المباريات والنتائج أولاً بأول:</span>
+      <a class="m360-follow-btn" href="https://www.facebook.com/profile.php?id=61597175710150" target="_blank" rel="noopener noreferrer">فيسبوك مدرج 360</a> <a class="m360-follow-btn" href="https://modaraj360.blogspot.com/feeds/posts/default?alt=rss" target="_blank" rel="noopener noreferrer">خلاصة RSS</a>
     </section>
-
-    <!-- FAQ Accordion Section -->
-    <section class="faq-accordion-section">
-      <h3 class="faq-section-title">❓ الأسئلة الشائعة حول كورة لايف</h3>
-      <div class="faq-item">
-        <details>
-          <summary>كيف يمكنني متابعة مباريات اليوم على كورة لايف؟</summary>
-          <p>يمكنك ببساطة الدخول إلى الصفحة الرئيسية لموقع كورة لايف واختيار المباراة المطلوبة من جدول المباريات، والضغط عليها لمتابعة النتيجة المباشرة وتفاصيل القناة والمعلق وسيرفرات البث البديلة.</p>
-        </details>
+    <footer class="site-footer">
+      <div class="site-footer-links">
+        <a href='https://modaraj360.blogspot.com/p/360.html'>من نحن</a>
+        <a href='https://modaraj360.blogspot.com/p/blog-page.html'>سياسة الخصوصية</a>
+        <a href='https://modaraj360.blogspot.com/p/dmca.html'>إخلاء المسؤولية وحقوق الملكية (DMCA)</a>
+        <a href='https://modaraj360.blogspot.com/p/blog-page_08.html'>اتصل بنا</a>
+        <a href='https://modaraj360.blogspot.com/sitemap.xml'>خريطة الموقع</a>
       </div>
-      <div class="faq-item">
-        <details>
-          <summary>هل تتوفر نتائج مباريات الأمس ومواعيد مباريات الغد؟</summary>
-          <p>نعم، تتيح المنصة مبدل الأيام في أعلى الجدول للانتقال بسهولة بين مباريات الأمس واليوم والغد بضغطة زر واحدة مع عرض النتائج والأهداف والمواعيد بتوقيت مكة والقاهرة.</p>
-        </details>
-      </div>
-      <div class="faq-item">
-        <details>
-          <summary>ما هي الدوريات والبطولات المغطاة في الموقع؟</summary>
-          <p>نغطي دوري أبطال أوروبا، الدوري الإنجليزي، الدوري الإسباني، الدوري الإيطالي، الدوري الألماني، الدوري الفرنسي، دوري روشن السعودي، دوري أبطال أفريقيا، والدوريات العربية الكبرى.</p>
-        </details>
-      </div>
-      <div class="faq-item">
-        <details>
-          <summary>هل يعمل الموقع بسلاسة على الهواتف المحمولة وسرعات الإنترنت الضعيفة؟</summary>
-          <p>نعم، تم تصميم واجهة كورة لايف بتصميم متجاوب وخفيف الوزن للغاية ليعمل بكفاءة وسرعة فائقة على جميع الهواتف المحمولة وشبكات الجيل الرابع والثالث.</p>
-        </details>
-      </div>
-    </section>
-
-    <!-- Schema.org FAQPage JSON-LD -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "كيف يمكنني متابعة مباريات اليوم على كورة لايف؟",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "يمكنك ببساطة الدخول إلى الصفحة الرئيسية لموقع كورة لايف واختيار المباراة المطلوبة من جدول المباريات لمتابعة النتائج الحية والقنوات الناقلة."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "هل تتوفر نتائج مباريات الأمس ومواعيد مباريات الغد؟",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "نعم، تتيح المنصة مبدل الأيام في أعلى الجدول للانتقال بسهولة بين مباريات الأمس واليوم والغد مع عرض النتائج والمواعيد."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "ما هي الدوريات والبطولات المغطاة في الموقع؟",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "نغطي دوري أبطال أوروبا، الدوري الإنجليزي، الدوري الإسباني، الدوري الإيطالي، الدوري الألماني، ودوري روشن السعودي."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "هل يعمل الموقع بسلاسة على الهواتف المحمولة وسرعات الإنترنت الضعيفة؟",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "نعم، تم تصميم واجهة كورة لايف بتصميم متجاوب وخفيف الوزن ليعمل بكفاءة فائقة على جميع الهواتف المحمولة."
-          }
-        }
-      ]
-    }
-    </script>
+      <p>© 2026 مدرج 360 — منصة رياضية عربية لجدول مباريات اليوم مباشر والنتائج والتشكيلات وترتيب الدوريات.</p>
+    </footer>
   </div>
 
   <!-- In-Page Stream Modal (#koraStreamModal) -->
@@ -1591,29 +1799,13 @@
     <div class="kora-modal-content">
       <div class="kora-modal-header">
         <h3 id="modalMatchTitle">مشاهدة البث المباشر</h3>
-        <button type="button" class="kora-modal-close" onclick="closeStreamModal()">✕</button>
+        <button type="button" class="kora-modal-close" aria-label="إغلاق" onclick="closeStreamModal()">✕</button>
       </div>
       <div class="kora-modal-player" id="modalPlayerContainer">
         <div class="player-placeholder" id="modalPlayerNotice">
-          <p>جاري تهيئة البث المباشر متعدد الجودات...</p>
+          <p>جاري تهيئة مركز المباراة...</p>
         </div>
       </div>
-      <div class="kora-modal-servers">
-        <button class="server-btn active" type="button" onclick="switchModalServer(1)">سيرفر 1 (رئيسي)</button>
-        <button class="server-btn" type="button" onclick="switchModalServer(2)">سيرفر 2 (VIP)</button>
-        <button class="server-btn" type="button" onclick="switchModalServer(3)">سيرفر 3 (متعدد)</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Sticky Bottom Ad Bar (Adsterra Smartlinks) -->
-  <div class="sticky-ad-bar" id="stickyAdBar" data-ad-slot="ad-slot-sticky">
-    <button class="close-sticky-btn" type="button" onclick="dismissStickyAd()">✕</button>
-    <div style="font-size:12px; font-weight:bold; color:var(--text-silver); display:flex; align-items:center; gap:12px;">
-      <span style="background:var(--accent-red); color:white; padding:2px 8px; border-radius:10px; font-size:10px;">بث حي</span>
-      <span>مباريات اليوم مباشرة عبر السيرفرات السريعة (VIP)</span>
-      <a href="https://budgetezy.org/4/989f99dfd43aed4e0eeaf0e91ce40a5b" id="stickySmartlinkBtn" target="_blank" rel="noopener noreferrer nofollow" style="background:var(--accent-emerald); color:#070812; padding:4px 14px; border-radius:20px; text-decoration:none; font-weight:800;">شاهد الآن ⚡</a>
-      <a href="https://asiafilm.org/4/67d5c06c56eb1c96b2ff42f4dc88412e" id="stickySmartlinkVip" target="_blank" rel="noopener noreferrer nofollow" style="display:none;">سيرفر VIP بديل</a>
     </div>
   </div>
 
@@ -1933,15 +2125,17 @@
       if (modal) modal.style.display = "flex";
       if (playerContainer) {
         var pUrl = (typeof PLATFORM_URL !== "undefined" && PLATFORM_URL) ? PLATFORM_URL : "";
-        var iframeSrc = (pUrl && matchId) ? (pUrl + "/match/" + matchId) : "https://budgetezy.org/4/989f99dfd43aed4e0eeaf0e91ce40a5b";
-        playerContainer.innerHTML = '<iframe src="' + iframeSrc + '" style="position:absolute;top:0;left:0;width:100%;height:100%;border:none;" allowfullscreen="true" allow="autoplay; encrypted-media"></iframe>';
+        if (pUrl && matchId) {
+          var iframeSrc = pUrl + "/match/" + matchId;
+          playerContainer.innerHTML = '<iframe src="' + iframeSrc + '" title="' + (title || 'مركز المباراة') + '" style="position:absolute;top:0;left:0;width:100%;height:100%;border:none;" allowfullscreen="true" allow="autoplay; encrypted-media"></iframe>';
+        }
       }
     }
 
     function closeStreamModal() {
       var modal = document.getElementById("koraStreamModal");
       var playerContainer = document.getElementById("modalPlayerContainer");
-      if (playerContainer) playerContainer.innerHTML = '<div class="player-placeholder"><p>جاري تهيئة البث المباشر...</p></div>';
+      if (playerContainer) playerContainer.innerHTML = '<div class="player-placeholder"><p>جاري تهيئة مركز المباراة...</p></div>';
       if (modal) modal.style.display = "none";
     }
 
@@ -1950,11 +2144,6 @@
       for (var i = 0; i < btns.length; i++) {
         if ((i + 1) === serverNum) btns[i].classList.add("active");
         else btns[i].classList.remove("active");
-      }
-      if (serverNum === 2) {
-        var vipLinks = ["https://budgetezy.org/4/989f99dfd43aed4e0eeaf0e91ce40a5b", "https://asiafilm.org/4/67d5c06c56eb1c96b2ff42f4dc88412e"];
-        var target = vipLinks[Math.floor(Math.random() * vipLinks.length)];
-        window.open(target, "_blank");
       }
     }
 
@@ -2009,16 +2198,16 @@
         var pinnedBadge = isPinned ? '<span style="display:inline-flex;align-items:center;gap:4px;margin-bottom:4px;padding:2px 10px;border-radius:999px;background:rgba(245,183,0,0.18);border:1px solid rgba(245,183,0,0.5);color:#f5b700;font-size:10px;font-weight:900;">📌 قمة اليوم • محمد صلاح</span>' : '';
 
         html += '<a href="' + matchUrl + '" target="_blank" class="match-row-card ay-match-compact" data-match-id="' + m.id + '" data-status="' + statusVal + '" data-league="' + leagueVal + '"' + pinnedAttr + '>'
-          + '<div class="team-cell home"><div class="team-logo-box"><img src="' + homeLogo + '" alt="' + homeName + '" loading="lazy" onerror="this.onerror=null;this.src=FALLBACK_LOGO;"/></div><span class="team-name">' + homeName + '</span></div>'
+          + '<div class="team-cell home"><div class="team-logo-box"><img src="' + homeLogo + '" alt="' + homeName + '" width="36" height="36" loading="lazy" onerror="this.onerror=null;this.src=FALLBACK_LOGO;"/></div><span class="team-name">' + homeName + '</span></div>'
           + '<div class="center-intel-cell">' + pinnedBadge + '<span class="kickoff-time">' + kTime + '</span><span class="countdown-pill ' + (isFin ? 'finished' : (isLive ? 'live' : '')) + '">' + pillText + '</span>'
           + '<div class="meta-channel-row"><span>📺 ' + ch + '</span><span>• ' + leagueVal + '</span></div><span class="meta-note">' + note + '</span>'
-          + '<div class="card-intel-drawer" style="margin-top:6px; font-size:10px; color:var(--text-muted); display:flex; gap:12px; align-items:center;">'
+          + '<div class="card-intel-drawer" style="margin-top:6px; font-size:11px; color:var(--text-muted); display:flex; gap:12px; align-items:center;">'
           + '<span>🎙️ يحدد لاحقاً</span><span>🏟️ ملعب اللقاء</span>'
-          + '<button type="button" class="btn-quick-watch" data-modal-id="' + m.id + '" data-modal-title="' + homeName + ' ضد ' + awayName + '" onclick="handleQuickWatch(this, event);" style="background:var(--accent-emerald); color:white; border:none; padding:2px 8px; border-radius:10px; cursor:pointer; font-weight:bold;">مشاهدة سريعة 📺</button>'
+          + '<button type="button" class="btn-quick-watch" data-modal-id="' + m.id + '" data-modal-title="' + homeName + ' ضد ' + awayName + '" onclick="handleQuickWatch(this, event);" style="background:#047857; color:#ffffff; border:none; padding:4px 10px; border-radius:10px; cursor:pointer; font-weight:bold;">مشاهدة سريعة 📺</button>'
           + '</div></div>'
-          + '<div class="team-cell away"><div class="team-logo-box"><img src="' + awayLogo + '" alt="' + awayName + '" loading="lazy" onerror="this.onerror=null;this.src=FALLBACK_LOGO;"/></div><span class="team-name">' + awayName + '</span></div></a>'
-          + '<div class="ad-card-behind-match"><span>⚡ سيرفر بديل فائق السرعة لمباراة ' + homeName + ' vs ' + awayName + '</span>'
-          + '<a href="' + matchUrl + '" target="_blank" style="color:var(--accent-emerald-bright); font-weight:800; text-decoration:none;">' + (isFin ? 'مشاهدة ملخص وأهداف المباراة ↗' : 'مشاهدة البث ↗') + '</a></div>';
+          + '<div class="team-cell away"><div class="team-logo-box"><img src="' + awayLogo + '" alt="' + awayName + '" width="36" height="36" loading="lazy" onerror="this.onerror=null;this.src=FALLBACK_LOGO;"/></div><span class="team-name">' + awayName + '</span></div></a>'
+          + '<div class="ad-card-behind-match"><span>⚡ مركز مباراة ' + homeName + ' ضد ' + awayName + '</span>'
+          + '<a href="' + matchUrl + '" target="_blank" rel="noopener noreferrer" style="color:var(--accent-emerald-bright); font-weight:800; text-decoration:none;">' + (isFin ? 'ملخص وأهداف المباراة ↗' : 'صفحة المباراة المباشرة ↗') + '</a></div>';
       }
       container.innerHTML = html;
       applyActiveFilters();
@@ -2030,8 +2219,13 @@
       for (var i = 0; i < tabs.length; i++) {
         var btn = document.getElementById("dayTab_" + tabs[i]);
         if (btn) {
-          if (tabs[i] === dayKey) btn.classList.add("active");
-          else btn.classList.remove("active");
+          if (tabs[i] === dayKey) {
+            btn.classList.add("active");
+            btn.setAttribute("aria-selected", "true");
+          } else {
+            btn.classList.remove("active");
+            btn.setAttribute("aria-selected", "false");
+          }
         }
       }
       var title = document.getElementById("sectionScheduleTitle");

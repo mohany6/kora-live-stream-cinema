@@ -2,14 +2,29 @@
 """Generate Ultra-Modern Cyber-Stadium Theme Preview and Blogger XML with Rich Match Intel, 3-Day Switcher, and Full Ads."""
 
 from pathlib import Path
+import html as _html
 import json
+import os
+import sys
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
+SRC = ROOT / "src"
+if str(SRC) not in sys.path:
+    sys.path.insert(0, str(SRC))
+
+from live_score.domain.blogger_post_layout import (
+    DEFAULT_DISCOVER_HERO_IMAGE,
+    EDITORIAL_POST_CSS,
+    is_blogger_ads_enabled,
+)
+
 OUT_HTML = ROOT / "blogger_theme" / "theme_preview.html"
+OUT_POST_HTML = ROOT / "blogger_theme" / "post_preview.html"
 OUT_XML = ROOT / "blogger_theme" / "kora_pro_blogger_theme.xml"
-ADSTERRA_BLOGGER_SMARTLINK = "https://budgetezy.org/4/989f99dfd43aed4e0eeaf0e91ce40a5b"
-ADSTERRA_BLOGGER_SECONDARY_SMARTLINK = "https://asiafilm.org/4/67d5c06c56eb1c96b2ff42f4dc88412e"
+BLOGGER_ADS_ENABLED = is_blogger_ads_enabled()
+DEFAULT_FACEBOOK_URL = "https://www.facebook.com/profile.php?id=61597175710150"
+FAVICON_CDN_BASE = "https://cdn.jsdelivr.net/gh/mohany6/kora-live-stream-cinema@main/blogger_theme/assets"
 
 def get_platform_url() -> str:
     """Retrieve active Stream Cinema URL or fallback to production Cloudflare Pages."""
@@ -571,11 +586,139 @@ CSS_STYLES = """
       justify-content: center;
       box-shadow: 0 4px 16px rgba(245, 183, 0, 0.18);
     }
-    .brand-title-wrap h1 {
+    .brand-title-wrap h1,
+    .brand-title-wrap .brand-title {
       font-size: 20px;
       font-weight: 900;
       letter-spacing: -0.5px;
       line-height: 1.2;
+      display: block;
+    }
+    .site-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 18px 0;
+      padding: 10px 14px;
+      background: rgba(18, 21, 40, 0.72);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+    }
+    .site-nav a {
+      color: var(--text-silver);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 10px;
+      transition: background-color 0.2s, color 0.2s;
+    }
+    .site-nav a:hover {
+      background: rgba(245, 183, 0, 0.16);
+      color: #f5b700;
+    }
+    body.light-theme .site-nav {
+      background: #ffffff;
+    }
+    body.light-theme .site-nav a {
+      color: #0f172a;
+    }
+    .blog-pager {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 22px 0;
+    }
+    .blog-pager a {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-white);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 9px 16px;
+      border-radius: 12px;
+    }
+    .site-footer {
+      margin-top: 36px;
+      padding: 22px 16px;
+      border-top: 1px solid var(--border-subtle);
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+    .site-footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 10px;
+    }
+    .site-footer-links a {
+      color: var(--text-silver);
+      text-decoration: none;
+      font-weight: 700;
+    }
+    body.light-theme .site-footer-links a {
+      color: #0f172a;
+    }
+    .m360-follow-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 26px 0 8px;
+      padding: 14px 16px;
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+    }
+    body.light-theme .m360-follow-strip {
+      background: #ffffff;
+    }
+    .m360-follow-label {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-silver);
+    }
+    body.light-theme .m360-follow-label {
+      color: #0f172a;
+    }
+    .m360-follow-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      text-decoration: none;
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid rgba(245, 183, 0, 0.35);
+    }
+    body.light-theme .m360-follow-btn {
+      background: #0f172a;
+      color: #ffffff;
+    }
+    .m360-reserved-ad {
+      display: none;
+      margin: 16px auto;
+      padding: 12px;
+      border: 1px dashed var(--border-subtle);
+      border-radius: var(--radius-md);
+      text-align: center;
+      background: rgba(15, 23, 42, 0.45);
+    }
+    .m360-reserved-ad.is-active {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 90px;
     }
     .brand-subtitle {
       font-size: 11px;
@@ -906,32 +1049,8 @@ CSS_STYLES = """
       margin-top: 20px;
       color: #e2e8f0;
     }
-    .article-post-body .post-body-content,
-    .article-post-body .post-body-content p,
-    .article-post-body .post-body-content li,
-    .article-post-body .post-body-content td,
-    .article-post-body .post-body-content span,
-    .article-post-body .post-body-content div {
-      color: #e2e8f0 !important;
+    .article-post-body .post-body-content {
       line-height: 1.85;
-    }
-    .article-post-body .post-body-content h2,
-    .article-post-body .post-body-content h3,
-    .article-post-body .post-body-content strong {
-      color: #f8fafc !important;
-    }
-    body.light-theme .article-post-body .post-body-content,
-    body.light-theme .article-post-body .post-body-content p,
-    body.light-theme .article-post-body .post-body-content li,
-    body.light-theme .article-post-body .post-body-content td,
-    body.light-theme .article-post-body .post-body-content span,
-    body.light-theme .article-post-body .post-body-content div {
-      color: #1e293b !important;
-    }
-    body.light-theme .article-post-body .post-body-content h2,
-    body.light-theme .article-post-body .post-body-content h3,
-    body.light-theme .article-post-body .post-body-content strong {
-      color: #0f172a !important;
     }
     .kora-inpost-ad-slot {
       margin: 22px auto;
@@ -1053,7 +1172,7 @@ CSS_STYLES = """
     }
     .status-chip-btn.active {
       background: var(--accent-emerald);
-      color: white;
+      color: #070812;
       border-color: var(--accent-emerald);
       box-shadow: 0 2px 10px var(--accent-emerald-glow);
     }
@@ -1346,15 +1465,16 @@ CSS_STYLES = """
     }
     .server-btn.active {
       background: var(--accent-emerald);
-      color: white;
+      color: #070812;
       border-color: var(--accent-emerald);
     }
-"""
+""" + "\n" + EDITORIAL_POST_CSS
 
 
 def render_match_card(m: dict, platform_url: str) -> str:
-    """Render a single match card linking directly to /match/{id} on Cloudflare platform."""
-    match_url = f"{platform_url}/match/{m['id']}"
+    """Render a single match card linking to internal Blogger coverage when present, else Stream Cinema."""
+    match_url = str(m.get("article_url") or f"{platform_url}/match/{m['id']}")
+    stream_url = f"{platform_url}/match/{m['id']}"
     is_fin = m.get("status") == "FINISHED" or "انتهت" in str(m.get("countdown", "")) or "نهائية" in str(m.get("status_note", ""))
     status_val = "FINISHED" if is_fin else (m.get("status") or "SCHEDULED")
     league_val = m.get("league") or "دوري أبطال أوروبا"
@@ -1368,10 +1488,10 @@ def render_match_card(m: dict, platform_url: str) -> str:
     venue_val = m.get('venue', 'ملعب المباراة')
 
     return f"""
-    <a href="{match_url}" target="_blank" class="match-row-card ay-match-compact" data-match-id="{m['id']}" data-status="{status_val}" data-league="{league_val}">
+    <a href="{match_url}" rel="noopener noreferrer" class="match-row-card ay-match-compact" data-match-id="{m['id']}" data-status="{status_val}" data-league="{league_val}">
       <div class="team-cell home">
         <div class="team-logo-box">
-          <img src="{m['home_logo']}" alt="{home_name}" loading="lazy" onerror="this.onerror=null;this.src='{fallback_logo}';"/>
+          <img src="{m['home_logo']}" alt="{home_name}" width="36" height="36" loading="lazy" onerror="this.onerror=null;this.src='{fallback_logo}';"/>
         </div>
         <span class="team-name">{home_name}</span>
       </div>
@@ -1384,259 +1504,40 @@ def render_match_card(m: dict, platform_url: str) -> str:
           <span>• {league_val}</span>
         </div>
         <span class="meta-note">{m['status_note']}</span>
-        <div class="card-intel-drawer" style="margin-top:6px; font-size:10px; color:var(--text-muted); display:flex; gap:12px; align-items:center;">
+        <div class="card-intel-drawer" style="margin-top:6px; font-size:11px; color:var(--text-muted); display:flex; gap:12px; align-items:center;">
           <span>🎙️ {commentator_val}</span>
           <span>🏟️ {venue_val}</span>
-          <button type="button" class="btn-quick-watch" data-modal-id="{m['id']}" data-modal-title="{home_name} ضد {away_name}" onclick="handleQuickWatch(this, event);" style="background:var(--accent-emerald); color:white; border:none; padding:2px 8px; border-radius:10px; cursor:pointer; font-weight:bold;">مشاهدة سريعة 📺</button>
+          <button type="button" class="btn-quick-watch" data-modal-id="{m['id']}" data-modal-title="{home_name} ضد {away_name}" onclick="handleQuickWatch(this, event);" style="background:#047857; color:#ffffff; border:none; padding:4px 10px; border-radius:10px; cursor:pointer; font-weight:bold;">مشاهدة سريعة 📺</button>
         </div>
       </div>
 
       <div class="team-cell away">
         <div class="team-logo-box">
-          <img src="{m['away_logo']}" alt="{away_name}" loading="lazy" onerror="this.onerror=null;this.src='{fallback_logo}';"/>
+          <img src="{m['away_logo']}" alt="{away_name}" width="36" height="36" loading="lazy" onerror="this.onerror=null;this.src='{fallback_logo}';"/>
         </div>
         <span class="team-name">{away_name}</span>
       </div>
     </a>
     <div class="ad-card-behind-match">
-      <span>⚡ سيرفر بديل فائق السرعة لمباراة {home_name} vs {away_name}</span>
-      <a href="{match_url}" target="_blank" style="color:var(--accent-emerald-bright); font-weight:800; text-decoration:none;">{'مشاهدة ملخص وأهداف المباراة ↗' if is_fin else 'مشاهدة البث ↗'}</a>
+      <span>⚡ مركز مباراة {home_name} ضد {away_name}</span>
+      <a href="{stream_url}" target="_blank" rel="noopener noreferrer" style="color:var(--accent-emerald-bright); font-weight:800; text-decoration:none;">{'ملخص وأهداف المباراة ↗' if is_fin else 'صفحة المباراة المباشرة ↗'}</a>
     </div>
 """
 
 
-ADSTERRA_HEAD_GUARD_AND_LOADER = """  <!-- Crawler Guard + Deferred Head Ad Loader (100% Adsterra Popunder 10-min Cap & SocialBar + FB IAB Breakout + Anti-AdBlock) -->
-  <script type='text/javascript'>
-  //<![CDATA[
-    function isSearchCrawler() {
-      try {
-        var ua = (navigator.userAgent || '');
-        if (/Googlebot|InspectionTool|AdsBot|Mediapartners|Bingbot|Slurp|DuckDuckBot|Baiduspider|YandexBot|Lighthouse|GPTBot|PerplexityBot|ClaudeBot|Google-Extended/i.test(ua)) {
-          return true;
-        }
-        if (navigator.webdriver && /HeadlessChrome/i.test(ua)) {
-          return true;
-        }
-      } catch(e) {}
-      return false;
-    }
-    window.__koraIsCrawler = isSearchCrawler();
-
-    (function() {
-      if (window.__koraIsCrawler) return;
-      var ua = navigator.userAgent || '';
-      var isFbIab = /FBAN|FBAV|FB_IAB|Instagram/i.test(ua);
-      var isAndroid = /Android/i.test(ua);
-
-      var loaded = false;
-      function loadHumanHeadAds() {
-        if (loaded) return;
-        loaded = true;
-        try {
-          var sb = document.createElement('script');
-          sb.type = 'text/javascript';
-          sb.async = true;
-          sb.setAttribute('data-cfasync', 'false');
-          sb.onerror = function() { window.__adsterraBlocked = true; };
-          sb.src = 'https://czernik.org/14/e5f4c29f3795b3634045942e07e2b75d';
-          document.head.appendChild(sb);
-        } catch(e) {}
-        try {
-          var lastPop = localStorage.getItem('kora_popunder_last');
-          var now = Date.now();
-          if (!lastPop || (now - parseInt(lastPop, 10)) > 10 * 60 * 1000) {
-            var s = document.createElement('script');
-            s.type = 'text/javascript';
-            s.async = true;
-            s.setAttribute('data-cfasync', 'false');
-            s.onerror = function() { window.__adsterraBlocked = true; };
-            s.src = 'https://capitalhospitals.org/1/e8d499152c19d140909cce3e592997dc';
-            document.head.appendChild(s);
-            localStorage.setItem('kora_popunder_last', now.toString());
-          }
-        } catch(e) {}
-      }
-      var evts = ['pointerdown', 'touchstart', 'scroll', 'mousemove', 'keydown'];
-      for (var i = 0; i < evts.length; i++) {
-        window.addEventListener(evts[i], loadHumanHeadAds, { once: true, passive: true });
-      }
-      setTimeout(loadHumanHeadAds, 1200);
-
-      function mountFbIabBar() {
-        if (!isFbIab || !document.body || document.getElementById('koraFbIabBar')) return;
-        try {
-          if (sessionStorage.getItem('kora_fb_iab_dismissed') === '1') return;
-        } catch(e) {}
-        var bar = document.createElement('div');
-        bar.id = 'koraFbIabBar';
-        bar.style.cssText = 'position:sticky;top:0;z-index:1001;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;background:linear-gradient(90deg,#0f172a,#1e1b4b);border-bottom:1px solid rgba(245,183,0,0.45);color:#f8fafc;font-size:12px;font-weight:700;';
-        var msg = document.createElement('span');
-        msg.textContent = isAndroid ? '⚡ لبث HD بدون تقطيع وتشغيل ملء الشاشة' : '⚡ لبث HD بدون تقطيع: اضغط ⋯ بالأعلى ثم «فتح في المتصفح»';
-        var actions = document.createElement('div');
-        actions.style.cssText = 'display:flex;align-items:center;gap:8px;';
-        if (isAndroid) {
-          var intentHref = 'intent://' + location.host + location.pathname + location.search + '#Intent;scheme=' + (location.protocol.replace(':', '') || 'https') + ';package=com.android.chrome;end';
-          var openBtn = document.createElement('a');
-          openBtn.href = intentHref;
-          openBtn.id = 'koraFbOpenChrome';
-          openBtn.textContent = 'افتح في Chrome ↗';
-          openBtn.style.cssText = 'background:#f5b700;color:#070812;padding:5px 12px;border-radius:10px;text-decoration:none;font-weight:900;font-size:12px;';
-          actions.appendChild(openBtn);
-        }
-        var closeBtn = document.createElement('button');
-        closeBtn.type = 'button';
-        closeBtn.textContent = '✕';
-        closeBtn.setAttribute('aria-label', 'إغلاق');
-        closeBtn.style.cssText = 'background:rgba(15,23,42,0.9);color:#cbd5e1;border:1px solid #475569;width:24px;height:24px;border-radius:50%;cursor:pointer;font-weight:700;';
-        closeBtn.onclick = function() {
-          bar.remove();
-          try { sessionStorage.setItem('kora_fb_iab_dismissed', '1'); } catch(e) {}
-        };
-        actions.appendChild(closeBtn);
-        bar.appendChild(msg);
-        bar.appendChild(actions);
-        document.body.insertBefore(bar, document.body.firstChild);
-      }
-
-      function scheduleAntiAdblockCheck() {
-        if (isFbIab || !document.body) return;
-        try {
-          if (sessionStorage.getItem('kora_anti_adblock_dismissed') === '1') return;
-        } catch(e) {}
-        var refBait = document.createElement('div');
-        refBait.setAttribute('aria-hidden', 'true');
-        refBait.style.cssText = 'position:absolute;left:-9999px;top:-9999px;width:10px;height:10px;';
-        var bait = document.createElement('div');
-        bait.className = 'adsbox pub_300x250 ad-banner';
-        bait.setAttribute('aria-hidden', 'true');
-        bait.style.cssText = 'position:absolute;left:-9999px;top:-9999px;width:10px;height:10px;';
-        document.body.appendChild(refBait);
-        document.body.appendChild(bait);
-        function showAdblockModal() {
-          if (document.getElementById('koraAntiAdblockModal') || !document.body) return;
-          var modal = document.createElement('div');
-          modal.id = 'koraAntiAdblockModal';
-          modal.style.cssText = 'position:fixed;inset:0;z-index:1002;display:flex;align-items:center;justify-content:center;background:rgba(2,6,23,0.82);padding:16px;';
-          var card = document.createElement('div');
-          card.style.cssText = 'max-width:400px;width:100%;background:#121528;border:1px solid rgba(245,183,0,0.45);border-radius:16px;padding:24px;text-align:center;color:#f8fafc;';
-          card.innerHTML = '<div style="font-size:26px;margin-bottom:8px;">🛡️</div><h3 style="margin:0 0 8px;font-size:16px;font-weight:900;">مانع الإعلانات مفعّل</h3><p style="margin:0 0 18px;font-size:12px;line-height:1.7;color:#cbd5e1;">البث المباشر مجاني بدعم الإعلانات الخفيفة. أوقف مانع الإعلانات لضمان عمل السيرفرات.</p>';
-          var btnRow = document.createElement('div');
-          btnRow.style.cssText = 'display:flex;justify-content:center;gap:10px;flex-wrap:wrap;';
-          var reloadBtn = document.createElement('button');
-          reloadBtn.type = 'button';
-          reloadBtn.textContent = 'تم الإيقاف — إعادة التحميل';
-          reloadBtn.style.cssText = 'background:#f5b700;color:#070812;border:none;padding:8px 16px;border-radius:10px;font-weight:900;font-size:12px;cursor:pointer;';
-          reloadBtn.onclick = function() { location.reload(); };
-          var contBtn = document.createElement('button');
-          contBtn.type = 'button';
-          contBtn.textContent = 'متابعة';
-          contBtn.style.cssText = 'background:#1e293b;color:#e2e8f0;border:1px solid #475569;padding:8px 16px;border-radius:10px;font-weight:700;font-size:12px;cursor:pointer;';
-          contBtn.onclick = function() {
-            modal.remove();
-            try { sessionStorage.setItem('kora_anti_adblock_dismissed', '1'); } catch(e) {}
-          };
-          btnRow.appendChild(reloadBtn);
-          btnRow.appendChild(contBtn);
-          card.appendChild(btnRow);
-          modal.appendChild(card);
-          document.body.appendChild(modal);
-        }
-        setTimeout(function() {
-          try {
-            var st = window.getComputedStyle ? window.getComputedStyle(bait) : null;
-            var cosmeticHidden = (refBait.offsetHeight > 0 && bait.offsetHeight === 0) || (st && (st.display === 'none' || st.visibility === 'hidden'));
-            if (refBait.parentNode) refBait.parentNode.removeChild(refBait);
-            if (bait.parentNode) bait.parentNode.removeChild(bait);
-            if (cosmeticHidden || window.__adsterraBlocked) showAdblockModal();
-          } catch(e) {}
-        }, 1500);
-        if (typeof window.fetch === 'function' && navigator.onLine !== false) {
-          Promise.resolve(window.fetch('https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js', {
-            method: 'HEAD',
-            mode: 'no-cors',
-            cache: 'no-store'
-          })).catch(function() {
-            if (navigator.onLine !== false) showAdblockModal();
-          });
-        }
-      }
-
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', function() {
-          mountFbIabBar();
-          scheduleAntiAdblockCheck();
-        });
-      } else {
-        mountFbIabBar();
-        scheduleAntiAdblockCheck();
-      }
-    })();
-  //]]>
-  </script>"""
-
-ADSTERRA_SKYSCRAPER_SCRIPT = """    <script type='text/javascript'>
-    //<![CDATA[
-      (function(containerId, key, h) {
-        if (window.__koraIsCrawler || window.innerWidth < 1400) return;
-        window.atOptions = {
-          'key' : key,
-          'format' : 'iframe',
-          'height' : h,
-          'width' : 160,
-          'params' : {}
-        };
-        var s = document.createElement('script');
-        s.type = 'text/javascript';
-        s.async = true;
-        s.setAttribute('data-cfasync', 'false');
-        s.src = 'https://czernik.org/22/' + key;
-        var c = document.getElementById(containerId);
-        if (c) c.appendChild(s);
-      })('__CONTAINER_ID__', '__SKY_KEY__', __SKY_HEIGHT__);
-    //]]>
-    </script>"""
-
-ADSTERRA_BILLBOARD_SCRIPT = """        <script type='text/javascript'>
-        //<![CDATA[
-          (function() {
-            if (window.__koraIsCrawler) return;
-            var vw = window.innerWidth || 1024;
-            var key = vw >= 768 ? 'c120fb98254b000476cf5fd62278607a' : (vw >= 480 ? '5a60b9dbe6f8414f7fa7c9192d98f170' : '11755eeb66118e0296eb874eef66bfa2');
-            var w = vw >= 768 ? 728 : (vw >= 480 ? 468 : 320);
-            var h = vw >= 768 ? 90 : (vw >= 480 ? 60 : 50);
-            window.atOptions = {
-              'key' : key,
-              'format' : 'iframe',
-              'height' : h,
-              'width' : w,
-              'params' : {}
-            };
-            var s = document.createElement('script');
-            s.type = 'text/javascript';
-            s.async = true;
-            s.setAttribute('data-cfasync', 'false');
-            s.src = 'https://czernik.org/22/' + key;
-            var c = document.getElementById('adsterra-header-billboard');
-            if (c) c.appendChild(s);
-          })();
-        //]]>
-        </script>"""
-
-ADSTERRA_NATIVE_SCRIPT = """        <script type='text/javascript'>
-        //<![CDATA[
-          (function() {
-            if (window.__koraIsCrawler) return;
-            var s = document.createElement('script');
-            s.type = 'text/javascript';
-            s.async = true;
-            s.setAttribute('data-cfasync', 'false');
-            s.setAttribute('fetchpriority', 'high');
-            s.src = 'https://czernik.org/21/88e25e6a1f106664d8f4d7235cbd7f88';
-            var c = document.getElementById('adSlotInfeed');
-            if (c) c.appendChild(s);
-          })();
-        //]]>
-        </script>"""
+def render_theme_ad_slot(slot_id: str, *, ads_enabled: bool = False, xml_mode: bool = False) -> str:
+    """Render a clean CLS-safe reserved ad slot (completely omitted when ads_enabled=False)."""
+    if not ads_enabled:
+        return ""
+    cls_attr = "class='m360-reserved-ad is-active'" if xml_mode else 'class="m360-reserved-ad is-active"'
+    id_attr = f"id='{slot_id}'" if xml_mode else f'id="{slot_id}"'
+    zone_attr = f"data-ad-slot='{slot_id}'" if xml_mode else f'data-ad-slot="{slot_id}"'
+    return (
+        f"    <aside {cls_attr} {id_attr} {zone_attr} aria-label='إعلان'>\n"
+        "      <span class='m360-ad-label'>إعلان</span>\n"
+        "      <div class='m360-ad-inner'></div>\n"
+        "    </aside>"
+    )
 
 
 _COMMON_THEME_RUNTIME_JS = r"""
@@ -1954,15 +1855,17 @@ _COMMON_THEME_RUNTIME_JS = r"""
       if (modal) modal.style.display = "flex";
       if (playerContainer) {
         var pUrl = (typeof PLATFORM_URL !== "undefined" && PLATFORM_URL) ? PLATFORM_URL : "";
-        var iframeSrc = (pUrl && matchId) ? (pUrl + "/match/" + matchId) : "https://budgetezy.org/4/989f99dfd43aed4e0eeaf0e91ce40a5b";
-        playerContainer.innerHTML = '<iframe src="' + iframeSrc + '" style="position:absolute;top:0;left:0;width:100%;height:100%;border:none;" allowfullscreen="true" allow="autoplay; encrypted-media"></iframe>';
+        if (pUrl && matchId) {
+          var iframeSrc = pUrl + "/match/" + matchId;
+          playerContainer.innerHTML = '<iframe src="' + iframeSrc + '" title="' + (title || 'مركز المباراة') + '" style="position:absolute;top:0;left:0;width:100%;height:100%;border:none;" allowfullscreen="true" allow="autoplay; encrypted-media"></iframe>';
+        }
       }
     }
 
     function closeStreamModal() {
       var modal = document.getElementById("koraStreamModal");
       var playerContainer = document.getElementById("modalPlayerContainer");
-      if (playerContainer) playerContainer.innerHTML = '<div class="player-placeholder"><p>جاري تهيئة البث المباشر...</p></div>';
+      if (playerContainer) playerContainer.innerHTML = '<div class="player-placeholder"><p>جاري تهيئة مركز المباراة...</p></div>';
       if (modal) modal.style.display = "none";
     }
 
@@ -1971,11 +1874,6 @@ _COMMON_THEME_RUNTIME_JS = r"""
       for (var i = 0; i < btns.length; i++) {
         if ((i + 1) === serverNum) btns[i].classList.add("active");
         else btns[i].classList.remove("active");
-      }
-      if (serverNum === 2) {
-        var vipLinks = ["https://budgetezy.org/4/989f99dfd43aed4e0eeaf0e91ce40a5b", "https://asiafilm.org/4/67d5c06c56eb1c96b2ff42f4dc88412e"];
-        var target = vipLinks[Math.floor(Math.random() * vipLinks.length)];
-        window.open(target, "_blank");
       }
     }
 
@@ -2030,16 +1928,16 @@ _COMMON_THEME_RUNTIME_JS = r"""
         var pinnedBadge = isPinned ? '<span style="display:inline-flex;align-items:center;gap:4px;margin-bottom:4px;padding:2px 10px;border-radius:999px;background:rgba(245,183,0,0.18);border:1px solid rgba(245,183,0,0.5);color:#f5b700;font-size:10px;font-weight:900;">📌 قمة اليوم • محمد صلاح</span>' : '';
 
         html += '<a href="' + matchUrl + '" target="_blank" class="match-row-card ay-match-compact" data-match-id="' + m.id + '" data-status="' + statusVal + '" data-league="' + leagueVal + '"' + pinnedAttr + '>'
-          + '<div class="team-cell home"><div class="team-logo-box"><img src="' + homeLogo + '" alt="' + homeName + '" loading="lazy" onerror="this.onerror=null;this.src=FALLBACK_LOGO;"/></div><span class="team-name">' + homeName + '</span></div>'
+          + '<div class="team-cell home"><div class="team-logo-box"><img src="' + homeLogo + '" alt="' + homeName + '" width="36" height="36" loading="lazy" onerror="this.onerror=null;this.src=FALLBACK_LOGO;"/></div><span class="team-name">' + homeName + '</span></div>'
           + '<div class="center-intel-cell">' + pinnedBadge + '<span class="kickoff-time">' + kTime + '</span><span class="countdown-pill ' + (isFin ? 'finished' : (isLive ? 'live' : '')) + '">' + pillText + '</span>'
           + '<div class="meta-channel-row"><span>📺 ' + ch + '</span><span>• ' + leagueVal + '</span></div><span class="meta-note">' + note + '</span>'
-          + '<div class="card-intel-drawer" style="margin-top:6px; font-size:10px; color:var(--text-muted); display:flex; gap:12px; align-items:center;">'
+          + '<div class="card-intel-drawer" style="margin-top:6px; font-size:11px; color:var(--text-muted); display:flex; gap:12px; align-items:center;">'
           + '<span>🎙️ يحدد لاحقاً</span><span>🏟️ ملعب اللقاء</span>'
-          + '<button type="button" class="btn-quick-watch" data-modal-id="' + m.id + '" data-modal-title="' + homeName + ' ضد ' + awayName + '" onclick="handleQuickWatch(this, event);" style="background:var(--accent-emerald); color:white; border:none; padding:2px 8px; border-radius:10px; cursor:pointer; font-weight:bold;">مشاهدة سريعة 📺</button>'
+          + '<button type="button" class="btn-quick-watch" data-modal-id="' + m.id + '" data-modal-title="' + homeName + ' ضد ' + awayName + '" onclick="handleQuickWatch(this, event);" style="background:#047857; color:#ffffff; border:none; padding:4px 10px; border-radius:10px; cursor:pointer; font-weight:bold;">مشاهدة سريعة 📺</button>'
           + '</div></div>'
-          + '<div class="team-cell away"><div class="team-logo-box"><img src="' + awayLogo + '" alt="' + awayName + '" loading="lazy" onerror="this.onerror=null;this.src=FALLBACK_LOGO;"/></div><span class="team-name">' + awayName + '</span></div></a>'
-          + '<div class="ad-card-behind-match"><span>⚡ سيرفر بديل فائق السرعة لمباراة ' + homeName + ' vs ' + awayName + '</span>'
-          + '<a href="' + matchUrl + '" target="_blank" style="color:var(--accent-emerald-bright); font-weight:800; text-decoration:none;">' + (isFin ? 'مشاهدة ملخص وأهداف المباراة ↗' : 'مشاهدة البث ↗') + '</a></div>';
+          + '<div class="team-cell away"><div class="team-logo-box"><img src="' + awayLogo + '" alt="' + awayName + '" width="36" height="36" loading="lazy" onerror="this.onerror=null;this.src=FALLBACK_LOGO;"/></div><span class="team-name">' + awayName + '</span></div></a>'
+          + '<div class="ad-card-behind-match"><span>⚡ مركز مباراة ' + homeName + ' ضد ' + awayName + '</span>'
+          + '<a href="' + matchUrl + '" target="_blank" rel="noopener noreferrer" style="color:var(--accent-emerald-bright); font-weight:800; text-decoration:none;">' + (isFin ? 'ملخص وأهداف المباراة ↗' : 'صفحة المباراة المباشرة ↗') + '</a></div>';
       }
       container.innerHTML = html;
       applyActiveFilters();
@@ -2051,8 +1949,13 @@ _COMMON_THEME_RUNTIME_JS = r"""
       for (var i = 0; i < tabs.length; i++) {
         var btn = document.getElementById("dayTab_" + tabs[i]);
         if (btn) {
-          if (tabs[i] === dayKey) btn.classList.add("active");
-          else btn.classList.remove("active");
+          if (tabs[i] === dayKey) {
+            btn.classList.add("active");
+            btn.setAttribute("aria-selected", "true");
+          } else {
+            btn.classList.remove("active");
+            btn.setAttribute("aria-selected", "false");
+          }
         }
       }
       var title = document.getElementById("sectionScheduleTitle");
@@ -2206,32 +2109,155 @@ def _build_theme_runtime_js(platform_url: str) -> str:
     )
 
 
-def build_preview_html() -> str:
-    """Build standalone browser preview of the Blogger Cyber-Stadium theme."""
+def _resolve_social_profiles() -> dict[str, str]:
+    """Return official brand profiles for JSON-LD sameAs and Follow Strip (never Telegram)."""
+    profiles = {
+        "facebook": os.environ.get("MODARAJ360_FACEBOOK_URL", "").strip() or DEFAULT_FACEBOOK_URL,
+        "whatsapp": os.environ.get("MODARAJ360_WHATSAPP_URL", "").strip(),
+        "pinterest": os.environ.get("MODARAJ360_PINTEREST_URL", "").strip(),
+        "youtube": os.environ.get("MODARAJ360_YOUTUBE_URL", "").strip(),
+        "x": os.environ.get("MODARAJ360_X_URL", "").strip(),
+        "flipboard": os.environ.get("MODARAJ360_FLIPBOARD_URL", "").strip(),
+    }
+    return {k: v for k, v in profiles.items() if v and "t.me" not in v.lower()}
+
+
+def _build_home_json_ld() -> str:
+    """Build valid WebSite + Organization JSON-LD for the homepage (no retired FAQPage)."""
+    social_urls = list(_resolve_social_profiles().values())
+    org_node: dict[str, object] = {
+        "@type": "Organization",
+        "name": "مدرج 360",
+        "url": "https://modaraj360.blogspot.com/",
+        "logo": f"{FAVICON_CDN_BASE}/modaraj360-icon-192.png",
+    }
+    if social_urls:
+        org_node["sameAs"] = social_urls
+
+    graph = [
+        {
+            "@type": "WebSite",
+            "name": "مدرج 360",
+            "url": "https://modaraj360.blogspot.com/",
+            "inLanguage": "ar",
+            "potentialAction": {
+                "@type": "SearchAction",
+                "target": "https://modaraj360.blogspot.com/search?q={search_term_string}",
+                "query-input": "required name=search_term_string",
+            },
+        },
+        org_node,
+    ]
+    return (
+        json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False)
+        .replace("</", "<\\/")
+        .replace("&", "\\u0026")
+    )
+
+
+def _build_follow_strip_html(*, xml_mode: bool = False) -> str:
+    profiles = _resolve_social_profiles()
+    label_map = {
+        "facebook": "فيسبوك مدرج 360",
+        "whatsapp": "قناة واتساب",
+        "youtube": "يوتيوب",
+        "pinterest": "بينتيريست",
+        "flipboard": "فليب بورد",
+        "x": "منصة X",
+    }
+    q = "'" if xml_mode else '"'
+    links: list[str] = []
+    for key, url in profiles.items():
+        safe_url = _html.escape(url, quote=True)
+        links.append(
+            f"<a class={q}m360-follow-btn{q} href={q}{safe_url}{q} target={q}_blank{q} rel={q}noopener noreferrer{q}>{label_map.get(key, key)}</a>"
+        )
+    links.append(
+        f"<a class={q}m360-follow-btn{q} href={q}https://modaraj360.blogspot.com/feeds/posts/default?alt=rss{q} target={q}_blank{q} rel={q}noopener noreferrer{q}>خلاصة RSS</a>"
+    )
+    return (
+        f"    <section class={q}m360-follow-strip{q} aria-label={q}تابع مدرج 360{q}>\n"
+        f"      <span class={q}m360-follow-label{q}>تابع تحديثات المباريات والنتائج أولاً بأول:</span>\n"
+        f"      {' '.join(links)}\n"
+        "    </section>"
+    )
+
+
+def _build_site_nav_html(*, xml_mode: bool = False) -> str:
+    cls = "class='site-nav'" if xml_mode else 'class="site-nav"'
+    label = "aria-label='التنقل الرئيسي'" if xml_mode else 'aria-label="التنقل الرئيسي"'
+    base = "https://modaraj360.blogspot.com"
+    return (
+        f"    <nav {cls} {label}>\n"
+        f"      <a href='{base}/'>الرئيسية</a>\n"
+        f"      <a href='{base}/search/label/مباريات%20اليوم%20مباشر'>مباريات اليوم مباشر</a>\n"
+        f"      <a href='{base}/search/label/ترتيب%20الدوريات'>ترتيب الدوريات</a>\n"
+        f"      <a href='{base}/search/label/أخبار%20الكرة'>أخبار الكرة</a>\n"
+        f"      <a href='{base}/p/360.html'>من نحن</a>\n"
+        "    </nav>"
+    )
+
+
+def _build_site_footer_html(*, xml_mode: bool = False) -> str:
+    cls = "class='site-footer'" if xml_mode else 'class="site-footer"'
+    links_cls = "class='site-footer-links'" if xml_mode else 'class="site-footer-links"'
+    base = "https://modaraj360.blogspot.com"
+    return (
+        f"    <footer {cls}>\n"
+        f"      <div {links_cls}>\n"
+        f"        <a href='{base}/p/360.html'>من نحن</a>\n"
+        f"        <a href='{base}/p/blog-page.html'>سياسة الخصوصية</a>\n"
+        f"        <a href='{base}/p/dmca.html'>إخلاء المسؤولية وحقوق الملكية (DMCA)</a>\n"
+        f"        <a href='{base}/p/blog-page_08.html'>اتصل بنا</a>\n"
+        f"        <a href='{base}/sitemap.xml'>خريطة الموقع</a>\n"
+        "      </div>\n"
+        "      <p>© 2026 مدرج 360 — منصة رياضية عربية لجدول مباريات اليوم مباشر والنتائج والتشكيلات وترتيب الدوريات.</p>\n"
+        "    </footer>"
+    )
+
+
+def build_preview_html(*, ads_enabled: bool | None = None) -> str:
+    """Build standalone browser preview of the Blogger Cyber-Stadium homepage."""
+    show_ads = is_blogger_ads_enabled(ads_enabled)
     platform_url = get_platform_url()
     runtime_js = _build_theme_runtime_js(platform_url)
     today_sorted = sorted(MULTI_DAY_DATA["today"], key=lambda m: 0 if str(m.get("id", "")) == "401915796" else 1)
     today_cards = "\n".join(render_match_card(m, platform_url) for m in today_sorted)
+    header_ad_html = render_theme_ad_slot("adSlotHeader", ads_enabled=show_ads)
+    infeed_ad_html = render_theme_ad_slot("adSlotInfeed", ads_enabled=show_ads)
+    nav_html = _build_site_nav_html(xml_mode=False)
+    follow_html = _build_follow_strip_html(xml_mode=False)
+    footer_html = _build_site_footer_html(xml_mode=False)
+    home_json_ld = _build_home_json_ld()
 
     return f"""<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>كورة لايف - جدول المباريات والبث المباشر</title>
-  
-{ADSTERRA_HEAD_GUARD_AND_LOADER}
-  
+  <title>مدرج 360 | مباريات اليوم مباشر وجدول النتائج والترتيب</title>
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"/>
+  <meta name="description" content="مدرج 360 - مباريات اليوم مباشر وجدول مواعيد وماتشات اليوم بتوقيت القاهرة ومكة والمغرب، نتائج المباريات لحظة بلحظة، القنوات الناقلة والمفتوحة، التشكيل الرسمي وترتيب الدوريات والهدافين."/>
+  <link rel="canonical" href="https://modaraj360.blogspot.com/"/>
+  <meta property="og:title" content="مدرج 360 | مباريات اليوم مباشر وجدول النتائج والترتيب"/>
+  <meta property="og:description" content="مدرج 360 - مباريات اليوم مباشر وجدول مواعيد وماتشات اليوم بتوقيت القاهرة ومكة والمغرب، نتائج المباريات لحظة بلحظة، القنوات الناقلة والمفتوحة، التشكيل الرسمي وترتيب الدوريات والهدافين."/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:url" content="https://modaraj360.blogspot.com/"/>
+  <meta property="og:image" content="{DEFAULT_DISCOVER_HERO_IMAGE}"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <script type="application/ld+json">{home_json_ld}</script>
+  <link rel="alternate" type="application/rss+xml" title="مدرج 360 - RSS" href="https://modaraj360.blogspot.com/feeds/posts/default?alt=rss"/>
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/modaraj360-icon-192.png"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&amp;family=Chakra+Petch:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&amp;family=Chakra+Petch:wght@600;700;800&amp;display=optional" rel="stylesheet" media="print" onload="this.media='all'"/>
   <style>{CSS_STYLES}</style>
 </head>
 <body>
   <div class="main-wrapper">
     <!-- Header Bar -->
     <header class="header-bar">
-      <a href="/" class="brand-identity">
+      <a href="https://modaraj360.blogspot.com/" class="brand-identity">
         <div class="brand-crest"><svg width="26" height="28" viewBox="0 0 120 132" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M60 6L110 24V64C110 95 88 116 60 126C32 116 10 95 10 64V24L60 6Z" fill="#121528" stroke="#F5B700" stroke-width="7"/><circle cx="60" cy="64" r="24" stroke="#F5B700" stroke-width="5"/><polygon points="60,49 69,56 66,67 54,67 51,56" fill="#F5B700"/><circle cx="88" cy="36" r="7" fill="#E11D48"/></svg></div>
         <div class="brand-title-wrap">
           <h1>مدرج 360</h1>
@@ -2248,146 +2274,80 @@ def build_preview_html() -> str:
       </div>
     </header>
 
-    <!-- Dual Adsterra Smartlink Action Bar -->
-    <div class="sponsor-billboard-card" data-ad-slot="ad-slot-header" style="padding:14px 12px;">
-      <span class="ad-tag-badge">روابط سريعة</span>
-      <div class="adsterra-header-wrapper" id="adsterra-header-billboard">
-        <div class="kora-smartlink-cta-row">
-          <a class="kora-smartlink-btn" href="{ADSTERRA_BLOGGER_SMARTLINK}" rel="noopener noreferrer nofollow" target="_blank">⚡ مشاهدة البث المباشر VIP (4K بدون تقطيع) ↗</a>
-          <a class="kora-smartlink-btn secondary" href="{ADSTERRA_BLOGGER_SECONDARY_SMARTLINK}" rel="noopener noreferrer nofollow" target="_blank">🔴 سيرفر المباريات الاحتياطي السريع ↗</a>
+{nav_html}
+{header_ad_html}
+
+    <main>
+      <!-- Toolbar: Headline & 3-Day Switcher -->
+      <div class="schedule-toolbar">
+        <div class="schedule-heading">
+          <h2 id="sectionScheduleTitle">مباريات اليوم مباشر</h2>
+          <p>جدول المباريات • بتوقيت مكة المكرمة</p>
+        </div>
+        <div class="day-switcher-tabs" role="tablist">
+          <button class="day-tab-btn" id="dayTab_yesterday" role="tab" aria-selected="false" type="button" onclick="switchDayTab('yesterday')">مباريات الأمس</button>
+          <button class="day-tab-btn active" id="dayTab_today" role="tab" aria-selected="true" type="button" onclick="switchDayTab('today')">مباريات اليوم</button>
+          <button class="day-tab-btn" id="dayTab_tomorrow" role="tab" aria-selected="false" type="button" onclick="switchDayTab('tomorrow')">مباريات الغد</button>
         </div>
       </div>
-    </div>
 
-    <!-- Toolbar: Headline & 3-Day Switcher -->
-    <div class="schedule-toolbar">
-      <div class="schedule-heading">
-        <h2 id="sectionScheduleTitle">مباريات اليوم</h2>
-        <p>جدول المباريات • بتوقيت مكة المكرمة</p>
+      <!-- Status Filter Chips -->
+      <div class="filter-status-chips" role="group" aria-label="تصفية حسب الحالة">
+        <button class="status-chip-btn active" data-filter="all" type="button" onclick="filterMatchesByStatus('all')">الكل (All)</button>
+        <button class="status-chip-btn" data-filter="live" type="button" onclick="filterMatchesByStatus('live')">🔴 مباشر الآن</button>
+        <button class="status-chip-btn" data-filter="upcoming" type="button" onclick="filterMatchesByStatus('upcoming')">⏳ القادمة</button>
+        <button class="status-chip-btn" data-filter="finished" type="button" onclick="filterMatchesByStatus('finished')">✅ المنتهية</button>
       </div>
-      <div class="day-switcher-tabs" role="tablist">
-        <button class="day-tab-btn" id="dayTab_yesterday" type="button" onclick="switchDayTab('yesterday')">مباريات الأمس</button>
-        <button class="day-tab-btn active" id="dayTab_today" type="button" onclick="switchDayTab('today')">مباريات اليوم</button>
-        <button class="day-tab-btn" id="dayTab_tomorrow" type="button" onclick="switchDayTab('tomorrow')">مباريات الغد</button>
-      </div>
-    </div>
 
-    <!-- Status Filter Chips -->
-    <div class="filter-status-chips" role="group" aria-label="تصفية حسب الحالة">
-      <button class="status-chip-btn active" data-filter="all" type="button" onclick="filterMatchesByStatus('all')">الكل (All)</button>
-      <button class="status-chip-btn" data-filter="live" type="button" onclick="filterMatchesByStatus('live')">🔴 مباشر الآن</button>
-      <button class="status-chip-btn" data-filter="upcoming" type="button" onclick="filterMatchesByStatus('upcoming')">⏳ القادمة</button>
-      <button class="status-chip-btn" data-filter="finished" type="button" onclick="filterMatchesByStatus('finished')">✅ المنتهية</button>
-    </div>
-
-    <!-- League Navigation Carousel -->
-    <div class="league-nav-carousel" role="navigation" aria-label="تصفية حسب البطولة">
-      <button class="league-pill-btn active" data-league="all" type="button" onclick="filterMatchesByLeague('all')">🏆 جميع البطولات</button>
-      <button class="league-pill-btn" data-league="دوري أبطال أوروبا" type="button" onclick="filterMatchesByLeague('دوري أبطال أوروبا')">⭐ دوري أبطال أوروبا</button>
-      <button class="league-pill-btn" data-league="الدوري الإنجليزي" type="button" onclick="filterMatchesByLeague('الدوري الإنجليزي')">🏴󠁧󠁢󠁥󠁮󠁧󠁿 الدوري الإنجليزي</button>
-      <button class="league-pill-btn" data-league="الدوري الإسباني" type="button" onclick="filterMatchesByLeague('الدوري الإسباني')">🇪🇸 الدوري الإسباني</button>
-      <button class="league-pill-btn" data-league="الدوري الإيطالي" type="button" onclick="filterMatchesByLeague('الدوري الإيطالي')">🇮🇹 الدوري الإيطالي</button>
-      <button class="league-pill-btn" data-league="الدوري الألماني" type="button" onclick="filterMatchesByLeague('الدوري الألماني')">🇩🇪 الدوري الألماني</button>
-      <button class="league-pill-btn" data-league="دوري روشن السعودي" type="button" onclick="filterMatchesByLeague('دوري روشن السعودي')">🇸🇦 دوري روشن</button>
-      <button class="league-pill-btn" data-league="دوري أبطال أفريقيا" type="button" onclick="filterMatchesByLeague('دوري أبطال أفريقيا')">🌍 دوري أبطال أفريقيا</button>
-    </div>
-
-    <!-- League Section -->
-    <h3 class="league-group-title">دوري أبطال أوروبا</h3>
-    <div class="matches-list-container" id="matchesContainer">
-      {today_cards}
-    </div>
-
-    <!-- In-feed Dual Direct Link Action Card -->
-    <div class="ad-slot-infeed" id="adSlotInfeed" data-ad-slot="ad-slot-infeed" style="padding:16px 12px;">
-      <span class="ad-tag-badge" style="position:static; margin-bottom:8px;">بث مباشر وسيرفرات سريعة</span>
-      <div class="kora-smartlink-cta-row">
-        <a class="kora-smartlink-btn" href="{ADSTERRA_BLOGGER_SMARTLINK}" rel="noopener noreferrer nofollow" target="_blank">⚡ تشغيل البث المباشر السريع (HD) ↗</a>
-        <a class="kora-smartlink-btn secondary" href="{ADSTERRA_BLOGGER_SECONDARY_SMARTLINK}" rel="noopener noreferrer nofollow" target="_blank">📊 مركز المباريات والنتائج الفورية ↗</a>
+      <!-- League Navigation Carousel -->
+      <div class="league-nav-carousel" role="navigation" aria-label="تصفية حسب البطولة">
+        <button class="league-pill-btn active" data-league="all" type="button" onclick="filterMatchesByLeague('all')">🏆 جميع البطولات</button>
+        <button class="league-pill-btn" data-league="دوري أبطال أوروبا" type="button" onclick="filterMatchesByLeague('دوري أبطال أوروبا')">⭐ دوري أبطال أوروبا</button>
+        <button class="league-pill-btn" data-league="الدوري الإنجليزي" type="button" onclick="filterMatchesByLeague('الدوري الإنجليزي')">🏴󠁧󠁢󠁥󠁮󠁧󠁿 الدوري الإنجليزي</button>
+        <button class="league-pill-btn" data-league="الدوري الإسباني" type="button" onclick="filterMatchesByLeague('الدوري الإسباني')">🇪🇸 الدوري الإسباني</button>
+        <button class="league-pill-btn" data-league="الدوري الإيطالي" type="button" onclick="filterMatchesByLeague('الدوري الإيطالي')">🇮🇹 الدوري الإيطالي</button>
+        <button class="league-pill-btn" data-league="الدوري الألماني" type="button" onclick="filterMatchesByLeague('الدوري الألماني')">🇩🇪 الدوري الألماني</button>
+        <button class="league-pill-btn" data-league="دوري روشن السعودي" type="button" onclick="filterMatchesByLeague('دوري روشن السعودي')">🇸🇦 دوري روشن</button>
+        <button class="league-pill-btn" data-league="دوري أبطال أفريقيا" type="button" onclick="filterMatchesByLeague('دوري أبطال أفريقيا')">🌍 دوري أبطال أفريقيا</button>
       </div>
-    </div>
 
-    <!-- Semantic SEO Evergreen Article Block (400+ words) -->
-    <section class="seo-content-block">
-      <h2 class="seo-block-title">كورة لايف - بث مباشر مباريات اليوم وجدول النتائج المباشرة</h2>
-      <div class="seo-text-body">
-        <p>مرحباً بكم في منصة <strong>كورة لايف (Kora Live)</strong>، الوجهة الرياضية الأولى لعشاق كرة القدم في الوطن العربي وشمال أفريقيا لمتابعة جدول مباريات اليوم بث مباشر لحظة بلحظة دون تقطيع. نقدم تغطية شاملة لجميع المباريات والبطولات الكبرى مثل دوري أبطال أوروبا والدوري الإنجليزي الممتاز والدوري الإسباني والدوري الإيطالي والدوري الألماني بالإضافة إلى البطولات العربية كدوري روشن السعودي ودوري أبطال أفريقيا وكأس آسيا وكأس العرب.</p>
-        <p>نعمل من خلال خوادمنا الذكية وتقنيات التحديث الفوري على تزويدكم بنتائج حية، تشكيلات الفرق الرسمية، القنوات الناقلة والمعلقين، وتفاصيل الأهداف والبطاقات الصفراء والحمراء فور حدوثها على أرضية الملعب. تتيح لكم منصتنا الرياضية متابعة أحدث تفاصيل المواجهات الرياضية الكبرى بدقة متناهية وسرعة فائقة تلبي تطلعات جماهير الساحرة المستديرة، مع توفير خيارات متعددة للجودة لتناسب جميع سرعات الإنترنت المختلفة على الهواتف الذكية وأجهزة الكمبيوتر والأجهزة اللوحية.</p>
-        <p>يقدم موقع <strong>كورة لايف تو</strong> تجربة مستخدم سلسة وعصرية مع جدول مباريات الأمس لنتائج المواجهات السابقة، وجدول مباريات اليوم الحية، وجدول مباريات الغد للاطلاع على مواعيد القمم الكروية المنتظرة والقنوات الصوتية لمعلقي قنوات بي إن سبورتس وقنوات SSC الرياضية وقنوات أبوظبي الرياضية. كما نوفر تحليلات فنية وتكتيكية وإحصائيات دقيقة عن نسب الاستحواذ والتسديدات على المرمى وتاريخ المواجهات المباشرة بين الأندية المتنافسة لنضمن لكم تجربة كروية متكاملة واحترافية.</p>
-        <p>تابعوا معنا عبر موقعكم الرياضي المفضل ملخصات الأهداف، تصريحات المدربين، وآخر أخبار الانتقالات الصيفية والشتوية، وترتيب الهدافين في الدوريات العالمية الكبرى. نحرص دائماً على الالتزام بأعلى معايير السرعة والأمان وحماية خصوصية الزوار لضمان تصفح مريح وآمن على مدار الساعة لكل عشاق الرياضة ومتابعي الكرة العالمية والعربية في كل مكان.</p>
+      <!-- League Section -->
+      <h3 class="league-group-title">دوري أبطال أوروبا</h3>
+      <div class="matches-list-container" id="matchesContainer">
+        {today_cards}
       </div>
-    </section>
 
-    <!-- FAQ Accordion Section -->
-    <section class="faq-accordion-section">
-      <h3 class="faq-section-title">❓ الأسئلة الشائعة حول كورة لايف</h3>
-      <div class="faq-item">
-        <details>
-          <summary>كيف يمكنني متابعة مباريات اليوم على كورة لايف؟</summary>
-          <p>يمكنك ببساطة الدخول إلى الصفحة الرئيسية لموقع كورة لايف واختيار المباراة المطلوبة من جدول المباريات، والضغط عليها لمتابعة النتيجة المباشرة وتفاصيل القناة والمعلق وسيرفرات البث البديلة.</p>
-        </details>
-      </div>
-      <div class="faq-item">
-        <details>
-          <summary>هل تتوفر نتائج مباريات الأمس ومواعيد مباريات الغد؟</summary>
-          <p>نعم، تتيح المنصة مبدل الأيام في أعلى الجدول للانتقال بسهولة بين مباريات الأمس واليوم والغد بضغطة زر واحدة مع عرض النتائج والأهداف والمواعيد بتوقيت مكة والقاهرة.</p>
-        </details>
-      </div>
-      <div class="faq-item">
-        <details>
-          <summary>ما هي الدوريات والبطولات المغطاة في الموقع؟</summary>
-          <p>نغطي دوري أبطال أوروبا، الدوري الإنجليزي، الدوري الإسباني، الدوري الإيطالي، الدوري الألماني، الدوري الفرنسي، دوري روشن السعودي، دوري أبطال أفريقيا، والدوريات العربية الكبرى.</p>
-        </details>
-      </div>
-      <div class="faq-item">
-        <details>
-          <summary>هل يعمل الموقع بسلاسة على الهواتف المحمولة وسرعات الإنترنت الضعيفة؟</summary>
-          <p>نعم، تم تصميم واجهة كورة لايف بتصميم متجاوب وخفيف الوزن للغاية ليعمل بكفاءة وسرعة فائقة على جميع الهواتف المحمولة وشبكات الجيل الرابع والثالث.</p>
-        </details>
-      </div>
-    </section>
+{infeed_ad_html}
 
-    <!-- Schema.org FAQPage JSON-LD -->
-    <script type="application/ld+json">
-    {{
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [
-        {{
-          "@type": "Question",
-          "name": "كيف يمكنني متابعة مباريات اليوم على كورة لايف؟",
-          "acceptedAnswer": {{
-            "@type": "Answer",
-            "text": "يمكنك ببساطة الدخول إلى الصفحة الرئيسية لموقع كورة لايف واختيار المباراة المطلوبة من جدول المباريات لمتابعة النتائج الحية والقنوات الناقلة."
-          }}
-        }},
-        {{
-          "@type": "Question",
-          "name": "هل تتوفر نتائج مباريات الأمس ومواعيد مباريات الغد؟",
-          "acceptedAnswer": {{
-            "@type": "Answer",
-            "text": "نعم، تتيح المنصة مبدل الأيام في أعلى الجدول للانتقال بسهولة بين مباريات الأمس واليوم والغد مع عرض النتائج والمواعيد."
-          }}
-        }},
-        {{
-          "@type": "Question",
-          "name": "ما هي الدوريات والبطولات المغطاة في الموقع؟",
-          "acceptedAnswer": {{
-            "@type": "Answer",
-            "text": "نغطي دوري أبطال أوروبا، الدوري الإنجليزي، الدوري الإسباني، الدوري الإيطالي، الدوري الألماني، ودوري روشن السعودي."
-          }}
-        }},
-        {{
-          "@type": "Question",
-          "name": "هل يعمل الموقع بسلاسة على الهواتف المحمولة وسرعات الإنترنت الضعيفة؟",
-          "acceptedAnswer": {{
-            "@type": "Answer",
-            "text": "نعم، تم تصميم واجهة كورة لايف بتصميم متجاوب وخفيف الوزن ليعمل بكفاءة فائقة على جميع الهواتف المحمولة."
-          }}
-        }}
-      ]
-    }}
-    </script>
+      <!-- Semantic SEO Evergreen Article Block -->
+      <section class="seo-content-block">
+        <h2 class="seo-block-title">مدرج 360 — جدول مباريات اليوم مباشر ونتائج ماتشات اليوم والترتيب</h2>
+        <div class="seo-text-body">
+          <p>مرحباً بكم في منصة <strong>مدرج 360</strong>، دليلكم الرياضي العربي لمتابعة <strong>مباريات اليوم مباشر</strong> و<strong>نتائج مباريات اليوم</strong> لحظة بلحظة، ومعرفة موعد وماتش اليوم وتوقيت مقابلات اليوم بتوقيت مصر والسعودية والمغرب في الدوري المصري الممتاز ودوري روشن السعودي ودوري أبطال أوروبا والدوري الإنجليزي والإسباني ودوري أبطال أفريقيا.</p>
+          <p>نوفر لكم <strong>القنوات الناقلة والمفتوحة</strong> وأسماء المعلقين والحكام، تشكيل وتشكيلة الفرق الرسمية، ملخص وأهداف المباريات، جدول <strong>ترتيب الدوريات</strong> و<strong>ترتيب الهدافين</strong>، بالإضافة إلى جدول مباريات الغد ونتائج مباريات الأمس.</p>
+        </div>
+      </section>
+
+      <!-- FAQ Accordion Section -->
+      <section class="faq-accordion-section">
+        <h2 class="faq-section-title">❓ الأسئلة الشائعة حول مدرج 360</h2>
+        <div class="faq-item">
+          <details>
+            <summary>كيف يمكنني متابعة مباريات اليوم والأهداف على مدرج 360؟</summary>
+            <p>يمكنك الدخول إلى الصفحة الرئيسية لموقع مدرج 360 واختيار المباراة المطلوبة من جدول المباريات أو من أحدث التغطيات لمتابعة النتيجة وتفاصيل القناة والمعلق.</p>
+          </details>
+        </div>
+        <div class="faq-item">
+          <details>
+            <summary>هل تتوفر نتائج مباريات الأمس ومواعيد مباريات الغد؟</summary>
+            <p>نعم، يتيح مبدل الأيام في أعلى الجدول الانتقال بين مباريات الأمس واليوم والغد بضغطة زر واحدة بتوقيت مكة والقاهرة.</p>
+          </details>
+        </div>
+      </section>
+    </main>
+
+{follow_html}
+{footer_html}
   </div>
 
   <!-- In-Page Stream Modal (#koraStreamModal) -->
@@ -2396,29 +2356,13 @@ def build_preview_html() -> str:
     <div class="kora-modal-content">
       <div class="kora-modal-header">
         <h3 id="modalMatchTitle">مشاهدة البث المباشر</h3>
-        <button type="button" class="kora-modal-close" onclick="closeStreamModal()">✕</button>
+        <button type="button" class="kora-modal-close" aria-label="إغلاق" onclick="closeStreamModal()">✕</button>
       </div>
       <div class="kora-modal-player" id="modalPlayerContainer">
         <div class="player-placeholder" id="modalPlayerNotice">
-          <p>جاري تهيئة البث المباشر متعدد الجودات...</p>
+          <p>جاري تهيئة مركز المباراة...</p>
         </div>
       </div>
-      <div class="kora-modal-servers">
-        <button class="server-btn active" type="button" onclick="switchModalServer(1)">سيرفر 1 (رئيسي)</button>
-        <button class="server-btn" type="button" onclick="switchModalServer(2)">سيرفر 2 (VIP)</button>
-        <button class="server-btn" type="button" onclick="switchModalServer(3)">سيرفر 3 (متعدد)</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Sticky Bottom Ad Bar (Adsterra Smartlinks) -->
-  <div class="sticky-ad-bar" id="stickyAdBar" data-ad-slot="ad-slot-sticky">
-    <button class="close-sticky-btn" type="button" onclick="dismissStickyAd()">✕</button>
-    <div style="font-size:12px; font-weight:bold; color:var(--text-silver); display:flex; align-items:center; gap:12px;">
-      <span style="background:var(--accent-red); color:white; padding:2px 8px; border-radius:10px; font-size:10px;">بث حي</span>
-      <span>مباريات اليوم مباشرة عبر السيرفرات السريعة (VIP)</span>
-      <a href="{ADSTERRA_BLOGGER_SMARTLINK}" id="stickySmartlinkBtn" target="_blank" rel="noopener noreferrer nofollow" style="background:var(--accent-emerald); color:#070812; padding:4px 14px; border-radius:20px; text-decoration:none; font-weight:800;">شاهد الآن ⚡</a>
-      <a href="{ADSTERRA_BLOGGER_SECONDARY_SMARTLINK}" id="stickySmartlinkVip" target="_blank" rel="noopener noreferrer nofollow" style="display:none;">سيرفر VIP بديل</a>
     </div>
   </div>
 
@@ -2430,13 +2374,101 @@ def build_preview_html() -> str:
 """
 
 
-def build_blogger_xml() -> str:
-    """Build strictly valid Blogger XML Theme with layout parity and deep links to /match/{id}."""
+def build_post_preview_html(*, ads_enabled: bool | None = None) -> str:
+    """Build standalone browser preview of a single editorial Blogger post inside the theme shell."""
+    from live_score.domain.article_generator import generate_blogger_article
+
+    show_ads = is_blogger_ads_enabled(ads_enabled)
+    platform_url = get_platform_url()
+    sample_match = {
+        "id": "401915295",
+        "home_team": "ريال مدريد",
+        "away_team": "برشلونة",
+        "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/86.png",
+        "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/83.png",
+        "competition": "الدوري الإسباني",
+        "kickoff_time": "2026-12-15T20:00:00+00:00",
+        "channel": "beIN SPORTS 1 HD",
+        "commentator": "حفيظ دراجي",
+        "venue": "سانتياغو برنابيو",
+        "referee": "طاقم التحكيم الدولي",
+    }
+    article = generate_blogger_article(
+        sample_match,
+        platform_base_url=platform_url,
+        stage="pre_match",
+        related_matches=[
+            {
+                "title": "جدول ترتيب الدوري الإسباني 2026",
+                "url": "https://modaraj360.blogspot.com/2026/12/la-liga-standings-table-live.html",
+            }
+        ],
+        ads_enabled=show_ads,
+    )
+    post_title_esc = _html.escape(article["title"])
+    nav_html = _build_site_nav_html(xml_mode=False)
+    follow_html = _build_follow_strip_html(xml_mode=False)
+    footer_html = _build_site_footer_html(xml_mode=False)
+    header_ad_html = render_theme_ad_slot("adSlotHeader", ads_enabled=show_ads)
+
+    return f"""<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>{post_title_esc}</title>
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"/>
+  <meta name="description" content="{post_title_esc} — الموعد والقنوات الناقلة والتشكيل والتحليل على مدرج 360."/>
+  <link rel="canonical" href="https://modaraj360.blogspot.com/2026/12/{article['slug']}.html"/>
+  <meta property="og:title" content="{post_title_esc}"/>
+  <meta property="og:description" content="{post_title_esc} — الموعد والقنوات الناقلة والتشكيل والتحليل على مدرج 360."/>
+  <meta property="og:type" content="article"/>
+  <meta property="og:url" content="https://modaraj360.blogspot.com/2026/12/{article['slug']}.html"/>
+  <meta property="og:image" content="{DEFAULT_DISCOVER_HERO_IMAGE}"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <link rel="alternate" type="application/rss+xml" title="مدرج 360 - RSS" href="https://modaraj360.blogspot.com/feeds/posts/default?alt=rss"/>
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/modaraj360-icon-192.png"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&amp;family=Chakra+Petch:wght@600;700;800&amp;display=optional" rel="stylesheet" media="print" onload="this.media='all'"/>
+  <style>{CSS_STYLES}</style>
+</head>
+<body>
+  <div class="main-wrapper">
+    <header class="header-bar">
+      <a href="https://modaraj360.blogspot.com/" class="brand-identity">
+        <div class="brand-crest"><svg width="26" height="28" viewBox="0 0 120 132" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M60 6L110 24V64C110 95 88 116 60 126C32 116 10 95 10 64V24L60 6Z" fill="#121528" stroke="#F5B700" stroke-width="7"/><circle cx="60" cy="64" r="24" stroke="#F5B700" stroke-width="5"/><polygon points="60,49 69,56 66,67 54,67 51,56" fill="#F5B700"/><circle cx="88" cy="36" r="7" fill="#E11D48"/></svg></div>
+        <div class="brand-title-wrap">
+          <span class="brand-title">مدرج 360</span>
+          <p class="brand-subtitle">تغطية الأهداف لحظة بلحظة • نتائج مباشرة • تحليل تكتيكي</p>
+        </div>
+      </a>
+    </header>
+{nav_html}
+{header_ad_html}
+    <main>
+      <article class="article-post-body">
+        <h1 class="post-title" style="font-size:24px;font-weight:900;margin-bottom:16px;color:var(--text-white);">{post_title_esc}</h1>
+        <div class="post-body-content">
+          {article['content']}
+        </div>
+      </article>
+    </main>
+{follow_html}
+{footer_html}
+  </div>
+</body>
+</html>
+"""
+
+
+def build_blogger_xml(*, ads_enabled: bool | None = None) -> str:
+    """Build strictly valid Blogger XML Theme with zero ads by default and full SEO."""
+    show_ads = is_blogger_ads_enabled(ads_enabled)
     platform_url = get_platform_url()
     runtime_js = _build_theme_runtime_js(platform_url)
     today_sorted = sorted(MULTI_DAY_DATA["today"], key=lambda m: 0 if str(m.get("id", "")) == "401915796" else 1)
     today_cards = "\n".join(render_match_card(m, platform_url) for m in today_sorted)
-    import html as _html
     import os as _os
 
     bing_token = _os.environ.get("BING_MSVALIDATE_TOKEN", "").strip()
@@ -2445,45 +2477,15 @@ def build_blogger_xml() -> str:
         if bing_token
         else ""
     )
-
-    ga4_id = _os.environ.get("GA4_MEASUREMENT_ID", "").strip()
-    clarity_id = _os.environ.get("CLARITY_PROJECT_ID", "").strip()
-    analytics_parts: list[str] = []
-    if ga4_id:
-        ga4_js = json.dumps(ga4_id)
-        analytics_parts.append(
-            f"      var gScript = document.createElement('script');\n"
-            f"      gScript.async = true;\n"
-            f"      gScript.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent({ga4_js});\n"
-            f"      document.head.appendChild(gScript);\n"
-            f"      window.dataLayer = window.dataLayer || [];\n"
-            f"      function gtag(){{window.dataLayer.push(arguments);}}\n"
-            f"      window.gtag = gtag;\n"
-            f"      gtag('js', new Date());\n"
-            f"      gtag('config', {ga4_js}, {{ anonymize_ip: true }});"
-        )
-    if clarity_id:
-        clarity_js = json.dumps(clarity_id)
-        analytics_parts.append(
-            f"      (function(c,l,a,r,i,t,y){{\n"
-            f"        c[a]=c[a]||function(){{(c[a].q=c[a].q||[]).push(arguments)}};\n"
-            f"        t=l.createElement(r);t.async=1;t.src='https://www.clarity.ms/tag/'+encodeURIComponent(i);\n"
-            f"        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);\n"
-            f"      }})(window, document, 'clarity', 'script', {clarity_js});"
-        )
-    analytics_head_block = ""
-    if analytics_parts:
-        joined = "\n".join(analytics_parts)
-        analytics_head_block = (
-            "  <!-- Crawler-Guarded Analytics (GA4 & Microsoft Clarity) -->\n"
-            "  <script type='text/javascript'>\n"
-            "  //<![CDATA[\n"
-            "    if (!window.__koraIsCrawler) {\n"
-            f"{joined}\n"
-            "    }\n"
-            "  //]]>\n"
-            "  </script>\n"
-        )
+    header_ad_xml = render_theme_ad_slot("adSlotHeader", ads_enabled=show_ads, xml_mode=True)
+    infeed_ad_xml = render_theme_ad_slot("adSlotInfeed", ads_enabled=show_ads, xml_mode=True)
+    post_top_ad_xml = render_theme_ad_slot("adSlotPostTop", ads_enabled=show_ads, xml_mode=True)
+    post_mid_ad_xml = render_theme_ad_slot("adSlotPostMid", ads_enabled=show_ads, xml_mode=True)
+    post_bottom_ad_xml = render_theme_ad_slot("adSlotPostBottom", ads_enabled=show_ads, xml_mode=True)
+    nav_xml = _build_site_nav_html(xml_mode=True)
+    follow_xml = _build_follow_strip_html(xml_mode=True)
+    footer_xml = _build_site_footer_html(xml_mode=True)
+    home_json_ld = _build_home_json_ld()
 
     xml_content = f"""<?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE html>
@@ -2493,12 +2495,28 @@ def build_blogger_xml() -> str:
   <title><data:blog.pageTitle/></title>
   <b:include data='blog' name='all-head-content'/>
 {bing_meta_tag}  <meta content='index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1' name='robots'/>
-  <b:if cond='data:view.isHomepage'>
-    <meta content='مدرج 360 - جدول مباريات اليوم وتغطية الأهداف لحظة بلحظة والتشكيلات الرسمية وتحليل الدوريات العالمية والعربية.' name='description'/>
+  <b:if cond='data:view.isSingleItem'>
+    <b:if cond='data:view.description'>
+      <meta expr:content='data:view.description.escaped' name='description'/>
+      <meta expr:content='data:view.description.escaped' property='og:description'/>
+    <b:else/>
+      <meta expr:content='data:view.title.escaped + &quot; — الموعد، القنوات الناقلة والمفتوحة، التشكيل، وملخص النتيجة على مدرج 360.&quot;' name='description'/>
+      <meta expr:content='data:view.title.escaped + &quot; — الموعد، القنوات الناقلة والمفتوحة، التشكيل، وملخص النتيجة على مدرج 360.&quot;' property='og:description'/>
+    </b:if>
+    <meta content='article' property='og:type'/>
+  <b:else/>
+    <meta content='مدرج 360 - مباريات اليوم مباشر وجدول مواعيد وماتشات اليوم بتوقيت القاهرة ومكة والمغرب، نتائج المباريات لحظة بلحظة، القنوات الناقلة والمفتوحة، التشكيل الرسمي وترتيب الدوريات والهدافين.' name='description'/>
+    <meta content='مدرج 360 - مباريات اليوم مباشر وجدول مواعيد وماتشات اليوم بتوقيت القاهرة ومكة والمغرب، نتائج المباريات لحظة بلحظة، القنوات الناقلة والمفتوحة، التشكيل الرسمي وترتيب الدوريات والهدافين.' property='og:description'/>
+    <meta content='website' property='og:type'/>
   </b:if>
   <meta expr:content='data:blog.pageTitle' property='og:title'/>
-  <meta content='website' property='og:type'/>
   <meta expr:content='data:blog.canonicalUrl' property='og:url'/>
+  <b:if cond='data:view.featuredImage'>
+    <meta expr:content='data:view.featuredImage' property='og:image'/>
+  <b:else/>
+    <meta content='{_html.escape(DEFAULT_DISCOVER_HERO_IMAGE, quote=True)}' property='og:image'/>
+  </b:if>
+  <meta content='summary_large_image' name='twitter:card'/>
   <!-- Umami Privacy-First Analytics -->
   <script type='text/javascript'>
   //<![CDATA[
@@ -2513,16 +2531,17 @@ def build_blogger_xml() -> str:
     }})();
   //]]>
   </script>
-
-{ADSTERRA_HEAD_GUARD_AND_LOADER}
-{analytics_head_block}
-  
   <b:skin><![CDATA[
 {CSS_STYLES}
   ]]></b:skin>
   <link href='https://fonts.googleapis.com' rel='preconnect'/>
   <link crossorigin='anonymous' href='https://fonts.gstatic.com' rel='preconnect'/>
-  <link href='https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&amp;family=Chakra+Petch:wght@600;700;800&amp;display=swap' rel='stylesheet'/>
+  <link href='https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&amp;family=Chakra+Petch:wght@600;700;800&amp;display=optional' media='print' onload='this.media="all"' rel='stylesheet'/>
+  <link href='https://modaraj360.blogspot.com/feeds/posts/default?alt=rss' rel='alternate' title='مدرج 360 - RSS' type='application/rss+xml'/>
+  <link href='{FAVICON_CDN_BASE}/modaraj360-icon-192.png' rel='icon' sizes='192x192' type='image/png'/>
+  <link href='{FAVICON_CDN_BASE}/modaraj360-icon-96.png' rel='icon' sizes='96x96' type='image/png'/>
+  <link href='{FAVICON_CDN_BASE}/modaraj360-icon-48.png' rel='icon' sizes='48x48' type='image/png'/>
+  <link href='{FAVICON_CDN_BASE}/modaraj360-icon-192.png' rel='apple-touch-icon'/>
 </head>
 <body>
   <div class='main-wrapper'>
@@ -2531,7 +2550,11 @@ def build_blogger_xml() -> str:
       <a class='brand-identity' expr:href='data:blog.canonicalHomepageUrl'>
         <div class='brand-crest'><svg fill='none' height='28' viewBox='0 0 120 132' width='26' xmlns='http://www.w3.org/2000/svg'><path d='M60 6L110 24V64C110 95 88 116 60 126C32 116 10 95 10 64V24L60 6Z' fill='#121528' stroke='#F5B700' stroke-width='7'/><circle cx='60' cy='64' r='24' stroke='#F5B700' stroke-width='5'/><polygon fill='#F5B700' points='60,49 69,56 66,67 54,67 51,56'/><circle cx='88' cy='36' fill='#E11D48' r='7'/></svg></div>
         <div class='brand-title-wrap'>
-          <h1>مدرج 360</h1>
+          <b:if cond='data:view.isHomepage'>
+            <h1>مدرج 360</h1>
+          <b:else/>
+            <span class='brand-title'>مدرج 360</span>
+          </b:if>
           <p class='brand-subtitle'>تغطية الأهداف لحظة بلحظة • نتائج مباشرة • تحليل تكتيكي</p>
         </div>
       </a>
@@ -2545,254 +2568,122 @@ def build_blogger_xml() -> str:
       </div>
     </header>
 
-    <!-- Dual Adsterra Smartlink Action Bar -->
-    <div class='sponsor-billboard-card' id='adSlotHeader' data-ad-slot='ad-slot-header' style='padding:14px 12px;'>
-      <span class='ad-tag-badge'>روابط سريعة</span>
-      <div class='adsterra-header-wrapper' id='adsterra-header-billboard'>
-        <div class='kora-smartlink-cta-row'>
-          <a class='kora-smartlink-btn' href='{ADSTERRA_BLOGGER_SMARTLINK}' rel='noopener noreferrer nofollow' target='_blank'>⚡ مشاهدة البث المباشر VIP (4K بدون تقطيع) ↗</a>
-          <a class='kora-smartlink-btn secondary' href='{ADSTERRA_BLOGGER_SECONDARY_SMARTLINK}' rel='noopener noreferrer nofollow' target='_blank'>🔴 سيرفر المباريات الاحتياطي السريع ↗</a>
+{nav_xml}
+{header_ad_xml}
+
+    <main>
+      <b:if cond='data:view.isHomepage'>
+        <script type='application/ld+json'>{home_json_ld}</script>
+        <!-- Toolbar: Headline & 3-Day Switcher -->
+        <div class='schedule-toolbar'>
+          <div class='schedule-heading'>
+            <h2 id='sectionScheduleTitle'>مباريات اليوم مباشر</h2>
+            <p>جدول المباريات • بتوقيت مكة المكرمة</p>
+          </div>
+          <div class='day-switcher-tabs' role='tablist'>
+            <button aria-selected='false' class='day-tab-btn' id='dayTab_yesterday' onclick='switchDayTab("yesterday")' role='tab' type='button'>مباريات الأمس</button>
+            <button aria-selected='true' class='day-tab-btn active' id='dayTab_today' onclick='switchDayTab("today")' role='tab' type='button'>مباريات اليوم</button>
+            <button aria-selected='false' class='day-tab-btn' id='dayTab_tomorrow' onclick='switchDayTab("tomorrow")' role='tab' type='button'>مباريات الغد</button>
+          </div>
         </div>
-      </div>
-    </div>
 
-    <!-- Conditional Rendering: Homepage Schedule Hub vs Single Post Content -->
-    <b:if cond='data:view.isHomepage'>
-      <!-- Toolbar: Headline & 3-Day Switcher -->
-      <div class='schedule-toolbar'>
-        <div class='schedule-heading'>
-          <h2 id='sectionScheduleTitle'>مباريات اليوم</h2>
-          <p>جدول المباريات • بتوقيت مكة المكرمة</p>
+        <!-- Status Filter Chips -->
+        <div class='filter-status-chips' role='group' aria-label='تصفية حسب الحالة'>
+          <button class='status-chip-btn active' data-filter='all' onclick='filterMatchesByStatus("all")' type='button'>الكل (All)</button>
+          <button class='status-chip-btn' data-filter='live' onclick='filterMatchesByStatus("live")' type='button'>🔴 مباشر الآن</button>
+          <button class='status-chip-btn' data-filter='upcoming' onclick='filterMatchesByStatus("upcoming")' type='button'>⏳ القادمة</button>
+          <button class='status-chip-btn' data-filter='finished' onclick='filterMatchesByStatus("finished")' type='button'>✅ المنتهية</button>
         </div>
-        <div class='day-switcher-tabs' role='tablist'>
-          <button class='day-tab-btn' id='dayTab_yesterday' onclick='switchDayTab("yesterday")' type='button'>مباريات الأمس</button>
-          <button class='day-tab-btn active' id='dayTab_today' onclick='switchDayTab("today")' type='button'>مباريات اليوم</button>
-          <button class='day-tab-btn' id='dayTab_tomorrow' onclick='switchDayTab("tomorrow")' type='button'>مباريات الغد</button>
+
+        <!-- League Navigation Carousel -->
+        <div class='league-nav-carousel' role='navigation' aria-label='تصفية حسب البطولة'>
+          <button class='league-pill-btn active' data-league='all' onclick='filterMatchesByLeague("all")' type='button'>🏆 جميع البطولات</button>
+          <button class='league-pill-btn' data-league='دوري أبطال أوروبا' onclick='filterMatchesByLeague("دوري أبطال أوروبا")' type='button'>⭐ دوري أبطال أوروبا</button>
+          <button class='league-pill-btn' data-league='الدوري الإنجليزي' onclick='filterMatchesByLeague("الدوري الإنجليزي")' type='button'>🏴󠁧󠁢󠁥󠁮󠁧󠁿 الدوري الإنجليزي</button>
+          <button class='league-pill-btn' data-league='الدوري الإسباني' onclick='filterMatchesByLeague("الدوري الإسباني")' type='button'>🇪🇸 الدوري الإسباني</button>
+          <button class='league-pill-btn' data-league='الدوري الإيطالي' onclick='filterMatchesByLeague("الدوري الإيطالي")' type='button'>🇮🇹 الدوري الإيطالي</button>
+          <button class='league-pill-btn' data-league='الدوري الألماني' onclick='filterMatchesByLeague("الدوري الألماني")' type='button'>🇩🇪 الدوري الألماني</button>
+          <button class='league-pill-btn' data-league='دوري روشن السعودي' onclick='filterMatchesByLeague("دوري روشن السعودي")' type='button'>🇸🇦 دوري روشن</button>
+          <button class='league-pill-btn' data-league='دوري أبطال أفريقيا' onclick='filterMatchesByLeague("دوري أبطال أفريقيا")' type='button'>🌍 دوري أبطال أفريقيا</button>
         </div>
-      </div>
 
-      <!-- Status Filter Chips -->
-      <div class='filter-status-chips' role='group' aria-label='تصفية حسب الحالة'>
-        <button class='status-chip-btn active' data-filter='all' onclick='filterMatchesByStatus("all")' type='button'>الكل (All)</button>
-        <button class='status-chip-btn' data-filter='live' onclick='filterMatchesByStatus("live")' type='button'>🔴 مباشر الآن</button>
-        <button class='status-chip-btn' data-filter='upcoming' onclick='filterMatchesByStatus("upcoming")' type='button'>⏳ القادمة</button>
-        <button class='status-chip-btn' data-filter='finished' onclick='filterMatchesByStatus("finished")' type='button'>✅ المنتهية</button>
-      </div>
-
-      <!-- League Navigation Carousel -->
-      <div class='league-nav-carousel' role='navigation' aria-label='تصفية حسب البطولة'>
-        <button class='league-pill-btn active' data-league='all' onclick='filterMatchesByLeague("all")' type='button'>🏆 جميع البطولات</button>
-        <button class='league-pill-btn' data-league='دوري أبطال أوروبا' onclick='filterMatchesByLeague("دوري أبطال أوروبا")' type='button'>⭐ دوري أبطال أوروبا</button>
-        <button class='league-pill-btn' data-league='الدوري الإنجليزي' onclick='filterMatchesByLeague("الدوري الإنجليزي")' type='button'>🏴󠁧󠁢󠁥󠁮󠁧󠁿 الدوري الإنجليزي</button>
-        <button class='league-pill-btn' data-league='الدوري الإسباني' onclick='filterMatchesByLeague("الدوري الإسباني")' type='button'>🇪🇸 الدوري الإسباني</button>
-        <button class='league-pill-btn' data-league='الدوري الإيطالي' onclick='filterMatchesByLeague("الدوري الإيطالي")' type='button'>🇮🇹 الدوري الإيطالي</button>
-        <button class='league-pill-btn' data-league='الدوري الألماني' onclick='filterMatchesByLeague("الدوري الألماني")' type='button'>🇩🇪 الدوري الألماني</button>
-        <button class='league-pill-btn' data-league='دوري روشن السعودي' onclick='filterMatchesByLeague("دوري روشن السعودي")' type='button'>🇸🇦 دوري روشن</button>
-        <button class='league-pill-btn' data-league='دوري أبطال أفريقيا' onclick='filterMatchesByLeague("دوري أبطال أفريقيا")' type='button'>🌍 دوري أبطال أفريقيا</button>
-      </div>
-
-      <!-- League Section & Match Cards -->
-      <h3 class='league-group-title'>دوري أبطال أوروبا</h3>
-      <div class='matches-list-container' id='matchesContainer'>
-        {today_cards}
-      </div>
-
-      <!-- In-feed Dual Direct Link Action Card -->
-      <div class='ad-slot-infeed' id='adSlotInfeed' style='padding:16px 12px;'>
-        <span class='ad-tag-badge' style='position:static; margin-bottom:8px;'>بث مباشر وسيرفرات سريعة</span>
-        <div class='kora-smartlink-cta-row'>
-          <a class='kora-smartlink-btn' href='{ADSTERRA_BLOGGER_SMARTLINK}' rel='noopener noreferrer nofollow' target='_blank'>⚡ تشغيل البث المباشر السريع (HD) ↗</a>
-          <a class='kora-smartlink-btn secondary' href='{ADSTERRA_BLOGGER_SECONDARY_SMARTLINK}' rel='noopener noreferrer nofollow' target='_blank'>📊 مركز المباريات والنتائج الفورية ↗</a>
+        <!-- League Section & Match Cards -->
+        <h3 class='league-group-title'>دوري أبطال أوروبا</h3>
+        <div class='matches-list-container' id='matchesContainer'>
+          {today_cards}
         </div>
-      </div>
 
-      <!-- Semantic SEO Evergreen Article Block (400+ words) -->
-      <section class='seo-content-block'>
-        <h2 class='seo-block-title'>كورة لايف - بث مباشر مباريات اليوم وجدول النتائج المباشرة</h2>
-        <div class='seo-text-body'>
-          <p>مرحباً بكم في منصة <strong>كورة لايف (Kora Live)</strong>، الوجهة الرياضية الأولى لعشاق كرة القدم في الوطن العربي وشمال أفريقيا لمتابعة جدول مباريات اليوم بث مباشر لحظة بلحظة دون تقطيع. نقدم تغطية شاملة لجميع المباريات والبطولات الكبرى مثل دوري أبطال أوروبا والدوري الإنجليزي الممتاز والدوري الإسباني والدوري الإيطالي والدوري الألماني بالإضافة إلى البطولات العربية كدوري روشن السعودي ودوري أبطال أفريقيا وكأس آسيا وكأس العرب.</p>
-          <p>نعمل من خلال خوادمنا الذكية وتقنيات التحديث الفوري على تزويدكم بنتائج حية، تشكيلات الفرق الرسمية، القنوات الناقلة والمعلقين، وتفاصيل الأهداف والبطاقات الصفراء والحمراء فور حدوثها على أرضية الملعب. تتيح لكم منصتنا الرياضية متابعة أحدث تفاصيل المواجهات الرياضية الكبرى بدقة متناهية وسرعة فائقة تلبي تطلعات جماهير الساحرة المستديرة، مع توفير خيارات متعددة للجودة لتناسب جميع سرعات الإنترنت المختلفة على الهواتف الذكية وأجهزة الكمبيوتر والأجهزة اللوحية.</p>
-          <p>يقدم موقع <strong>كورة لايف تو</strong> تجربة مستخدم سلسة وعصرية مع جدول مباريات الأمس لنتائج المواجهات السابقة، وجدول مباريات اليوم الحية، وجدول مباريات الغد للاطلاع على مواعيد القمم الكروية المنتظرة والقنوات الصوتية لمعلقي قنوات بي إن سبورتس وقنوات SSC الرياضية وقنوات أبوظبي الرياضية. كما نوفر تحليلات فنية وتكتيكية وإحصائيات دقيقة عن نسب الاستحواذ والتسديدات على المرمى وتاريخ المواجهات المباشرة بين الأندية المتنافسة لنضمن لكم تجربة كروية متكاملة واحترافية.</p>
-          <p>تابعوا معنا عبر موقعكم الرياضي المفضل ملخصات الأهداف، تصريحات المدربين، وآخر أخبار الانتقالات الصيفية والشتوية، وترتيب الهدافين في الدوريات العالمية الكبرى. نحرص دائماً على الالتزام بأعلى معايير السرعة والأمان وحماية خصوصية الزوار لضمان تصفح مريح وآمن على مدار الساعة لكل عشاق الرياضة ومتابعي الكرة العالمية والعربية في كل مكان.</p>
-        </div>
-      </section>
+{infeed_ad_xml}
 
-      <!-- FAQ Accordion Section -->
-      <section class='faq-accordion-section'>
-        <h3 class='faq-section-title'>❓ الأسئلة الشائعة حول مدرج 360</h3>
-        <div class='faq-item'>
-          <details>
-            <summary>كيف يمكنني متابعة مباريات اليوم والأهداف على مدرج 360؟</summary>
-            <p>يمكنك ببساطة الدخول إلى الصفحة الرئيسية لموقع مدرج 360 واختيار المباراة المطلوبة من جدول المباريات أو من قسم أحدث التغطيات، والضغط عليها لمتابعة النتيجة المباشرة وتغطية الأهداف وتفاصيل القناة والمعلق.</p>
-          </details>
-        </div>
-        <div class='faq-item'>
-          <details>
-            <summary>هل تتوفر نتائج مباريات الأمس ومواعيد مباريات الغد؟</summary>
-            <p>نعم، تتيح المنصة مبدل الأيام في أعلى الجدول للانتقال بسهولة بين مباريات الأمس واليوم والغد بضغطة زر واحدة مع عرض النتائج والأهداف والمواعيد بتوقيت مكة والقاهرة.</p>
-          </details>
-        </div>
-        <div class='faq-item'>
-          <details>
-            <summary>ما هي الدوريات والبطولات المغطاة في الموقع؟</summary>
-            <p>نغطي دوري أبطال أوروبا، الدوري الإنجليزي، الدوري الإسباني، الدوري الإيطالي، الدوري الألماني، الدوري الفرنسي، دوري روشن السعودي، دوري أبطال أفريقيا، والدوريات العربية الكبرى.</p>
-          </details>
-        </div>
-        <div class='faq-item'>
-          <details>
-            <summary>هل يعمل الموقع بسلاسة على الهواتف المحمولة وسرعات الإنترنت الضعيفة؟</summary>
-            <p>نعم، تم تصميم واجهة مدرج 360 بتصميم متجاوب وخفيف الوزن للغاية ليعمل بكفاءة وسرعة فائقة على جميع الهواتف المحمولة وشبكات الجيل الرابع والثالث.</p>
-          </details>
-        </div>
-      </section>
+        <!-- Semantic SEO Evergreen Article Block -->
+        <section class='seo-content-block'>
+          <h2 class='seo-block-title'>مدرج 360 — جدول مباريات اليوم مباشر ونتائج ماتشات اليوم والترتيب</h2>
+          <div class='seo-text-body'>
+            <p>مرحباً بكم في منصة <strong>مدرج 360</strong>، دليلكم الرياضي العربي لمتابعة <strong>مباريات اليوم مباشر</strong> و<strong>نتائج مباريات اليوم</strong> لحظة بلحظة، ومعرفة موعد وماتش اليوم وتوقيت مقابلات اليوم بتوقيت مصر والسعودية والمغرب في الدوري المصري الممتاز ودوري روشن السعودي ودوري أبطال أوروبا والدوري الإنجليزي والإسباني ودوري أبطال أفريقيا.</p>
+            <p>نوفر لكم <strong>القنوات الناقلة والمفتوحة</strong> وأسماء المعلقين والحكام، تشكيل وتشكيلة الفرق الرسمية، ملخص وأهداف المباريات، جدول <strong>ترتيب الدوريات</strong> و<strong>ترتيب الهدافين</strong>، بالإضافة إلى جدول مباريات الغد ونتائج مباريات الأمس.</p>
+          </div>
+        </section>
 
-      <!-- Schema.org FAQPage JSON-LD -->
-      <script type='application/ld+json'>
-      {{
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        "mainEntity": [
-          {{
-            "@type": "Question",
-            "name": "كيف يمكنني متابعة مباريات اليوم والأهداف على مدرج 360؟",
-            "acceptedAnswer": {{
-              "@type": "Answer",
-              "text": "يمكنك ببساطة الدخول إلى الصفحة الرئيسية لموقع مدرج 360 واختيار المباراة المطلوبة من جدول المباريات لمتابعة الأهداف والنتائج الحية والقنوات الناقلة."
-            }}
-          }},
-          {{
-            "@type": "Question",
-            "name": "هل تتوفر نتائج مباريات الأمس ومواعيد مباريات الغد؟",
-            "acceptedAnswer": {{
-              "@type": "Answer",
-              "text": "نعم، تتيح المنصة مبدل الأيام في أعلى الجدول للانتقال بسهولة بين مباريات الأمس واليوم والغد مع عرض النتائج والمواعيد."
-            }}
-          }},
-          {{
-            "@type": "Question",
-            "name": "ما هي الدوريات والبطولات المغطاة في الموقع؟",
-            "acceptedAnswer": {{
-              "@type": "Answer",
-              "text": "نغطي دوري أبطال أوروبا، الدوري الإنجليزي، الدوري الإسباني، الدوري الإيطالي، الدوري الألماني، ودوري روشن السعودي."
-            }}
-          }},
-          {{
-            "@type": "Question",
-            "name": "هل يعمل الموقع بسلاسة على الهواتف المحمولة وسرعات الإنترنت الضعيفة؟",
-            "acceptedAnswer": {{
-              "@type": "Answer",
-              "text": "نعم، تم تصميم واجهة كورة لايف بتصميم متجاوب وخفيف الوزن ليعمل بكفاءة فائقة على جميع الهواتف المحمولة."
-            }}
-          }}
-        ]
-      }}
-      </script>
-    </b:if>
+        <!-- FAQ Accordion Section -->
+        <section class='faq-accordion-section'>
+          <h2 class='faq-section-title'>❓ الأسئلة الشائعة حول مدرج 360</h2>
+          <div class='faq-item'>
+            <details>
+              <summary>كيف يمكنني متابعة مباريات اليوم والأهداف على مدرج 360؟</summary>
+              <p>يمكنك الدخول إلى الصفحة الرئيسية لموقع مدرج 360 واختيار المباراة المطلوبة من جدول المباريات أو من أحدث التغطيات لمتابعة النتيجة وتفاصيل القناة والمعلق.</p>
+            </details>
+          </div>
+          <div class='faq-item'>
+            <details>
+              <summary>هل تتوفر نتائج مباريات الأمس ومواعيد مباريات الغد؟</summary>
+              <p>نعم، يتيح مبدل الأيام في أعلى الجدول الانتقال بين مباريات الأمس واليوم والغد بضغطة زر واحدة بتوقيت مكة والقاهرة.</p>
+            </details>
+          </div>
+        </section>
+      </b:if>
 
-    <!-- Post Article View (for SEO blog articles) -->
-    <b:section class='main' id='main_blog' name='Main Blog' showaddelement='yes'>
-      <b:widget id='Blog1' locked='true' title='Blog Posts' type='Blog' version='2' visible='true'>
-        <b:includable id='main'>
-          <b:if cond='data:view.isSingleItem or data:view.isPreview'>
-            <b:loop values='data:posts' var='post'>
-              <article class='article-post-body' itemscope='itemscope' itemtype='https://schema.org/NewsArticle'>
-                <h1 class='post-title' itemprop='headline' style='font-size:24px; font-weight:900; margin-bottom:14px; color:#f8fafc;'><data:post.title/></h1>
-
-                <!-- In-Post Slot 1: Post-Hero High-CTR Direct Link Zone -->
-                <div class='kora-inpost-ad-slot' data-ad-zone='post-top' id='adsterra-post-top'>
-                  <span class='ad-tag-badge' style='position:static;'>روابط البث السريعة</span>
+      <!-- Post Article View & Blog Listing -->
+      <b:section class='main' id='main_blog' name='Main Blog' showaddelement='yes'>
+        <b:widget id='Blog1' locked='true' title='Blog Posts' type='Blog' version='2' visible='true'>
+          <b:includable id='main'>
+            <b:if cond='data:view.isSingleItem or data:view.isPreview'>
+              <b:loop values='data:posts' var='post'>
+                <article class='article-post-body' itemscope='itemscope' itemtype='https://schema.org/NewsArticle'>
+                  <h1 class='post-title' itemprop='headline' style='font-size:24px; font-weight:900; margin-bottom:14px; color:var(--text-white);'><data:post.title/></h1>
+{post_top_ad_xml}
+                  <div class='post-body-content' itemprop='articleBody'><data:post.body/></div>
+{post_mid_ad_xml}
+{post_bottom_ad_xml}
+                </article>
+              </b:loop>
+            <b:else/>
+              <section class='home-articles-section' id='latestArticlesSection'>
+                <h2 class='home-articles-heading'>📰 أحدث تغطيات وأهداف المباريات</h2>
+                <div class='home-articles-grid'>
+                  <b:loop values='data:posts' var='post'>
+                    <a class='home-article-card' expr:href='data:post.url'>
+                      <div class='home-article-title'><data:post.title/></div>
+                      <div class='home-article-meta'>التفاصيل والأهداف والتشكيل ←</div>
+                    </a>
+                  </b:loop>
                 </div>
+                <nav aria-label='تصفح المقالات' class='blog-pager' id='blog-pager'>
+                  <b:if cond='data:newerPageUrl'>
+                    <a class='blog-pager-newer-link' expr:href='data:newerPageUrl'>→ المقالات الأحدث</a>
+                  </b:if>
+                  <b:if cond='data:olderPageUrl'>
+                    <a class='blog-pager-older-link' expr:href='data:olderPageUrl'>المقالات الأقدم ←</a>
+                  </b:if>
+                </nav>
+              </section>
+            </b:if>
+          </b:includable>
+        </b:widget>
+      </b:section>
+    </main>
 
-                <div class='post-body-content' itemprop='articleBody'><data:post.body/></div>
-
-                <!-- In-Post Slot 2: Mid/Post-Content Direct Link Zone (Lazy-Loaded via IntersectionObserver) -->
-                <div class='kora-inpost-ad-slot' data-ad-zone='post-mid' id='adsterra-post-mid'>
-                  <span class='ad-tag-badge' style='position:static;'>تغطية مباشرة</span>
-                </div>
-
-                <!-- In-Post Slot 3: Bottom High-Intent Adsterra Smartlink Zone -->
-                <div class='kora-inpost-ad-slot' data-ad-zone='post-bottom' id='adsterra-post-bottom'>
-                  <span class='ad-tag-badge' style='position:static;'>روابط المباراة السريعة</span>
-                  <div class='kora-smartlink-cta-row'>
-                    <a class='kora-smartlink-btn' href='{ADSTERRA_BLOGGER_SMARTLINK}' rel='noopener noreferrer nofollow' target='_blank'>⚡ مشاهدة البث المباشر VIP (HD)</a>
-                    <a class='kora-smartlink-btn secondary' href='{ADSTERRA_BLOGGER_SECONDARY_SMARTLINK}' rel='noopener noreferrer nofollow' target='_blank'>📊 مركز الإحصائيات والنتائج الحية</a>
-                  </div>
-                </div>
-
-                <script type='text/javascript'>
-                //<![CDATA[
-                  (function() {{
-                    if (window.__koraIsCrawler) return;
-
-                    function mountDirectActionCard(container, primaryLabel, secondaryLabel) {{
-                      if (!container || container.getAttribute('data-loaded') === '1') return;
-                      container.setAttribute('data-loaded', '1');
-                      var row = document.createElement('div');
-                      row.className = 'kora-smartlink-cta-row';
-                      var a1 = document.createElement('a');
-                      a1.className = 'kora-smartlink-btn';
-                      a1.href = '{ADSTERRA_BLOGGER_SMARTLINK}';
-                      a1.target = '_blank';
-                      a1.rel = 'noopener noreferrer nofollow';
-                      a1.textContent = primaryLabel;
-                      var a2 = document.createElement('a');
-                      a2.className = 'kora-smartlink-btn secondary';
-                      a2.href = '{ADSTERRA_BLOGGER_SECONDARY_SMARTLINK}';
-                      a2.target = '_blank';
-                      a2.rel = 'noopener noreferrer nofollow';
-                      a2.textContent = secondaryLabel;
-                      row.appendChild(a1);
-                      row.appendChild(a2);
-                      container.appendChild(row);
-                    }}
-
-                    var topEl = document.getElementById('adsterra-post-top');
-                    var midEl = document.getElementById('adsterra-post-mid');
-                    var botEl = document.getElementById('adsterra-post-bottom');
-                    var midMount = document.querySelector('.kora-inpost-ad-mid');
-                    if (midMount && midEl) {{
-                      midMount.parentNode.insertBefore(midEl, midMount.nextSibling);
-                    }}
-
-                    if ('IntersectionObserver' in window) {{
-                      var io = new IntersectionObserver(function(entries) {{
-                        entries.forEach(function(entry) {{
-                          if (!entry.isIntersecting) return;
-                          var zone = entry.target.getAttribute('data-ad-zone');
-                          if (zone === 'post-top') mountDirectActionCard(entry.target, '⚡ سيرفر البث المباشر فائق السرعة ↗', '🔴 التشكيل والإحصائيات الحية ↗');
-                          if (zone === 'post-mid') mountDirectActionCard(entry.target, '🚀 شاهد ملخص المباراة والأهداف الآن ↗', '📊 جدول الترتيب والهدافين المباشر ↗');
-                          if (zone === 'post-bottom') entry.target.setAttribute('data-loaded', '1');
-                          io.unobserve(entry.target);
-                        }});
-                      }}, {{ rootMargin: '250px 0px' }});
-                      if (topEl) io.observe(topEl);
-                      if (midEl) io.observe(midEl);
-                      if (botEl) io.observe(botEl);
-                    }} else {{
-                      mountDirectActionCard(topEl, '⚡ سيرفر البث المباشر فائق السرعة ↗', '🔴 التشكيل والإحصائيات الحية ↗');
-                      mountDirectActionCard(midEl, '🚀 شاهد ملخص المباراة والأهداف الآن ↗', '📊 جدول الترتيب والهدافين المباشر ↗');
-                    }}
-                  }})();
-                //]]>
-                </script>
-              </article>
-            </b:loop>
-          <b:else/>
-            <section class='home-articles-section' id='latestArticlesSection'>
-              <h2 class='home-articles-heading'>📰 أحدث تغطيات وأهداف المباريات</h2>
-              <div class='home-articles-grid'>
-                <b:loop values='data:posts' var='post'>
-                  <a class='home-article-card' expr:href='data:post.url'>
-                    <div class='home-article-title'><data:post.title/></div>
-                    <div class='home-article-meta'>التفاصيل والأهداف والتشكيل ←</div>
-                  </a>
-                </b:loop>
-              </div>
-            </section>
-          </b:if>
-        </b:includable>
-      </b:widget>
-    </b:section>
+{follow_xml}
+{footer_xml}
   </div>
 
   <!-- In-Page Stream Modal (#koraStreamModal) -->
@@ -2801,29 +2692,13 @@ def build_blogger_xml() -> str:
     <div class='kora-modal-content'>
       <div class='kora-modal-header'>
         <h3 id='modalMatchTitle'>مشاهدة البث المباشر</h3>
-        <button class='kora-modal-close' onclick='closeStreamModal()' type='button'>✕</button>
+        <button aria-label='إغلاق' class='kora-modal-close' onclick='closeStreamModal()' type='button'>✕</button>
       </div>
       <div class='kora-modal-player' id='modalPlayerContainer'>
         <div class='player-placeholder' id='modalPlayerNotice'>
-          <p>جاري تهيئة البث المباشر متعدد الجودات...</p>
+          <p>جاري تهيئة مركز المباراة...</p>
         </div>
       </div>
-      <div class='kora-modal-servers'>
-        <button class='server-btn active' onclick='switchModalServer(1)' type='button'>سيرفر 1 (رئيسي)</button>
-        <button class='server-btn' onclick='switchModalServer(2)' type='button'>سيرفر 2 (VIP)</button>
-        <button class='server-btn' onclick='switchModalServer(3)' type='button'>سيرفر 3 (متعدد)</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Sticky Bottom Ad Bar (Adsterra Smartlinks) -->
-  <div class='sticky-ad-bar' id='stickyAdBar' data-ad-slot='ad-slot-sticky'>
-    <button class='close-sticky-btn' onclick="dismissStickyAd()" type='button'>✕</button>
-    <div style='font-size:12px; font-weight:bold; color:var(--text-silver); display:flex; align-items:center; gap:12px;'>
-      <span style='background:var(--accent-red); color:white; padding:2px 8px; border-radius:10px; font-size:10px;'>بث حي</span>
-      <span>مباريات اليوم مباشرة عبر السيرفرات السريعة (VIP)</span>
-      <a href='{ADSTERRA_BLOGGER_SMARTLINK}' id='stickySmartlinkBtn' rel='noopener noreferrer nofollow' style='background:var(--accent-emerald); color:#070812; padding:4px 14px; border-radius:20px; text-decoration:none; font-weight:800;' target='_blank'>شاهد الآن ⚡</a>
-      <a href='{ADSTERRA_BLOGGER_SECONDARY_SMARTLINK}' id='stickySmartlinkVip' rel='noopener noreferrer nofollow' style='display:none;' target='_blank'>سيرفر VIP بديل</a>
     </div>
   </div>
 
@@ -2847,6 +2722,14 @@ def generate_theme_preview() -> Path:
     return OUT_HTML
 
 
+def generate_post_preview() -> Path:
+    """Generate single editorial post preview HTML file and return its Path."""
+    html = build_post_preview_html()
+    OUT_POST_HTML.parent.mkdir(parents=True, exist_ok=True)
+    OUT_POST_HTML.write_text(html, encoding="utf-8")
+    return OUT_POST_HTML
+
+
 def generate_blogger_xml() -> Path:
     """Generate Blogger XML theme file and return its Path."""
     xml = build_blogger_xml()
@@ -2859,6 +2742,10 @@ def main():
     print("[*] Generating Ultra-Modern Blogger Theme Preview HTML...")
     preview_path = generate_theme_preview()
     print(f"[✓] Saved to: {preview_path}")
+
+    print("[*] Generating Editorial Post Preview HTML...")
+    post_preview_path = generate_post_preview()
+    print(f"[✓] Saved to: {post_preview_path}")
 
     print("[*] Generating Blogger XML Theme...")
     xml_path = generate_blogger_xml()

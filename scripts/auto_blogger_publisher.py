@@ -29,7 +29,7 @@ from live_score.domain.article_generator import generate_blogger_article
 from live_score.domain.lineup_fetcher import is_demo_match
 from scripts.extract_tunnel_url import copy_to_clipboard
 
-MAX_DAILY_MATCHES = 5
+MAX_DAILY_MATCHES = max(1, int(os.environ.get("MAX_DAILY_MATCHES", "2") or "2"))
 PUBLISHED_CACHE_PATH = ROOT / "data" / "published_articles.json"
 DEFAULT_BLOGGER_SITE_URL = (os.environ.get("BLOGGER_SITE_URL") or "https://modaraj360.blogspot.com").strip().rstrip("/")
 DEFAULT_BLOGGER_FEED_URL = f"{DEFAULT_BLOGGER_SITE_URL}/feeds/posts/default?alt=json&max-results=50"
@@ -724,6 +724,15 @@ def publish_article_via_blogger_api(
                 out_meta["post_id"] = post_id
             if use_two_step_slug:
                 out_meta["slug"] = clean_slug
+
+        bing_key = _get_setting("BING_WEBMASTER_API_KEY", env_vars)
+        if post_url and bing_key:
+            try:
+                from scripts.indexnow_ping import submit_bing_webmaster_urls
+
+                submit_bing_webmaster_urls([post_url], api_key=bing_key)
+            except Exception:
+                pass
 
         print(f"  [🎉] تم النشر عبر Blogger API v3 بنجاح! {post_url or ''}".strip())
         return True

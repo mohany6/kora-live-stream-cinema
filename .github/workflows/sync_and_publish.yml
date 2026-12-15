@@ -70,6 +70,9 @@ jobs:
           LIVE_SCORE_LEAGUES: ${{ secrets.LIVE_SCORE_LEAGUES }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          BLOGGER_ADS_ENABLED: "false"
+          MAX_DAILY_MATCHES: "2"
+          BING_WEBMASTER_API_KEY: ${{ secrets.BING_WEBMASTER_API_KEY }}
         run: python scripts/auto_blogger_publisher.py
 
       - name: Ping IndexNow for newly published match URLs

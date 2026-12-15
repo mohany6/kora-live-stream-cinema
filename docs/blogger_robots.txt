@@ -1,29 +1,35 @@
-# Blogger Custom robots.txt for Kora Live (SEO + AEO + GEO)
+# Blogger Custom robots.txt for Modaraj 360 (SEO + AEO + GEO)
 # Paste into: Blogger -> Settings -> Crawlers and indexing -> Enable custom robots.txt
 
 User-agent: Googlebot
+Allow: /search/label/
 Allow: /
-Disallow: /search
+Disallow: /search?
 
 User-agent: Google-Extended
+Allow: /search/label/
 Allow: /
-Disallow: /search
+Disallow: /search?
 
 User-agent: GPTBot
+Allow: /search/label/
 Allow: /
-Disallow: /search
+Disallow: /search?
 
 User-agent: PerplexityBot
+Allow: /search/label/
 Allow: /
-Disallow: /search
+Disallow: /search?
 
 User-agent: ClaudeBot
+Allow: /search/label/
 Allow: /
-Disallow: /search
+Disallow: /search?
 
 User-agent: *
-Disallow: /search
+Allow: /search/label/
 Allow: /
+Disallow: /search?
 
 Sitemap: https://modaraj360.blogspot.com/sitemap.xml
 Sitemap: https://modaraj360.blogspot.com/sitemap-pages.xml

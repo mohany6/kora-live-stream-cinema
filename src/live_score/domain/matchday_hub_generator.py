@@ -5,41 +5,27 @@ from __future__ import annotations
 
 import hashlib
 import html
-import json
 from datetime import datetime, timezone
 from typing import Any, Mapping, Sequence
 from zoneinfo import ZoneInfo
 
+from live_score.domain.blogger_post_layout import (
+    DEFAULT_BLOG_URL,
+    DEFAULT_TEAM_LOGO,
+    build_article_json_ld,
+    is_blogger_ads_enabled,
+    render_ad_slot,
+    render_aeo_answer_box,
+    render_breadcrumb,
+    render_editorial_hero,
+    render_editorial_section,
+    render_faq_accordion,
+    resolve_discover_image,
+    wrap_editorial_post,
+)
 from live_score.domain.seo_engine import inject_internal_links
 
-DEFAULT_BLOG_URL = "https://modaraj360.blogspot.com"
 DEFAULT_CINEMA_URL = "https://kora-stream-cinema.pages.dev"
-
-_HUB_CSS = """<style>
-  .m360-ucl-wrap { direction: rtl; font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif; color: #F8FAFC; background: #070812; border-radius: 18px; padding: 20px; border: 1px solid rgba(245, 183, 0, 0.24); line-height: 1.75; }
-  .m360-ucl-hero { background: linear-gradient(135deg, #121528 0%, #1A1F38 60%, rgba(124, 58, 237, 0.28) 100%); border: 1.5px solid #F5B700; border-radius: 16px; padding: 20px; margin-bottom: 20px; }
-  .m360-ucl-kicker { display: inline-block; background: #E11D48; color: #FFFFFF; font-size: 13px; font-weight: 800; padding: 4px 12px; border-radius: 999px; margin-bottom: 10px; }
-  .m360-ucl-hero h2 { color: #FFFFFF; font-size: 24px; font-weight: 900; margin: 0 0 10px; line-height: 1.35; }
-  .m360-ucl-hero p { color: #CBD5E1; margin: 0 0 14px; font-size: 15px; }
-  .m360-ucl-sec-title { color: #F5B700; font-size: 20px; font-weight: 900; margin: 24px 0 12px; padding-right: 12px; border-right: 4px solid #E11D48; }
-  .m360-ucl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 14px; }
-  .m360-ucl-card { background: #121528; border: 1px solid rgba(148, 163, 184, 0.22); border-radius: 14px; padding: 15px; display: flex; flex-direction: column; gap: 12px; }
-  .m360-ucl-card--hero { border: 1.5px solid #F5B700; background: linear-gradient(135deg, #121528, #1A1F38); }
-  .m360-ucl-card__top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; font-size: 12.5px; }
-  .m360-badge { padding: 3px 10px; border-radius: 999px; font-weight: 800; font-size: 12px; background: rgba(245, 183, 0, 0.2); color: #F5B700; border: 1px solid rgba(245, 183, 0, 0.5); }
-  .m360-ucl-teams { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px; text-align: center; }
-  .m360-ucl-team img { width: 46px; height: 46px; object-fit: contain; border-radius: 50%; background: rgba(255,255,255,0.06); padding: 4px; }
-  .m360-ucl-team span { display: block; font-weight: 800; font-size: 14px; color: #FFFFFF; margin-top: 4px; }
-  .m360-ucl-vs { font-weight: 900; font-size: 14px; color: #070812; background: #F5B700; padding: 4px 10px; border-radius: 8px; }
-  .m360-ucl-meta { display: flex; justify-content: space-between; font-size: 12px; color: #94A3B8; border-top: 1px solid rgba(148,163,184,0.14); padding-top: 8px; }
-  .m360-ucl-table-wrap { overflow-x: auto; margin: 14px 0 20px; border-radius: 12px; border: 1px solid rgba(148, 163, 184, 0.2); }
-  .m360-ucl-table { width: 100%; border-collapse: collapse; font-size: 13.5px; background: #121528; min-width: 520px; }
-  .m360-ucl-table th { background: #1A1F38; color: #F5B700; text-align: right; padding: 10px 12px; font-weight: 800; }
-  .m360-ucl-table td { padding: 10px 12px; border-top: 1px solid rgba(148, 163, 184, 0.14); color: #E2E8F0; }
-  .m360-ucl-faq-item { background: #121528; border: 1px solid rgba(148, 163, 184, 0.2); border-radius: 12px; padding: 12px 16px; margin-bottom: 10px; }
-  .m360-ucl-faq-item summary { font-weight: 800; color: #FFFFFF; cursor: pointer; }
-  .m360-ucl-faq-item p { margin: 8px 0 0; color: #CBD5E1; font-size: 14px; }
-</style>"""
 
 
 def _format_cairo_riyadh(raw_kickoff: Any) -> str:
@@ -68,6 +54,7 @@ def compute_hub_hash(matches: Sequence[Mapping[str, Any]]) -> str:
         for m in matches
     ]
     canonical.sort(key=lambda x: x["id"])
+    import json
     return hashlib.sha1(json.dumps(canonical, sort_keys=True, ensure_ascii=False).encode("utf-8")).hexdigest()[:16]
 
 
@@ -78,8 +65,10 @@ def generate_matchday_hub(
     blog_url: str = DEFAULT_BLOG_URL,
     cinema_url: str = DEFAULT_CINEMA_URL,
     inventory: Sequence[Mapping[str, Any]] = (),
+    ads_enabled: bool | None = None,
 ) -> dict[str, Any]:
-    """Generate the daily Matchday Hub HTML, title, slug, and @graph JSON-LD."""
+    """Generate the daily Matchday Hub HTML, title, slug, and 2026-compliant @graph JSON-LD."""
+    show_ads = is_blogger_ads_enabled(ads_enabled)
     match_list = [dict(m) for m in matches]
     top_match = match_list[0] if match_list else {}
     top_home = str(top_match.get("home_team") or "أبرز القمم")
@@ -87,13 +76,17 @@ def generate_matchday_hub(
     top_comp = str(top_match.get("competition") or "البطولات الكبرى")
 
     title = (
-        f"مباريات اليوم {date_str}: جدول المواجهات والقنوات الناقلة — قمة {top_home} ضد {top_away}"
+        f"مباريات اليوم مباشر {date_str}: جدول المواعيد والقنوات الناقلة ونتائج ماتشات اليوم — قمة {top_home} ضد {top_away}"
         if match_list
-        else f"جدول مباريات اليوم {date_str} والقنوات الناقلة على مدرج 360"
+        else f"مباريات اليوم مباشر {date_str}: جدول مواعيد ونتائج المباريات والقنوات الناقلة | مدرج 360"
     )
     slug = f"{date_str}-todays-matches-schedule-news"
     hub_url = f"{blog_url.rstrip('/')}/{date_str[:4]}/{date_str[5:7]}/{slug}.html"
     published_iso = f"{date_str}T12:00:00+00:00"
+    description = (
+        f"مباريات اليوم مباشر {date_str} عبر مدرج 360: جدول مواعيد ونتائج ماتشات اليوم ({len(match_list)} مواجهة) أبرزها "
+        f"{top_home} ضد {top_away} في {top_comp} بتوقيت القاهرة ومكة والمغرب مع القنوات الناقلة والمفتوحة."
+    )
 
     sports_events = []
     for idx, m in enumerate(match_list, start=1):
@@ -119,51 +112,33 @@ def generate_matchday_hub(
                         {"@type": "SportsTeam", "name": home},
                         {"@type": "SportsTeam", "name": away},
                     ],
-                    "url": str(m.get("article_url") or f"{cinema_url.rstrip('/')}/match/{m.get('id')}"),
+                    "url": str(m.get("article_url") or hub_url),
                 },
             }
         )
 
-    faqs = [
-        {
-            "@type": "Question",
-            "name": f"ما هي أبرز مباريات اليوم {date_str} والقنوات الناقلة؟",
-            "acceptedAnswer": {
-                "@type": "Answer",
-                "text": f"تتصدر مواجهة {top_home} ضد {top_away} في {top_comp} جدول مباريات اليوم، ضمن {len(match_list)} مواجهات منقولة عبر شبكة beIN SPORTS.",
-            },
-        },
-        {
-            "@type": "Question",
-            "name": "كيف أتابع نتائج وتشكيلات مباريات اليوم لحظة بلحظة؟",
-            "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "يوفر موقع مدرج 360 تحديثاً فورياً للنتائج والأهداف والخط الزمني وجداول الترتيب المحدثة في هذه الصفحة.",
-            },
-        },
+    breadcrumbs = [
+        ("الرئيسية", blog_url),
+        ("مباريات اليوم", f"{blog_url.rstrip('/')}/search/label/مباريات%20اليوم"),
+        (f"جدول {date_str}", hub_url),
     ]
-
-    graph = [
-        {
-            "@type": "NewsArticle",
-            "headline": title,
-            "datePublished": published_iso,
-            "dateModified": datetime.now(timezone.utc).isoformat(),
-            "inLanguage": "ar",
-            "image": [f"{blog_url.rstrip('/')}/favicon.ico"],
-            "author": {"@type": "Organization", "name": "مدرج 360"},
-            "publisher": {"@type": "Organization", "name": "مدرج 360", "url": blog_url},
-            "mainEntityOfPage": hub_url,
-        },
-        {
-            "@type": "ItemList",
-            "name": f"جدول مباريات اليوم {date_str}",
-            "numberOfItems": len(sports_events),
-            "itemListElement": sports_events,
-        },
-        {"@type": "FAQPage", "mainEntity": faqs},
-    ]
-    schema_json = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False).replace("</", "<\\/")
+    item_list_node = {
+        "@type": "ItemList",
+        "name": f"جدول مباريات اليوم {date_str}",
+        "numberOfItems": len(sports_events),
+        "itemListElement": sports_events,
+    }
+    schema_json = build_article_json_ld(
+        headline=title,
+        description=description,
+        url=hub_url,
+        published_iso=published_iso,
+        modified_iso=datetime.now(timezone.utc).isoformat(),
+        image_url=resolve_discover_image(str(top_match.get("hero_image") or "")),
+        breadcrumb_items=breadcrumbs,
+        extra_nodes=[item_list_node],
+        blog_url=blog_url,
+    )
 
     cards_html: list[str] = []
     rows_html: list[str] = []
@@ -183,63 +158,83 @@ def generate_matchday_hub(
             center_badge = "VS"
             status_badge = "مرتقبة اليوم"
 
-        home_logo = html.escape(str(m.get("home_logo") or ""), quote=True)
-        away_logo = html.escape(str(m.get("away_logo") or ""), quote=True)
-        hero_cls = " m360-ucl-card--hero" if idx == 0 else ""
+        home_logo = html.escape(str(m.get("home_logo") or DEFAULT_TEAM_LOGO), quote=True)
+        away_logo = html.escape(str(m.get("away_logo") or DEFAULT_TEAM_LOGO), quote=True)
         target_link = html.escape(str(m.get("article_url") or f"{cinema_url.rstrip('/')}/match/{m_id}"), quote=True)
 
         cards_html.append(
-            f'<article class="m360-ucl-card{hero_cls}" id="match-{m_id}">'
-            f'<div class="m360-ucl-card__top"><span class="m360-badge">{comp} · {status_badge}</span><span>🕒 {time_label}</span></div>'
-            f'<div class="m360-ucl-teams">'
-            f'<div class="m360-ucl-team"><img src="{home_logo}" alt="{home}" loading="lazy"/><span>{home}</span></div>'
-            f'<div class="m360-ucl-vs">{center_badge}</div>'
-            f'<div class="m360-ucl-team"><img src="{away_logo}" alt="{away}" loading="lazy"/><span>{away}</span></div>'
+            f'<article class="m360-hero-card" id="match-{m_id}" style="margin-bottom:12px;padding:16px;">'
+            f'<div class="m360-hero-meta"><span class="m360-kicker">{comp} · {status_badge}</span><span>🕒 {time_label}</span></div>'
+            f'<div class="m360-scoreboard">'
+            f'<div class="m360-team-box"><img src="{home_logo}" alt="{home}" width="56" height="56" loading="lazy"/><span class="m360-team-name">{home}</span></div>'
+            f'<div class="m360-score-pill" dir="ltr">{center_badge}</div>'
+            f'<div class="m360-team-box"><img src="{away_logo}" alt="{away}" width="56" height="56" loading="lazy"/><span class="m360-team-name">{away}</span></div>'
             f'</div>'
-            f'<div class="m360-ucl-meta"><span>📺 {channel}</span><span>🏟️ {venue}</span></div>'
+            f'<div class="m360-match-facts"><span>📺 {channel}</span><span>🏟️ {venue}</span>'
+            f'<a href="{target_link}" style="color:var(--m360-link);font-weight:800;text-decoration:none;">التغطية والتفاصيل ↗</a></div>'
             f'</article>'
         )
         rows_html.append(
             f"<tr><td><strong>{home} × {away}</strong></td><td>{comp}</td><td>{time_label}</td>"
-            f"<td>{channel}</td><td><a href=\"{target_link}\" style=\"color:#F5B700;font-weight:800;\">التفاصيل</a></td></tr>"
+            f'<td>{channel}</td><td><a href="{target_link}" style="color:var(--m360-link);font-weight:800;">التفاصيل</a></td></tr>'
         )
 
-    faq_blocks = "\n".join(
-        f'<details class="m360-ucl-faq-item" open><summary>{html.escape(q["name"])}</summary>'
-        f'<p>{html.escape(q["acceptedAnswer"]["text"])}</p></details>'
-        for q in faqs
+    faqs = [
+        (
+            f"ما هي أبرز مباريات اليوم مباشر {date_str} والقنوات الناقلة والمفتوحة؟",
+            f"تتصدر مواجهة {top_home} ضد {top_away} في {top_comp} جدول مباريات اليوم، ضمن {len(match_list)} مواجهات منقولة عبر شبكة beIN SPORTS والقنوات الناقلة الرسمية.",
+        ),
+        (
+            "كيف أتابع نتائج وتشكيلات ماتشات اليوم لحظة بلحظة؟",
+            "يوفر موقع مدرج 360 تحديثاً فورياً للنتائج والأهداف والخط الزمني وجداول الترتيب المحدثة بتوقيت مصر والسعودية والمغرب.",
+        ),
+        (
+            "كيف أتابع جدول مباريات الغد ونتائج مباريات الأمس على مدرج 360؟",
+            "يمكنك استخدام مبدل الأيام في الصفحة الرئيسية لموقع مدرج 360 للانتقال فوراً بين نتائج مباريات الأمس، مباريات اليوم مباشر، وجدول مباريات الغد.",
+        ),
+    ]
+
+    lead_html = (
+        f"متابعة شاملة لجدول <strong>مباريات اليوم مباشر</strong> <strong>{html.escape(date_str)}</strong> عبر مدرج 360، "
+        f"تشمل مواعيد ونتائج <strong>{len(match_list)} مواجهات</strong> (ماتش اليوم الساعة كام وتوقيت مقابلات اليوم بتوقيت القاهرة ومكة والمغرب) مع القنوات الناقلة والمفتوحة."
+    )
+    aeo_summary = (
+        f"يضم جدول <strong>مباريات اليوم مباشر {html.escape(date_str)}</strong> على مدرج 360 "
+        f"<strong>{len(match_list)}</strong> مواجهة، تتصدرها قمة <strong>{html.escape(top_home)}</strong> ضد "
+        f"<strong>{html.escape(top_away)}</strong> في <strong>{html.escape(top_comp)}</strong>."
     )
 
-    content = f"""<script type="application/ld+json">{schema_json}</script>
-{_HUB_CSS}
-<div class="m360-ucl-wrap">
-  <section class="m360-ucl-hero">
-    <span class="m360-ucl-kicker">دليل مباريات اليوم • {html.escape(date_str)}</span>
-    <h2>{html.escape(title)}</h2>
-    <p>تغطية شاملة لجدول مباريات اليوم <strong>{html.escape(date_str)}</strong> عبر مدرج 360، تشمل <strong>{len(match_list)} مواجهات</strong> في أبرز البطولات العالمية والعربية مع المواعيد والقنوات الناقلة وتحديثات النتائج.</p>
-    <div style="margin-top:12px;"><img src="{html.escape(blog_url.rstrip('/') + '/favicon.ico', quote=True)}" width="1200" height="675" alt="{html.escape(title, quote=True)}" style="display:none;"/></div>
-  </section>
+    table_html = (
+        '<div class="m360-table-wrap"><table class="m360-table">'
+        '<thead><tr><th>المباراة</th><th>البطولة</th><th>التوقيت</th><th>القناة الناقلة</th><th>التغطية</th></tr></thead>'
+        f'<tbody>{"".join(rows_html)}</tbody></table></div>'
+    )
+    analysis_html = (
+        f"<p>تتجه أنظار الجماهير اليوم نحو قمة <strong>{html.escape(top_home)}</strong> ضد "
+        f"<strong>{html.escape(top_away)}</strong> في منافسات <strong>{html.escape(top_comp)}</strong>، "
+        "حيث يسعى كل فريق لحسم النقاط الثلاث وتعزيز موقعه في جدول الترتيب، كما يمكنكم متابعة جدول مباريات الغد ونتائج مباريات الأمس عبر مبدل الأيام في الصفحة الرئيسية لمدرج 360.</p>"
+    )
 
-  <h2 class="m360-ucl-sec-title">بطاقات مواجهات اليوم</h2>
-  <div class="m360-ucl-grid">
-    {"".join(cards_html)}
-  </div>
+    body_blocks = [
+        render_breadcrumb(breadcrumbs),
+        render_editorial_hero(
+            kicker=f"دليل مباريات اليوم • {date_str}",
+            title=title,
+            lead_html=lead_html,
+            published_iso=published_iso,
+            meta_note=f"{len(match_list)} مباريات",
+        ),
+        render_aeo_answer_box(aeo_summary, label="📌 ملخص جدول اليوم"),
+        render_ad_slot("post-top", ads_enabled=show_ads),
+        render_editorial_section("بطاقات مواجهات اليوم", f'<div class="m360-grid">{"".join(cards_html)}</div>'),
+        render_ad_slot("post-mid", ads_enabled=show_ads),
+        render_editorial_section(f"الجدول السريع لمباريات اليوم ({len(match_list)} مباريات)", table_html),
+        render_editorial_section("قراءة سريعة لأبرز مواجهات اليوم", analysis_html),
+        render_faq_accordion(faqs, heading="❓ الأسئلة الشائعة حول مباريات اليوم"),
+        render_ad_slot("post-bottom", ads_enabled=show_ads),
+    ]
 
-  <h2 class="m360-ucl-sec-title">الجدول السريع لمباريات اليوم ({len(match_list)} مباريات)</h2>
-  <div class="m360-ucl-table-wrap">
-    <table class="m360-ucl-table">
-      <thead><tr><th>المباراة</th><th>البطولة</th><th>التوقيت</th><th>القناة الناقلة</th><th>التغطية</th></tr></thead>
-      <tbody>{"".join(rows_html)}</tbody>
-    </table>
-  </div>
-
-  <h3 class="m360-ucl-sec-title">قراءة سريعة لأبرز مواجهات اليوم</h3>
-  <p style="color:#CBD5E1;">تتجه أنظار الجماهير اليوم نحو قمة <strong>{html.escape(top_home)}</strong> ضد <strong>{html.escape(top_away)}</strong> في منافسات <strong>{html.escape(top_comp)}</strong>، حيث يسعى كل فريق لحسم النقاط الثلاث وتعزيز موقعه في جدول الترتيب وسط متابعة جماهيرية واسعة عبر مدرج 360.</p>
-
-  <h3 class="m360-ucl-sec-title">الأسئلة الشائعة حول مباريات اليوم</h3>
-  {faq_blocks}
-</div>"""
-
+    content = wrap_editorial_post(schema_json=schema_json, body_blocks=body_blocks, include_scoped_css=True)
     content = inject_internal_links(
         content,
         inventory=inventory,

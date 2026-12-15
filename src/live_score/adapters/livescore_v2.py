@@ -1178,6 +1178,36 @@ class EspnSoccerClient(LiveScoreV2Client):
     def _detail_payload(self, league_slug: str, event_id: str) -> dict[str, Any]:
         return self._get_json(f"/{league_slug}/summary", {"event": event_id})
 
+    def fetch_top_scorers(self, league_slug: str, *, limit: int = 10) -> list[dict[str, Any]]:
+        """Fetch league top goal scorers from ESPN public statistics endpoint, returning [] on error."""
+        url = f"https://site.web.api.espn.com/apis/site/v2/sports/soccer/{league_slug}/statistics"
+        try:
+            resp = self.session.get(url, timeout=self.timeout)
+            if getattr(resp, "status_code", 0) >= 400:
+                return []
+            payload = resp.json() if hasattr(resp, "json") else {}
+        except Exception:
+            return []
+        stats = payload.get("stats") if isinstance(payload, dict) else None
+        if not isinstance(stats, list):
+            return []
+        goals_cat = next(
+            (s for s in stats if isinstance(s, dict) and s.get("name") == "goalsLeaders"),
+            None,
+        )
+        if not isinstance(goals_cat, dict):
+            return []
+        out: list[dict[str, Any]] = []
+        for idx, item in enumerate((goals_cat.get("leaders") or [])[:limit], start=1):
+            if not isinstance(item, dict):
+                continue
+            athlete = item.get("athlete") if isinstance(item.get("athlete"), dict) else {}
+            name = str(athlete.get("displayName") or athlete.get("shortName") or "").strip()
+            val = str(item.get("displayValue") or item.get("value") or "").strip()
+            if name:
+                out.append({"rank": idx, "player": name, "value": val})
+        return out
+
 
 __all__ = [
     "DEFAULT_BASE_URL",

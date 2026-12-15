@@ -87,6 +87,7 @@ def run_standings_publisher(
     soft_fail: bool = False,
     now: datetime | None = None,
     fetch_standings_fn: Callable[[str, int], list[dict[str, Any]]] | None = None,
+    fetch_scorers_fn: Callable[[str], list[dict[str, Any]]] | None = None,
     blogger_publish_fn: Callable[..., bool | None] | None = None,
     render_png_fn: Callable[[str, Path], Path] | None = None,
     fb_publish_fn: Callable[..., dict[str, Any]] | None = None,
@@ -108,6 +109,7 @@ def run_standings_publisher(
 
     if fetch_standings_fn is not None:
         fetcher = fetch_standings_fn
+        scorers_fetcher = fetch_scorers_fn or (lambda _slug: [])
     else:
         adapter = EspnSoccerClient()
 
@@ -116,6 +118,8 @@ def run_standings_publisher(
             if not rows and s > 2020:
                 rows = adapter.fetch_standings(slug, s - 1)
             return rows
+
+        scorers_fetcher = fetch_scorers_fn or getattr(adapter, "fetch_top_scorers", None) or (lambda _slug: [])
 
     pub_fn = blogger_publish_fn or publish_article_via_blogger_api
     png_renderer = render_png_fn or render_poster_png
@@ -141,12 +145,18 @@ def run_standings_publisher(
         if not rows:
             continue
 
+        try:
+            scorers = scorers_fetcher(league_slug)
+        except Exception:
+            scorers = []
+
         art = generate_standings_article(
             league_slug=league_slug,
             league_ar=league_ar,
             rows=rows,
             season=target_season,
             inventory=inventory,
+            top_scorers=scorers,
         )
         existing = leagues_map.get(league_slug) if isinstance(leagues_map.get(league_slug), Mapping) else None
         blogger_unchanged = bool(existing and existing.get("standings_hash") == art["standings_hash"])

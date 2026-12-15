@@ -6,6 +6,7 @@ from __future__ import annotations
 import json
 import os
 import re
+from datetime import datetime, timezone
 from typing import Any, Callable, Mapping
 
 import requests
@@ -38,10 +39,15 @@ def resolve_free_llm_provider(env_vars: Mapping[str, str] | None = None) -> tupl
     return providers[0] if providers else None
 
 
-def _build_rewrite_prompt(item: Mapping[str, Any]) -> str:
+def _build_rewrite_prompt(item: Mapping[str, Any], *, current_year: int | None = None) -> str:
+    yr = current_year or datetime.now(timezone.utc).year
     return (
         "أنت محرر رياضي محترف في موقع مدرج 360. أعد صياغة الخبر الرياضي التالي إلى مقال عربي أصلي احترافي "
         "بأسلوب صحفي جذاب متوافق مع Google Discover وSEO، دون نسخ حرفي أو ترجمة آلية ركيكة.\n"
+        f"- السنة الحالية هي {yr}: التزم بالسنة الحالية ولا تذكر سنوات قديمة مثل {yr - 2} أو {yr - 1} كأنها الحاضر.\n"
+        "- استخدم عند وجود سند حقيقي في الخبر صيغ Google Discover القوية (مثل: رسمياً، مفاجأة، قرار حاسم، تشكيل، موعد) مع تجنب العناوين المضللة.\n"
+        "- التزم بالأسماء العربية الدقيقة للأندية والنجوم والبطولات (مثل: ريال مدريد، برشلونة، ليفربول، الأهلي، الزمالك، الهلال، النصر، محمد صلاح، كريستيانو رونالدو، عمر مرموش، كيليان مبابي، دوري أبطال أوروبا، دوري روشن، الدوري المصري، كأس العالم 2026).\n"
+        "- يُمنع منعاً باتاً استخدام عبارات البث المقرصن أو أسماء مواقع البث (مثل: بث مباشر مجاني، يلا شوت، كورة لايف، بدون تقطيع).\n"
         f"- العنوان الأصلي: {item.get('title', '')}\n"
         f"- الملخص: {item.get('summary', '')}\n"
         f"- التصنيف: {item.get('category', 'general')}\n"
@@ -55,6 +61,16 @@ def _build_rewrite_prompt(item: Mapping[str, Any]) -> str:
         '"entities": ["النادي", "اللاعب", "البطولة"], '
         '"keywords": ["كلمة مفتاحية 1", "كلمة مفتاحية 2"]}'
     )
+
+
+def _has_stale_year_hallucination(parsed: Mapping[str, Any], item: Mapping[str, Any], *, current_year: int) -> bool:
+    """Return True if LLM output injects stale years (e.g. 2024/2025) not present in the source item."""
+    source_blob = f"{item.get('title', '')} {item.get('summary', '')}"
+    title_and_lead = f"{parsed.get('title', '')} {parsed.get('lead', '')}"
+    for stale_yr in (str(current_year - 2), str(current_year - 1)):
+        if stale_yr in title_and_lead and stale_yr not in source_blob:
+            return True
+    return False
 
 
 def _extract_json_object(raw_text: str) -> dict[str, Any] | None:
@@ -145,7 +161,8 @@ def rewrite_news_to_arabic(
         return None
 
     poster = post_fn or requests.post
-    prompt = _build_rewrite_prompt(item)
+    current_year = datetime.now(timezone.utc).year
+    prompt = _build_rewrite_prompt(item, current_year=current_year)
 
     for provider, creds in providers:
         try:
@@ -154,6 +171,8 @@ def rewrite_news_to_arabic(
             continue
         parsed = _extract_json_object(raw_text)
         if not parsed or not parsed.get("title"):
+            continue
+        if _has_stale_year_hallucination(parsed, item, current_year=current_year):
             continue
         return {
             "title": str(parsed["title"]).strip(),

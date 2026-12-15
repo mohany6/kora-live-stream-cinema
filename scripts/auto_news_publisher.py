@@ -20,6 +20,19 @@ if str(SRC) not in sys.path:
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from live_score.domain.blogger_post_layout import (
+    DEFAULT_BLOG_URL,
+    build_article_json_ld,
+    is_blogger_ads_enabled,
+    render_ad_slot,
+    render_aeo_answer_box,
+    render_breadcrumb,
+    render_editorial_hero,
+    render_editorial_section,
+    render_faq_accordion,
+    resolve_discover_image,
+    wrap_editorial_post,
+)
 from live_score.domain.facebook_poster import build_breaking_news_poster_html, render_poster_png
 from live_score.domain.facebook_seo import build_utm_url, enforce_post_pacing, optimize_facebook_caption, score_facebook_seo
 from live_score.domain.news_aggregator import fetch_rss_feeds, select_top_news_candidates
@@ -34,8 +47,7 @@ from scripts.auto_blogger_publisher import _get_setting, load_env_vars, publish_
 from scripts.auto_facebook_publisher import FB_ASSETS_DIR, FB_CACHE_PATH, load_fb_cache, publish_photo_with_first_comment, save_fb_cache
 
 NEWS_CACHE_PATH = ROOT / "data" / "published_news.json"
-DEFAULT_BLOG_URL = "https://modaraj360.blogspot.com"
-MAX_DAILY_NEWS = 5
+MAX_DAILY_NEWS = max(1, int(os.environ.get("MAX_DAILY_NEWS", "2") or "2"))
 
 
 def load_news_cache(path: Path = NEWS_CACHE_PATH) -> dict[str, Any]:
@@ -77,73 +89,79 @@ def render_news_article_html(
     published_iso: str,
     hero_image_url: str = "",
     inventory: Sequence[Mapping[str, Any]] = (),
+    ads_enabled: bool | None = None,
 ) -> str:
-    """Render an Arabic breaking-news Blogger post with NewsArticle + FAQPage JSON-LD."""
+    """Render an Arabic breaking-news Blogger post with unified editorial layout and 2026 JSON-LD."""
+    show_ads = is_blogger_ads_enabled(ads_enabled)
     title = str(article.get("title") or "").strip()
     lead = str(article.get("lead") or "").strip()
+    category = str(article.get("category") or "أخبار الكرة").strip()
     source_name = str(article.get("source_name") or "وكالات رياضية").strip()
     source_url = str(article.get("source_url") or "").strip()
-    img = (hero_image_url or str(article.get("image_url") or "") or f"{DEFAULT_BLOG_URL}/favicon.ico").strip()
+    img = resolve_discover_image(hero_image_url or str(article.get("image_url") or ""))
+    slug = str(article.get("slug") or "").strip()
+    article_url = (
+        f"{DEFAULT_BLOG_URL}/{published_iso[:4]}/{published_iso[5:7]}/{slug}.html"
+        if slug
+        else DEFAULT_BLOG_URL
+    )
 
-    faqs = [f for f in (article.get("faqs") or []) if isinstance(f, Mapping) and f.get("q") and f.get("a")]
-    graph: list[dict[str, Any]] = [
-        {
-            "@type": "NewsArticle",
-            "headline": title,
-            "datePublished": published_iso,
-            "dateModified": published_iso,
-            "inLanguage": "ar",
-            "image": [img],
-            "author": {"@type": "Organization", "name": "مدرج 360"},
-            "publisher": {"@type": "Organization", "name": "مدرج 360", "url": DEFAULT_BLOG_URL},
-        }
+    faqs = [
+        (str(f["q"]), str(f["a"]))
+        for f in (article.get("faqs") or [])
+        if isinstance(f, Mapping) and f.get("q") and f.get("a")
     ]
-    if faqs:
-        graph.append(
-            {
-                "@type": "FAQPage",
-                "mainEntity": [
-                    {
-                        "@type": "Question",
-                        "name": str(f["q"]),
-                        "acceptedAnswer": {"@type": "Answer", "text": str(f["a"])},
-                    }
-                    for f in faqs
-                ],
-            }
-        )
+    breadcrumbs = [
+        ("الرئيسية", DEFAULT_BLOG_URL),
+        ("أخبار الكرة", f"{DEFAULT_BLOG_URL}/search/label/أخبار%20الكرة"),
+        (title[:60], article_url),
+    ]
+    schema_json = build_article_json_ld(
+        headline=title,
+        description=lead or title,
+        url=article_url,
+        published_iso=published_iso,
+        modified_iso=published_iso,
+        image_url=img,
+        breadcrumb_items=breadcrumbs,
+        blog_url=DEFAULT_BLOG_URL,
+    )
 
-    schema_json = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False).replace("</", "<\\/")
-    sections_html = "\n".join(
-        f'  <h2 style="color:#0f172a;font-size:20px;margin:22px 0 10px;">{html.escape(str(sec.get("heading") or ""))}</h2>\n'
-        f'  <p style="font-size:16px;line-height:1.9;color:#1e293b;">{html.escape(str(sec.get("body") or ""))}</p>'
-        for sec in (article.get("sections") or [])
-        if isinstance(sec, Mapping)
-    )
-    faq_html = "\n".join(
-        f'  <details style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:12px;margin-bottom:10px;" open>'
-        f'<summary style="font-weight:800;cursor:pointer;">{html.escape(str(f["q"]))}</summary>'
-        f'<p style="margin:8px 0 0;color:#334155;">{html.escape(str(f["a"]))}</p></details>'
-        for f in faqs
-    )
     source_link_html = (
-        f'<a href="{html.escape(source_url, quote=True)}" target="_blank" rel="nofollow noopener">{html.escape(source_name)}</a>'
+        f'<a href="{html.escape(source_url, quote=True)}" target="_blank" rel="nofollow noopener" '
+        f'style="color:var(--m360-link);">{html.escape(source_name)}</a>'
         if source_url
         else html.escape(source_name)
     )
+    sections_blocks = [
+        render_editorial_section(
+            str(sec.get("heading") or "تفاصيل الخبر"),
+            f"<p>{html.escape(str(sec.get('body') or ''))}</p>",
+        )
+        for sec in (article.get("sections") or [])
+        if isinstance(sec, Mapping)
+    ]
 
-    body = (
-        f'<script type="application/ld+json">{schema_json}</script>\n'
-        f'<article dir="rtl" style="font-family:Cairo,Tahoma,sans-serif;line-height:1.85;color:#0f172a;">\n'
-        f'  <div style="margin-bottom:18px;"><img src="{html.escape(img, quote=True)}" alt="{html.escape(title, quote=True)}" '
-        f'width="1200" height="675" style="width:100%;height:auto;border-radius:14px;object-fit:cover;"/></div>\n'
-        f'  <p style="font-size:17px;font-weight:700;color:#0f172a;">{html.escape(lead)}</p>\n'
-        f'  <p style="font-size:13px;color:#64748b;">المصدر: {source_link_html}</p>\n'
-        f"{sections_html}\n"
-        f'  <h3 style="margin:24px 0 12px;font-size:18px;color:#0f172a;">الأسئلة الشائعة</h3>\n'
-        f"{faq_html}\n"
-        f"</article>"
-    )
+    body_blocks: list[str] = [
+        render_breadcrumb(breadcrumbs),
+        render_editorial_hero(
+            kicker=f"أخبار الكرة • {category}",
+            title=title,
+            lead_html=f"{html.escape(lead)}<br/><span style='font-size:12px;color:var(--m360-muted);'>المصدر: {source_link_html}</span>",
+            image_url=img,
+            published_iso=published_iso,
+            meta_note=source_name,
+        ),
+        render_aeo_answer_box(html.escape(lead), label="📌 خلاصة الخبر"),
+        render_ad_slot("post-top", ads_enabled=show_ads),
+        *sections_blocks[:1],
+        render_ad_slot("post-mid", ads_enabled=show_ads),
+        *sections_blocks[1:],
+        render_faq_accordion(faqs),
+        render_ad_slot("post-bottom", ads_enabled=show_ads),
+    ]
+
+    body = wrap_editorial_post(schema_json=schema_json, body_blocks=body_blocks, include_scoped_css=True)
     return inject_internal_links(
         body,
         inventory=inventory,

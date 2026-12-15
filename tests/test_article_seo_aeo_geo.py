@@ -39,14 +39,14 @@ def test_pre_match_article_has_aeo_box_question_h2s_faq_and_inpost_ad_mount():
         {"title": "مباراة الاتحاد والأهلي", "url": "https://kora-live-to.blogspot.com/2026/12/ittihad.html"},
     ]
 
-    art = generate_blogger_article(match, stage="pre_match", related_matches=related)
+    art = generate_blogger_article(match, stage="pre_match", related_matches=related, ads_enabled=True)
     body = art["content"]
 
     assert 'class="aeo-answer-box"' in body
     assert "التشكيلة الرسمية" in body
     assert "متى موعد مباراة الهلال والنصر" in body
     assert "ما هي القنوات الناقلة لمباراة الهلال والنصر" in body
-    assert 'class="kora-inpost-ad-mid"' in body
+    assert "m360-ad-slot--post-mid" in body
     assert "مباراة الاتحاد والأهلي" in body
     assert "https://kora-live-to.blogspot.com/2026/12/ittihad.html" in body
     assert "<details" in body
@@ -69,7 +69,8 @@ def test_unified_graph_json_ld_contains_newsarticle_sportsevent_faq_and_breadcru
 
     assert "@graph" in ld
     types = {node.get("@type") for node in ld["@graph"] if isinstance(node, dict)}
-    assert {"NewsArticle", "SportsEvent", "FAQPage", "BreadcrumbList"}.issubset(types)
+    assert {"NewsArticle", "SportsEvent", "BreadcrumbList"}.issubset(types)
+    assert "FAQPage" not in types
 
     news = next(n for n in ld["@graph"] if n.get("@type") == "NewsArticle")
     assert "speakable" in news
@@ -117,7 +118,7 @@ def test_json_ld_graph_injection_safety_with_special_arabic_html_and_quotes():
         assert sport["location"]["name"] == evil_venue
 
 
-def test_faq_json_ld_matches_visible_details_summary_1_to_1_for_both_stages():
+def test_faq_visible_details_summary_renders_for_both_stages():
     import html as html_mod
     from src.live_score.domain.article_generator import generate_blogger_article
 
@@ -137,12 +138,6 @@ def test_faq_json_ld_matches_visible_details_summary_1_to_1_for_both_stages():
     for stage in ("pre_match", "post_match"):
         art = generate_blogger_article(match, stage=stage)
         body = art["content"]
-        ld = _extract_json_ld(body)
-
-        faq_node = next(n for n in ld["@graph"] if n.get("@type") == "FAQPage")
-        ld_questions = [item["name"] for item in faq_node["mainEntity"]]
-        ld_answers = [item["acceptedAnswer"]["text"] for item in faq_node["mainEntity"]]
-
         visible_summaries = [
             html_mod.unescape(q)
             for q in re.findall(r"<details[^>]*>\s*<summary[^>]*>(.*?)</summary>", body, re.S)
@@ -152,9 +147,8 @@ def test_faq_json_ld_matches_visible_details_summary_1_to_1_for_both_stages():
             for a in re.findall(r"<details[^>]*>\s*<summary[^>]*>.*?</summary>\s*<p[^>]*>(.*?)</p>", body, re.S)
         ]
 
-        assert len(ld_questions) >= 2
-        assert visible_summaries == ld_questions, f"FAQ questions mismatch in {stage}"
-        assert visible_answers == ld_answers, f"FAQ answers mismatch in {stage}"
+        assert len(visible_summaries) >= 2
+        assert len(visible_answers) == len(visible_summaries)
 
 
 def test_post_match_contains_aeo_box_inpost_ad_faq_details_and_related_matches():
@@ -178,20 +172,20 @@ def test_post_match_contains_aeo_box_inpost_ad_faq_details_and_related_matches()
         {"title": "ملخص مباراة ليفربول وأرسنال", "url": "https://kora-live-to.blogspot.com/2026/12/lfc.html"},
     ]
 
-    art = generate_blogger_article(match, stage="post_match", related_matches=related)
+    art = generate_blogger_article(match, stage="post_match", related_matches=related, ads_enabled=True)
     body = art["content"]
 
     assert 'class="aeo-answer-box"' in body
-    assert 'class="kora-inpost-ad-mid"' in body
+    assert "m360-ad-slot--post-mid" in body
     assert "<details" in body
-    assert 'class="kora-related-matches"' in body
+    assert 'class="m360-related"' in body
     assert "ملخص مباراة أتلتيكو مدريد وإشبيلية" in body
     assert "https://kora-live-to.blogspot.com/2026/12/atleti.html" in body
     assert "ملخص مباراة ليفربول وأرسنال" in body
 
     ld = _extract_json_ld(body)
     types = {node.get("@type") for node in ld["@graph"] if isinstance(node, dict)}
-    assert {"NewsArticle", "SportsEvent", "FAQPage", "BreadcrumbList", "VideoObject"}.issubset(types)
+    assert {"NewsArticle", "SportsEvent", "BreadcrumbList", "VideoObject"}.issubset(types)
 
 
 def test_lineups_confirmed_false_does_not_claim_official_lineups_without_starters():
@@ -209,7 +203,7 @@ def test_lineups_confirmed_false_does_not_claim_official_lineups_without_starter
     }
 
     art = generate_blogger_article(match, stage="pre_match")
-    hero_m = re.search(r'<div class="kora-hero-scoreboard"[^>]*>.*?(?=<section class="aeo-answer-box")', art["content"], re.S)
+    hero_m = re.search(r'<header class="m360-hero-card"[^>]*>.*?(?=<section class="aeo-answer-box")', art["content"], re.S)
     assert hero_m is not None
     assert "تم تحديث التشكيلة الرسمية" not in hero_m.group(0)
     assert "✅ تم تحديث التشكيلة الرسمية" not in art["content"]
@@ -236,7 +230,7 @@ def test_lineups_confirmed_false_explicit_is_not_overridden_by_predicted_11_line
     }
 
     art = generate_blogger_article(match, stage="pre_match")
-    hero_m = re.search(r'<div class="kora-hero-scoreboard"[^>]*>.*?(?=<section class="aeo-answer-box")', art["content"], re.S)
+    hero_m = re.search(r'<header class="m360-hero-card"[^>]*>.*?(?=<section class="aeo-answer-box")', art["content"], re.S)
     assert hero_m is not None
     assert "تم تحديث التشكيلة الرسمية" not in hero_m.group(0)
     assert "✅ تم تحديث التشكيلة الرسمية" not in art["content"]

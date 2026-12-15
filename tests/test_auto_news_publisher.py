@@ -50,7 +50,9 @@ def test_render_news_article_html_includes_newsarticle_and_faq_jsonld() -> None:
         inventory=[],
     )
     assert '"NewsArticle"' in html_out
-    assert '"FAQPage"' in html_out
+    assert '"BreadcrumbList"' in html_out
+    assert '"FAQPage"' not in html_out
+    assert "<details" in html_out
     assert "1200" in html_out
     assert "ESPN" in html_out
 

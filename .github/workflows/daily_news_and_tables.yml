@@ -52,6 +52,8 @@ jobs:
           BLOGGER_ACCESS_TOKEN: ${{ secrets.BLOGGER_ACCESS_TOKEN }}
           LIVE_SCORE_API_URL: ${{ secrets.LIVE_SCORE_API_URL }}
           LIVE_SCORE_LEAGUES: ${{ secrets.LIVE_SCORE_LEAGUES }}
+          BLOGGER_ADS_ENABLED: "false"
+          BING_WEBMASTER_API_KEY: ${{ secrets.BING_WEBMASTER_API_KEY }}
         run: python scripts/auto_matchday_hub.py --soft-fail
 
       - name: Publish Breaking Football News (RSS -> Arabic Rewrite -> Blogger & FB)
@@ -71,6 +73,9 @@ jobs:
           BLOGGER_ACCESS_TOKEN: ${{ secrets.BLOGGER_ACCESS_TOKEN }}
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           FB_PAGE_ACCESS_TOKEN: ${{ secrets.FB_PAGE_ACCESS_TOKEN }}
+          BLOGGER_ADS_ENABLED: "false"
+          MAX_DAILY_NEWS: "2"
+          BING_WEBMASTER_API_KEY: ${{ secrets.BING_WEBMASTER_API_KEY }}
         run: python scripts/auto_news_publisher.py --soft-fail
 
       - name: Update Evergreen League Standings Tables & FB Posters
@@ -85,6 +90,7 @@ jobs:
           BLOGGER_ACCESS_TOKEN: ${{ secrets.BLOGGER_ACCESS_TOKEN }}
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           FB_PAGE_ACCESS_TOKEN: ${{ secrets.FB_PAGE_ACCESS_TOKEN }}
+          BLOGGER_ADS_ENABLED: "false"
         run: python scripts/auto_standings_publisher.py --soft-fail
 
       - name: Publish 3D-Pitch Official Starting Lineups to Facebook

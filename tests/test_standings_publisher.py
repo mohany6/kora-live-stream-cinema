@@ -27,9 +27,20 @@ def _sample_rows() -> list[dict[str, Any]]:
     ]
 
 
-def test_priority_leagues_contains_eight_core_leagues() -> None:
+def test_priority_leagues_contains_ten_verified_leagues() -> None:
     slugs = [slug for slug, _ in PRIORITY_LEAGUES]
-    assert slugs == ["eng.1", "esp.1", "uefa.champions", "ksa.1", "ita.1", "ger.1", "fra.1", "tur.1"]
+    assert slugs == [
+        "eng.1",
+        "esp.1",
+        "uefa.champions",
+        "ksa.1",
+        "ita.1",
+        "ger.1",
+        "fra.1",
+        "tur.1",
+        "caf.champions",
+        "afc.champions",
+    ]
 
 
 def test_generate_standings_article_has_rtl_table_zone_legend_and_jsonld() -> None:
@@ -47,7 +58,8 @@ def test_generate_standings_article_has_rtl_table_zone_legend_and_jsonld() -> No
     assert m is not None
     ld = json.loads(m.group(1))
     types = {node["@type"] for node in ld["@graph"]}
-    assert {"WebPage", "FAQPage"} <= types
+    assert {"NewsArticle", "WebPage", "BreadcrumbList"} <= types
+    assert "<details" in art["content"]
 
 
 def test_build_standings_poster_html_has_4_5_dimensions_and_rows() -> None:

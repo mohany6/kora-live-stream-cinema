@@ -9,6 +9,15 @@ import re
 from pathlib import Path
 from typing import Any, Mapping, Sequence
 
+from live_score.domain.blogger_post_layout import render_related_articles_box
+
+_LEAKED_AD_DOMAINS = (
+    "budgetezy.org",
+    "asiafilm.org",
+    "czernik.org",
+    "capitalhospitals.org",
+)
+
 ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_DATA_DIR = ROOT / "data"
 DEFAULT_SEO_FEEDBACK_PATH = DEFAULT_DATA_DIR / "seo_feedback.json"
@@ -168,23 +177,8 @@ def inject_internal_links(
 
     scored_candidates.sort(key=lambda pair: pair[0], reverse=True)
     chosen = [item for _, item in scored_candidates[:max_links]]
-
-    items_html = "\n".join(
-        f'      <li style="margin-bottom: 6px;"><a href="{html.escape(str(item["url"]), quote=True)}" '
-        f'style="color: #0ea5e9; font-weight: 700; text-decoration: none;">'
-        f'🔗 {html.escape(str(item["title"]))}</a></li>'
-        for item in chosen
-    )
-    block = (
-        '\n<div class="m360-internal-links" style="background: #f8fafc; border: 1px solid #e2e8f0; '
-        'border-right: 4px solid #10b981; border-radius: 10px; padding: 16px; margin: 22px 0;">\n'
-        '  <h3 style="margin: 0 0 10px 0; font-size: 16px; color: #0f172a;">📌 روابط ذات صلة على مدرج 360</h3>\n'
-        '  <ul style="margin: 0; padding-right: 18px; list-style: disc;">\n'
-        f"{items_html}\n"
-        "  </ul>\n"
-        "</div>\n"
-    )
-    return html_content + block
+    block = render_related_articles_box(chosen)
+    return f"{html_content}\n{block}" if block else html_content
 
 
 def _validate_json_ld(html_content: str) -> tuple[bool, list[str]]:
@@ -242,9 +236,16 @@ def score_article_seo(
     breakdown["json_ld"] = 20 if ld_ok else 0  # max 20
 
     has_img = bool(_IMG_RE.search(html_content))
+    has_favicon_img = "favicon.ico" in html_content.lower()
+    if has_favicon_img:
+        critical_failures.append("favicon_hero_image")
     has_1200 = ("1200" in html_content) or ("max-image-preview" in html_content) or has_img
-    img_pts = 15 if (has_img and has_1200) else (8 if has_img else 0)
+    img_pts = 15 if (has_img and has_1200 and not has_favicon_img) else (8 if has_img else 0)
     breakdown["discover_image"] = img_pts  # max 15
+
+    lower_html = html_content.lower()
+    if any(dom in lower_html for dom in _LEAKED_AD_DOMAINS):
+        critical_failures.append("leaked_ad_domain")
 
     headings_count = len(_H2_RE.findall(html_content))
     breakdown["headings"] = 10 if headings_count >= 2 else (5 if headings_count == 1 else 0)  # max 10

@@ -50,9 +50,14 @@ def test_generate_blogger_article_pre_match_full_details():
 
     assert (
         article["title"]
-        == "موعد مباراة ريال مدريد وبرشلونة اليوم في الدوري الإسباني والقنوات الناقلة والتشكيل | مدرج 360"
+        == "مباراة ريال مدريد ضد برشلونة مباشر اليوم — الموعد والقنوات الناقلة والتشكيل | مدرج 360"
     )
-    assert article["labels"] == ["بث مباشر", "الدوري الإسباني", "مباريات اليوم"]
+    assert article["labels"] == [
+        "مباريات اليوم مباشر",
+        "الدوري الإسباني",
+        "مباريات اليوم",
+        "نتائج المباريات",
+    ]
 
     content = article["content"]
     assert '"@type": "SportsEvent"' in content
@@ -114,9 +119,9 @@ def test_generate_blogger_article_post_match_with_video_embed_timeline_and_poll(
 
     assert (
         article["title"]
-        == "أهداف وملخص مباراة ريال مدريد (3 - 1) برشلونة في الدوري الإسباني وتفاصيل القمة"
+        == "نتيجة وملخص وأهداف مباراة ريال مدريد ضد برشلونة (3 - 1) اليوم في الدوري الإسباني"
     )
-    assert article["labels"] == ["أهداف وملخصات", "أهداف اليوم", "الدوري الإسباني"]
+    assert article["labels"] == ["ملخص وأهداف", "نتائج المباريات", "أهداف اليوم", "الدوري الإسباني"]
 
     content = article["content"]
     # 16:9 responsive highlight iframe with sandbox and no-referrer
@@ -272,8 +277,9 @@ def test_get_top_trending_matches_strictly_caps_to_5_today(monkeypatch):
     ]
 
     monkeypatch.setattr(publisher, "create_catalog", lambda _now=None: _StubCatalog(details))
+    monkeypatch.setattr(publisher, "MAX_DAILY_MATCHES", 5)
 
-    # Even if caller passes limit=10, hard cap is 5 and only today's active/finished matches qualify
+    # Even if caller passes limit=10, hard cap is MAX_DAILY_MATCHES and only today's active/finished matches qualify
     top = publisher.get_top_trending_matches(limit=10, now=now)
     assert len(top) == 5
     returned_ids = {item["id"] for item in top}
@@ -300,6 +306,7 @@ def test_run_auto_publisher_deduplicates_across_cron_runs_and_transitions_stages
 
     catalog = _StubCatalog(details)
     monkeypatch.setattr(publisher, "create_catalog", lambda _now=None: catalog)
+    monkeypatch.setattr(publisher, "MAX_DAILY_MATCHES", 5)
     monkeypatch.setattr(
         publisher,
         "load_env_vars",
@@ -317,7 +324,7 @@ def test_run_auto_publisher_deduplicates_across_cron_runs_and_transitions_stages
     cache_path = tmp_path / "published_articles.json"
     out_dir = tmp_path / "daily_articles"
 
-    # Run 1: publishes top 5 pre_match articles
+    # Run 1: publishes top MAX_DAILY_MATCHES pre_match articles
     first_run = publisher.run_auto_publisher(
         limit=5,
         cache_path=cache_path,
@@ -326,11 +333,12 @@ def test_run_auto_publisher_deduplicates_across_cron_runs_and_transitions_stages
         now=now,
         open_browser=False,
     )
-    assert len(first_run) == 5
-    assert len(sent_emails) == 5
+    expected_cap = publisher.MAX_DAILY_MATCHES
+    assert len(first_run) == expected_cap
+    assert len(sent_emails) == expected_cap
     assert cache_path.exists()
 
-    # Run 2 (20 minutes later, same state): deduplication blocks all duplicates, including m6 due to daily cap 5
+    # Run 2 (20 minutes later, same state): deduplication blocks all duplicates
     second_run = publisher.run_auto_publisher(
         limit=5,
         cache_path=cache_path,
@@ -340,13 +348,23 @@ def test_run_auto_publisher_deduplicates_across_cron_runs_and_transitions_stages
         open_browser=False,
     )
     assert second_run == []
-    assert len(sent_emails) == 5
+    assert len(sent_emails) == expected_cap
 
-    # Transition m1 from SCHEDULED -> FINISHED
-    details[0] = _make_detail(
-        "m1", "ريال مدريد", "برشلونة", "الدوري الإسباني", now + timedelta(hours=1), MatchStatus.FINISHED, 3, 1
+    # Transition the first published match from SCHEDULED -> FINISHED
+    first_published_id = first_run[0]["match_id"]
+    idx = next(i for i, d in enumerate(details) if str(d.match.id) == first_published_id)
+    m_obj = details[idx].match
+    details[idx] = _make_detail(
+        first_published_id,
+        m_obj.home_team.name_ar,
+        m_obj.away_team.name_ar,
+        m_obj.league.name_ar,
+        now + timedelta(hours=1),
+        MatchStatus.FINISHED,
+        3,
+        1,
     )
-    catalog._map["m1"] = details[0]
+    catalog._map[first_published_id] = details[idx]
 
     # Run 3: publishes ONLY m1 post_match article; m2..m5 pre_match remain deduplicated; m6 still capped
     third_run = publisher.run_auto_publisher(
@@ -358,14 +376,15 @@ def test_run_auto_publisher_deduplicates_across_cron_runs_and_transitions_stages
         open_browser=False,
     )
     assert len(third_run) == 1
-    assert third_run[0]["match_id"] == "m1"
+    assert third_run[0]["match_id"] == first_published_id
     assert third_run[0]["stage"] == "post_match"
     assert len(sent_emails) == 6
-    assert "أهداف وملخص مباراة ريال مدريد (3 - 1) برشلونة" in sent_emails[-1][0]
+    assert "ملخص وأهداف مباراة" in sent_emails[-1][0]
+    assert "(3 - 1)" in sent_emails[-1][0]
 
     cached = json.loads(cache_path.read_text(encoding="utf-8"))
-    assert "m1:pre_match" in cached["articles"]
-    assert "m1:post_match" in cached["articles"]
+    assert f"{first_published_id}:pre_match" in cached["articles"]
+    assert f"{first_published_id}:post_match" in cached["articles"]
 
 
 def test_run_auto_publisher_does_not_cache_on_delivery_failure(tmp_path, monkeypatch):
@@ -834,7 +853,7 @@ def test_goals_coverage_liveblog_schema_and_post_upsert(monkeypatch):
     assert "صناعة: Koke" in art["content"]
     assert '"@type": "LiveBlogPosting"' in art["content"]
     assert '"liveBlogUpdate"' in art["content"]
-    assert "أهداف وملخص مباراة أتلتيكو مدريد (5 - 6) ريال بيتيس" in art["title"]
+    assert "نتيجة وملخص وأهداف مباراة أتلتيكو مدريد ضد ريال بيتيس (5 - 6)" in art["title"]
 
     monkeypatch.setattr(pub, "load_env_vars", lambda: {"BLOGGER_BLOG_ID": "blog1", "BLOGGER_ACCESS_TOKEN": "tok"})
     patch_resp = MagicMock()

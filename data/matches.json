@@ -2,7 +2,7 @@
   "date": "2026-12-18",
   "timezone": "Asia/Riyadh",
   "timezone_label_ar": "بتوقيت مكة المكرمة",
-  "updated_at": "2026-12-17T21:00:31.973418Z",
+  "updated_at": "2026-12-17T21:15:27.471551Z",
   "count": 63,
   "matches": [
     {
@@ -1571,15 +1571,15 @@
         "round": null,
         "logo_url": "https://a.espncdn.com/i/leaguelogos/soccer/500/20296.png"
       },
-      "status": "HALFTIME",
-      "status_label_ar": "استراحة",
+      "status": "IN_PLAY",
+      "status_label_ar": "مباشر الآن",
       "kickoff_time_utc": "2026-12-17T20:00:00Z",
       "kickoff_time_local": "23:00",
       "kickoff_date_local": "2026-12-17",
       "home_score": 0,
-      "away_score": 1,
-      "elapsed_time": 45,
-      "live_minute_label": "استراحة",
+      "away_score": 2,
+      "elapsed_time": 56,
+      "live_minute_label": "56'",
       "countdown_seconds": null,
       "competition_subtitle": "دوري المؤتمر الأوروبي",
       "is_admin_override": false,
@@ -1601,16 +1601,16 @@
         {
           "id": "alba_live_bein-sports-hd-3_2",
           "server_name": "سيرفر 2 - مشغل AlbaPlayer (احتياطي)",
-          "url": "https://26.shootinggames1.com/albaplayer/bein-sports-hd-3/",
+          "url": "https://27.shootinggames1.com/albaplayer/bein-sports-hd-3/",
           "type": "iframe",
           "is_active": true,
           "quality": "multi",
           "sandbox": "allow-forms allow-same-origin allow-scripts allow-presentation"
         },
         {
-          "id": "alba_bein-sports-hd-3_0",
-          "server_name": "سيرفر 1 - مشغل AlbaPlayer البديل",
-          "url": "https://27.shootinggames1.com/albaplayer/bein-sports-hd-3/",
+          "id": "alba_bein-sports-hd-3_1",
+          "server_name": "سيرفر 2 - مشغل AlbaPlayer (احتياطي)",
+          "url": "https://26.shootinggames1.com/albaplayer/bein-sports-hd-3/",
           "type": "iframe",
           "is_active": true,
           "quality": "multi",
@@ -1741,12 +1741,12 @@
           "grid_position": "2:3"
         },
         {
-          "id": "317453",
-          "name": "Rodrigo Huescas",
-          "number": 13,
-          "position": "DF",
+          "id": "363213",
+          "name": "Robert",
+          "number": 16,
+          "position": "MF",
           "is_starter": true,
-          "grid_position": "2:4"
+          "grid_position": "3:1"
         },
         {
           "id": "332428",
@@ -1754,7 +1754,7 @@
           "number": 36,
           "position": "MF",
           "is_starter": true,
-          "grid_position": "3:1"
+          "grid_position": "3:2"
         },
         {
           "id": "242850",
@@ -1762,31 +1762,31 @@
           "number": 21,
           "position": "MF",
           "is_starter": true,
-          "grid_position": "3:2"
+          "grid_position": "3:3"
         },
         {
-          "id": "363213",
-          "name": "Robert",
-          "number": 16,
+          "id": "317453",
+          "name": "Rodrigo Huescas",
+          "number": 13,
           "position": "MF",
           "is_starter": true,
-          "grid_position": "4:1"
+          "grid_position": "3:4"
         },
         {
           "id": "162484",
           "name": "Mohamed Elyounoussi",
           "number": 10,
-          "position": "MF",
+          "position": "FW",
           "is_starter": true,
-          "grid_position": "4:2"
+          "grid_position": "4:1"
         },
         {
           "id": "335450",
           "name": "Thapelo Maseko",
           "number": 12,
-          "position": "MF",
+          "position": "FW",
           "is_starter": true,
-          "grid_position": "4:3"
+          "grid_position": "4:2"
         },
         {
           "id": "411168",
@@ -1798,7 +1798,7 @@
         }
       ],
       "home_formation": "3-4-3",
-      "away_formation": "4-2-3-1",
+      "away_formation": "3-4-2-1",
       "events": [
         {
           "id": "56528645",
@@ -1831,28 +1831,36 @@
           "player_name": "Carlos Mora",
           "team_id": "8089",
           "description_ar": "بطاقة صفراء"
+        },
+        {
+          "id": "56537527",
+          "minute": 50,
+          "type": "goal",
+          "player_name": "Robert Silva",
+          "team_id": "909",
+          "description_ar": "هدف • صناعة William Clem"
         }
       ],
       "stats": [
         {
           "key": "possessionPct",
           "label_ar": "الاستحواذ",
-          "home": 46.7,
-          "away": 53.3,
+          "home": 50.3,
+          "away": 49.7,
           "unit": "%"
         },
         {
           "key": "totalShots",
           "label_ar": "التسديدات",
-          "home": 4.0,
-          "away": 6.0,
+          "home": 6.0,
+          "away": 7.0,
           "unit": ""
         },
         {
           "key": "shotsOnTarget",
           "label_ar": "على المرمى",
           "home": 0.0,
-          "away": 3.0,
+          "away": 4.0,
           "unit": ""
         },
         {
@@ -1865,8 +1873,8 @@
         {
           "key": "foulsCommitted",
           "label_ar": "الأخطاء",
-          "home": 7.0,
-          "away": 6.0,
+          "home": 8.0,
+          "away": 8.0,
           "unit": ""
         }
       ],
@@ -2362,15 +2370,15 @@
         "round": null,
         "logo_url": "https://a.espncdn.com/i/leaguelogos/soccer/500/20296.png"
       },
-      "status": "HALFTIME",
-      "status_label_ar": "استراحة",
+      "status": "IN_PLAY",
+      "status_label_ar": "مباشر الآن",
       "kickoff_time_utc": "2026-12-17T20:00:00Z",
       "kickoff_time_local": "23:00",
       "kickoff_date_local": "2026-12-17",
-      "home_score": 2,
+      "home_score": 3,
       "away_score": 2,
-      "elapsed_time": 45,
-      "live_minute_label": "استراحة",
+      "elapsed_time": 57,
+      "live_minute_label": "57'",
       "countdown_seconds": null,
       "competition_subtitle": "دوري المؤتمر الأوروبي",
       "is_admin_override": false,
@@ -2392,16 +2400,16 @@
         {
           "id": "alba_live_bein-sports-hd-4_2",
           "server_name": "سيرفر 2 - مشغل AlbaPlayer (احتياطي)",
-          "url": "https://26.shootinggames1.com/albaplayer/bein-sports-hd-4/",
+          "url": "https://27.shootinggames1.com/albaplayer/bein-sports-hd-4/",
           "type": "iframe",
           "is_active": true,
           "quality": "multi",
           "sandbox": "allow-forms allow-same-origin allow-scripts allow-presentation"
         },
         {
-          "id": "alba_bein-sports-hd-4_0",
-          "server_name": "سيرفر 1 - مشغل AlbaPlayer البديل",
-          "url": "https://27.shootinggames1.com/albaplayer/bein-sports-hd-4/",
+          "id": "alba_bein-sports-hd-4_1",
+          "server_name": "سيرفر 2 - مشغل AlbaPlayer (احتياطي)",
+          "url": "https://26.shootinggames1.com/albaplayer/bein-sports-hd-4/",
           "type": "iframe",
           "is_active": true,
           "quality": "multi",
@@ -2638,27 +2646,59 @@
           "player_name": "Diogo Travassos",
           "team_id": "2994",
           "description_ar": "بطاقة صفراء"
+        },
+        {
+          "id": "56536020",
+          "minute": 45,
+          "type": "substitution",
+          "player_name": "Gabriel Silva",
+          "team_id": "2994",
+          "description_ar": "تبديل • خروج Gabri Martínez"
+        },
+        {
+          "id": "56536063",
+          "minute": 45,
+          "type": "substitution",
+          "player_name": "Adrian Bajrami",
+          "team_id": "2994",
+          "description_ar": "تبديل • خروج Bright Arrey-Mbi"
+        },
+        {
+          "id": "56538179",
+          "minute": 54,
+          "type": "goal",
+          "player_name": "Gabriel Silva",
+          "team_id": "2994",
+          "description_ar": "هدف • صناعة Víctor Gómez"
+        },
+        {
+          "id": "56538929",
+          "minute": 55,
+          "type": "substitution",
+          "player_name": "Altin Kryeziu",
+          "team_id": "21943",
+          "description_ar": "تبديل • خروج Albano Aleksi"
         }
       ],
       "stats": [
         {
           "key": "possessionPct",
           "label_ar": "الاستحواذ",
-          "home": 50.0,
-          "away": 50.0,
+          "home": 53.1,
+          "away": 46.9,
           "unit": "%"
         },
         {
           "key": "totalShots",
           "label_ar": "التسديدات",
-          "home": 9.0,
-          "away": 5.0,
+          "home": 11.0,
+          "away": 7.0,
           "unit": ""
         },
         {
           "key": "shotsOnTarget",
           "label_ar": "على المرمى",
-          "home": 7.0,
+          "home": 8.0,
           "away": 3.0,
           "unit": ""
         },
@@ -2666,14 +2706,14 @@
           "key": "wonCorners",
           "label_ar": "الركنيات",
           "home": 3.0,
-          "away": 1.0,
+          "away": 2.0,
           "unit": ""
         },
         {
           "key": "foulsCommitted",
           "label_ar": "الأخطاء",
           "home": 6.0,
-          "away": 5.0,
+          "away": 6.0,
           "unit": ""
         }
       ],
@@ -3169,15 +3209,15 @@
         "round": null,
         "logo_url": "https://a.espncdn.com/i/leaguelogos/soccer/500/20296.png"
       },
-      "status": "HALFTIME",
-      "status_label_ar": "استراحة",
+      "status": "IN_PLAY",
+      "status_label_ar": "مباشر الآن",
       "kickoff_time_utc": "2026-12-17T20:00:00Z",
       "kickoff_time_local": "23:00",
       "kickoff_date_local": "2026-12-17",
-      "home_score": 1,
+      "home_score": 2,
       "away_score": 0,
-      "elapsed_time": 45,
-      "live_minute_label": "استراحة",
+      "elapsed_time": 55,
+      "live_minute_label": "55'",
       "countdown_seconds": null,
       "competition_subtitle": "دوري المؤتمر الأوروبي",
       "is_admin_override": false,
@@ -3199,16 +3239,16 @@
         {
           "id": "alba_live_bein-sports-hd-3_2",
           "server_name": "سيرفر 2 - مشغل AlbaPlayer (احتياطي)",
-          "url": "https://26.shootinggames1.com/albaplayer/bein-sports-hd-3/",
+          "url": "https://27.shootinggames1.com/albaplayer/bein-sports-hd-3/",
           "type": "iframe",
           "is_active": true,
           "quality": "multi",
           "sandbox": "allow-forms allow-same-origin allow-scripts allow-presentation"
         },
         {
-          "id": "alba_bein-sports-hd-3_0",
-          "server_name": "سيرفر 1 - مشغل AlbaPlayer البديل",
-          "url": "https://27.shootinggames1.com/albaplayer/bein-sports-hd-3/",
+          "id": "alba_bein-sports-hd-3_1",
+          "server_name": "سيرفر 2 - مشغل AlbaPlayer (احتياطي)",
+          "url": "https://26.shootinggames1.com/albaplayer/bein-sports-hd-3/",
           "type": "iframe",
           "is_active": true,
           "quality": "multi",
@@ -3413,42 +3453,50 @@
           "player_name": "Dinis Almeida",
           "team_id": "10834",
           "description_ar": "هدف • صناعة Ángelo Martino"
+        },
+        {
+          "id": "56538928",
+          "minute": 54,
+          "type": "goal",
+          "player_name": "Ioannis Pittas",
+          "team_id": "10834",
+          "description_ar": "هدف"
         }
       ],
       "stats": [
         {
           "key": "possessionPct",
           "label_ar": "الاستحواذ",
-          "home": 60.7,
-          "away": 39.3,
+          "home": 60.5,
+          "away": 39.5,
           "unit": "%"
         },
         {
           "key": "totalShots",
           "label_ar": "التسديدات",
-          "home": 6.0,
+          "home": 10.0,
           "away": 4.0,
           "unit": ""
         },
         {
           "key": "shotsOnTarget",
           "label_ar": "على المرمى",
-          "home": 2.0,
+          "home": 6.0,
           "away": 1.0,
           "unit": ""
         },
         {
           "key": "wonCorners",
           "label_ar": "الركنيات",
-          "home": 2.0,
+          "home": 4.0,
           "away": 2.0,
           "unit": ""
         },
         {
           "key": "foulsCommitted",
           "label_ar": "الأخطاء",
-          "home": 2.0,
-          "away": 8.0,
+          "home": 3.0,
+          "away": 10.0,
           "unit": ""
         }
       ],
@@ -3944,15 +3992,15 @@
         "round": null,
         "logo_url": "https://a.espncdn.com/i/leaguelogos/soccer/500/20296.png"
       },
-      "status": "HALFTIME",
-      "status_label_ar": "استراحة",
+      "status": "IN_PLAY",
+      "status_label_ar": "مباشر الآن",
       "kickoff_time_utc": "2026-12-17T20:00:00Z",
       "kickoff_time_local": "23:00",
       "kickoff_date_local": "2026-12-17",
       "home_score": 0,
       "away_score": 1,
-      "elapsed_time": 45,
-      "live_minute_label": "استراحة",
+      "elapsed_time": 55,
+      "live_minute_label": "55'",
       "countdown_seconds": null,
       "competition_subtitle": "دوري المؤتمر الأوروبي",
       "is_admin_override": false,
@@ -3974,16 +4022,16 @@
         {
           "id": "alba_live_bein-sports-hd-4_2",
           "server_name": "سيرفر 2 - مشغل AlbaPlayer (احتياطي)",
-          "url": "https://26.shootinggames1.com/albaplayer/bein-sports-hd-4/",
+          "url": "https://27.shootinggames1.com/albaplayer/bein-sports-hd-4/",
           "type": "iframe",
           "is_active": true,
           "quality": "multi",
           "sandbox": "allow-forms allow-same-origin allow-scripts allow-presentation"
         },
         {
-          "id": "alba_bein-sports-hd-4_0",
-          "server_name": "سيرفر 1 - مشغل AlbaPlayer البديل",
-          "url": "https://27.shootinggames1.com/albaplayer/bein-sports-hd-4/",
+          "id": "alba_bein-sports-hd-4_1",
+          "server_name": "سيرفر 2 - مشغل AlbaPlayer (احتياطي)",
+          "url": "https://26.shootinggames1.com/albaplayer/bein-sports-hd-4/",
           "type": "iframe",
           "is_active": true,
           "quality": "multi",
@@ -4186,36 +4234,36 @@
         {
           "key": "possessionPct",
           "label_ar": "الاستحواذ",
-          "home": 38.7,
-          "away": 61.3,
+          "home": 44.7,
+          "away": 55.3,
           "unit": "%"
         },
         {
           "key": "totalShots",
           "label_ar": "التسديدات",
-          "home": 8.0,
-          "away": 12.0,
+          "home": 13.0,
+          "away": 13.0,
           "unit": ""
         },
         {
           "key": "shotsOnTarget",
           "label_ar": "على المرمى",
-          "home": 0.0,
+          "home": 1.0,
           "away": 3.0,
           "unit": ""
         },
         {
           "key": "wonCorners",
           "label_ar": "الركنيات",
-          "home": 2.0,
+          "home": 4.0,
           "away": 3.0,
           "unit": ""
         },
         {
           "key": "foulsCommitted",
           "label_ar": "الأخطاء",
-          "home": 5.0,
-          "away": 11.0,
+          "home": 6.0,
+          "away": 12.0,
           "unit": ""
         }
       ],
@@ -4711,15 +4759,15 @@
         "round": null,
         "logo_url": "https://a.espncdn.com/i/leaguelogos/soccer/500/20296.png"
       },
-      "status": "HALFTIME",
-      "status_label_ar": "استراحة",
+      "status": "IN_PLAY",
+      "status_label_ar": "مباشر الآن",
       "kickoff_time_utc": "2026-12-17T20:00:00Z",
       "kickoff_time_local": "23:00",
       "kickoff_date_local": "2026-12-17",
       "home_score": 0,
       "away_score": 1,
-      "elapsed_time": 45,
-      "live_minute_label": "استراحة",
+      "elapsed_time": 56,
+      "live_minute_label": "56'",
       "countdown_seconds": null,
       "competition_subtitle": "دوري المؤتمر الأوروبي",
       "is_admin_override": false,
@@ -4741,16 +4789,16 @@
         {
           "id": "alba_live_bein-sports-hd-3_2",
           "server_name": "سيرفر 2 - مشغل AlbaPlayer (احتياطي)",
-          "url": "https://26.shootinggames1.com/albaplayer/bein-sports-hd-3/",
+          "url": "https://27.shootinggames1.com/albaplayer/bein-sports-hd-3/",
           "type": "iframe",
           "is_active": true,
           "quality": "multi",
           "sandbox": "allow-forms allow-same-origin allow-scripts allow-presentation"
         },
         {
-          "id": "alba_bein-sports-hd-3_0",
-          "server_name": "سيرفر 1 - مشغل AlbaPlayer البديل",
-          "url": "https://27.shootinggames1.com/albaplayer/bein-sports-hd-3/",
+          "id": "alba_bein-sports-hd-3_1",
+          "server_name": "سيرفر 2 - مشغل AlbaPlayer (احتياطي)",
+          "url": "https://26.shootinggames1.com/albaplayer/bein-sports-hd-3/",
           "type": "iframe",
           "is_active": true,
           "quality": "multi",
@@ -4971,42 +5019,58 @@
           "player_name": "Christian Borchgrevink",
           "team_id": "262",
           "description_ar": "بطاقة صفراء"
+        },
+        {
+          "id": "56536174",
+          "minute": 45,
+          "type": "substitution",
+          "player_name": "Oisin McEntee",
+          "team_id": "262",
+          "description_ar": "تبديل • خروج Tómas Magnússon"
+        },
+        {
+          "id": "56538446",
+          "minute": 53,
+          "type": "yellow_card",
+          "player_name": "João Correia",
+          "team_id": "22281",
+          "description_ar": "بطاقة صفراء"
         }
       ],
       "stats": [
         {
           "key": "possessionPct",
           "label_ar": "الاستحواذ",
-          "home": 60.4,
-          "away": 39.6,
+          "home": 56.6,
+          "away": 43.4,
           "unit": "%"
         },
         {
           "key": "totalShots",
           "label_ar": "التسديدات",
           "home": 7.0,
-          "away": 10.0,
+          "away": 15.0,
           "unit": ""
         },
         {
           "key": "shotsOnTarget",
           "label_ar": "على المرمى",
           "home": 1.0,
-          "away": 2.0,
+          "away": 3.0,
           "unit": ""
         },
         {
           "key": "wonCorners",
           "label_ar": "الركنيات",
           "home": 2.0,
-          "away": 3.0,
+          "away": 4.0,
           "unit": ""
         },
         {
           "key": "foulsCommitted",
           "label_ar": "الأخطاء",
-          "home": 7.0,
-          "away": 7.0,
+          "home": 8.0,
+          "away": 8.0,
           "unit": ""
         }
       ],
@@ -5502,15 +5566,15 @@
         "round": null,
         "logo_url": "https://a.espncdn.com/i/leaguelogos/soccer/500/20296.png"
       },
-      "status": "HALFTIME",
-      "status_label_ar": "استراحة",
+      "status": "IN_PLAY",
+      "status_label_ar": "مباشر الآن",
       "kickoff_time_utc": "2026-12-17T20:00:00Z",
       "kickoff_time_local": "23:00",
       "kickoff_date_local": "2026-12-17",
-      "home_score": 1,
+      "home_score": 2,
       "away_score": 0,
-      "elapsed_time": 45,
-      "live_minute_label": "استراحة",
+      "elapsed_time": 52,
+      "live_minute_label": "52'",
       "countdown_seconds": null,
       "competition_subtitle": "دوري المؤتمر الأوروبي",
       "is_admin_override": false,
@@ -5532,16 +5596,16 @@
         {
           "id": "alba_live_bein-sports-hd-4_2",
           "server_name": "سيرفر 2 - مشغل AlbaPlayer (احتياطي)",
-          "url": "https://26.shootinggames1.com/albaplayer/bein-sports-hd-4/",
+          "url": "https://27.shootinggames1.com/albaplayer/bein-sports-hd-4/",
           "type": "iframe",
           "is_active": true,
           "quality": "multi",
           "sandbox": "allow-forms allow-same-origin allow-scripts allow-presentation"
         },
         {
-          "id": "alba_bein-sports-hd-4_0",
-          "server_name": "سيرفر 1 - مشغل AlbaPlayer البديل",
-          "url": "https://27.shootinggames1.com/albaplayer/bein-sports-hd-4/",
+          "id": "alba_bein-sports-hd-4_1",
+          "server_name": "سيرفر 2 - مشغل AlbaPlayer (احتياطي)",
+          "url": "https://26.shootinggames1.com/albaplayer/bein-sports-hd-4/",
           "type": "iframe",
           "is_active": true,
           "quality": "multi",
@@ -5762,41 +5826,57 @@
           "player_name": "Mathias Delorge-Knieper",
           "team_id": "3611",
           "description_ar": "بطاقة صفراء"
+        },
+        {
+          "id": "56538027",
+          "minute": 48,
+          "type": "goal",
+          "player_name": "Ibrahima Cisse",
+          "team_id": "3611",
+          "description_ar": "هدف • صناعة Momodou Sonko"
+        },
+        {
+          "id": "56538517",
+          "minute": 50,
+          "type": "yellow_card",
+          "player_name": "Aime Omgba",
+          "team_id": "3611",
+          "description_ar": "بطاقة صفراء"
         }
       ],
       "stats": [
         {
           "key": "possessionPct",
           "label_ar": "الاستحواذ",
-          "home": 51.3,
-          "away": 48.7,
+          "home": 51.6,
+          "away": 48.4,
           "unit": "%"
         },
         {
           "key": "totalShots",
           "label_ar": "التسديدات",
-          "home": 13.0,
-          "away": 2.0,
+          "home": 14.0,
+          "away": 4.0,
           "unit": ""
         },
         {
           "key": "shotsOnTarget",
           "label_ar": "على المرمى",
-          "home": 6.0,
-          "away": 1.0,
+          "home": 7.0,
+          "away": 3.0,
           "unit": ""
         },
         {
           "key": "wonCorners",
           "label_ar": "الركنيات",
           "home": 3.0,
-          "away": 0.0,
+          "away": 1.0,
           "unit": ""
         },
         {
           "key": "foulsCommitted",
           "label_ar": "الأخطاء",
-          "home": 3.0,
+          "home": 5.0,
           "away": 5.0,
           "unit": ""
         }
@@ -6293,15 +6373,15 @@
         "round": null,
         "logo_url": "https://a.espncdn.com/i/leaguelogos/soccer/500/20296.png"
       },
-      "status": "HALFTIME",
-      "status_label_ar": "استراحة",
+      "status": "IN_PLAY",
+      "status_label_ar": "مباشر الآن",
       "kickoff_time_utc": "2026-12-17T20:00:00Z",
       "kickoff_time_local": "23:00",
       "kickoff_date_local": "2026-12-17",
       "home_score": 0,
       "away_score": 0,
-      "elapsed_time": 45,
-      "live_minute_label": "استراحة",
+      "elapsed_time": 55,
+      "live_minute_label": "55'",
       "countdown_seconds": null,
       "competition_subtitle": "دوري المؤتمر الأوروبي",
       "is_admin_override": false,
@@ -6323,16 +6403,16 @@
         {
           "id": "alba_live_bein-sports-hd-3_2",
           "server_name": "سيرفر 2 - مشغل AlbaPlayer (احتياطي)",
-          "url": "https://26.shootinggames1.com/albaplayer/bein-sports-hd-3/",
+          "url": "https://27.shootinggames1.com/albaplayer/bein-sports-hd-3/",
           "type": "iframe",
           "is_active": true,
           "quality": "multi",
           "sandbox": "allow-forms allow-same-origin allow-scripts allow-presentation"
         },
         {
-          "id": "alba_bein-sports-hd-3_0",
-          "server_name": "سيرفر 1 - مشغل AlbaPlayer البديل",
-          "url": "https://27.shootinggames1.com/albaplayer/bein-sports-hd-3/",
+          "id": "alba_bein-sports-hd-3_1",
+          "server_name": "سيرفر 2 - مشغل AlbaPlayer (احتياطي)",
+          "url": "https://26.shootinggames1.com/albaplayer/bein-sports-hd-3/",
           "type": "iframe",
           "is_active": true,
           "quality": "multi",
@@ -6521,27 +6601,36 @@
       ],
       "home_formation": "4-2-3-1",
       "away_formation": "3-4-3",
-      "events": [],
+      "events": [
+        {
+          "id": "56536147",
+          "minute": 45,
+          "type": "substitution",
+          "player_name": "Markus Solbakken",
+          "team_id": "7853",
+          "description_ar": "تبديل • خروج Callum McCowatt"
+        }
+      ],
       "stats": [
         {
           "key": "possessionPct",
           "label_ar": "الاستحواذ",
-          "home": 44.7,
-          "away": 55.3,
+          "home": 44.3,
+          "away": 55.7,
           "unit": "%"
         },
         {
           "key": "totalShots",
           "label_ar": "التسديدات",
-          "home": 5.0,
-          "away": 7.0,
+          "home": 6.0,
+          "away": 9.0,
           "unit": ""
         },
         {
           "key": "shotsOnTarget",
           "label_ar": "على المرمى",
-          "home": 2.0,
-          "away": 0.0,
+          "home": 3.0,
+          "away": 1.0,
           "unit": ""
         },
         {
@@ -6554,8 +6643,8 @@
         {
           "key": "foulsCommitted",
           "label_ar": "الأخطاء",
-          "home": 4.0,
-          "away": 2.0,
+          "home": 6.0,
+          "away": 3.0,
           "unit": ""
         }
       ],
@@ -7051,15 +7140,15 @@
         "round": null,
         "logo_url": "https://a.espncdn.com/i/leaguelogos/soccer/500/20296.png"
       },
-      "status": "HALFTIME",
-      "status_label_ar": "استراحة",
+      "status": "IN_PLAY",
+      "status_label_ar": "مباشر الآن",
       "kickoff_time_utc": "2026-12-17T20:00:00Z",
       "kickoff_time_local": "23:00",
       "kickoff_date_local": "2026-12-17",
       "home_score": 0,
       "away_score": 2,
-      "elapsed_time": 45,
-      "live_minute_label": "استراحة",
+      "elapsed_time": 50,
+      "live_minute_label": "50'",
       "countdown_seconds": null,
       "competition_subtitle": "دوري المؤتمر الأوروبي",
       "is_admin_override": false,
@@ -7081,16 +7170,16 @@
         {
           "id": "alba_live_bein-sports-hd-3_2",
           "server_name": "سيرفر 2 - مشغل AlbaPlayer (احتياطي)",
-          "url": "https://26.shootinggames1.com/albaplayer/bein-sports-hd-3/",
+          "url": "https://27.shootinggames1.com/albaplayer/bein-sports-hd-3/",
           "type": "iframe",
           "is_active": true,
           "quality": "multi",
           "sandbox": "allow-forms allow-same-origin allow-scripts allow-presentation"
         },
         {
-          "id": "alba_bein-sports-hd-3_0",
-          "server_name": "سيرفر 1 - مشغل AlbaPlayer البديل",
-          "url": "https://27.shootinggames1.com/albaplayer/bein-sports-hd-3/",
+          "id": "alba_bein-sports-hd-3_1",
+          "server_name": "سيرفر 2 - مشغل AlbaPlayer (احتياطي)",
+          "url": "https://26.shootinggames1.com/albaplayer/bein-sports-hd-3/",
           "type": "iframe",
           "is_active": true,
           "quality": "multi",
@@ -7311,14 +7400,22 @@
           "player_name": "Vincenzo Grifo",
           "team_id": "126",
           "description_ar": "هدف • صناعة Matthias Ginter"
+        },
+        {
+          "id": "56537354",
+          "minute": 45,
+          "type": "substitution",
+          "player_name": "Renan Oliveira",
+          "team_id": "20028",
+          "description_ar": "تبديل • خروج Gabriel Debeljuh"
         }
       ],
       "stats": [
         {
           "key": "possessionPct",
           "label_ar": "الاستحواذ",
-          "home": 24.7,
-          "away": 75.3,
+          "home": 25.9,
+          "away": 74.1,
           "unit": "%"
         },
         {
@@ -7346,7 +7443,7 @@
           "key": "foulsCommitted",
           "label_ar": "الأخطاء",
           "home": 3.0,
-          "away": 7.0,
+          "away": 8.0,
           "unit": ""
         }
       ],
@@ -7842,15 +7939,15 @@
         "round": null,
         "logo_url": "https://a.espncdn.com/i/leaguelogos/soccer/500/20296.png"
       },
-      "status": "HALFTIME",
-      "status_label_ar": "استراحة",
+      "status": "IN_PLAY",
+      "status_label_ar": "مباشر الآن",
       "kickoff_time_utc": "2026-12-17T20:00:00Z",
       "kickoff_time_local": "23:00",
       "kickoff_date_local": "2026-12-17",
       "home_score": 0,
       "away_score": 0,
-      "elapsed_time": 45,
-      "live_minute_label": "استراحة",
+      "elapsed_time": 53,
+      "live_minute_label": "53'",
       "countdown_seconds": null,
       "competition_subtitle": "دوري المؤتمر الأوروبي",
       "is_admin_override": false,
@@ -7872,16 +7969,16 @@
         {
           "id": "alba_live_bein-sports-hd-4_2",
           "server_name": "سيرفر 2 - مشغل AlbaPlayer (احتياطي)",
-          "url": "https://26.shootinggames1.com/albaplayer/bein-sports-hd-4/",
+          "url": "https://27.shootinggames1.com/albaplayer/bein-sports-hd-4/",
           "type": "iframe",
           "is_active": true,
           "quality": "multi",
           "sandbox": "allow-forms allow-same-origin allow-scripts allow-presentation"
         },
         {
-          "id": "alba_bein-sports-hd-4_0",
-          "server_name": "سيرفر 1 - مشغل AlbaPlayer البديل",
-          "url": "https://27.shootinggames1.com/albaplayer/bein-sports-hd-4/",
+          "id": "alba_bein-sports-hd-4_1",
+          "server_name": "سيرفر 2 - مشغل AlbaPlayer (احتياطي)",
+          "url": "https://26.shootinggames1.com/albaplayer/bein-sports-hd-4/",
           "type": "iframe",
           "is_active": true,
           "quality": "multi",
@@ -8118,21 +8215,29 @@
           "player_name": "Nelson Okeke",
           "team_id": "7922",
           "description_ar": "بطاقة صفراء"
+        },
+        {
+          "id": "56536691",
+          "minute": 45,
+          "type": "substitution",
+          "player_name": "Martin Cedidla",
+          "team_id": "7922",
+          "description_ar": "تبديل • خروج Nelson Okeke"
         }
       ],
       "stats": [
         {
           "key": "possessionPct",
           "label_ar": "الاستحواذ",
-          "home": 58.5,
-          "away": 41.5,
+          "home": 51.7,
+          "away": 48.3,
           "unit": "%"
         },
         {
           "key": "totalShots",
           "label_ar": "التسديدات",
           "home": 6.0,
-          "away": 3.0,
+          "away": 4.0,
           "unit": ""
         },
         {
@@ -8146,13 +8251,13 @@
           "key": "wonCorners",
           "label_ar": "الركنيات",
           "home": 4.0,
-          "away": 0.0,
+          "away": 1.0,
           "unit": ""
         },
         {
           "key": "foulsCommitted",
           "label_ar": "الأخطاء",
-          "home": 4.0,
+          "home": 5.0,
           "away": 7.0,
           "unit": ""
         }
@@ -8649,15 +8754,15 @@
         "round": null,
         "logo_url": "https://a.espncdn.com/i/leaguelogos/soccer/500/20296.png"
       },
-      "status": "HALFTIME",
-      "status_label_ar": "استراحة",
+      "status": "IN_PLAY",
+      "status_label_ar": "مباشر الآن",
       "kickoff_time_utc": "2026-12-17T20:00:00Z",
       "kickoff_time_local": "23:00",
       "kickoff_date_local": "2026-12-17",
       "home_score": 0,
       "away_score": 1,
-      "elapsed_time": 45,
-      "live_minute_label": "استراحة",
+      "elapsed_time": 56,
+      "live_minute_label": "56'",
       "countdown_seconds": null,
       "competition_subtitle": "دوري المؤتمر الأوروبي",
       "is_admin_override": false,
@@ -8679,16 +8784,16 @@
         {
           "id": "alba_live_bein-sports-hd-3_2",
           "server_name": "سيرفر 2 - مشغل AlbaPlayer (احتياطي)",
-          "url": "https://26.shootinggames1.com/albaplayer/bein-sports-hd-3/",
+          "url": "https://27.shootinggames1.com/albaplayer/bein-sports-hd-3/",
           "type": "iframe",
           "is_active": true,
           "quality": "multi",
           "sandbox": "allow-forms allow-same-origin allow-scripts allow-presentation"
         },
         {
-          "id": "alba_bein-sports-hd-3_0",
-          "server_name": "سيرفر 1 - مشغل AlbaPlayer البديل",
-          "url": "https://27.shootinggames1.com/albaplayer/bein-sports-hd-3/",
+          "id": "alba_bein-sports-hd-3_1",
+          "server_name": "سيرفر 2 - مشغل AlbaPlayer (احتياطي)",
+          "url": "https://26.shootinggames1.com/albaplayer/bein-sports-hd-3/",
           "type": "iframe",
           "is_active": true,
           "quality": "multi",
@@ -8893,21 +8998,45 @@
           "player_name": "Tim Jabol-Folcarelli",
           "team_id": "997",
           "description_ar": "هدف • صناعة Melih Kabasakal"
+        },
+        {
+          "id": "56536072",
+          "minute": 45,
+          "type": "substitution",
+          "player_name": "Ozan Tufan",
+          "team_id": "997",
+          "description_ar": "تبديل • خروج Ernest Muçi"
+        },
+        {
+          "id": "56537325",
+          "minute": 50,
+          "type": "yellow_card",
+          "player_name": "Vladimir Lucic",
+          "team_id": "2290",
+          "description_ar": "بطاقة صفراء"
+        },
+        {
+          "id": "56538691",
+          "minute": 55,
+          "type": "substitution",
+          "player_name": "Kim Ye-Geon",
+          "team_id": "2290",
+          "description_ar": "تبديل • خروج Osman Bukari"
         }
       ],
       "stats": [
         {
           "key": "possessionPct",
           "label_ar": "الاستحواذ",
-          "home": 61.8,
-          "away": 38.2,
+          "home": 63.5,
+          "away": 36.5,
           "unit": "%"
         },
         {
           "key": "totalShots",
           "label_ar": "التسديدات",
-          "home": 10.0,
-          "away": 5.0,
+          "home": 11.0,
+          "away": 6.0,
           "unit": ""
         },
         {
@@ -8920,15 +9049,15 @@
         {
           "key": "wonCorners",
           "label_ar": "الركنيات",
-          "home": 3.0,
+          "home": 4.0,
           "away": 2.0,
           "unit": ""
         },
         {
           "key": "foulsCommitted",
           "label_ar": "الأخطاء",
-          "home": 5.0,
-          "away": 6.0,
+          "home": 7.0,
+          "away": 9.0,
           "unit": ""
         }
       ],
@@ -9424,15 +9553,15 @@
         "round": null,
         "logo_url": "https://a.espncdn.com/i/leaguelogos/soccer/500/20296.png"
       },
-      "status": "HALFTIME",
-      "status_label_ar": "استراحة",
+      "status": "IN_PLAY",
+      "status_label_ar": "مباشر الآن",
       "kickoff_time_utc": "2026-12-17T20:00:00Z",
       "kickoff_time_local": "23:00",
       "kickoff_date_local": "2026-12-17",
       "home_score": 0,
-      "away_score": 1,
-      "elapsed_time": 45,
-      "live_minute_label": "استراحة",
+      "away_score": 3,
+      "elapsed_time": 56,
+      "live_minute_label": "56'",
       "countdown_seconds": null,
       "competition_subtitle": "دوري المؤتمر الأوروبي",
       "is_admin_override": false,
@@ -9454,16 +9583,16 @@
         {
           "id": "alba_live_bein-sports-hd-4_2",
           "server_name": "سيرفر 2 - مشغل AlbaPlayer (احتياطي)",
-          "url": "https://26.shootinggames1.com/albaplayer/bein-sports-hd-4/",
+          "url": "https://27.shootinggames1.com/albaplayer/bein-sports-hd-4/",
           "type": "iframe",
           "is_active": true,
           "quality": "multi",
           "sandbox": "allow-forms allow-same-origin allow-scripts allow-presentation"
         },
         {
-          "id": "alba_bein-sports-hd-4_0",
-          "server_name": "سيرفر 1 - مشغل AlbaPlayer البديل",
-          "url": "https://27.shootinggames1.com/albaplayer/bein-sports-hd-4/",
+          "id": "alba_bein-sports-hd-4_1",
+          "server_name": "سيرفر 2 - مشغل AlbaPlayer (احتياطي)",
+          "url": "https://26.shootinggames1.com/albaplayer/bein-sports-hd-4/",
           "type": "iframe",
           "is_active": true,
           "quality": "multi",
@@ -9692,28 +9821,60 @@
           "player_name": "Samuel Pedro",
           "team_id": "19246",
           "description_ar": "بطاقة صفراء"
+        },
+        {
+          "id": "56536094",
+          "minute": 45,
+          "type": "substitution",
+          "player_name": "Caio Ferreira",
+          "team_id": "19246",
+          "description_ar": "تبديل • خروج Orlando Galo"
+        },
+        {
+          "id": "56536139",
+          "minute": 45,
+          "type": "substitution",
+          "player_name": "Baba Musah",
+          "team_id": "19246",
+          "description_ar": "تبديل • خروج Paulo Eduardo"
+        },
+        {
+          "id": "56536727",
+          "minute": 49,
+          "type": "goal",
+          "player_name": "Muhammed Badamosi",
+          "team_id": "19246",
+          "description_ar": "هدف"
+        },
+        {
+          "id": "56538285",
+          "minute": 53,
+          "type": "goal",
+          "player_name": "Caio Ferreira",
+          "team_id": "19246",
+          "description_ar": "هدف • صناعة Iago Siqueira"
         }
       ],
       "stats": [
         {
           "key": "possessionPct",
           "label_ar": "الاستحواذ",
-          "home": 39.0,
-          "away": 61.0,
+          "home": 41.6,
+          "away": 58.4,
           "unit": "%"
         },
         {
           "key": "totalShots",
           "label_ar": "التسديدات",
           "home": 4.0,
-          "away": 7.0,
+          "away": 10.0,
           "unit": ""
         },
         {
           "key": "shotsOnTarget",
           "label_ar": "على المرمى",
           "home": 1.0,
-          "away": 4.0,
+          "away": 6.0,
           "unit": ""
         },
         {
@@ -9726,8 +9887,8 @@
         {
           "key": "foulsCommitted",
           "label_ar": "الأخطاء",
-          "home": 9.0,
-          "away": 12.0,
+          "home": 10.0,
+          "away": 14.0,
           "unit": ""
         }
       ],
@@ -10223,15 +10384,15 @@
         "round": null,
         "logo_url": "https://a.espncdn.com/i/leaguelogos/soccer/500/20296.png"
       },
-      "status": "HALFTIME",
-      "status_label_ar": "استراحة",
+      "status": "IN_PLAY",
+      "status_label_ar": "مباشر الآن",
       "kickoff_time_utc": "2026-12-17T20:00:00Z",
       "kickoff_time_local": "23:00",
       "kickoff_date_local": "2026-12-17",
       "home_score": 1,
       "away_score": 0,
-      "elapsed_time": 45,
-      "live_minute_label": "استراحة",
+      "elapsed_time": 56,
+      "live_minute_label": "56'",
       "countdown_seconds": null,
       "competition_subtitle": "دوري المؤتمر الأوروبي",
       "is_admin_override": false,
@@ -10253,16 +10414,16 @@
         {
           "id": "alba_live_bein-sports-hd-3_2",
           "server_name": "سيرفر 2 - مشغل AlbaPlayer (احتياطي)",
-          "url": "https://26.shootinggames1.com/albaplayer/bein-sports-hd-3/",
+          "url": "https://27.shootinggames1.com/albaplayer/bein-sports-hd-3/",
           "type": "iframe",
           "is_active": true,
           "quality": "multi",
           "sandbox": "allow-forms allow-same-origin allow-scripts allow-presentation"
         },
         {
-          "id": "alba_bein-sports-hd-3_0",
-          "server_name": "سيرفر 1 - مشغل AlbaPlayer البديل",
-          "url": "https://27.shootinggames1.com/albaplayer/bein-sports-hd-3/",
+          "id": "alba_bein-sports-hd-3_1",
+          "server_name": "سيرفر 2 - مشغل AlbaPlayer (احتياطي)",
+          "url": "https://26.shootinggames1.com/albaplayer/bein-sports-hd-3/",
           "type": "iframe",
           "is_active": true,
           "quality": "multi",
@@ -10491,27 +10652,35 @@
           "player_name": "Aleksandr Mrynskiy",
           "team_id": "2528",
           "description_ar": "بطاقة صفراء"
+        },
+        {
+          "id": "56536103",
+          "minute": 45,
+          "type": "substitution",
+          "player_name": "Olzhas Baybek",
+          "team_id": "2528",
+          "description_ar": "تبديل • خروج Jaakko Oksanen"
         }
       ],
       "stats": [
         {
           "key": "possessionPct",
           "label_ar": "الاستحواذ",
-          "home": 67.4,
-          "away": 32.6,
+          "home": 68.1,
+          "away": 31.9,
           "unit": "%"
         },
         {
           "key": "totalShots",
           "label_ar": "التسديدات",
-          "home": 8.0,
-          "away": 4.0,
+          "home": 10.0,
+          "away": 5.0,
           "unit": ""
         },
         {
           "key": "shotsOnTarget",
           "label_ar": "على المرمى",
-          "home": 3.0,
+          "home": 4.0,
           "away": 2.0,
           "unit": ""
         },
@@ -10525,8 +10694,8 @@
         {
           "key": "foulsCommitted",
           "label_ar": "الأخطاء",
-          "home": 8.0,
-          "away": 3.0,
+          "home": 11.0,
+          "away": 4.0,
           "unit": ""
         }
       ],
@@ -11022,15 +11191,15 @@
         "round": null,
         "logo_url": "https://a.espncdn.com/i/leaguelogos/soccer/500/20296.png"
       },
-      "status": "HALFTIME",
-      "status_label_ar": "استراحة",
+      "status": "IN_PLAY",
+      "status_label_ar": "مباشر الآن",
       "kickoff_time_utc": "2026-12-17T20:00:00Z",
       "kickoff_time_local": "23:00",
       "kickoff_date_local": "2026-12-17",
       "home_score": 2,
       "away_score": 0,
-      "elapsed_time": 45,
-      "live_minute_label": "استراحة",
+      "elapsed_time": 54,
+      "live_minute_label": "54'",
       "countdown_seconds": null,
       "competition_subtitle": "دوري المؤتمر الأوروبي",
       "is_admin_override": false,
@@ -11052,16 +11221,16 @@
         {
           "id": "alba_live_bein-sports-hd-4_2",
           "server_name": "سيرفر 2 - مشغل AlbaPlayer (احتياطي)",
-          "url": "https://26.shootinggames1.com/albaplayer/bein-sports-hd-4/",
+          "url": "https://27.shootinggames1.com/albaplayer/bein-sports-hd-4/",
           "type": "iframe",
           "is_active": true,
           "quality": "multi",
           "sandbox": "allow-forms allow-same-origin allow-scripts allow-presentation"
         },
         {
-          "id": "alba_bein-sports-hd-4_0",
-          "server_name": "سيرفر 1 - مشغل AlbaPlayer البديل",
-          "url": "https://27.shootinggames1.com/albaplayer/bein-sports-hd-4/",
+          "id": "alba_bein-sports-hd-4_1",
+          "server_name": "سيرفر 2 - مشغل AlbaPlayer (احتياطي)",
+          "url": "https://26.shootinggames1.com/albaplayer/bein-sports-hd-4/",
           "type": "iframe",
           "is_active": true,
           "quality": "multi",
@@ -11266,28 +11435,52 @@
           "player_name": "Leo Brian Kokubo",
           "team_id": "7672",
           "description_ar": "هدف"
+        },
+        {
+          "id": "56536330",
+          "minute": 45,
+          "type": "substitution",
+          "player_name": "Yanis Cimignani",
+          "team_id": "7672",
+          "description_ar": "تبديل • خروج Bekhruz Karimov"
+        },
+        {
+          "id": "56538079",
+          "minute": 50,
+          "type": "yellow_card",
+          "player_name": "Robert-Jan Vanwesemael",
+          "team_id": "936",
+          "description_ar": "بطاقة صفراء"
+        },
+        {
+          "id": "56538699",
+          "minute": 51,
+          "type": "yellow_card",
+          "player_name": "Mattia Zanotti",
+          "team_id": "7672",
+          "description_ar": "بطاقة صفراء"
         }
       ],
       "stats": [
         {
           "key": "possessionPct",
           "label_ar": "الاستحواذ",
-          "home": 50.4,
-          "away": 49.6,
+          "home": 48.4,
+          "away": 51.6,
           "unit": "%"
         },
         {
           "key": "totalShots",
           "label_ar": "التسديدات",
-          "home": 9.0,
-          "away": 4.0,
+          "home": 11.0,
+          "away": 5.0,
           "unit": ""
         },
         {
           "key": "shotsOnTarget",
           "label_ar": "على المرمى",
           "home": 4.0,
-          "away": 1.0,
+          "away": 2.0,
           "unit": ""
         },
         {
@@ -11300,8 +11493,8 @@
         {
           "key": "foulsCommitted",
           "label_ar": "الأخطاء",
-          "home": 3.0,
-          "away": 6.0,
+          "home": 5.0,
+          "away": 8.0,
           "unit": ""
         }
       ],
@@ -11797,15 +11990,15 @@
         "round": null,
         "logo_url": "https://a.espncdn.com/i/leaguelogos/soccer/500/20296.png"
       },
-      "status": "HALFTIME",
-      "status_label_ar": "استراحة",
+      "status": "IN_PLAY",
+      "status_label_ar": "مباشر الآن",
       "kickoff_time_utc": "2026-12-17T20:00:00Z",
       "kickoff_time_local": "23:00",
       "kickoff_date_local": "2026-12-17",
       "home_score": 3,
       "away_score": 0,
-      "elapsed_time": 45,
-      "live_minute_label": "استراحة",
+      "elapsed_time": 55,
+      "live_minute_label": "55'",
       "countdown_seconds": null,
       "competition_subtitle": "دوري المؤتمر الأوروبي",
       "is_admin_override": false,
@@ -11827,16 +12020,16 @@
         {
           "id": "alba_live_bein-sports-hd-3_2",
           "server_name": "سيرفر 2 - مشغل AlbaPlayer (احتياطي)",
-          "url": "https://26.shootinggames1.com/albaplayer/bein-sports-hd-3/",
+          "url": "https://27.shootinggames1.com/albaplayer/bein-sports-hd-3/",
           "type": "iframe",
           "is_active": true,
           "quality": "multi",
           "sandbox": "allow-forms allow-same-origin allow-scripts allow-presentation"
         },
         {
-          "id": "alba_bein-sports-hd-3_0",
-          "server_name": "سيرفر 1 - مشغل AlbaPlayer البديل",
-          "url": "https://27.shootinggames1.com/albaplayer/bein-sports-hd-3/",
+          "id": "alba_bein-sports-hd-3_1",
+          "server_name": "سيرفر 2 - مشغل AlbaPlayer (احتياطي)",
+          "url": "https://26.shootinggames1.com/albaplayer/bein-sports-hd-3/",
           "type": "iframe",
           "is_active": true,
           "quality": "multi",
@@ -12063,8 +12256,8 @@
         {
           "key": "possessionPct",
           "label_ar": "الاستحواذ",
-          "home": 69.7,
-          "away": 30.3,
+          "home": 70.7,
+          "away": 29.3,
           "unit": "%"
         },
         {
@@ -12091,8 +12284,8 @@
         {
           "key": "foulsCommitted",
           "label_ar": "الأخطاء",
-          "home": 6.0,
-          "away": 3.0,
+          "home": 7.0,
+          "away": 4.0,
           "unit": ""
         }
       ],
@@ -12588,15 +12781,15 @@
         "round": null,
         "logo_url": "https://a.espncdn.com/i/leaguelogos/soccer/500/20296.png"
       },
-      "status": "HALFTIME",
-      "status_label_ar": "استراحة",
+      "status": "IN_PLAY",
+      "status_label_ar": "مباشر الآن",
       "kickoff_time_utc": "2026-12-17T20:00:00Z",
       "kickoff_time_local": "23:00",
       "kickoff_date_local": "2026-12-17",
       "home_score": 5,
       "away_score": 0,
-      "elapsed_time": 45,
-      "live_minute_label": "استراحة",
+      "elapsed_time": 57,
+      "live_minute_label": "57'",
       "countdown_seconds": null,
       "competition_subtitle": "دوري المؤتمر الأوروبي",
       "is_admin_override": false,
@@ -12618,16 +12811,16 @@
         {
           "id": "alba_live_bein-sports-hd-4_2",
           "server_name": "سيرفر 2 - مشغل AlbaPlayer (احتياطي)",
-          "url": "https://26.shootinggames1.com/albaplayer/bein-sports-hd-4/",
+          "url": "https://27.shootinggames1.com/albaplayer/bein-sports-hd-4/",
           "type": "iframe",
           "is_active": true,
           "quality": "multi",
           "sandbox": "allow-forms allow-same-origin allow-scripts allow-presentation"
         },
         {
-          "id": "alba_bein-sports-hd-4_0",
-          "server_name": "سيرفر 1 - مشغل AlbaPlayer البديل",
-          "url": "https://27.shootinggames1.com/albaplayer/bein-sports-hd-4/",
+          "id": "alba_bein-sports-hd-4_1",
+          "server_name": "سيرفر 2 - مشغل AlbaPlayer (احتياطي)",
+          "url": "https://26.shootinggames1.com/albaplayer/bein-sports-hd-4/",
           "type": "iframe",
           "is_active": true,
           "quality": "multi",
@@ -12856,42 +13049,66 @@
           "player_name": "Jordan Teze",
           "team_id": "174",
           "description_ar": "هدف"
+        },
+        {
+          "id": "56536061",
+          "minute": 45,
+          "type": "substitution",
+          "player_name": "Ethan Jolley",
+          "team_id": "17856",
+          "description_ar": "تبديل • خروج Yussef Flalhi Idrissi"
+        },
+        {
+          "id": "56536066",
+          "minute": 45,
+          "type": "substitution",
+          "player_name": "Álvaro Romero",
+          "team_id": "17856",
+          "description_ar": "تبديل • خروج Kike Gómez"
+        },
+        {
+          "id": "56538326",
+          "minute": 53,
+          "type": "yellow_card",
+          "player_name": "Joe",
+          "team_id": "17856",
+          "description_ar": "بطاقة صفراء"
         }
       ],
       "stats": [
         {
           "key": "possessionPct",
           "label_ar": "الاستحواذ",
-          "home": 71.2,
-          "away": 28.8,
+          "home": 70.3,
+          "away": 29.7,
           "unit": "%"
         },
         {
           "key": "totalShots",
           "label_ar": "التسديدات",
-          "home": 18.0,
+          "home": 22.0,
           "away": 3.0,
           "unit": ""
         },
         {
           "key": "shotsOnTarget",
           "label_ar": "على المرمى",
-          "home": 9.0,
+          "home": 10.0,
           "away": 0.0,
           "unit": ""
         },
         {
           "key": "wonCorners",
           "label_ar": "الركنيات",
-          "home": 6.0,
+          "home": 8.0,
           "away": 2.0,
           "unit": ""
         },
         {
           "key": "foulsCommitted",
           "label_ar": "الأخطاء",
-          "home": 1.0,
-          "away": 3.0,
+          "home": 2.0,
+          "away": 7.0,
           "unit": ""
         }
       ],
@@ -13387,15 +13604,15 @@
         "round": null,
         "logo_url": "https://a.espncdn.com/i/leaguelogos/soccer/500/20296.png"
       },
-      "status": "HALFTIME",
-      "status_label_ar": "استراحة",
+      "status": "IN_PLAY",
+      "status_label_ar": "مباشر الآن",
       "kickoff_time_utc": "2026-12-17T20:00:00Z",
       "kickoff_time_local": "23:00",
       "kickoff_date_local": "2026-12-17",
-      "home_score": 2,
+      "home_score": 3,
       "away_score": 0,
-      "elapsed_time": 45,
-      "live_minute_label": "استراحة",
+      "elapsed_time": 57,
+      "live_minute_label": "57'",
       "countdown_seconds": null,
       "competition_subtitle": "دوري المؤتمر الأوروبي",
       "is_admin_override": false,
@@ -13417,16 +13634,16 @@
         {
           "id": "alba_live_bein-sports-hd-3_2",
           "server_name": "سيرفر 2 - مشغل AlbaPlayer (احتياطي)",
-          "url": "https://26.shootinggames1.com/albaplayer/bein-sports-hd-3/",
+          "url": "https://27.shootinggames1.com/albaplayer/bein-sports-hd-3/",
           "type": "iframe",
           "is_active": true,
           "quality": "multi",
           "sandbox": "allow-forms allow-same-origin allow-scripts allow-presentation"
         },
         {
-          "id": "alba_bein-sports-hd-3_0",
-          "server_name": "سيرفر 1 - مشغل AlbaPlayer البديل",
-          "url": "https://27.shootinggames1.com/albaplayer/bein-sports-hd-3/",
+          "id": "alba_bein-sports-hd-3_1",
+          "server_name": "سيرفر 2 - مشغل AlbaPlayer (احتياطي)",
+          "url": "https://26.shootinggames1.com/albaplayer/bein-sports-hd-3/",
           "type": "iframe",
           "is_active": true,
           "quality": "multi",
@@ -13647,41 +13864,49 @@
           "player_name": "Ibrahim Adel",
           "team_id": "3101",
           "description_ar": "هدف • صناعة Hjalte Boe Rasmussen"
+        },
+        {
+          "id": "56538911",
+          "minute": 55,
+          "type": "goal",
+          "player_name": "Prince Amoako",
+          "team_id": "3101",
+          "description_ar": "هدف"
         }
       ],
       "stats": [
         {
           "key": "possessionPct",
           "label_ar": "الاستحواذ",
-          "home": 57.9,
-          "away": 42.1,
+          "home": 59.3,
+          "away": 40.7,
           "unit": "%"
         },
         {
           "key": "totalShots",
           "label_ar": "التسديدات",
-          "home": 5.0,
+          "home": 10.0,
           "away": 6.0,
           "unit": ""
         },
         {
           "key": "shotsOnTarget",
           "label_ar": "على المرمى",
-          "home": 3.0,
+          "home": 6.0,
           "away": 1.0,
           "unit": ""
         },
         {
           "key": "wonCorners",
           "label_ar": "الركنيات",
-          "home": 3.0,
+          "home": 7.0,
           "away": 1.0,
           "unit": ""
         },
         {
           "key": "foulsCommitted",
           "label_ar": "الأخطاء",
-          "home": 4.0,
+          "home": 5.0,
           "away": 4.0,
           "unit": ""
         }
@@ -14178,15 +14403,15 @@
         "round": null,
         "logo_url": "https://a.espncdn.com/i/leaguelogos/soccer/500/20296.png"
       },
-      "status": "HALFTIME",
-      "status_label_ar": "استراحة",
+      "status": "IN_PLAY",
+      "status_label_ar": "مباشر الآن",
       "kickoff_time_utc": "2026-12-17T20:00:00Z",
       "kickoff_time_local": "23:00",
       "kickoff_date_local": "2026-12-17",
       "home_score": 0,
       "away_score": 0,
-      "elapsed_time": 45,
-      "live_minute_label": "استراحة",
+      "elapsed_time": 55,
+      "live_minute_label": "55'",
       "countdown_seconds": null,
       "competition_subtitle": "دوري المؤتمر الأوروبي",
       "is_admin_override": false,
@@ -14208,16 +14433,16 @@
         {
           "id": "alba_live_bein-sports-hd-3_2",
           "server_name": "سيرفر 2 - مشغل AlbaPlayer (احتياطي)",
-          "url": "https://26.shootinggames1.com/albaplayer/bein-sports-hd-3/",
+          "url": "https://27.shootinggames1.com/albaplayer/bein-sports-hd-3/",
           "type": "iframe",
           "is_active": true,
           "quality": "multi",
           "sandbox": "allow-forms allow-same-origin allow-scripts allow-presentation"
         },
         {
-          "id": "alba_bein-sports-hd-3_0",
-          "server_name": "سيرفر 1 - مشغل AlbaPlayer البديل",
-          "url": "https://27.shootinggames1.com/albaplayer/bein-sports-hd-3/",
+          "id": "alba_bein-sports-hd-3_1",
+          "server_name": "سيرفر 2 - مشغل AlbaPlayer (احتياطي)",
+          "url": "https://26.shootinggames1.com/albaplayer/bein-sports-hd-3/",
           "type": "iframe",
           "is_active": true,
           "quality": "multi",
@@ -14430,21 +14655,37 @@
           "player_name": "Alberto Del Moral",
           "team_id": "489",
           "description_ar": "بطاقة صفراء"
+        },
+        {
+          "id": "56536290",
+          "minute": 45,
+          "type": "substitution",
+          "player_name": "Stanley Iheanacho",
+          "team_id": "572",
+          "description_ar": "تبديل • خروج Mikel Gogorza"
+        },
+        {
+          "id": "56536363",
+          "minute": 45,
+          "type": "substitution",
+          "player_name": "Mileta Rajovic",
+          "team_id": "572",
+          "description_ar": "تبديل • خروج Cho Gue-Sung"
         }
       ],
       "stats": [
         {
           "key": "possessionPct",
           "label_ar": "الاستحواذ",
-          "home": 51.2,
-          "away": 48.8,
+          "home": 53.1,
+          "away": 46.9,
           "unit": "%"
         },
         {
           "key": "totalShots",
           "label_ar": "التسديدات",
-          "home": 6.0,
-          "away": 5.0,
+          "home": 7.0,
+          "away": 6.0,
           "unit": ""
         },
         {
@@ -14961,15 +15202,15 @@
         "round": null,
         "logo_url": "https://a.espncdn.com/i/leaguelogos/soccer/500/20296.png"
       },
-      "status": "HALFTIME",
-      "status_label_ar": "استراحة",
+      "status": "IN_PLAY",
+      "status_label_ar": "مباشر الآن",
       "kickoff_time_utc": "2026-12-17T20:00:00Z",
       "kickoff_time_local": "23:00",
       "kickoff_date_local": "2026-12-17",
       "home_score": 1,
       "away_score": 0,
-      "elapsed_time": 45,
-      "live_minute_label": "استراحة",
+      "elapsed_time": 53,
+      "live_minute_label": "53'",
       "countdown_seconds": null,
       "competition_subtitle": "دوري المؤتمر الأوروبي",
       "is_admin_override": false,
@@ -14991,16 +15232,16 @@
         {
           "id": "alba_live_bein-sports-hd-4_2",
           "server_name": "سيرفر 2 - مشغل AlbaPlayer (احتياطي)",
-          "url": "https://26.shootinggames1.com/albaplayer/bein-sports-hd-4/",
+          "url": "https://27.shootinggames1.com/albaplayer/bein-sports-hd-4/",
           "type": "iframe",
           "is_active": true,
           "quality": "multi",
           "sandbox": "allow-forms allow-same-origin allow-scripts allow-presentation"
         },
         {
-          "id": "alba_bein-sports-hd-4_0",
-          "server_name": "سيرفر 1 - مشغل AlbaPlayer البديل",
-          "url": "https://27.shootinggames1.com/albaplayer/bein-sports-hd-4/",
+          "id": "alba_bein-sports-hd-4_1",
+          "server_name": "سيرفر 2 - مشغل AlbaPlayer (احتياطي)",
+          "url": "https://26.shootinggames1.com/albaplayer/bein-sports-hd-4/",
           "type": "iframe",
           "is_active": true,
           "quality": "multi",
@@ -15237,21 +15478,29 @@
           "player_name": "Johan Mojica",
           "team_id": "2922",
           "description_ar": "تبديل • خروج Abdel Abqar"
+        },
+        {
+          "id": "56536671",
+          "minute": 45,
+          "type": "substitution",
+          "player_name": "Martín Satriano",
+          "team_id": "2922",
+          "description_ar": "تبديل • خروج Davinchi"
         }
       ],
       "stats": [
         {
           "key": "possessionPct",
           "label_ar": "الاستحواذ",
-          "home": 57.4,
-          "away": 42.6,
+          "home": 56.8,
+          "away": 43.2,
           "unit": "%"
         },
         {
           "key": "totalShots",
           "label_ar": "التسديدات",
           "home": 9.0,
-          "away": 11.0,
+          "away": 12.0,
           "unit": ""
         },
         {
@@ -15777,7 +16026,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 57568,
+      "countdown_seconds": 56672,
       "competition_subtitle": "دوري روشن السعودي",
       "is_admin_override": false,
       "channel": "SSC 2 HD",
@@ -16067,7 +16316,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 63868,
+      "countdown_seconds": 62972,
       "competition_subtitle": "دوري روشن السعودي",
       "is_admin_override": false,
       "channel": "SSC 2 HD",
@@ -16357,7 +16606,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 68368,
+      "countdown_seconds": 67472,
       "competition_subtitle": "دوري أبطال أفريقيا",
       "is_admin_override": false,
       "channel": "beIN SPORTS HD 2",
@@ -16465,7 +16714,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 71968,
+      "countdown_seconds": 71072,
       "competition_subtitle": "سوبر ليغ التركي",
       "is_admin_override": false,
       "channel": "beIN SPORTS 4 HD",
@@ -16755,7 +17004,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 71968,
+      "countdown_seconds": 71072,
       "competition_subtitle": "سوبر ليغ التركي",
       "is_admin_override": false,
       "channel": "beIN SPORTS 2 HD",
@@ -17045,7 +17294,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 73768,
+      "countdown_seconds": 72872,
       "competition_subtitle": "الدوري الإيطالي",
       "is_admin_override": false,
       "channel": "StarzPlay",
@@ -17361,7 +17610,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 79168,
+      "countdown_seconds": 78272,
       "competition_subtitle": "كأس الكونفيدرالية الأفريقية",
       "is_admin_override": false,
       "channel": "beIN SPORTS 5 HD",
@@ -17469,7 +17718,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 79168,
+      "countdown_seconds": 78272,
       "competition_subtitle": "دوري أبطال أفريقيا",
       "is_admin_override": false,
       "channel": "beIN SPORTS 5 HD",
@@ -17577,7 +17826,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 80968,
+      "countdown_seconds": 80072,
       "competition_subtitle": "الدوري الألماني",
       "is_admin_override": false,
       "channel": "beIN SPORTS 5 HD",
@@ -17838,17 +18087,6 @@
       ],
       "highlight_videos": [
         {
-          "video_id": "J_7zrvA55Cg",
-          "title": "Pressekonferenz vor FC Bayern – Werder Bremen | 14. Spieltag Bundesliga",
-          "channel_name": "FC Bayern Munich",
-          "channel_handle": "@fcbayern",
-          "embeddable": true,
-          "embed_url": "https://www.youtube.com/embed/J_7zrvA55Cg",
-          "watch_url": "https://www.youtube.com/watch?v=J_7zrvA55Cg",
-          "thumbnail_url": "https://i3.ytimg.com/vi/J_7zrvA55Cg/hqdefault.jpg",
-          "published_at": "2026-12-17T09:36:20+00:00"
-        },
-        {
           "video_id": "0e7FWbbF81A",
           "title": "LIVE 🔴 FC Bayern München vs. SV Werder Bremen | Matchday 14 - Bundesliga 2026/27",
           "channel_name": "Bundesliga",
@@ -17858,6 +18096,17 @@
           "watch_url": "https://www.youtube.com/watch?v=0e7FWbbF81A",
           "thumbnail_url": "https://i1.ytimg.com/vi/0e7FWbbF81A/hqdefault.jpg",
           "published_at": "2026-12-16T15:44:05+00:00"
+        },
+        {
+          "video_id": "J_7zrvA55Cg",
+          "title": "Pressekonferenz vor FC Bayern – Werder Bremen | 14. Spieltag Bundesliga",
+          "channel_name": "FC Bayern Munich",
+          "channel_handle": "@fcbayern",
+          "embeddable": true,
+          "embed_url": "https://www.youtube.com/embed/J_7zrvA55Cg",
+          "watch_url": "https://www.youtube.com/watch?v=J_7zrvA55Cg",
+          "thumbnail_url": "https://i3.ytimg.com/vi/J_7zrvA55Cg/hqdefault.jpg",
+          "published_at": "2026-12-17T09:36:20+00:00"
         },
         {
           "video_id": "Ie2yJw0FK-8",
@@ -17871,9 +18120,9 @@
           "published_at": "2026-12-13T23:00:19+00:00"
         }
       ],
-      "highlight_embed_url": "https://www.youtube.com/embed/J_7zrvA55Cg",
-      "highlight_thumbnail_url": "https://i3.ytimg.com/vi/J_7zrvA55Cg/hqdefault.jpg",
-      "highlight_published_at": "2026-12-17T09:36:20+00:00"
+      "highlight_embed_url": "https://www.youtube.com/embed/0e7FWbbF81A",
+      "highlight_thumbnail_url": "https://i1.ytimg.com/vi/0e7FWbbF81A/hqdefault.jpg",
+      "highlight_published_at": "2026-12-16T15:44:05+00:00"
     },
     {
       "id": "401874996",
@@ -17905,7 +18154,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 81868,
+      "countdown_seconds": 80972,
       "competition_subtitle": "الدوري الإيطالي",
       "is_admin_override": false,
       "channel": "AD SPORTS Premium 1",
@@ -18221,7 +18470,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 134968,
+      "countdown_seconds": 134072,
       "competition_subtitle": "سوبر ليغ التركي",
       "is_admin_override": false,
       "channel": "beIN SPORTS 4 HD",
@@ -18268,7 +18517,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 142168,
+      "countdown_seconds": 141272,
       "competition_subtitle": "الدوري الإنجليزي الممتاز",
       "is_admin_override": false,
       "channel": "beIN SPORTS 2 HD",
@@ -18315,7 +18564,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 143968,
+      "countdown_seconds": 143072,
       "competition_subtitle": "الدوري الإسباني",
       "is_admin_override": false,
       "channel": "beIN SPORTS 1 HD",
@@ -18362,7 +18611,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 143968,
+      "countdown_seconds": 143072,
       "competition_subtitle": "سوبر ليغ التركي",
       "is_admin_override": false,
       "channel": "beIN CONNECT",
@@ -18409,7 +18658,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 143968,
+      "countdown_seconds": 143072,
       "competition_subtitle": "كأس الكونفيدرالية الأفريقية",
       "is_admin_override": false,
       "channel": "beIN SPORTS 6 HD",
@@ -18456,7 +18705,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 147568,
+      "countdown_seconds": 146672,
       "competition_subtitle": "الدوري الإيطالي",
       "is_admin_override": false,
       "channel": "AD SPORTS Premium 2",
@@ -18503,7 +18752,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 149368,
+      "countdown_seconds": 148472,
       "competition_subtitle": "الدوري الألماني",
       "is_admin_override": false,
       "channel": "beIN SPORTS 5 HD",
@@ -18550,7 +18799,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 149368,
+      "countdown_seconds": 148472,
       "competition_subtitle": "الدوري الألماني",
       "is_admin_override": false,
       "channel": "beIN SPORTS 4 HD",
@@ -18597,7 +18846,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 149368,
+      "countdown_seconds": 148472,
       "competition_subtitle": "الدوري الألماني",
       "is_admin_override": false,
       "channel": "beIN SPORTS 5 HD",
@@ -18644,7 +18893,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 149368,
+      "countdown_seconds": 148472,
       "competition_subtitle": "الدوري الألماني",
       "is_admin_override": false,
       "channel": "beIN SPORTS 5 HD",
@@ -18691,7 +18940,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 151168,
+      "countdown_seconds": 150272,
       "competition_subtitle": "الدوري الإنجليزي الممتاز",
       "is_admin_override": false,
       "channel": "beIN SPORTS 1 HD",
@@ -18765,7 +19014,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 151168,
+      "countdown_seconds": 150272,
       "competition_subtitle": "الدوري الإنجليزي الممتاز",
       "is_admin_override": false,
       "channel": "beIN SPORTS 1 HD",
@@ -18850,7 +19099,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 151168,
+      "countdown_seconds": 150272,
       "competition_subtitle": "الدوري الإنجليزي الممتاز",
       "is_admin_override": false,
       "channel": "beIN SPORTS Xtra 1",
@@ -18897,7 +19146,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 152068,
+      "countdown_seconds": 151172,
       "competition_subtitle": "الدوري الإسباني",
       "is_admin_override": false,
       "channel": "beIN SPORTS 3 HD",
@@ -18944,7 +19193,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 154768,
+      "countdown_seconds": 153872,
       "competition_subtitle": "سوبر ليغ التركي",
       "is_admin_override": false,
       "channel": "beIN SPORTS 4 HD",
@@ -18991,7 +19240,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 154768,
+      "countdown_seconds": 153872,
       "competition_subtitle": "كأس الكونفيدرالية الأفريقية",
       "is_admin_override": false,
       "channel": "beIN SPORTS HD 2",
@@ -19038,7 +19287,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 154768,
+      "countdown_seconds": 153872,
       "competition_subtitle": "كأس الكونفيدرالية الأفريقية",
       "is_admin_override": false,
       "channel": "beIN SPORTS 5 HD",
@@ -19112,7 +19361,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 154768,
+      "countdown_seconds": 153872,
       "competition_subtitle": "دوري أبطال أفريقيا",
       "is_admin_override": false,
       "channel": "beIN SPORTS HD 2",
@@ -19159,7 +19408,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 154768,
+      "countdown_seconds": 153872,
       "competition_subtitle": "دوري أبطال أفريقيا",
       "is_admin_override": false,
       "channel": "beIN SPORTS HD 2",
@@ -19206,7 +19455,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 158368,
+      "countdown_seconds": 157472,
       "competition_subtitle": "الدوري الإيطالي",
       "is_admin_override": false,
       "channel": "AD SPORTS Premium 1",
@@ -19253,7 +19502,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 160168,
+      "countdown_seconds": 159272,
       "competition_subtitle": "الدوري الإنجليزي الممتاز",
       "is_admin_override": false,
       "channel": "beIN SPORTS 1 HD",
@@ -19338,7 +19587,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 160168,
+      "countdown_seconds": 159272,
       "competition_subtitle": "الدوري الإسباني",
       "is_admin_override": false,
       "channel": "beIN SPORTS 3 HD",
@@ -19385,7 +19634,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 160168,
+      "countdown_seconds": 159272,
       "competition_subtitle": "الدوري الألماني",
       "is_admin_override": false,
       "channel": "beIN SPORTS 4 HD",
@@ -19448,7 +19697,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 165568,
+      "countdown_seconds": 164672,
       "competition_subtitle": "كأس الكونفيدرالية الأفريقية",
       "is_admin_override": false,
       "channel": "beIN SPORTS 6 HD",
@@ -19495,7 +19744,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 165568,
+      "countdown_seconds": 164672,
       "competition_subtitle": "دوري أبطال أفريقيا",
       "is_admin_override": false,
       "channel": "beIN SPORTS HD 2",
@@ -19542,7 +19791,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 165568,
+      "countdown_seconds": 164672,
       "competition_subtitle": "دوري أبطال أفريقيا",
       "is_admin_override": false,
       "channel": "beIN SPORTS 6 HD",
@@ -19589,7 +19838,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 168268,
+      "countdown_seconds": 167372,
       "competition_subtitle": "الدوري الإيطالي",
       "is_admin_override": false,
       "channel": "AD SPORTS Premium 1",
@@ -19636,7 +19885,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 169168,
+      "countdown_seconds": 168272,
       "competition_subtitle": "الدوري الإسباني",
       "is_admin_override": false,
       "channel": "beIN SPORTS 3 HD",

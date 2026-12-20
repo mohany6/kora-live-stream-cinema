@@ -2,7 +2,7 @@
   "date": "2026-12-21",
   "timezone": "Asia/Riyadh",
   "timezone_label_ar": "بتوقيت مكة المكرمة",
-  "updated_at": "2026-12-20T21:00:33.615866Z",
+  "updated_at": "2026-12-20T21:15:24.270752Z",
   "count": 68,
   "matches": [
     {
@@ -16337,10 +16337,10 @@
       "kickoff_time_utc": "2026-12-20T19:45:00Z",
       "kickoff_time_local": "22:45",
       "kickoff_date_local": "2026-12-20",
-      "home_score": 1,
+      "home_score": 2,
       "away_score": 2,
-      "elapsed_time": 55,
-      "live_minute_label": "55'",
+      "elapsed_time": 70,
+      "live_minute_label": "70'",
       "countdown_seconds": null,
       "competition_subtitle": "الدوري الإيطالي",
       "is_admin_override": false,
@@ -16592,27 +16592,75 @@
           "player_name": "Leonardo Spinazzola",
           "team_id": "114",
           "description_ar": "تبديل • خروج Giovanni Di Lorenzo"
+        },
+        {
+          "id": "56670190",
+          "minute": 55,
+          "type": "yellow_card",
+          "player_name": "Franck Kessié",
+          "team_id": "105",
+          "description_ar": "بطاقة صفراء"
+        },
+        {
+          "id": "56670323",
+          "minute": 59,
+          "type": "substitution",
+          "player_name": "Jonathan Rowe",
+          "team_id": "105",
+          "description_ar": "تبديل • خروج Eljif Elmas"
+        },
+        {
+          "id": "56670391",
+          "minute": 59,
+          "type": "substitution",
+          "player_name": "Éderson",
+          "team_id": "105",
+          "description_ar": "تبديل • خروج Franck Kessie"
+        },
+        {
+          "id": "56670762",
+          "minute": 65,
+          "type": "goal",
+          "player_name": "Nikola Krstovic",
+          "team_id": "105",
+          "description_ar": "هدف • صناعة Nicola Zalewski"
+        },
+        {
+          "id": "56670843",
+          "minute": 67,
+          "type": "substitution",
+          "player_name": "Stanislav Lobotka",
+          "team_id": "114",
+          "description_ar": "تبديل • خروج Billy Gilmour"
+        },
+        {
+          "id": "56670844",
+          "minute": 67,
+          "type": "substitution",
+          "player_name": "Alisson Santos",
+          "team_id": "114",
+          "description_ar": "تبديل • خروج Matteo Politano"
         }
       ],
       "stats": [
         {
           "key": "possessionPct",
           "label_ar": "الاستحواذ",
-          "home": 51.3,
-          "away": 48.7,
+          "home": 54.5,
+          "away": 45.5,
           "unit": "%"
         },
         {
           "key": "totalShots",
           "label_ar": "التسديدات",
-          "home": 7.0,
-          "away": 9.0,
+          "home": 9.0,
+          "away": 11.0,
           "unit": ""
         },
         {
           "key": "shotsOnTarget",
           "label_ar": "على المرمى",
-          "home": 3.0,
+          "home": 4.0,
           "away": 4.0,
           "unit": ""
         },
@@ -16620,14 +16668,14 @@
           "key": "wonCorners",
           "label_ar": "الركنيات",
           "home": 0.0,
-          "away": 5.0,
+          "away": 6.0,
           "unit": ""
         },
         {
           "key": "foulsCommitted",
           "label_ar": "الأخطاء",
-          "home": 5.0,
-          "away": 6.0,
+          "home": 6.0,
+          "away": 7.0,
           "unit": ""
         }
       ],
@@ -16915,15 +16963,15 @@
         "round": null,
         "logo_url": "https://a.espncdn.com/i/leaguelogos/soccer/500/15.png"
       },
-      "status": "HALFTIME",
-      "status_label_ar": "استراحة",
+      "status": "IN_PLAY",
+      "status_label_ar": "مباشر الآن",
       "kickoff_time_utc": "2026-12-20T20:00:00Z",
       "kickoff_time_local": "23:00",
       "kickoff_date_local": "2026-12-20",
       "home_score": 0,
       "away_score": 1,
-      "elapsed_time": 45,
-      "live_minute_label": "استراحة",
+      "elapsed_time": 57,
+      "live_minute_label": "57'",
       "countdown_seconds": null,
       "competition_subtitle": "الدوري الإسباني",
       "is_admin_override": false,
@@ -17159,34 +17207,42 @@
           "player_name": "Kylian Mbappé",
           "team_id": "86",
           "description_ar": "هدف"
+        },
+        {
+          "id": "56670273",
+          "minute": 45,
+          "type": "substitution",
+          "player_name": "Bernardo Silva",
+          "team_id": "86",
+          "description_ar": "تبديل • خروج Eduardo Camavinga"
         }
       ],
       "stats": [
         {
           "key": "possessionPct",
           "label_ar": "الاستحواذ",
-          "home": 48.5,
-          "away": 51.5,
+          "home": 45.3,
+          "away": 54.7,
           "unit": "%"
         },
         {
           "key": "totalShots",
           "label_ar": "التسديدات",
-          "home": 8.0,
-          "away": 6.0,
+          "home": 10.0,
+          "away": 7.0,
           "unit": ""
         },
         {
           "key": "shotsOnTarget",
           "label_ar": "على المرمى",
-          "home": 5.0,
+          "home": 6.0,
           "away": 3.0,
           "unit": ""
         },
         {
           "key": "wonCorners",
           "label_ar": "الركنيات",
-          "home": 1.0,
+          "home": 3.0,
           "away": 4.0,
           "unit": ""
         },
@@ -17194,7 +17250,7 @@
           "key": "foulsCommitted",
           "label_ar": "الأخطاء",
           "home": 7.0,
-          "away": 3.0,
+          "away": 4.0,
           "unit": ""
         }
       ],
@@ -17462,6 +17518,17 @@
       ],
       "highlight_videos": [
         {
+          "video_id": "oAgBLvM5ecc",
+          "title": "🔴 RC DEPORTIVO vs REAL MADRID - PREVIA DEL PARTIDO",
+          "channel_name": "LaLiga",
+          "channel_handle": "@LaLiga",
+          "embeddable": true,
+          "embed_url": "https://www.youtube.com/embed/oAgBLvM5ecc",
+          "watch_url": "https://www.youtube.com/watch?v=oAgBLvM5ecc",
+          "thumbnail_url": "https://i4.ytimg.com/vi/oAgBLvM5ecc/hqdefault.jpg",
+          "published_at": "2026-12-20T20:01:31+00:00"
+        },
+        {
           "video_id": "d3Ic0DH4pp4",
           "title": "⏱️ MINUTO A MINUTO | Deportivo A Coruña vs Real Madrid | LaLiga",
           "channel_name": "Real Madrid",
@@ -17482,22 +17549,11 @@
           "watch_url": "https://www.youtube.com/watch?v=wdwv3oob77M",
           "thumbnail_url": "https://i4.ytimg.com/vi/wdwv3oob77M/hqdefault.jpg",
           "published_at": "2026-12-18T20:48:17+00:00"
-        },
-        {
-          "video_id": "oAgBLvM5ecc",
-          "title": "🔴 RC DEPORTIVO vs REAL MADRID - PREVIA DEL PARTIDO",
-          "channel_name": "LaLiga",
-          "channel_handle": "@LaLiga",
-          "embeddable": true,
-          "embed_url": "https://www.youtube.com/embed/oAgBLvM5ecc",
-          "watch_url": "https://www.youtube.com/watch?v=oAgBLvM5ecc",
-          "thumbnail_url": "https://i4.ytimg.com/vi/oAgBLvM5ecc/hqdefault.jpg",
-          "published_at": "2026-12-20T20:01:31+00:00"
         }
       ],
-      "highlight_embed_url": "https://www.youtube.com/embed/d3Ic0DH4pp4",
-      "highlight_thumbnail_url": "https://i1.ytimg.com/vi/d3Ic0DH4pp4/hqdefault.jpg",
-      "highlight_published_at": "2026-12-20T18:25:26+00:00"
+      "highlight_embed_url": "https://www.youtube.com/embed/oAgBLvM5ecc",
+      "highlight_thumbnail_url": "https://i4.ytimg.com/vi/oAgBLvM5ecc/hqdefault.jpg",
+      "highlight_published_at": "2026-12-20T20:01:31+00:00"
     },
     {
       "id": "401900900",
@@ -17529,7 +17585,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 63866,
+      "countdown_seconds": 62975,
       "competition_subtitle": "دوري روشن السعودي",
       "is_admin_override": false,
       "channel": "SSC 1 HD",
@@ -17819,7 +17875,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 71966,
+      "countdown_seconds": 71075,
       "competition_subtitle": "سوبر ليغ التركي",
       "is_admin_override": false,
       "channel": "beIN SPORTS 4 HD",
@@ -18109,7 +18165,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 71966,
+      "countdown_seconds": 71075,
       "competition_subtitle": "دوري روشن السعودي",
       "is_admin_override": false,
       "channel": "SSC 1 HD",
@@ -18399,7 +18455,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 82766,
+      "countdown_seconds": 81875,
       "competition_subtitle": "الدوري الإنجليزي الممتاز",
       "is_admin_override": false,
       "channel": "beIN SPORTS 1 HD",
@@ -18715,7 +18771,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 82766,
+      "countdown_seconds": 81875,
       "competition_subtitle": "الدوري الإسباني",
       "is_admin_override": false,
       "channel": "beIN SPORTS 2 HD",

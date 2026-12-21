@@ -1,9 +1,26 @@
 {
-  "audited_at": "2026-12-21T11:46:49.990193+00:00",
+  "audited_at": "2026-12-21T20:55:30.648124+00:00",
   "blogger": {
     "url": "https://modaraj360.blogspot.com/",
-    "passed": false,
-    "error": "429 Client Error: Too Many Requests for url: https://www.google.com/sorry/index?continue=https://modaraj360.blogspot.com/&q=EgRA7Nc3GKqjpNkGIi2nfu_gWA14L52tfpjAOKAuhfS5Nn6G8ChCUeJ6bNbUGDJMyXQUReAnyYHHDXoyAnJSWgFDYM-c1I2Ikae4fA"
+    "passed": true,
+    "checks": {
+      "has_robots": true,
+      "index_follow": true,
+      "max_image_preview_large": true,
+      "canonical": true,
+      "og_title": true,
+      "og_image": true,
+      "no_favicon_og_image": true,
+      "json_ld": true,
+      "valid_json_ld": true,
+      "has_heading": true,
+      "single_h1": true,
+      "has_meta_description": true,
+      "has_nav_and_footer": true,
+      "zero_ad_leaks": false,
+      "zero_cloaking": true,
+      "umami_present": true
+    }
   },
   "pages_noindex_guard": {
     "url": "https://kora-stream-cinema.pages.dev/",

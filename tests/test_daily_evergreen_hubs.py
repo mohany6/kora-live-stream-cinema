@@ -137,8 +137,10 @@ def test_build_daily_seo_pack_caps_labels_and_injects_entities() -> None:
         date_str="2026-12-21",
     )
     assert pack["date"] == "2026-12-21"
-    assert len(pack["matches_hub"]["blogger_labels"]) <= 10
-    assert len(pack["news_hub"]["blogger_labels"]) <= 10
+    for key in ("matches_hub", "news_hub"):
+        labels = pack[key]["blogger_labels"]
+        assert len(labels) <= 4
+        assert len(", ".join(labels).encode("utf-8")) <= 160
     assert "ريال مدريد" in pack["matches_hub"]["title"]
     assert any(h.startswith("#") for h in pack["matches_hub"]["social_hashtags"])
     assert any(h.startswith("#") for h in pack["news_hub"]["social_hashtags"])

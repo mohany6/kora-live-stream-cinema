@@ -737,7 +737,11 @@ def publish_article_via_blogger_api(
         print(f"  [🎉] تم النشر عبر Blogger API v3 بنجاح! {post_url or ''}".strip())
         return True
     except Exception as exc:
-        print(f"  [-] تعذر النشر عبر Blogger API v3: {exc}")
+        detail = ""
+        resp_obj = getattr(exc, "response", None)
+        if resp_obj is not None:
+            detail = f" | {str(getattr(resp_obj, 'text', '') or '')[:500]}"
+        print(f"  [-] تعذر النشر عبر Blogger API v3: {exc}{detail}")
         return False
 
 

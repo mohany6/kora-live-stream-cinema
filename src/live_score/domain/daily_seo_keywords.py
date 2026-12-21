@@ -49,7 +49,8 @@ DEFAULT_NEWS_LABELS: tuple[str, ...] = (
     "انتقالات اللاعبين",
 )
 
-_MAX_BLOGGER_LABELS = 10
+_MAX_BLOGGER_LABELS = 4
+_MAX_BLOGGER_LABEL_BYTES = 160
 
 
 def _dedupe(items: Sequence[str], *, limit: int | None = None) -> list[str]:
@@ -67,6 +68,25 @@ def _dedupe(items: Sequence[str], *, limit: int | None = None) -> list[str]:
         if limit is not None and len(out) >= limit:
             break
     return out
+
+
+def _cap_blogger_labels(
+    items: Sequence[str],
+    *,
+    max_count: int = _MAX_BLOGGER_LABELS,
+    max_utf8_bytes: int = _MAX_BLOGGER_LABEL_BYTES,
+) -> list[str]:
+    """Select up to max_count unique labels whose combined UTF-8 byte length stays safe for Blogger API v3."""
+    deduped = _dedupe(items)
+    selected: list[str] = []
+    for label in deduped:
+        candidate = [*selected, label]
+        if len(", ".join(candidate).encode("utf-8")) > max_utf8_bytes:
+            continue
+        selected.append(label)
+        if len(selected) >= max_count:
+            break
+    return selected
 
 
 def _to_hashtag(label: str) -> str:
@@ -151,9 +171,8 @@ def build_daily_seo_pack(
         ],
         limit=16,
     )
-    matches_labels = _dedupe(
+    matches_labels = _cap_blogger_labels(
         [*DEFAULT_MATCHES_LABELS, *all_leagues[:3], *club_entities[:3]],
-        limit=_MAX_BLOGGER_LABELS,
     )
     matches_hashtags = _dedupe(
         [
@@ -189,9 +208,8 @@ def build_daily_seo_pack(
         ],
         limit=14,
     )
-    news_labels = _dedupe(
+    news_labels = _cap_blogger_labels(
         [*DEFAULT_NEWS_LABELS, *news_entities[:4], *club_entities[:3]],
-        limit=_MAX_BLOGGER_LABELS,
     )
     news_hashtags = _dedupe(
         [

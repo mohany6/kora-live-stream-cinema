@@ -2498,19 +2498,14 @@ def build_blogger_xml(*, ads_enabled: bool | None = None) -> str:
   <b:if cond='data:view.isSingleItem'>
     <b:if cond='data:view.description'>
       <meta expr:content='data:view.description.escaped' name='description'/>
-      <meta expr:content='data:view.description.escaped' property='og:description'/>
     <b:else/>
       <meta expr:content='data:view.title.escaped + &quot; — الموعد، القنوات الناقلة والمفتوحة، التشكيل، وملخص النتيجة على مدرج 360.&quot;' name='description'/>
-      <meta expr:content='data:view.title.escaped + &quot; — الموعد، القنوات الناقلة والمفتوحة، التشكيل، وملخص النتيجة على مدرج 360.&quot;' property='og:description'/>
     </b:if>
     <meta content='article' property='og:type'/>
   <b:else/>
     <meta content='مدرج 360 - مباريات اليوم مباشر وجدول مواعيد وماتشات اليوم بتوقيت القاهرة ومكة والمغرب، نتائج المباريات لحظة بلحظة، القنوات الناقلة والمفتوحة، التشكيل الرسمي وترتيب الدوريات والهدافين.' name='description'/>
-    <meta content='مدرج 360 - مباريات اليوم مباشر وجدول مواعيد وماتشات اليوم بتوقيت القاهرة ومكة والمغرب، نتائج المباريات لحظة بلحظة، القنوات الناقلة والمفتوحة، التشكيل الرسمي وترتيب الدوريات والهدافين.' property='og:description'/>
     <meta content='website' property='og:type'/>
   </b:if>
-  <meta expr:content='data:blog.pageTitle' property='og:title'/>
-  <meta expr:content='data:blog.canonicalUrl' property='og:url'/>
   <b:if cond='data:view.featuredImage'>
     <meta expr:content='data:view.featuredImage' property='og:image'/>
   <b:else/>

@@ -17,7 +17,10 @@ DEFAULT_RSS_FEEDS: tuple[tuple[str, str], ...] = (
     ("ESPN", "https://www.espn.com/espn/rss/soccer/news"),
     ("BBC Sport", "https://feeds.bbci.co.uk/sport/football/rss.xml"),
     ("Sky Sports", "https://www.skysports.com/rss/12040"),
+    ("FIFA", "https://www.fifa.com/rss-feeds/news"),
 )
+
+VERIFIED_TIER1_SOURCES: frozenset[str] = frozenset({"ESPN", "BBC Sport", "Sky Sports", "FIFA"})
 
 _CLUB_ALIASES: dict[str, tuple[str, ...]] = {
     "ريال مدريد": ("real madrid", "ريال مدريد", "bellingham", "mbappe", "vinicius", "ancelotti"),
@@ -257,7 +260,20 @@ def fetch_rss_feeds(
         for idx, url in enumerate(feed_urls, start=1):
             clean = str(url or "").strip()
             if clean:
-                label = "ESPN" if "espn" in clean.lower() else ("BBC Sport" if "bbc" in clean.lower() else ("Sky Sports" if "sky" in clean.lower() else f"Feed-{idx}"))
+                low = clean.lower()
+                label = (
+                    "ESPN"
+                    if "espn" in low
+                    else (
+                        "BBC Sport"
+                        if "bbc" in low
+                        else (
+                            "Sky Sports"
+                            if "sky" in low
+                            else ("FIFA" if "fifa.com" in low else f"Feed-{idx}")
+                        )
+                    )
+                )
                 targets.append((label, clean))
     else:
         targets = list(DEFAULT_RSS_FEEDS)

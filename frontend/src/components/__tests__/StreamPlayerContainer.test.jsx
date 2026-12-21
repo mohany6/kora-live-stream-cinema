@@ -309,4 +309,19 @@ describe("StreamPlayerContainer", () => {
       "https://asiafilm.org/4/67d5c06c56eb1c96b2ff42f4dc88412e",
     );
   });
+
+  it("delegates fullscreen permission to nested iframes and toggles fullscreen on wrapper", () => {
+    render(<StreamPlayerContainer servers={iframeServers} />);
+
+    const iframe = screen.getByTestId("stream-iframe");
+    expect(iframe).toHaveAttribute("allow", expect.stringContaining("fullscreen *"));
+    expect(iframe).toHaveAttribute("allowfullscreen");
+
+    const wrapper = screen.getByTestId("stream-player-wrapper");
+    const requestFullscreen = vi.fn().mockResolvedValue(undefined);
+    wrapper.requestFullscreen = requestFullscreen;
+
+    fireEvent.click(screen.getByTestId("stream-fullscreen-btn"));
+    expect(requestFullscreen).toHaveBeenCalledTimes(1);
+  });
 });

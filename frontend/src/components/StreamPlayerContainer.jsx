@@ -63,8 +63,10 @@ export default function StreamPlayerContainer({ servers = [], channel, commentat
   const [selectedQuality, setSelectedQuality] = useState(-1);
   const [embedOpen, setEmbedOpen] = useState(false);
   const [copiedEmbed, setCopiedEmbed] = useState(false);
+  const [isFullscreen, setIsFullscreen] = useState(false);
 
   const iframeLoaded = useRef(false);
+  const playerContainerRef = useRef(null);
   const videoRef = useRef(null);
   const hlsRef = useRef(null);
   const previousSignature = useRef("");
@@ -213,9 +215,40 @@ export default function StreamPlayerContainer({ servers = [], channel, commentat
     setRetryKey((value) => value + 1);
   }
 
+  useEffect(() => {
+    const handleFullscreenChange = () => {
+      setIsFullscreen(Boolean(document.fullscreenElement || document.webkitFullscreenElement));
+    };
+    document.addEventListener("fullscreenchange", handleFullscreenChange);
+    document.addEventListener("webkitfullscreenchange", handleFullscreenChange);
+    return () => {
+      document.removeEventListener("fullscreenchange", handleFullscreenChange);
+      document.removeEventListener("webkitfullscreenchange", handleFullscreenChange);
+    };
+  }, []);
+
+  function toggleFullscreen() {
+    if (document.fullscreenElement || document.webkitFullscreenElement) {
+      const exitFn = document.exitFullscreen || document.webkitExitFullscreen;
+      if (exitFn) {
+        Promise.resolve(exitFn.call(document)).catch(() => {});
+      }
+      return;
+    }
+    const el = playerContainerRef.current;
+    const reqFn =
+      el?.requestFullscreen ||
+      el?.webkitRequestFullscreen ||
+      el?.mozRequestFullScreen ||
+      el?.msRequestFullscreen;
+    if (reqFn) {
+      Promise.resolve(reqFn.call(el)).catch(() => {});
+    }
+  }
+
   const embedPageUrl =
     typeof window !== "undefined" ? window.location.href : cleanStreamUrl(current?.url);
-  const embedSnippet = `<iframe src="${embedPageUrl}" width="100%" height="500px" frameborder="0" allowfullscreen="true" scrolling="no"></iframe>`;
+  const embedSnippet = `<iframe src="${embedPageUrl}" width="100%" height="500px" frameborder="0" allow="autoplay *; encrypted-media *; picture-in-picture *; fullscreen *" allowfullscreen="true" scrolling="no"></iframe>`;
 
   async function copyEmbedCode() {
     try {
@@ -290,23 +323,40 @@ export default function StreamPlayerContainer({ servers = [], channel, commentat
             {current?.server_name || "البث المباشر"}
           </span>
         </div>
-        <button
-          type="button"
-          data-testid="stream-embed-btn"
-          onClick={() => {
-            setCopiedEmbed(false);
-            setEmbedOpen(true);
-          }}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold text-slate-700 transition hover:border-brand hover:text-brand dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
-        >
-          <span>&lt;/&gt;</span>
-          <span>كود التضمين</span>
-        </button>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            data-testid="stream-fullscreen-btn"
+            onClick={toggleFullscreen}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold text-slate-700 transition hover:border-brand hover:text-brand dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+          >
+            <span aria-hidden="true">⛶</span>
+            <span>{isFullscreen ? "خروج من ملء الشاشة" : "ملء الشاشة"}</span>
+          </button>
+          <button
+            type="button"
+            data-testid="stream-embed-btn"
+            onClick={() => {
+              setCopiedEmbed(false);
+              setEmbedOpen(true);
+            }}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold text-slate-700 transition hover:border-brand hover:text-brand dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+          >
+            <span>&lt;/&gt;</span>
+            <span>كود التضمين</span>
+          </button>
+        </div>
       </div>
 
       <div
-        className="relative mx-auto flex w-full items-center justify-center overflow-hidden rounded-2xl border border-slate-800/60 bg-slate-950 shadow-player"
-        style={{ aspectRatio: "16 / 9", maxHeight: "480px" }}
+        ref={playerContainerRef}
+        data-testid="stream-player-wrapper"
+        className={
+          isFullscreen
+            ? "relative flex h-screen w-screen items-center justify-center overflow-hidden bg-black"
+            : "relative mx-auto flex w-full items-center justify-center overflow-hidden rounded-2xl border border-slate-800/60 bg-slate-950 shadow-player"
+        }
+        style={isFullscreen ? undefined : { aspectRatio: "16 / 9", maxHeight: "480px" }}
       >
         {failedAll ? (
           <div
@@ -348,7 +398,7 @@ export default function StreamPlayerContainer({ servers = [], channel, commentat
             className="block h-full w-full border-0 bg-black overflow-hidden"
             scrolling="no"
             sandbox={current?.sandbox || DEFAULT_SANDBOX}
-            allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+            allow="autoplay *; encrypted-media *; picture-in-picture *; fullscreen *"
             allowFullScreen
             referrerPolicy="no-referrer"
             onLoad={() => {

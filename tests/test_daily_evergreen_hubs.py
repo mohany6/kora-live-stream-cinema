@@ -175,6 +175,12 @@ def test_generate_evergreen_matches_stats_hub_renders_tables_stats_and_safe_funn
     ld = _extract_json_ld(body)
     types = {node["@type"] for node in ld["@graph"]}
     assert {"CollectionPage", "BreadcrumbList", "ItemList"}.issubset(types)
+    item_list = next(n for n in ld["@graph"] if n["@type"] == "ItemList")
+    ev = item_list["itemListElement"][0]["item"]
+    assert ev["@type"] == "SportsEvent"
+    for req_field in ("endDate", "description", "eventStatus", "organizer", "performer", "image", "offers"):
+        assert ev.get(req_field), f"Missing SportsEvent field: {req_field}"
+    assert ev["location"]["address"]["@type"] == "PostalAddress"
 
 
 def test_filter_and_generate_verified_news_hub_strictly_rejects_stale_and_unverified() -> None:

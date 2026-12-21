@@ -16,6 +16,7 @@ from live_score.domain.blogger_post_layout import (
     render_breadcrumb,
     render_editorial_hero,
     render_editorial_section,
+    resolve_discover_image,
     wrap_editorial_post,
 )
 from live_score.domain.news_aggregator import VERIFIED_TIER1_SOURCES
@@ -359,14 +360,52 @@ def generate_evergreen_matches_stats_hub(
             f'<td><a class="m360-match-cta" href="{html.escape(match_cta, quote=True)}" rel="nofollow noopener" target="_blank">مركز المباراة</a></td>'
             "</tr>"
         )
+        start_dt = _parse_iso_utc(kickoff) or _parse_iso_utc(stamp_iso) or datetime.now(timezone.utc)
+        start_iso = start_dt.isoformat()
+        end_iso = (start_dt + timedelta(hours=2)).isoformat()
+        venue_name = str(m.get("venue") or comp).strip() or comp
+        event_status = (
+            "https://schema.org/EventPostponed"
+            if status.lower() == "postponed"
+            else "https://schema.org/EventScheduled"
+        )
         event_node: dict[str, Any] = {
             "@type": "SportsEvent",
             "name": f"{home} ضد {away}",
-            "startDate": str(kickoff or stamp_iso),
+            "description": f"مباراة {home} ضد {away} في {comp} — القنوات الناقلة: {channel}",
+            "startDate": start_iso,
+            "endDate": end_iso,
+            "eventStatus": event_status,
+            "eventAttendanceMode": "https://schema.org/MixedEventAttendanceMode",
+            "image": [resolve_discover_image(None)],
             "sport": "Soccer",
             "homeTeam": {"@type": "SportsTeam", "name": home},
             "awayTeam": {"@type": "SportsTeam", "name": away},
-            "location": {"@type": "Place", "name": comp},
+            "performer": [
+                {"@type": "SportsTeam", "name": home},
+                {"@type": "SportsTeam", "name": away},
+            ],
+            "organizer": {
+                "@type": "Organization",
+                "name": comp,
+                "url": blog_url,
+            },
+            "offers": {
+                "@type": "Offer",
+                "url": match_cta,
+                "price": "0",
+                "priceCurrency": "USD",
+                "availability": "https://schema.org/InStock",
+                "validFrom": start_iso,
+            },
+            "location": {
+                "@type": "Place",
+                "name": venue_name,
+                "address": {
+                    "@type": "PostalAddress",
+                    "addressLocality": comp,
+                },
+            },
         }
         sports_events.append(event_node)
 
@@ -526,6 +565,7 @@ def generate_evergreen_matches_stats_hub(
 
     content_html = wrap_editorial_post(schema_json=schema_json, body_blocks=body_blocks)
     hash_payload = {
+        "schema_v": 2,
         "date": date_str,
         "matches": [
             (str(m.get("id") or ""), str(m.get("status") or ""), m.get("home_score"), m.get("away_score"))
@@ -721,6 +761,7 @@ def generate_evergreen_verified_news_hub(
 
     content_html = wrap_editorial_post(schema_json=schema_json, body_blocks=body_blocks)
     hash_payload = {
+        "schema_v": 2,
         "date": date_str,
         "items": [(str(i["link"]), str(i["published_at"])) for i in fresh[:20]],
     }

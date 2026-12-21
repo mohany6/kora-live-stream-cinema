@@ -1378,9 +1378,9 @@ body.light-theme .m360-article {
 
     <nav class="site-nav" aria-label="التنقل الرئيسي">
       <a href='https://modaraj360.blogspot.com/'>الرئيسية</a>
-      <a href='https://modaraj360.blogspot.com/search/label/مباريات%20اليوم%20مباشر'>مباريات اليوم مباشر</a>
-      <a href='https://modaraj360.blogspot.com/search/label/ترتيب%20الدوريات'>ترتيب الدوريات</a>
-      <a href='https://modaraj360.blogspot.com/search/label/أخبار%20الكرة'>أخبار الكرة</a>
+      <a href='https://modaraj360.blogspot.com/2026/12/today-matches-standings-stats-live.html'>مباريات اليوم مباشر</a>
+      <a href='https://modaraj360.blogspot.com/2026/12/today-matches-standings-stats-live.html#league-standings'>ترتيب الدوريات</a>
+      <a href='https://modaraj360.blogspot.com/2026/12/today-football-news-verified-live.html'>أخبار الكرة</a>
       <a href='https://modaraj360.blogspot.com/p/360.html'>من نحن</a>
     </nav>
 
@@ -1396,6 +1396,7 @@ body.light-theme .m360-article {
           <button class="day-tab-btn" id="dayTab_yesterday" role="tab" aria-selected="false" type="button" onclick="switchDayTab('yesterday')">مباريات الأمس</button>
           <button class="day-tab-btn active" id="dayTab_today" role="tab" aria-selected="true" type="button" onclick="switchDayTab('today')">مباريات اليوم</button>
           <button class="day-tab-btn" id="dayTab_tomorrow" role="tab" aria-selected="false" type="button" onclick="switchDayTab('tomorrow')">مباريات الغد</button>
+          <input class="day-tab-btn" id="matchDatePicker" aria-label="اختر تاريخاً" type="date" onchange="filterMatchesByDate(this.value)"/>
         </div>
       </div>
 
@@ -1420,7 +1421,7 @@ body.light-theme .m360-article {
       </div>
 
       <!-- League Section -->
-      <h3 class="league-group-title">دوري أبطال أوروبا</h3>
+      <h3 class="league-group-title" id="leagueGroupHeader" style="display:none;">جدول المباريات</h3>
       <div class="matches-list-container" id="matchesContainer">
         
     <a href="https://kora-stream-cinema.pages.dev/match/401915378" rel="noopener noreferrer" class="match-row-card ay-match-compact" data-match-id="401915378" data-status="SCHEDULED" data-league="دوري أبطال أوروبا">
@@ -1442,7 +1443,7 @@ body.light-theme .m360-article {
         <div class="card-intel-drawer" style="margin-top:6px; font-size:11px; color:var(--text-muted); display:flex; gap:12px; align-items:center;">
           <span>🎙️ يحدد لاحقاً</span>
           <span>🏟️ ملعب المباراة</span>
-          <button type="button" class="btn-quick-watch" data-modal-id="401915378" data-modal-title="Sabah FK ضد برشلونة" onclick="handleQuickWatch(this, event);" style="background:#047857; color:#ffffff; border:none; padding:4px 10px; border-radius:10px; cursor:pointer; font-weight:bold;">مشاهدة سريعة 📺</button>
+          <span class="btn-quick-watch" role="link" tabindex="0" data-stream-url="https://kora-stream-cinema.pages.dev/match/401915378" onclick="handleDirectStream(this, event);" style="background:#047857; color:#ffffff; border:none; padding:5px 12px; border-radius:10px; cursor:pointer; font-weight:800; display:inline-flex; align-items:center; gap:5px;">شاهد البث المباشر 📺</span>
         </div>
       </div>
 
@@ -1478,7 +1479,7 @@ body.light-theme .m360-article {
         <div class="card-intel-drawer" style="margin-top:6px; font-size:11px; color:var(--text-muted); display:flex; gap:12px; align-items:center;">
           <span>🎙️ يحدد لاحقاً</span>
           <span>🏟️ ملعب المباراة</span>
-          <button type="button" class="btn-quick-watch" data-modal-id="401915293" data-modal-title="Slavia Prague ضد فياريال" onclick="handleQuickWatch(this, event);" style="background:#047857; color:#ffffff; border:none; padding:4px 10px; border-radius:10px; cursor:pointer; font-weight:bold;">مشاهدة سريعة 📺</button>
+          <span class="btn-quick-watch" role="link" tabindex="0" data-stream-url="https://kora-stream-cinema.pages.dev/match/401915293" onclick="handleDirectStream(this, event);" style="background:#047857; color:#ffffff; border:none; padding:5px 12px; border-radius:10px; cursor:pointer; font-weight:800; display:inline-flex; align-items:center; gap:5px;">شاهد البث المباشر 📺</span>
         </div>
       </div>
 
@@ -1514,7 +1515,7 @@ body.light-theme .m360-article {
         <div class="card-intel-drawer" style="margin-top:6px; font-size:11px; color:var(--text-muted); display:flex; gap:12px; align-items:center;">
           <span>🎙️ يحدد لاحقاً</span>
           <span>🏟️ ملعب المباراة</span>
-          <button type="button" class="btn-quick-watch" data-modal-id="401915291" data-modal-title="أتلتيكو مدريد ضد Viking FK" onclick="handleQuickWatch(this, event);" style="background:#047857; color:#ffffff; border:none; padding:4px 10px; border-radius:10px; cursor:pointer; font-weight:bold;">مشاهدة سريعة 📺</button>
+          <span class="btn-quick-watch" role="link" tabindex="0" data-stream-url="https://kora-stream-cinema.pages.dev/match/401915291" onclick="handleDirectStream(this, event);" style="background:#047857; color:#ffffff; border:none; padding:5px 12px; border-radius:10px; cursor:pointer; font-weight:800; display:inline-flex; align-items:center; gap:5px;">شاهد البث المباشر 📺</span>
         </div>
       </div>
 
@@ -1550,7 +1551,7 @@ body.light-theme .m360-article {
         <div class="card-intel-drawer" style="margin-top:6px; font-size:11px; color:var(--text-muted); display:flex; gap:12px; align-items:center;">
           <span>🎙️ يحدد لاحقاً</span>
           <span>🏟️ ملعب المباراة</span>
-          <button type="button" class="btn-quick-watch" data-modal-id="401915292" data-modal-title="كلوب بروج ضد ليفربول" onclick="handleQuickWatch(this, event);" style="background:#047857; color:#ffffff; border:none; padding:4px 10px; border-radius:10px; cursor:pointer; font-weight:bold;">مشاهدة سريعة 📺</button>
+          <span class="btn-quick-watch" role="link" tabindex="0" data-stream-url="https://kora-stream-cinema.pages.dev/match/401915292" onclick="handleDirectStream(this, event);" style="background:#047857; color:#ffffff; border:none; padding:5px 12px; border-radius:10px; cursor:pointer; font-weight:800; display:inline-flex; align-items:center; gap:5px;">شاهد البث المباشر 📺</span>
         </div>
       </div>
 
@@ -1586,7 +1587,7 @@ body.light-theme .m360-article {
         <div class="card-intel-drawer" style="margin-top:6px; font-size:11px; color:var(--text-muted); display:flex; gap:12px; align-items:center;">
           <span>🎙️ يحدد لاحقاً</span>
           <span>🏟️ ملعب المباراة</span>
-          <button type="button" class="btn-quick-watch" data-modal-id="401915376" data-modal-title="Internazionale ضد شتوتغارت" onclick="handleQuickWatch(this, event);" style="background:#047857; color:#ffffff; border:none; padding:4px 10px; border-radius:10px; cursor:pointer; font-weight:bold;">مشاهدة سريعة 📺</button>
+          <span class="btn-quick-watch" role="link" tabindex="0" data-stream-url="https://kora-stream-cinema.pages.dev/match/401915376" onclick="handleDirectStream(this, event);" style="background:#047857; color:#ffffff; border:none; padding:5px 12px; border-radius:10px; cursor:pointer; font-weight:800; display:inline-flex; align-items:center; gap:5px;">شاهد البث المباشر 📺</span>
         </div>
       </div>
 
@@ -1622,7 +1623,7 @@ body.light-theme .m360-article {
         <div class="card-intel-drawer" style="margin-top:6px; font-size:11px; color:var(--text-muted); display:flex; gap:12px; align-items:center;">
           <span>🎙️ يحدد لاحقاً</span>
           <span>🏟️ ملعب المباراة</span>
-          <button type="button" class="btn-quick-watch" data-modal-id="401915377" data-modal-title="ليل ضد بايرن ميونخ" onclick="handleQuickWatch(this, event);" style="background:#047857; color:#ffffff; border:none; padding:4px 10px; border-radius:10px; cursor:pointer; font-weight:bold;">مشاهدة سريعة 📺</button>
+          <span class="btn-quick-watch" role="link" tabindex="0" data-stream-url="https://kora-stream-cinema.pages.dev/match/401915377" onclick="handleDirectStream(this, event);" style="background:#047857; color:#ffffff; border:none; padding:5px 12px; border-radius:10px; cursor:pointer; font-weight:800; display:inline-flex; align-items:center; gap:5px;">شاهد البث المباشر 📺</span>
         </div>
       </div>
 
@@ -1658,7 +1659,7 @@ body.light-theme .m360-article {
         <div class="card-intel-drawer" style="margin-top:6px; font-size:11px; color:var(--text-muted); display:flex; gap:12px; align-items:center;">
           <span>🎙️ يحدد لاحقاً</span>
           <span>🏟️ ملعب المباراة</span>
-          <button type="button" class="btn-quick-watch" data-modal-id="401915374" data-modal-title="باريس سان جيرمان ضد روما" onclick="handleQuickWatch(this, event);" style="background:#047857; color:#ffffff; border:none; padding:4px 10px; border-radius:10px; cursor:pointer; font-weight:bold;">مشاهدة سريعة 📺</button>
+          <span class="btn-quick-watch" role="link" tabindex="0" data-stream-url="https://kora-stream-cinema.pages.dev/match/401915374" onclick="handleDirectStream(this, event);" style="background:#047857; color:#ffffff; border:none; padding:5px 12px; border-radius:10px; cursor:pointer; font-weight:800; display:inline-flex; align-items:center; gap:5px;">شاهد البث المباشر 📺</span>
         </div>
       </div>
 
@@ -1694,7 +1695,7 @@ body.light-theme .m360-article {
         <div class="card-intel-drawer" style="margin-top:6px; font-size:11px; color:var(--text-muted); display:flex; gap:12px; align-items:center;">
           <span>🎙️ يحدد لاحقاً</span>
           <span>🏟️ ملعب المباراة</span>
-          <button type="button" class="btn-quick-watch" data-modal-id="401915375" data-modal-title="Shakhtar Donetsk ضد فنربخشة" onclick="handleQuickWatch(this, event);" style="background:#047857; color:#ffffff; border:none; padding:4px 10px; border-radius:10px; cursor:pointer; font-weight:bold;">مشاهدة سريعة 📺</button>
+          <span class="btn-quick-watch" role="link" tabindex="0" data-stream-url="https://kora-stream-cinema.pages.dev/match/401915375" onclick="handleDirectStream(this, event);" style="background:#047857; color:#ffffff; border:none; padding:5px 12px; border-radius:10px; cursor:pointer; font-weight:800; display:inline-flex; align-items:center; gap:5px;">شاهد البث المباشر 📺</span>
         </div>
       </div>
 
@@ -1730,7 +1731,7 @@ body.light-theme .m360-article {
         <div class="card-intel-drawer" style="margin-top:6px; font-size:11px; color:var(--text-muted); display:flex; gap:12px; align-items:center;">
           <span>🎙️ يحدد لاحقاً</span>
           <span>🏟️ ملعب المباراة</span>
-          <button type="button" class="btn-quick-watch" data-modal-id="401915373" data-modal-title="سبورتنغ لشبونة ضد مانشستر يونايتد" onclick="handleQuickWatch(this, event);" style="background:#047857; color:#ffffff; border:none; padding:4px 10px; border-radius:10px; cursor:pointer; font-weight:bold;">مشاهدة سريعة 📺</button>
+          <span class="btn-quick-watch" role="link" tabindex="0" data-stream-url="https://kora-stream-cinema.pages.dev/match/401915373" onclick="handleDirectStream(this, event);" style="background:#047857; color:#ffffff; border:none; padding:5px 12px; border-radius:10px; cursor:pointer; font-weight:800; display:inline-flex; align-items:center; gap:5px;">شاهد البث المباشر 📺</span>
         </div>
       </div>
 
@@ -1814,6 +1815,7 @@ body.light-theme .m360-article {
     var PLATFORM_URL = "https://kora-stream-cinema.pages.dev";
     var platformUrl = PLATFORM_URL;
     var activeDayKey = "today";
+    var activeCustomDate = "";
     var multiDayData = {"yesterday": [{"id": "401915380", "home_name": "Bodo/Glimt", "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2980.png", "away_name": "LASK Linz", "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/4411.png", "kickoff_time": "20:45", "countdown": "انتهت 1 - 0", "channel": "beIN SPORTS 2 HD", "league": "دوري أبطال أوروبا", "status_note": "نتيجة نهائية • دوري أبطال أوروبا", "status": "FINISHED", "home_score": 1, "away_score": 0}, {"id": "401915300", "home_name": "غلطة سراي", "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/432.png", "away_name": "أستون فيلا", "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/362.png", "kickoff_time": "20:45", "countdown": "انتهت 1 - 0", "channel": "beIN SPORTS 1 HD", "league": "دوري أبطال أوروبا", "status_note": "نتيجة نهائية • دوري أبطال أوروبا", "status": "FINISHED", "home_score": 1, "away_score": 0}, {"id": "401915295", "home_name": "أرسنال", "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/359.png", "away_name": "بوروسيا دورتموند", "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/124.png", "kickoff_time": "23:00", "countdown": "انتهت 1 - 1", "channel": "beIN SPORTS 1 HD", "league": "دوري أبطال أوروبا", "status_note": "نتيجة نهائية • دوري أبطال أوروبا", "status": "FINISHED", "home_score": 1, "away_score": 1}, {"id": "401915296", "home_name": "كومو", "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2572.png", "away_name": "AEK Athens", "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/887.png", "kickoff_time": "23:00", "countdown": "انتهت 1 - 0", "channel": "beIN SPORTS 2 HD", "league": "دوري أبطال أوروبا", "status_note": "نتيجة نهائية • دوري أبطال أوروبا", "status": "FINISHED", "home_score": 1, "away_score": 0}, {"id": "401915294", "home_name": "Feyenoord Rotterdam", "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/142.png", "away_name": "بورتو", "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/437.png", "kickoff_time": "23:00", "countdown": "انتهت 0 - 1", "channel": "beIN SPORTS 3 HD", "league": "دوري أبطال أوروبا", "status_note": "نتيجة نهائية • دوري أبطال أوروبا", "status": "FINISHED", "home_score": 0, "away_score": 1}, {"id": "401915379", "home_name": "مانشستر سيتي", "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/382.png", "away_name": "نابولي", "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/114.png", "kickoff_time": "23:00", "countdown": "انتهت 2 - 2", "channel": "beIN SPORTS 1 HD", "league": "دوري أبطال أوروبا", "status_note": "نتيجة نهائية • دوري أبطال أوروبا", "status": "FINISHED", "home_score": 2, "away_score": 2}, {"id": "401915299", "home_name": "لايبزيج", "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/11420.png", "away_name": "لانس", "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/175.png", "kickoff_time": "23:00", "countdown": "انتهت 3 - 1", "channel": "beIN SPORTS 2 HD", "league": "دوري أبطال أوروبا", "status_note": "نتيجة نهائية • دوري أبطال أوروبا", "status": "FINISHED", "home_score": 3, "away_score": 1}, {"id": "401915298", "home_name": "ريال مدريد", "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/86.png", "away_name": "PSV Eindhoven", "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/148.png", "kickoff_time": "23:00", "countdown": "انتهت 5 - 1", "channel": "beIN SPORTS 1 HD", "league": "دوري أبطال أوروبا", "status_note": "نتيجة نهائية • دوري أبطال أوروبا", "status": "FINISHED", "home_score": 5, "away_score": 1}, {"id": "401915297", "home_name": "Slovan Bratislava", "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/521.png", "away_name": "ريال بيتيس", "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/244.png", "kickoff_time": "23:00", "countdown": "انتهت 0 - 2", "channel": "beIN SPORTS 3 HD", "league": "دوري أبطال أوروبا", "status_note": "نتيجة نهائية • دوري أبطال أوروبا", "status": "FINISHED", "home_score": 0, "away_score": 2}], "today": [{"id": "401915378", "home_name": "Sabah FK", "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21922.png", "away_name": "برشلونة", "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/83.png", "kickoff_time": "20:45", "countdown": "19:26:45", "channel": "beIN SPORTS 1 HD", "league": "دوري أبطال أوروبا", "status_note": "سيتم تحديث روابط البث قبل انطلاق المباراة", "status": "SCHEDULED", "home_score": 0, "away_score": 0}, {"id": "401915293", "home_name": "Slavia Prague", "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/494.png", "away_name": "فياريال", "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/102.png", "kickoff_time": "20:45", "countdown": "19:26:45", "channel": "beIN SPORTS 2 HD", "league": "دوري أبطال أوروبا", "status_note": "سيتم تحديث روابط البث قبل انطلاق المباراة", "status": "SCHEDULED", "home_score": 0, "away_score": 0}, {"id": "401915291", "home_name": "أتلتيكو مدريد", "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1068.png", "away_name": "Viking FK", "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/510.png", "kickoff_time": "23:00", "countdown": "19:26:45", "channel": "beIN SPORTS 3 HD", "league": "دوري أبطال أوروبا", "status_note": "سيتم تحديث روابط البث قبل انطلاق المباراة", "status": "SCHEDULED", "home_score": 0, "away_score": 0}, {"id": "401915292", "home_name": "كلوب بروج", "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/570.png", "away_name": "ليفربول", "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/364.png", "kickoff_time": "23:00", "countdown": "19:26:45", "channel": "beIN SPORTS 1 HD", "league": "دوري أبطال أوروبا", "status_note": "سيتم تحديث روابط البث قبل انطلاق المباراة", "status": "SCHEDULED", "home_score": 0, "away_score": 0}, {"id": "401915376", "home_name": "Internazionale", "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/110.png", "away_name": "شتوتغارت", "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/134.png", "kickoff_time": "23:00", "countdown": "19:26:45", "channel": "beIN SPORTS 1 HD", "league": "دوري أبطال أوروبا", "status_note": "سيتم تحديث روابط البث قبل انطلاق المباراة", "status": "SCHEDULED", "home_score": 0, "away_score": 0}, {"id": "401915377", "home_name": "ليل", "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/166.png", "away_name": "بايرن ميونخ", "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132.png", "kickoff_time": "23:00", "countdown": "19:26:45", "channel": "beIN SPORTS 1 HD", "league": "دوري أبطال أوروبا", "status_note": "سيتم تحديث روابط البث قبل انطلاق المباراة", "status": "SCHEDULED", "home_score": 0, "away_score": 0}, {"id": "401915374", "home_name": "باريس سان جيرمان", "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/160.png", "away_name": "روما", "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/104.png", "kickoff_time": "23:00", "countdown": "19:26:45", "channel": "beIN SPORTS 1 HD", "league": "دوري أبطال أوروبا", "status_note": "سيتم تحديث روابط البث قبل انطلاق المباراة", "status": "SCHEDULED", "home_score": 0, "away_score": 0}, {"id": "401915375", "home_name": "Shakhtar Donetsk", "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/493.png", "away_name": "فنربخشة", "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/436.png", "kickoff_time": "23:00", "countdown": "19:26:45", "channel": "beIN SPORTS 1 HD", "league": "دوري أبطال أوروبا", "status_note": "سيتم تحديث روابط البث قبل انطلاق المباراة", "status": "SCHEDULED", "home_score": 0, "away_score": 0}, {"id": "401915373", "home_name": "سبورتنغ لشبونة", "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2250.png", "away_name": "مانشستر يونايتد", "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/360.png", "kickoff_time": "23:00", "countdown": "19:26:45", "channel": "beIN SPORTS 1 HD", "league": "دوري أبطال أوروبا", "status_note": "سيتم تحديث روابط البث قبل انطلاق المباراة", "status": "SCHEDULED", "home_score": 0, "away_score": 0}], "tomorrow": [{"id": "401900874", "home_name": "الفتح", "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/13033.png", "away_name": "الرياض", "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21965.png", "kickoff_time": "17:25", "countdown": "19:26:45", "channel": "SSC 1 HD", "league": "دوري روشن السعودي", "status_note": "سيتم تحديث روابط البث قبل انطلاق المباراة", "status": "SCHEDULED", "home_score": 0, "away_score": 0}, {"id": "401900443", "home_name": "Abha", "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21833.png", "away_name": "الشباب", "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/793.png", "kickoff_time": "18:05", "countdown": "19:26:45", "channel": "SSC EXTRA 1 HD", "league": "دوري روشن السعودي", "status_note": "سيتم تحديث روابط البث قبل انطلاق المباراة", "status": "SCHEDULED", "home_score": 0, "away_score": 0}, {"id": "401915816", "home_name": "Kairat Almaty", "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2528.png", "away_name": "Mjällby AIF", "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20301.png", "kickoff_time": "18:30", "countdown": "19:26:45", "channel": "beIN SPORTS 4 HD", "league": "دوري المؤتمر الأوروبي", "status_note": "سيتم تحديث روابط البث قبل انطلاق المباراة", "status": "SCHEDULED", "home_score": 0, "away_score": 0}, {"id": "401900871", "home_name": "Al Faisaly", "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21446.png", "away_name": "Al Diriyah", "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/131746.png", "kickoff_time": "20:30", "countdown": "19:26:45", "channel": "SSC 1 HD", "league": "دوري روشن السعودي", "status_note": "سيتم تحديث روابط البث قبل انطلاق المباراة", "status": "SCHEDULED", "home_score": 0, "away_score": 0}, {"id": "401915506", "home_name": "بشكتاش", "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1895.png", "away_name": "Hapoel Be'er", "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/13083.png", "kickoff_time": "20:45", "countdown": "19:26:45", "channel": "beIN SPORTS 2 HD", "league": "الدوري الأوروبي", "status_note": "سيتم تحديث روابط البث قبل انطلاق المباراة", "status": "SCHEDULED", "home_score": 0, "away_score": 0}, {"id": "401915519", "home_name": "سيلتا فيغو", "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/85.png", "away_name": "بورنموث", "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/349.png", "kickoff_time": "20:45", "countdown": "19:26:45", "channel": "beIN SPORTS 3 HD", "league": "الدوري الأوروبي", "status_note": "سيتم تحديث روابط البث قبل انطلاق المباراة", "status": "SCHEDULED", "home_score": 0, "away_score": 0}, {"id": "401915517", "home_name": "Dinamo Zagreb", "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/597.png", "away_name": "باير ليفركوزن", "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/131.png", "kickoff_time": "20:45", "countdown": "19:26:45", "channel": "beIN SPORTS 1 HD", "league": "الدوري الأوروبي", "status_note": "سيتم تحديث روابط البث قبل انطلاق المباراة", "status": "SCHEDULED", "home_score": 0, "away_score": 0}, {"id": "401915507", "home_name": "مارسيليا", "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/176.png", "away_name": "Levski Sofia", "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/490.png", "kickoff_time": "20:45", "countdown": "19:26:45", "channel": "beIN SPORTS 3 HD", "league": "الدوري الأوروبي", "status_note": "سيتم تحديث روابط البث قبل انطلاق المباراة", "status": "SCHEDULED", "home_score": 0, "away_score": 0}]};
     var rawApiMatches = null;
     var FALLBACK_LOGO = "https://cdn-icons-png.flaticon.com/512/53/53283.png";
@@ -1959,11 +1961,15 @@ body.light-theme .m360-article {
       var todayKey = getDayTargetKey("today", tzName);
 
       if (dayKey === "today") {
+        var yKey = getDayTargetKey("yesterday", tzName);
         return list.filter(function(m) {
-          var st = String(m.status || "").toUpperCase();
-          if (st === "IN_PLAY" || st === "LIVE" || st === "PAUSED" || st === "HALFTIME") return true;
           var mKey = m.kickoff_time_utc ? formatDateKeyInTz(new Date(m.kickoff_time_utc), tzName) : (m.kickoff_date_local || "");
-          return mKey === todayKey;
+          if (mKey === todayKey) return true;
+          var st = String(m.status || "").toUpperCase();
+          if (st === "IN_PLAY" || st === "LIVE" || st === "PAUSED" || st === "HALFTIME") {
+            return !mKey || mKey === yKey;
+          }
+          return false;
         });
       }
 
@@ -2047,7 +2053,12 @@ body.light-theme .m360-article {
       if (sub) sub.innerText = "جدول المباريات • " + TZ_LABELS[newTz];
 
       if (rawApiMatches && rawApiMatches.length > 0) {
-        var dayFiltered = filterRawMatchesByDay(rawApiMatches, activeDayKey, activeTimezone);
+        var dayFiltered = activeCustomDate
+          ? rawApiMatches.filter(function(m) {
+              var mKey = m.kickoff_time_utc ? formatDateKeyInTz(new Date(m.kickoff_time_utc), activeTimezone) : (m.kickoff_date_local || "");
+              return mKey === activeCustomDate;
+            })
+          : filterRawMatchesByDay(rawApiMatches, activeDayKey, activeTimezone);
         var mapped = mapRawMatches(dayFiltered, activeTimezone);
         multiDayData[activeDayKey] = mapped;
         renderMatchCards(mapped);
@@ -2115,6 +2126,15 @@ body.light-theme .m360-article {
           if (behindAd && behindAd.classList.contains("ad-card-behind-match")) behindAd.style.display = "none";
         }
       }
+      var groups = document.querySelectorAll(".league-group-section");
+      for (var g = 0; g < groups.length; g++) {
+        var groupCards = groups[g].querySelectorAll(".match-row-card");
+        var visibleCount = 0;
+        for (var c = 0; c < groupCards.length; c++) {
+          if (groupCards[c].style.display !== "none") visibleCount++;
+        }
+        groups[g].style.display = visibleCount > 0 ? "" : "none";
+      }
     }
 
     function openStreamModal(matchId, title) {
@@ -2165,6 +2185,42 @@ body.light-theme .m360-article {
       } catch(e) {}
     }
 
+    function buildSingleMatchCardHtml(m) {
+      var matchUrl = PLATFORM_URL + "/match/" + m.id;
+      var homeLogo = m.home_logo || (m.home_team && m.home_team.logo_url) || FALLBACK_LOGO;
+      var homeName = m.home_name || (m.home_team && m.home_team.name_ar) || "";
+      var awayLogo = m.away_logo || (m.away_team && m.away_team.logo_url) || FALLBACK_LOGO;
+      var awayName = m.away_name || (m.away_team && m.away_team.name_ar) || "";
+      var kTime = m.kickoff_time || m.kickoff_time_local || "20:45";
+      var stUpper = String(m.status || "SCHEDULED").toUpperCase();
+      var isLive = stUpper === "IN_PLAY" || stUpper === "LIVE" || stUpper === "PAUSED" || stUpper === "HALFTIME";
+      var isFin = !isLive && (stUpper === "FINISHED" || (m.status_note && m.status_note.indexOf("نهائية") !== -1) || (m.countdown && m.countdown.indexOf("انتهت") !== -1));
+      var statusVal = isLive ? stUpper : (isFin ? "FINISHED" : "SCHEDULED");
+      var leagueVal = (typeof m.league === "string" && m.league) ? m.league : ((m.league && m.league.name_ar) ? m.league.name_ar : "مباريات اليوم");
+      var pillText = isLive
+        ? ((m.countdown && m.countdown.indexOf("مباشر") !== -1) ? m.countdown : ("🔴 مباشر " + (m.home_score || 0) + " - " + (m.away_score || 0)))
+        : (isFin
+          ? (m.countdown && m.countdown.indexOf("انتهت") !== -1 ? m.countdown : ("انتهت " + (m.home_score || 0) + " - " + (m.away_score || 0)))
+          : (m.countdown && m.countdown.indexOf(":") === -1 ? ("تبدأ بعد: " + m.countdown) : ("تبدأ: " + kTime)));
+      var ch = m.channel || "beIN SPORTS 1 HD";
+      var note = m.status_note || (isFin ? ("نتيجة نهائية • " + leagueVal) : ("سيتم تحديث روابط البث قبل انطلاق المباراة • " + leagueVal));
+      var isPinned = PINNED_TODAY_MATCH_IDS.indexOf(String(m.id || "")) !== -1;
+      var pinnedAttr = isPinned ? ' data-pinned="1" style="border:1px solid rgba(245,183,0,0.65);box-shadow:0 0 24px rgba(245,183,0,0.16);"' : '';
+      var pinnedBadge = isPinned ? '<span style="display:inline-flex;align-items:center;gap:4px;margin-bottom:4px;padding:2px 10px;border-radius:999px;background:rgba(245,183,0,0.18);border:1px solid rgba(245,183,0,0.5);color:#f5b700;font-size:10px;font-weight:900;">📌 قمة اليوم • محمد صلاح</span>' : '';
+
+      return '<a href="' + matchUrl + '" target="_blank" rel="noopener noreferrer" class="match-row-card ay-match-compact" data-match-id="' + m.id + '" data-status="' + statusVal + '" data-league="' + leagueVal + '"' + pinnedAttr + '>'
+        + '<div class="team-cell home"><div class="team-logo-box"><img src="' + homeLogo + '" alt="' + homeName + '" width="36" height="36" loading="lazy" onerror="this.onerror=null;this.src=FALLBACK_LOGO;"/></div><span class="team-name">' + homeName + '</span></div>'
+        + '<div class="center-intel-cell">' + pinnedBadge + '<span class="kickoff-time">' + kTime + '</span><span class="countdown-pill ' + (isFin ? 'finished' : (isLive ? 'live' : '')) + '">' + pillText + '</span>'
+        + '<div class="meta-channel-row"><span>📺 ' + ch + '</span><span>• ' + leagueVal + '</span></div><span class="meta-note">' + note + '</span>'
+        + '<div class="card-intel-drawer" style="margin-top:6px; font-size:11px; color:var(--text-muted); display:flex; gap:12px; align-items:center;">'
+        + '<span>🎙️ يحدد لاحقاً</span><span>🏟️ ملعب اللقاء</span>'
+        + '<span class="btn-quick-watch" role="link" tabindex="0" data-stream-url="' + matchUrl + '" onclick="handleDirectStream(this, event);" style="background:#047857; color:#ffffff; border:none; padding:5px 12px; border-radius:10px; cursor:pointer; font-weight:800; display:inline-flex; align-items:center; gap:5px;">شاهد البث المباشر 📺</span>'
+        + '</div></div>'
+        + '<div class="team-cell away"><div class="team-logo-box"><img src="' + awayLogo + '" alt="' + awayName + '" width="36" height="36" loading="lazy" onerror="this.onerror=null;this.src=FALLBACK_LOGO;"/></div><span class="team-name">' + awayName + '</span></div></a>'
+        + '<div class="ad-card-behind-match"><span>⚡ مركز مباراة ' + homeName + ' ضد ' + awayName + '</span>'
+        + '<a href="' + matchUrl + '" target="_blank" rel="noopener noreferrer" style="color:var(--accent-emerald-bright); font-weight:800; text-decoration:none;">' + (isFin ? 'ملخص وأهداف المباراة ↗' : 'صفحة المباراة المباشرة ↗') + '</a></div>';
+    }
+
     function renderMatchCards(matches) {
       var container = document.getElementById("matchesContainer");
       if (!container || !matches) return;
@@ -2172,49 +2228,76 @@ body.light-theme .m360-article {
         container.innerHTML = '<div class="sponsor-billboard-card" style="padding:28px; color:var(--text-muted); font-weight:700;">لا توجد مباريات مجدولة في هذا اليوم حالياً.</div>';
         return;
       }
-      var html = "";
+      var groupOrder = [];
+      var groups = {};
       for (var i = 0; i < matches.length; i++) {
         var m = matches[i];
-        var matchUrl = PLATFORM_URL + "/match/" + m.id;
-        var homeLogo = m.home_logo || (m.home_team && m.home_team.logo_url) || FALLBACK_LOGO;
-        var homeName = m.home_name || (m.home_team && m.home_team.name_ar) || "";
-        var awayLogo = m.away_logo || (m.away_team && m.away_team.logo_url) || FALLBACK_LOGO;
-        var awayName = m.away_name || (m.away_team && m.away_team.name_ar) || "";
-        var kTime = m.kickoff_time || m.kickoff_time_local || "20:45";
-        var stUpper = String(m.status || "SCHEDULED").toUpperCase();
-        var isLive = stUpper === "IN_PLAY" || stUpper === "LIVE" || stUpper === "PAUSED" || stUpper === "HALFTIME";
-        var isFin = !isLive && (stUpper === "FINISHED" || (m.status_note && m.status_note.indexOf("نهائية") !== -1) || (m.countdown && m.countdown.indexOf("انتهت") !== -1));
-        var statusVal = isLive ? stUpper : (isFin ? "FINISHED" : "SCHEDULED");
-        var leagueVal = (typeof m.league === "string" && m.league) ? m.league : ((m.league && m.league.name_ar) ? m.league.name_ar : "مباريات اليوم");
-        var pillText = isLive
-          ? ((m.countdown && m.countdown.indexOf("مباشر") !== -1) ? m.countdown : ("🔴 مباشر " + (m.home_score || 0) + " - " + (m.away_score || 0)))
-          : (isFin
-            ? (m.countdown && m.countdown.indexOf("انتهت") !== -1 ? m.countdown : ("انتهت " + (m.home_score || 0) + " - " + (m.away_score || 0)))
-            : (m.countdown && m.countdown.indexOf(":") === -1 ? ("تبدأ بعد: " + m.countdown) : ("تبدأ: " + kTime)));
-        var ch = m.channel || "beIN SPORTS 1 HD";
-        var note = m.status_note || (isFin ? ("نتيجة نهائية • " + leagueVal) : ("سيتم تحديث روابط البث قبل انطلاق المباراة • " + leagueVal));
-        var isPinned = PINNED_TODAY_MATCH_IDS.indexOf(String(m.id || "")) !== -1;
-        var pinnedAttr = isPinned ? ' data-pinned="1" style="border:1px solid rgba(245,183,0,0.65);box-shadow:0 0 24px rgba(245,183,0,0.16);"' : '';
-        var pinnedBadge = isPinned ? '<span style="display:inline-flex;align-items:center;gap:4px;margin-bottom:4px;padding:2px 10px;border-radius:999px;background:rgba(245,183,0,0.18);border:1px solid rgba(245,183,0,0.5);color:#f5b700;font-size:10px;font-weight:900;">📌 قمة اليوم • محمد صلاح</span>' : '';
-
-        html += '<a href="' + matchUrl + '" target="_blank" class="match-row-card ay-match-compact" data-match-id="' + m.id + '" data-status="' + statusVal + '" data-league="' + leagueVal + '"' + pinnedAttr + '>'
-          + '<div class="team-cell home"><div class="team-logo-box"><img src="' + homeLogo + '" alt="' + homeName + '" width="36" height="36" loading="lazy" onerror="this.onerror=null;this.src=FALLBACK_LOGO;"/></div><span class="team-name">' + homeName + '</span></div>'
-          + '<div class="center-intel-cell">' + pinnedBadge + '<span class="kickoff-time">' + kTime + '</span><span class="countdown-pill ' + (isFin ? 'finished' : (isLive ? 'live' : '')) + '">' + pillText + '</span>'
-          + '<div class="meta-channel-row"><span>📺 ' + ch + '</span><span>• ' + leagueVal + '</span></div><span class="meta-note">' + note + '</span>'
-          + '<div class="card-intel-drawer" style="margin-top:6px; font-size:11px; color:var(--text-muted); display:flex; gap:12px; align-items:center;">'
-          + '<span>🎙️ يحدد لاحقاً</span><span>🏟️ ملعب اللقاء</span>'
-          + '<button type="button" class="btn-quick-watch" data-modal-id="' + m.id + '" data-modal-title="' + homeName + ' ضد ' + awayName + '" onclick="handleQuickWatch(this, event);" style="background:#047857; color:#ffffff; border:none; padding:4px 10px; border-radius:10px; cursor:pointer; font-weight:bold;">مشاهدة سريعة 📺</button>'
-          + '</div></div>'
-          + '<div class="team-cell away"><div class="team-logo-box"><img src="' + awayLogo + '" alt="' + awayName + '" width="36" height="36" loading="lazy" onerror="this.onerror=null;this.src=FALLBACK_LOGO;"/></div><span class="team-name">' + awayName + '</span></div></a>'
-          + '<div class="ad-card-behind-match"><span>⚡ مركز مباراة ' + homeName + ' ضد ' + awayName + '</span>'
-          + '<a href="' + matchUrl + '" target="_blank" rel="noopener noreferrer" style="color:var(--accent-emerald-bright); font-weight:800; text-decoration:none;">' + (isFin ? 'ملخص وأهداف المباراة ↗' : 'صفحة المباراة المباشرة ↗') + '</a></div>';
+        var lg = (typeof m.league === "string" && m.league) ? m.league : ((m.league && m.league.name_ar) ? m.league.name_ar : "مباريات اليوم");
+        if (!groups[lg]) {
+          groups[lg] = [];
+          groupOrder.push(lg);
+        }
+        groups[lg].push(m);
+      }
+      var html = "";
+      for (var g = 0; g < groupOrder.length; g++) {
+        var lgName = groupOrder[g];
+        var items = groups[lgName];
+        html += '<section class="league-group-section" data-league-group="' + lgName + '"><h3 class="league-group-title">' + lgName + '</h3>';
+        for (var j = 0; j < items.length; j++) {
+          html += buildSingleMatchCardHtml(items[j]);
+        }
+        html += '</section>';
       }
       container.innerHTML = html;
       applyActiveFilters();
     }
 
+    function filterMatchesByDate(isoDate) {
+      var clean = String(isoDate || "").trim();
+      if (!clean) {
+        switchDayTab("today");
+        return;
+      }
+      activeCustomDate = clean;
+      var tabs = ["yesterday", "today", "tomorrow"];
+      for (var i = 0; i < tabs.length; i++) {
+        var btn = document.getElementById("dayTab_" + tabs[i]);
+        if (btn) {
+          btn.classList.remove("active");
+          btn.setAttribute("aria-selected", "false");
+        }
+      }
+      var title = document.getElementById("sectionScheduleTitle");
+      if (title) title.innerText = "مباريات يوم " + clean;
+      var applyDate = function(list) {
+        var filtered = (list || []).filter(function(m) {
+          var mKey = m.kickoff_time_utc ? formatDateKeyInTz(new Date(m.kickoff_time_utc), activeTimezone) : (m.kickoff_date_local || "");
+          return mKey === clean;
+        });
+        renderMatchCards(mapRawMatches(filtered, activeTimezone));
+      };
+      if (rawApiMatches && rawApiMatches.length > 0) {
+        applyDate(rawApiMatches);
+      } else if (PLATFORM_URL) {
+        fetch(PLATFORM_URL + "/data/matches.json?t=" + Date.now(), { cache: "no-store" })
+          .then(function(res) { return res.json(); })
+          .then(function(data) {
+            if (data && data.matches) {
+              rawApiMatches = data.matches;
+              try { localStorage.setItem("kora_cached_raw_matches_v2", JSON.stringify(rawApiMatches)); } catch(e) {}
+              if (activeCustomDate === clean) applyDate(rawApiMatches);
+            }
+          })
+          .catch(function(e) {});
+      }
+    }
+
     function switchDayTab(dayKey) {
       activeDayKey = dayKey;
+      activeCustomDate = "";
+      var dp = document.getElementById("matchDatePicker");
+      if (dp) dp.value = getDayTargetKey(dayKey, activeTimezone);
       var tabs = ["yesterday", "today", "tomorrow"];
       for (var i = 0; i < tabs.length; i++) {
         var btn = document.getElementById("dayTab_" + tabs[i]);
@@ -2248,16 +2331,24 @@ body.light-theme .m360-article {
         renderMatchCards(sortBigGamesFirst(multiDayData[dayKey]));
       }
       if (PLATFORM_URL) {
-        fetch(PLATFORM_URL + "/data/matches.json")
+        fetch(PLATFORM_URL + "/data/matches.json?t=" + Date.now(), { cache: "no-store" })
           .then(function(res) { return res.json(); })
           .then(function(data) {
             if (data && data.matches && data.matches.length > 0) {
               rawApiMatches = data.matches;
               try { localStorage.setItem("kora_cached_raw_matches_v2", JSON.stringify(rawApiMatches)); } catch(e) {}
-              var filtered = filterRawMatchesByDay(rawApiMatches, dayKey, activeTimezone);
-              var mapped = mapRawMatches(filtered, activeTimezone);
-              multiDayData[dayKey] = mapped;
-              if (activeDayKey === dayKey) renderMatchCards(mapped);
+              if (activeCustomDate) {
+                var customFiltered = rawApiMatches.filter(function(m) {
+                  var mKey = m.kickoff_time_utc ? formatDateKeyInTz(new Date(m.kickoff_time_utc), activeTimezone) : (m.kickoff_date_local || "");
+                  return mKey === activeCustomDate;
+                });
+                renderMatchCards(mapRawMatches(customFiltered, activeTimezone));
+              } else {
+                var filtered = filterRawMatchesByDay(rawApiMatches, dayKey, activeTimezone);
+                var mapped = mapRawMatches(filtered, activeTimezone);
+                multiDayData[dayKey] = mapped;
+                if (activeDayKey === dayKey) renderMatchCards(mapped);
+              }
             }
           })
           .catch(function(e) {});
@@ -2271,16 +2362,24 @@ body.light-theme .m360-article {
 
     function refreshLiveScores() {
       if (!PLATFORM_URL) return;
-      fetch(PLATFORM_URL + "/data/matches.json")
+      fetch(PLATFORM_URL + "/data/matches.json?t=" + Date.now(), { cache: "no-store" })
         .then(function(res) { return res.json(); })
         .then(function(data) {
           if (data && data.matches && data.matches.length > 0) {
             rawApiMatches = data.matches;
             try { localStorage.setItem("kora_cached_raw_matches_v2", JSON.stringify(rawApiMatches)); } catch(e) {}
-            var dayList = filterRawMatchesByDay(rawApiMatches, activeDayKey, activeTimezone);
-            var mapped = mapRawMatches(dayList, activeTimezone);
-            multiDayData[activeDayKey] = mapped;
-            renderMatchCards(mapped);
+            if (activeCustomDate) {
+              var customFiltered = rawApiMatches.filter(function(m) {
+                var mKey = m.kickoff_time_utc ? formatDateKeyInTz(new Date(m.kickoff_time_utc), activeTimezone) : (m.kickoff_date_local || "");
+                return mKey === activeCustomDate;
+              });
+              renderMatchCards(mapRawMatches(customFiltered, activeTimezone));
+            } else {
+              var dayList = filterRawMatchesByDay(rawApiMatches, activeDayKey, activeTimezone);
+              var mapped = mapRawMatches(dayList, activeTimezone);
+              multiDayData[activeDayKey] = mapped;
+              renderMatchCards(mapped);
+            }
           }
         })
         .catch(function(err) {
@@ -2299,14 +2398,23 @@ body.light-theme .m360-article {
         });
     }
 
+    function handleDirectStream(el, evt) {
+      if (evt) {
+        evt.preventDefault();
+        evt.stopPropagation();
+      }
+      var targetUrl = el ? el.getAttribute("data-stream-url") : "";
+      if (targetUrl) window.open(targetUrl, "_blank", "noopener,noreferrer");
+    }
+
     function handleQuickWatch(btn, evt) {
       if (evt) {
         evt.preventDefault();
         evt.stopPropagation();
       }
       var mId = btn ? btn.getAttribute("data-modal-id") : "";
-      var mTitle = btn ? btn.getAttribute("data-modal-title") : "مشاهدة البث المباشر";
-      openStreamModal(mId, mTitle);
+      var targetUrl = (typeof PLATFORM_URL !== "undefined" && PLATFORM_URL) ? (PLATFORM_URL + (mId ? ("/match/" + mId) : "")) : "";
+      if (targetUrl) window.open(targetUrl, "_blank", "noopener,noreferrer");
     }
 
     function handlePostWatch(btn, evt) {
@@ -2317,6 +2425,8 @@ body.light-theme .m360-article {
     }
 
     window.switchDayTab = switchDayTab;
+    window.filterMatchesByDate = filterMatchesByDate;
+    window.handleDirectStream = handleDirectStream;
     window.toggleViewMode = toggleViewMode;
     window.toggleThemeMode = toggleThemeMode;
     window.changeTimezone = changeTimezone;
@@ -2364,7 +2474,10 @@ body.light-theme .m360-article {
       var bTom = document.getElementById("dayTab_tomorrow");
       if (bTom) bTom.addEventListener("click", function() { switchDayTab("tomorrow"); });
 
+      var dpInit = document.getElementById("matchDatePicker");
+      if (dpInit && !dpInit.value) dpInit.value = getDayTargetKey(activeDayKey, activeTimezone);
       refreshLiveScores();
+      setInterval(refreshLiveScores, 60000);
       applyActiveFilters();
     });
 

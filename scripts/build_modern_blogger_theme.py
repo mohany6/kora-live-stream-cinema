@@ -1507,7 +1507,7 @@ def render_match_card(m: dict, platform_url: str) -> str:
         <div class="card-intel-drawer" style="margin-top:6px; font-size:11px; color:var(--text-muted); display:flex; gap:12px; align-items:center;">
           <span>🎙️ {commentator_val}</span>
           <span>🏟️ {venue_val}</span>
-          <button type="button" class="btn-quick-watch" data-modal-id="{m['id']}" data-modal-title="{home_name} ضد {away_name}" onclick="handleQuickWatch(this, event);" style="background:#047857; color:#ffffff; border:none; padding:4px 10px; border-radius:10px; cursor:pointer; font-weight:bold;">مشاهدة سريعة 📺</button>
+          <span class="btn-quick-watch" role="link" tabindex="0" data-stream-url="{stream_url}" onclick="handleDirectStream(this, event);" style="background:#047857; color:#ffffff; border:none; padding:5px 12px; border-radius:10px; cursor:pointer; font-weight:800; display:inline-flex; align-items:center; gap:5px;">شاهد البث المباشر 📺</span>
         </div>
       </div>
 
@@ -1544,6 +1544,7 @@ _COMMON_THEME_RUNTIME_JS = r"""
     var PLATFORM_URL = __PLATFORM_URL_JSON__;
     var platformUrl = PLATFORM_URL;
     var activeDayKey = "today";
+    var activeCustomDate = "";
     var multiDayData = __MULTI_DAY_JSON__;
     var rawApiMatches = null;
     var FALLBACK_LOGO = "https://cdn-icons-png.flaticon.com/512/53/53283.png";
@@ -1689,11 +1690,15 @@ _COMMON_THEME_RUNTIME_JS = r"""
       var todayKey = getDayTargetKey("today", tzName);
 
       if (dayKey === "today") {
+        var yKey = getDayTargetKey("yesterday", tzName);
         return list.filter(function(m) {
-          var st = String(m.status || "").toUpperCase();
-          if (st === "IN_PLAY" || st === "LIVE" || st === "PAUSED" || st === "HALFTIME") return true;
           var mKey = m.kickoff_time_utc ? formatDateKeyInTz(new Date(m.kickoff_time_utc), tzName) : (m.kickoff_date_local || "");
-          return mKey === todayKey;
+          if (mKey === todayKey) return true;
+          var st = String(m.status || "").toUpperCase();
+          if (st === "IN_PLAY" || st === "LIVE" || st === "PAUSED" || st === "HALFTIME") {
+            return !mKey || mKey === yKey;
+          }
+          return false;
         });
       }
 
@@ -1777,7 +1782,12 @@ _COMMON_THEME_RUNTIME_JS = r"""
       if (sub) sub.innerText = "جدول المباريات • " + TZ_LABELS[newTz];
 
       if (rawApiMatches && rawApiMatches.length > 0) {
-        var dayFiltered = filterRawMatchesByDay(rawApiMatches, activeDayKey, activeTimezone);
+        var dayFiltered = activeCustomDate
+          ? rawApiMatches.filter(function(m) {
+              var mKey = m.kickoff_time_utc ? formatDateKeyInTz(new Date(m.kickoff_time_utc), activeTimezone) : (m.kickoff_date_local || "");
+              return mKey === activeCustomDate;
+            })
+          : filterRawMatchesByDay(rawApiMatches, activeDayKey, activeTimezone);
         var mapped = mapRawMatches(dayFiltered, activeTimezone);
         multiDayData[activeDayKey] = mapped;
         renderMatchCards(mapped);
@@ -1845,6 +1855,15 @@ _COMMON_THEME_RUNTIME_JS = r"""
           if (behindAd && behindAd.classList.contains("ad-card-behind-match")) behindAd.style.display = "none";
         }
       }
+      var groups = document.querySelectorAll(".league-group-section");
+      for (var g = 0; g < groups.length; g++) {
+        var groupCards = groups[g].querySelectorAll(".match-row-card");
+        var visibleCount = 0;
+        for (var c = 0; c < groupCards.length; c++) {
+          if (groupCards[c].style.display !== "none") visibleCount++;
+        }
+        groups[g].style.display = visibleCount > 0 ? "" : "none";
+      }
     }
 
     function openStreamModal(matchId, title) {
@@ -1895,6 +1914,42 @@ _COMMON_THEME_RUNTIME_JS = r"""
       } catch(e) {}
     }
 
+    function buildSingleMatchCardHtml(m) {
+      var matchUrl = PLATFORM_URL + "/match/" + m.id;
+      var homeLogo = m.home_logo || (m.home_team && m.home_team.logo_url) || FALLBACK_LOGO;
+      var homeName = m.home_name || (m.home_team && m.home_team.name_ar) || "";
+      var awayLogo = m.away_logo || (m.away_team && m.away_team.logo_url) || FALLBACK_LOGO;
+      var awayName = m.away_name || (m.away_team && m.away_team.name_ar) || "";
+      var kTime = m.kickoff_time || m.kickoff_time_local || "20:45";
+      var stUpper = String(m.status || "SCHEDULED").toUpperCase();
+      var isLive = stUpper === "IN_PLAY" || stUpper === "LIVE" || stUpper === "PAUSED" || stUpper === "HALFTIME";
+      var isFin = !isLive && (stUpper === "FINISHED" || (m.status_note && m.status_note.indexOf("نهائية") !== -1) || (m.countdown && m.countdown.indexOf("انتهت") !== -1));
+      var statusVal = isLive ? stUpper : (isFin ? "FINISHED" : "SCHEDULED");
+      var leagueVal = (typeof m.league === "string" && m.league) ? m.league : ((m.league && m.league.name_ar) ? m.league.name_ar : "مباريات اليوم");
+      var pillText = isLive
+        ? ((m.countdown && m.countdown.indexOf("مباشر") !== -1) ? m.countdown : ("🔴 مباشر " + (m.home_score || 0) + " - " + (m.away_score || 0)))
+        : (isFin
+          ? (m.countdown && m.countdown.indexOf("انتهت") !== -1 ? m.countdown : ("انتهت " + (m.home_score || 0) + " - " + (m.away_score || 0)))
+          : (m.countdown && m.countdown.indexOf(":") === -1 ? ("تبدأ بعد: " + m.countdown) : ("تبدأ: " + kTime)));
+      var ch = m.channel || "beIN SPORTS 1 HD";
+      var note = m.status_note || (isFin ? ("نتيجة نهائية • " + leagueVal) : ("سيتم تحديث روابط البث قبل انطلاق المباراة • " + leagueVal));
+      var isPinned = PINNED_TODAY_MATCH_IDS.indexOf(String(m.id || "")) !== -1;
+      var pinnedAttr = isPinned ? ' data-pinned="1" style="border:1px solid rgba(245,183,0,0.65);box-shadow:0 0 24px rgba(245,183,0,0.16);"' : '';
+      var pinnedBadge = isPinned ? '<span style="display:inline-flex;align-items:center;gap:4px;margin-bottom:4px;padding:2px 10px;border-radius:999px;background:rgba(245,183,0,0.18);border:1px solid rgba(245,183,0,0.5);color:#f5b700;font-size:10px;font-weight:900;">📌 قمة اليوم • محمد صلاح</span>' : '';
+
+      return '<a href="' + matchUrl + '" target="_blank" rel="noopener noreferrer" class="match-row-card ay-match-compact" data-match-id="' + m.id + '" data-status="' + statusVal + '" data-league="' + leagueVal + '"' + pinnedAttr + '>'
+        + '<div class="team-cell home"><div class="team-logo-box"><img src="' + homeLogo + '" alt="' + homeName + '" width="36" height="36" loading="lazy" onerror="this.onerror=null;this.src=FALLBACK_LOGO;"/></div><span class="team-name">' + homeName + '</span></div>'
+        + '<div class="center-intel-cell">' + pinnedBadge + '<span class="kickoff-time">' + kTime + '</span><span class="countdown-pill ' + (isFin ? 'finished' : (isLive ? 'live' : '')) + '">' + pillText + '</span>'
+        + '<div class="meta-channel-row"><span>📺 ' + ch + '</span><span>• ' + leagueVal + '</span></div><span class="meta-note">' + note + '</span>'
+        + '<div class="card-intel-drawer" style="margin-top:6px; font-size:11px; color:var(--text-muted); display:flex; gap:12px; align-items:center;">'
+        + '<span>🎙️ يحدد لاحقاً</span><span>🏟️ ملعب اللقاء</span>'
+        + '<span class="btn-quick-watch" role="link" tabindex="0" data-stream-url="' + matchUrl + '" onclick="handleDirectStream(this, event);" style="background:#047857; color:#ffffff; border:none; padding:5px 12px; border-radius:10px; cursor:pointer; font-weight:800; display:inline-flex; align-items:center; gap:5px;">شاهد البث المباشر 📺</span>'
+        + '</div></div>'
+        + '<div class="team-cell away"><div class="team-logo-box"><img src="' + awayLogo + '" alt="' + awayName + '" width="36" height="36" loading="lazy" onerror="this.onerror=null;this.src=FALLBACK_LOGO;"/></div><span class="team-name">' + awayName + '</span></div></a>'
+        + '<div class="ad-card-behind-match"><span>⚡ مركز مباراة ' + homeName + ' ضد ' + awayName + '</span>'
+        + '<a href="' + matchUrl + '" target="_blank" rel="noopener noreferrer" style="color:var(--accent-emerald-bright); font-weight:800; text-decoration:none;">' + (isFin ? 'ملخص وأهداف المباراة ↗' : 'صفحة المباراة المباشرة ↗') + '</a></div>';
+    }
+
     function renderMatchCards(matches) {
       var container = document.getElementById("matchesContainer");
       if (!container || !matches) return;
@@ -1902,49 +1957,76 @@ _COMMON_THEME_RUNTIME_JS = r"""
         container.innerHTML = '<div class="sponsor-billboard-card" style="padding:28px; color:var(--text-muted); font-weight:700;">لا توجد مباريات مجدولة في هذا اليوم حالياً.</div>';
         return;
       }
-      var html = "";
+      var groupOrder = [];
+      var groups = {};
       for (var i = 0; i < matches.length; i++) {
         var m = matches[i];
-        var matchUrl = PLATFORM_URL + "/match/" + m.id;
-        var homeLogo = m.home_logo || (m.home_team && m.home_team.logo_url) || FALLBACK_LOGO;
-        var homeName = m.home_name || (m.home_team && m.home_team.name_ar) || "";
-        var awayLogo = m.away_logo || (m.away_team && m.away_team.logo_url) || FALLBACK_LOGO;
-        var awayName = m.away_name || (m.away_team && m.away_team.name_ar) || "";
-        var kTime = m.kickoff_time || m.kickoff_time_local || "20:45";
-        var stUpper = String(m.status || "SCHEDULED").toUpperCase();
-        var isLive = stUpper === "IN_PLAY" || stUpper === "LIVE" || stUpper === "PAUSED" || stUpper === "HALFTIME";
-        var isFin = !isLive && (stUpper === "FINISHED" || (m.status_note && m.status_note.indexOf("نهائية") !== -1) || (m.countdown && m.countdown.indexOf("انتهت") !== -1));
-        var statusVal = isLive ? stUpper : (isFin ? "FINISHED" : "SCHEDULED");
-        var leagueVal = (typeof m.league === "string" && m.league) ? m.league : ((m.league && m.league.name_ar) ? m.league.name_ar : "مباريات اليوم");
-        var pillText = isLive
-          ? ((m.countdown && m.countdown.indexOf("مباشر") !== -1) ? m.countdown : ("🔴 مباشر " + (m.home_score || 0) + " - " + (m.away_score || 0)))
-          : (isFin
-            ? (m.countdown && m.countdown.indexOf("انتهت") !== -1 ? m.countdown : ("انتهت " + (m.home_score || 0) + " - " + (m.away_score || 0)))
-            : (m.countdown && m.countdown.indexOf(":") === -1 ? ("تبدأ بعد: " + m.countdown) : ("تبدأ: " + kTime)));
-        var ch = m.channel || "beIN SPORTS 1 HD";
-        var note = m.status_note || (isFin ? ("نتيجة نهائية • " + leagueVal) : ("سيتم تحديث روابط البث قبل انطلاق المباراة • " + leagueVal));
-        var isPinned = PINNED_TODAY_MATCH_IDS.indexOf(String(m.id || "")) !== -1;
-        var pinnedAttr = isPinned ? ' data-pinned="1" style="border:1px solid rgba(245,183,0,0.65);box-shadow:0 0 24px rgba(245,183,0,0.16);"' : '';
-        var pinnedBadge = isPinned ? '<span style="display:inline-flex;align-items:center;gap:4px;margin-bottom:4px;padding:2px 10px;border-radius:999px;background:rgba(245,183,0,0.18);border:1px solid rgba(245,183,0,0.5);color:#f5b700;font-size:10px;font-weight:900;">📌 قمة اليوم • محمد صلاح</span>' : '';
-
-        html += '<a href="' + matchUrl + '" target="_blank" class="match-row-card ay-match-compact" data-match-id="' + m.id + '" data-status="' + statusVal + '" data-league="' + leagueVal + '"' + pinnedAttr + '>'
-          + '<div class="team-cell home"><div class="team-logo-box"><img src="' + homeLogo + '" alt="' + homeName + '" width="36" height="36" loading="lazy" onerror="this.onerror=null;this.src=FALLBACK_LOGO;"/></div><span class="team-name">' + homeName + '</span></div>'
-          + '<div class="center-intel-cell">' + pinnedBadge + '<span class="kickoff-time">' + kTime + '</span><span class="countdown-pill ' + (isFin ? 'finished' : (isLive ? 'live' : '')) + '">' + pillText + '</span>'
-          + '<div class="meta-channel-row"><span>📺 ' + ch + '</span><span>• ' + leagueVal + '</span></div><span class="meta-note">' + note + '</span>'
-          + '<div class="card-intel-drawer" style="margin-top:6px; font-size:11px; color:var(--text-muted); display:flex; gap:12px; align-items:center;">'
-          + '<span>🎙️ يحدد لاحقاً</span><span>🏟️ ملعب اللقاء</span>'
-          + '<button type="button" class="btn-quick-watch" data-modal-id="' + m.id + '" data-modal-title="' + homeName + ' ضد ' + awayName + '" onclick="handleQuickWatch(this, event);" style="background:#047857; color:#ffffff; border:none; padding:4px 10px; border-radius:10px; cursor:pointer; font-weight:bold;">مشاهدة سريعة 📺</button>'
-          + '</div></div>'
-          + '<div class="team-cell away"><div class="team-logo-box"><img src="' + awayLogo + '" alt="' + awayName + '" width="36" height="36" loading="lazy" onerror="this.onerror=null;this.src=FALLBACK_LOGO;"/></div><span class="team-name">' + awayName + '</span></div></a>'
-          + '<div class="ad-card-behind-match"><span>⚡ مركز مباراة ' + homeName + ' ضد ' + awayName + '</span>'
-          + '<a href="' + matchUrl + '" target="_blank" rel="noopener noreferrer" style="color:var(--accent-emerald-bright); font-weight:800; text-decoration:none;">' + (isFin ? 'ملخص وأهداف المباراة ↗' : 'صفحة المباراة المباشرة ↗') + '</a></div>';
+        var lg = (typeof m.league === "string" && m.league) ? m.league : ((m.league && m.league.name_ar) ? m.league.name_ar : "مباريات اليوم");
+        if (!groups[lg]) {
+          groups[lg] = [];
+          groupOrder.push(lg);
+        }
+        groups[lg].push(m);
+      }
+      var html = "";
+      for (var g = 0; g < groupOrder.length; g++) {
+        var lgName = groupOrder[g];
+        var items = groups[lgName];
+        html += '<section class="league-group-section" data-league-group="' + lgName + '"><h3 class="league-group-title">' + lgName + '</h3>';
+        for (var j = 0; j < items.length; j++) {
+          html += buildSingleMatchCardHtml(items[j]);
+        }
+        html += '</section>';
       }
       container.innerHTML = html;
       applyActiveFilters();
     }
 
+    function filterMatchesByDate(isoDate) {
+      var clean = String(isoDate || "").trim();
+      if (!clean) {
+        switchDayTab("today");
+        return;
+      }
+      activeCustomDate = clean;
+      var tabs = ["yesterday", "today", "tomorrow"];
+      for (var i = 0; i < tabs.length; i++) {
+        var btn = document.getElementById("dayTab_" + tabs[i]);
+        if (btn) {
+          btn.classList.remove("active");
+          btn.setAttribute("aria-selected", "false");
+        }
+      }
+      var title = document.getElementById("sectionScheduleTitle");
+      if (title) title.innerText = "مباريات يوم " + clean;
+      var applyDate = function(list) {
+        var filtered = (list || []).filter(function(m) {
+          var mKey = m.kickoff_time_utc ? formatDateKeyInTz(new Date(m.kickoff_time_utc), activeTimezone) : (m.kickoff_date_local || "");
+          return mKey === clean;
+        });
+        renderMatchCards(mapRawMatches(filtered, activeTimezone));
+      };
+      if (rawApiMatches && rawApiMatches.length > 0) {
+        applyDate(rawApiMatches);
+      } else if (PLATFORM_URL) {
+        fetch(PLATFORM_URL + "/data/matches.json?t=" + Date.now(), { cache: "no-store" })
+          .then(function(res) { return res.json(); })
+          .then(function(data) {
+            if (data && data.matches) {
+              rawApiMatches = data.matches;
+              try { localStorage.setItem("kora_cached_raw_matches_v2", JSON.stringify(rawApiMatches)); } catch(e) {}
+              if (activeCustomDate === clean) applyDate(rawApiMatches);
+            }
+          })
+          .catch(function(e) {});
+      }
+    }
+
     function switchDayTab(dayKey) {
       activeDayKey = dayKey;
+      activeCustomDate = "";
+      var dp = document.getElementById("matchDatePicker");
+      if (dp) dp.value = getDayTargetKey(dayKey, activeTimezone);
       var tabs = ["yesterday", "today", "tomorrow"];
       for (var i = 0; i < tabs.length; i++) {
         var btn = document.getElementById("dayTab_" + tabs[i]);
@@ -1978,16 +2060,24 @@ _COMMON_THEME_RUNTIME_JS = r"""
         renderMatchCards(sortBigGamesFirst(multiDayData[dayKey]));
       }
       if (PLATFORM_URL) {
-        fetch(PLATFORM_URL + "/data/matches.json")
+        fetch(PLATFORM_URL + "/data/matches.json?t=" + Date.now(), { cache: "no-store" })
           .then(function(res) { return res.json(); })
           .then(function(data) {
             if (data && data.matches && data.matches.length > 0) {
               rawApiMatches = data.matches;
               try { localStorage.setItem("kora_cached_raw_matches_v2", JSON.stringify(rawApiMatches)); } catch(e) {}
-              var filtered = filterRawMatchesByDay(rawApiMatches, dayKey, activeTimezone);
-              var mapped = mapRawMatches(filtered, activeTimezone);
-              multiDayData[dayKey] = mapped;
-              if (activeDayKey === dayKey) renderMatchCards(mapped);
+              if (activeCustomDate) {
+                var customFiltered = rawApiMatches.filter(function(m) {
+                  var mKey = m.kickoff_time_utc ? formatDateKeyInTz(new Date(m.kickoff_time_utc), activeTimezone) : (m.kickoff_date_local || "");
+                  return mKey === activeCustomDate;
+                });
+                renderMatchCards(mapRawMatches(customFiltered, activeTimezone));
+              } else {
+                var filtered = filterRawMatchesByDay(rawApiMatches, dayKey, activeTimezone);
+                var mapped = mapRawMatches(filtered, activeTimezone);
+                multiDayData[dayKey] = mapped;
+                if (activeDayKey === dayKey) renderMatchCards(mapped);
+              }
             }
           })
           .catch(function(e) {});
@@ -2001,16 +2091,24 @@ _COMMON_THEME_RUNTIME_JS = r"""
 
     function refreshLiveScores() {
       if (!PLATFORM_URL) return;
-      fetch(PLATFORM_URL + "/data/matches.json")
+      fetch(PLATFORM_URL + "/data/matches.json?t=" + Date.now(), { cache: "no-store" })
         .then(function(res) { return res.json(); })
         .then(function(data) {
           if (data && data.matches && data.matches.length > 0) {
             rawApiMatches = data.matches;
             try { localStorage.setItem("kora_cached_raw_matches_v2", JSON.stringify(rawApiMatches)); } catch(e) {}
-            var dayList = filterRawMatchesByDay(rawApiMatches, activeDayKey, activeTimezone);
-            var mapped = mapRawMatches(dayList, activeTimezone);
-            multiDayData[activeDayKey] = mapped;
-            renderMatchCards(mapped);
+            if (activeCustomDate) {
+              var customFiltered = rawApiMatches.filter(function(m) {
+                var mKey = m.kickoff_time_utc ? formatDateKeyInTz(new Date(m.kickoff_time_utc), activeTimezone) : (m.kickoff_date_local || "");
+                return mKey === activeCustomDate;
+              });
+              renderMatchCards(mapRawMatches(customFiltered, activeTimezone));
+            } else {
+              var dayList = filterRawMatchesByDay(rawApiMatches, activeDayKey, activeTimezone);
+              var mapped = mapRawMatches(dayList, activeTimezone);
+              multiDayData[activeDayKey] = mapped;
+              renderMatchCards(mapped);
+            }
           }
         })
         .catch(function(err) {
@@ -2029,14 +2127,23 @@ _COMMON_THEME_RUNTIME_JS = r"""
         });
     }
 
+    function handleDirectStream(el, evt) {
+      if (evt) {
+        evt.preventDefault();
+        evt.stopPropagation();
+      }
+      var targetUrl = el ? el.getAttribute("data-stream-url") : "";
+      if (targetUrl) window.open(targetUrl, "_blank", "noopener,noreferrer");
+    }
+
     function handleQuickWatch(btn, evt) {
       if (evt) {
         evt.preventDefault();
         evt.stopPropagation();
       }
       var mId = btn ? btn.getAttribute("data-modal-id") : "";
-      var mTitle = btn ? btn.getAttribute("data-modal-title") : "مشاهدة البث المباشر";
-      openStreamModal(mId, mTitle);
+      var targetUrl = (typeof PLATFORM_URL !== "undefined" && PLATFORM_URL) ? (PLATFORM_URL + (mId ? ("/match/" + mId) : "")) : "";
+      if (targetUrl) window.open(targetUrl, "_blank", "noopener,noreferrer");
     }
 
     function handlePostWatch(btn, evt) {
@@ -2047,6 +2154,8 @@ _COMMON_THEME_RUNTIME_JS = r"""
     }
 
     window.switchDayTab = switchDayTab;
+    window.filterMatchesByDate = filterMatchesByDate;
+    window.handleDirectStream = handleDirectStream;
     window.toggleViewMode = toggleViewMode;
     window.toggleThemeMode = toggleThemeMode;
     window.changeTimezone = changeTimezone;
@@ -2094,7 +2203,10 @@ _COMMON_THEME_RUNTIME_JS = r"""
       var bTom = document.getElementById("dayTab_tomorrow");
       if (bTom) bTom.addEventListener("click", function() { switchDayTab("tomorrow"); });
 
+      var dpInit = document.getElementById("matchDatePicker");
+      if (dpInit && !dpInit.value) dpInit.value = getDayTargetKey(activeDayKey, activeTimezone);
       refreshLiveScores();
+      setInterval(refreshLiveScores, 60000);
       applyActiveFilters();
     });
 """
@@ -2190,9 +2302,9 @@ def _build_site_nav_html(*, xml_mode: bool = False) -> str:
     return (
         f"    <nav {cls} {label}>\n"
         f"      <a href='{base}/'>الرئيسية</a>\n"
-        f"      <a href='{base}/search/label/مباريات%20اليوم%20مباشر'>مباريات اليوم مباشر</a>\n"
-        f"      <a href='{base}/search/label/ترتيب%20الدوريات'>ترتيب الدوريات</a>\n"
-        f"      <a href='{base}/search/label/أخبار%20الكرة'>أخبار الكرة</a>\n"
+        f"      <a href='{base}/2026/12/today-matches-standings-stats-live.html'>مباريات اليوم مباشر</a>\n"
+        f"      <a href='{base}/2026/12/today-matches-standings-stats-live.html#league-standings'>ترتيب الدوريات</a>\n"
+        f"      <a href='{base}/2026/12/today-football-news-verified-live.html'>أخبار الكرة</a>\n"
         f"      <a href='{base}/p/360.html'>من نحن</a>\n"
         "    </nav>"
     )
@@ -2288,6 +2400,7 @@ def build_preview_html(*, ads_enabled: bool | None = None) -> str:
           <button class="day-tab-btn" id="dayTab_yesterday" role="tab" aria-selected="false" type="button" onclick="switchDayTab('yesterday')">مباريات الأمس</button>
           <button class="day-tab-btn active" id="dayTab_today" role="tab" aria-selected="true" type="button" onclick="switchDayTab('today')">مباريات اليوم</button>
           <button class="day-tab-btn" id="dayTab_tomorrow" role="tab" aria-selected="false" type="button" onclick="switchDayTab('tomorrow')">مباريات الغد</button>
+          <input class="day-tab-btn" id="matchDatePicker" aria-label="اختر تاريخاً" type="date" onchange="filterMatchesByDate(this.value)"/>
         </div>
       </div>
 
@@ -2312,7 +2425,7 @@ def build_preview_html(*, ads_enabled: bool | None = None) -> str:
       </div>
 
       <!-- League Section -->
-      <h3 class="league-group-title">دوري أبطال أوروبا</h3>
+      <h3 class="league-group-title" id="leagueGroupHeader" style="display:none;">جدول المباريات</h3>
       <div class="matches-list-container" id="matchesContainer">
         {today_cards}
       </div>
@@ -2579,6 +2692,7 @@ def build_blogger_xml(*, ads_enabled: bool | None = None) -> str:
             <button aria-selected='false' class='day-tab-btn' id='dayTab_yesterday' onclick='switchDayTab("yesterday")' role='tab' type='button'>مباريات الأمس</button>
             <button aria-selected='true' class='day-tab-btn active' id='dayTab_today' onclick='switchDayTab("today")' role='tab' type='button'>مباريات اليوم</button>
             <button aria-selected='false' class='day-tab-btn' id='dayTab_tomorrow' onclick='switchDayTab("tomorrow")' role='tab' type='button'>مباريات الغد</button>
+            <input aria-label='اختر تاريخاً' class='day-tab-btn' id='matchDatePicker' onchange='filterMatchesByDate(this.value)' type='date'/>
           </div>
         </div>
 
@@ -2603,7 +2717,7 @@ def build_blogger_xml(*, ads_enabled: bool | None = None) -> str:
         </div>
 
         <!-- League Section & Match Cards -->
-        <h3 class='league-group-title'>دوري أبطال أوروبا</h3>
+        <h3 class='league-group-title' id='leagueGroupHeader' style='display:none;'>جدول المباريات</h3>
         <div class='matches-list-container' id='matchesContainer'>
           {today_cards}
         </div>

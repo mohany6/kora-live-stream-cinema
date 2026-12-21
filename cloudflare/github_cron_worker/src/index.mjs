@@ -9,7 +9,7 @@ export async function dispatchGitHubWorkflow(env, fetchFn = fetch) {
   const token = String(env?.GITHUB_PAT || "").trim();
   const owner = String(env?.GITHUB_OWNER || "mohany6").trim();
   const repo = String(env?.GITHUB_REPO || "kora-live-stream-cinema").trim();
-  const workflow = String(env?.GITHUB_WORKFLOW || "sync_and_publish.yml").trim();
+  const workflow = String(env?.GITHUB_WORKFLOW || "sync_live_matches_only.yml").trim();
   const ref = String(env?.GITHUB_REF || "main").trim();
 
   if (!token) {

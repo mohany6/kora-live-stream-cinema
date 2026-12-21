@@ -8,7 +8,7 @@ crons = ["*/15 * * * *"]
 [vars]
 GITHUB_OWNER = "mohany6"
 GITHUB_REPO = "kora-live-stream-cinema"
-GITHUB_WORKFLOW = "sync_and_publish.yml"
+GITHUB_WORKFLOW = "sync_live_matches_only.yml"
 GITHUB_REF = "main"
 
 [observability]

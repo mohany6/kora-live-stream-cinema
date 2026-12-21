@@ -316,3 +316,29 @@ def test_theme_xml_has_no_duplicate_manual_og_tags() -> None:
     )
     assert audit["passed"] is True
     assert audit["duplicate_og"] == {}
+
+
+def test_theme_live_fixes_league_grouping_date_picker_direct_stream_nav_and_cron() -> None:
+    xml_text = THEME_PATH.read_text(encoding="utf-8")
+    # 1. No hardcoded Champions League heading above all matches
+    assert "<h3 class='league-group-title'>دوري أبطال أوروبا</h3>" not in xml_text
+    assert 'class="league-group-section"' in xml_text
+    # 2. Calendar date picker & handler present
+    assert "id='matchDatePicker'" in xml_text
+    assert "function filterMatchesByDate(" in xml_text
+    # 3. Direct live-stream CTA replaces modal quick-watch on match cards
+    assert "شاهد البث المباشر 📺" in xml_text
+    assert "function handleDirectStream(" in xml_text
+    assert "مشاهدة سريعة 📺" not in xml_text
+    # 4. Nav links point directly to the 2 evergreen hubs instead of empty label searches
+    assert "/2026/12/today-matches-standings-stats-live.html" in xml_text
+    assert "/2026/12/today-football-news-verified-live.html" in xml_text
+    assert "/search/label/مباريات%20اليوم%20مباشر" not in xml_text
+    assert "/search/label/ترتيب%20الدوريات" not in xml_text
+    # 5. Cache-busting + 60s live auto-refresh
+    assert '"/data/matches.json?t=" + Date.now()' in xml_text
+    assert "setInterval(refreshLiveScores, 60000);" in xml_text
+    # 6. Cron worker targets the live-matches-only workflow
+    wrangler_toml = (ROOT / "cloudflare" / "github_cron_worker" / "wrangler.toml").read_text(encoding="utf-8")
+    assert 'GITHUB_WORKFLOW = "sync_live_matches_only.yml"' in wrangler_toml
+

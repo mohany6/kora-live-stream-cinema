@@ -3,15 +3,15 @@
 <html b:css='false' b:defaultwidgetversion='2' b:layoutsVersion='3' b:responsive='true' dir='rtl' lang='ar' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
 <head>
   <meta content='width=device-width, initial-scale=1.0' name='viewport'/>
-  <title><data:blog.pageTitle/></title>
+  <b:if cond='data:view.isSingleItem'>
+    <title><data:view.title/> | مدرج 360</title>
+  <b:else/>
+    <title><data:blog.pageTitle/></title>
+  </b:if>
   <b:include data='blog' name='all-head-content'/>
   <meta content='index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1' name='robots'/>
   <b:if cond='data:view.isSingleItem'>
-    <b:if cond='data:view.description'>
-      <meta expr:content='data:view.description.escaped' name='description'/>
-    <b:else/>
-      <meta expr:content='data:view.title.escaped + &quot; — الموعد، القنوات الناقلة والمفتوحة، التشكيل، وملخص النتيجة على مدرج 360.&quot;' name='description'/>
-    </b:if>
+    <meta expr:content='data:view.title.escaped + &quot; — المواعيد بتوقيت القاهرة ومكة، القنوات الناقلة، ترتيب الدوريات والهدافين وأحدث الأخبار الموثقة على مدرج 360.&quot;' name='description'/>
     <meta content='article' property='og:type'/>
   <b:else/>
     <meta content='مدرج 360 - مباريات اليوم مباشر وجدول مواعيد وماتشات اليوم بتوقيت القاهرة ومكة والمغرب، نتائج المباريات لحظة بلحظة، القنوات الناقلة والمفتوحة، التشكيل الرسمي وترتيب الدوريات والهدافين.' name='description'/>

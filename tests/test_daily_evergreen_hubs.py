@@ -342,3 +342,65 @@ def test_theme_live_fixes_league_grouping_date_picker_direct_stream_nav_and_cron
     wrangler_toml = (ROOT / "cloudflare" / "github_cron_worker" / "wrangler.toml").read_text(encoding="utf-8")
     assert 'GITHUB_WORKFLOW = "sync_live_matches_only.yml"' in wrangler_toml
 
+
+def test_single_post_keyword_first_title_and_clean_description() -> None:
+    xml_text = THEME_PATH.read_text(encoding="utf-8")
+    assert "<title><data:view.title/> | مدرج 360</title>" in xml_text
+    assert "data:view.description.escaped" not in xml_text
+    assert "المواعيد بتوقيت القاهرة ومكة، القنوات الناقلة" in xml_text
+
+
+def test_fetch_gsc_rank_report_aggregates_by_page_and_query() -> None:
+    from scripts.verify_search_indexing import fetch_gsc_rank_report
+
+    class _FakeResp:
+        status_code = 200
+
+        def json(self) -> dict[str, Any]:
+            return {
+                "rows": [
+                    {
+                        "keys": ["https://modaraj360.blogspot.com/", "مدرج 360"],
+                        "clicks": 3,
+                        "impressions": 10,
+                        "ctr": 0.3,
+                        "position": 1.5,
+                    },
+                    {
+                        "keys": ["https://modaraj360.blogspot.com/", "مباريات اليوم"],
+                        "clicks": 1,
+                        "impressions": 20,
+                        "ctr": 0.05,
+                        "position": 6.0,
+                    },
+                    {
+                        "keys": [
+                            "https://modaraj360.blogspot.com/2026/12/today-matches-standings-stats-live.html",
+                            "ترتيب الدوري الإنجليزي",
+                        ],
+                        "clicks": 2,
+                        "impressions": 15,
+                        "ctr": 0.1333,
+                        "position": 4.2,
+                    },
+                ]
+            }
+
+    res = fetch_gsc_rank_report(
+        site_url="https://modaraj360.blogspot.com",
+        access_token="fake-token",
+        days=28,
+        post_fn=lambda *a, **kw: _FakeResp(),
+        today=datetime(2026, 12, 21, tzinfo=timezone.utc),
+    )
+    assert res["ok"] is True
+    assert res["total_clicks"] == 6
+    assert res["total_impressions"] == 45
+    home = res["by_page"]["https://modaraj360.blogspot.com/"]
+    assert home["clicks"] == 4
+    assert home["impressions"] == 30
+    assert home["avg_position"] == 4.5
+    assert home["top_queries"][0]["query"] == "مباريات اليوم"
+    assert res["top_queries"][0]["query"] == "مباريات اليوم"
+
+

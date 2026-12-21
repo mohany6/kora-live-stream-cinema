@@ -66,6 +66,16 @@ jobs:
           UMAMI_API_URL: ${{ vars.UMAMI_API_URL }}
         run: python scripts/seo_feedback_collector.py --soft-fail
 
+      - name: Run 3-Page GSC Rank, Keyword & Indexing Tracker
+        continue-on-error: true
+        env:
+          GSC_REFRESH_TOKEN: ${{ secrets.GSC_REFRESH_TOKEN }}
+          GSC_CLIENT_ID: ${{ secrets.GSC_CLIENT_ID }}
+          GSC_CLIENT_SECRET: ${{ secrets.GSC_CLIENT_SECRET }}
+          BLOGGER_CLIENT_ID: ${{ secrets.BLOGGER_CLIENT_ID }}
+          BLOGGER_CLIENT_SECRET: ${{ secrets.BLOGGER_CLIENT_SECRET }}
+        run: python scripts/verify_search_indexing.py --output data/seo_rank_report.json
+
       - name: Collect Facebook Reels & Page Post Insights
         continue-on-error: true
         env:
@@ -76,7 +86,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for file in data/seo_feedback.json data/fb_seo_feedback.json data/librecrawl_audit.json data/facebook_insights.json; do
+          for file in data/seo_feedback.json data/seo_rank_report.json data/fb_seo_feedback.json data/librecrawl_audit.json data/facebook_insights.json; do
             if [ -f "$file" ]; then
               git add "$file"
             fi

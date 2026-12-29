@@ -1,11 +1,13 @@
 {
-  "checked_at": "2026-12-28T13:03:16.620443+00:00",
+  "checked_at": "2026-12-29T12:30:01.594917+00:00",
   "site_url": "https://modaraj360.blogspot.com",
   "sitemaps": {
     "sitemap.xml": {
       "status_code": 200,
-      "url_count": 8,
+      "url_count": 10,
       "urls": [
+        "https://modaraj360.blogspot.com/2026/12/hull-city-vs-leeds-united-live-401879190.html",
+        "https://modaraj360.blogspot.com/2026/12/everton-vs-manchester-city-live.html",
         "https://modaraj360.blogspot.com/2026/12/crystal-palace-vs-arsenal-live-401878735.html",
         "https://modaraj360.blogspot.com/2026/12/manchester-united-vs-nottingham-forest.html",
         "https://modaraj360.blogspot.com/2026/12/hull-city-vs-liverpool-live-401878733.html",
@@ -28,37 +30,37 @@
   },
   "head_audit": {
     "og_counts": {
-      "og:title": 0,
-      "og:url": 0,
-      "og:description": 0
+      "og:title": 1,
+      "og:url": 1,
+      "og:description": 1
     },
     "duplicate_og": {},
-    "has_index_follow": false,
-    "has_max_image_preview_large": false,
-    "passed": false
+    "has_index_follow": true,
+    "has_max_image_preview_large": true,
+    "passed": true
   },
   "pages_audit": {
     "main": {
       "url": "https://modaraj360.blogspot.com/",
-      "title": "https://modaraj360.blogspot.com/",
-      "title_length": 32,
-      "description": "",
-      "word_count": 170,
-      "h1_count": 0,
-      "h2_count": 0,
-      "json_ld_count": 0,
+      "title": "مدرج 360 | مركز المباريات والأهداف المباشرة",
+      "title_length": 43,
+      "description": "مدرج 360 - مباريات اليوم مباشر وجدول مواعيد وماتشات اليوم بتوقيت القاهرة ومكة والمغرب، نتائج المباريات لحظة بلحظة، القنوات الناقلة والمفتوحة، التشكيل الرسمي وترتيب الدوريات والهدافين.",
+      "word_count": 771,
+      "h1_count": 1,
+      "h2_count": 4,
+      "json_ld_count": 1,
       "head_audit": {
         "og_counts": {
-          "og:title": 0,
-          "og:url": 0,
-          "og:description": 0
+          "og:title": 1,
+          "og:url": 1,
+          "og:description": 1
         },
         "duplicate_og": {},
-        "has_index_follow": false,
-        "has_max_image_preview_large": false,
-        "passed": false
+        "has_index_follow": true,
+        "has_max_image_preview_large": true,
+        "passed": true
       },
-      "passed": false
+      "passed": true
     },
     "matches_hub": {
       "url": "https://modaraj360.blogspot.com/2026/12/today-matches-standings-stats-live.html",
@@ -84,25 +86,25 @@
     },
     "news_hub": {
       "url": "https://modaraj360.blogspot.com/2026/12/today-football-news-verified-live.html",
-      "title": "https://modaraj360.blogspot.com/2026/12/today-football-news-verified-live.html",
-      "title_length": 78,
-      "description": "",
-      "word_count": 170,
-      "h1_count": 0,
-      "h2_count": 0,
-      "json_ld_count": 0,
+      "title": "أخبار الكرة اليوم 2026-12-29: آخر الأخبار العاجلة والموثقة والانتقالات &#8212; مدرج 360 | مدرج 360",
+      "title_length": 98,
+      "description": "أخبار الكرة اليوم 2026-12-29: آخر الأخبار العاجلة والموثقة والانتقالات — مدرج 360 — المواعيد بتوقيت القاهرة ومكة، القنوات الناقلة، ترتيب الدوريات والهدافين وأحدث الأخبار الموثقة على مدرج 360.",
+      "word_count": 1120,
+      "h1_count": 1,
+      "h2_count": 2,
+      "json_ld_count": 1,
       "head_audit": {
         "og_counts": {
-          "og:title": 0,
-          "og:url": 0,
-          "og:description": 0
+          "og:title": 1,
+          "og:url": 1,
+          "og:description": 1
         },
         "duplicate_og": {},
-        "has_index_follow": false,
-        "has_max_image_preview_large": false,
-        "passed": false
+        "has_index_follow": true,
+        "has_max_image_preview_large": true,
+        "passed": true
       },
-      "passed": false
+      "passed": true
     }
   },
   "gsc_inspection": [
@@ -117,7 +119,7 @@
       "url": "https://modaraj360.blogspot.com/2026/12/today-matches-standings-stats-live.html",
       "ok": true,
       "verdict": "NEUTRAL",
-      "coverage_state": "URL is unknown to Google",
+      "coverage_state": "Discovered - currently not indexed",
       "last_crawl_time": null
     },
     {
@@ -131,12 +133,12 @@
   "gsc_rankings": {
     "ok": true,
     "window_days": 28,
-    "start_date": "2026-11-30",
-    "end_date": "2026-12-28",
+    "start_date": "2026-12-01",
+    "end_date": "2026-12-29",
     "total_clicks": 0,
     "total_impressions": 0,
     "by_page": {},
     "top_queries": []
   },
-  "ok": false
+  "ok": true
 }

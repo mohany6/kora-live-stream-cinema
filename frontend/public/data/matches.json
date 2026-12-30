@@ -1,8 +1,8 @@
 {
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "timezone": "Asia/Riyadh",
   "timezone_label_ar": "بتوقيت مكة المكرمة",
-  "updated_at": "2026-12-30T16:57:06.861864Z",
+  "updated_at": "2026-12-30T22:44:47.169086Z",
   "count": 17,
   "matches": [
     {
@@ -268,16 +268,16 @@
         "round": null,
         "logo_url": "https://a.espncdn.com/i/leaguelogos/soccer/500/23.png"
       },
-      "status": "SCHEDULED",
-      "status_label_ar": "لم تبدأ",
+      "status": "FINISHED",
+      "status_label_ar": "انتهت",
       "kickoff_time_utc": "2026-12-30T19:30:00Z",
       "kickoff_time_local": "22:30",
       "kickoff_date_local": "2026-12-30",
-      "home_score": 0,
-      "away_score": 0,
+      "home_score": 1,
+      "away_score": 3,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 9173,
+      "countdown_seconds": null,
       "competition_subtitle": "الدوري الإنجليزي الممتاز",
       "is_admin_override": false,
       "channel": "beIN SPORTS Xtra 1",
@@ -286,17 +286,352 @@
       "referee": null,
       "has_stream": false,
       "servers": [],
-      "home_lineup": [],
-      "away_lineup": [],
-      "home_formation": null,
-      "away_formation": null,
-      "events": [],
+      "home_lineup": [
+        {
+          "id": "307069",
+          "name": "Carl Rushworth",
+          "number": 19,
+          "position": "GK",
+          "is_starter": true,
+          "grid_position": "1:1"
+        },
+        {
+          "id": "241093",
+          "name": "Ethan Pinnock",
+          "number": 2,
+          "position": "DF",
+          "is_starter": true,
+          "grid_position": "2:1"
+        },
+        {
+          "id": "374220",
+          "name": "Stephen Mfuni",
+          "number": 12,
+          "position": "DF",
+          "is_starter": true,
+          "grid_position": "2:2"
+        },
+        {
+          "id": "303931",
+          "name": "Bobby Thomas",
+          "number": 4,
+          "position": "DF",
+          "is_starter": true,
+          "grid_position": "2:3"
+        },
+        {
+          "id": "281139",
+          "name": "Milan van Ewijk",
+          "number": 27,
+          "position": "DF",
+          "is_starter": true,
+          "grid_position": "2:4"
+        },
+        {
+          "id": "191337",
+          "name": "Matt Grimes",
+          "number": 6,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "3:1"
+        },
+        {
+          "id": "258491",
+          "name": "Frank Onyeka",
+          "number": 16,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "3:2"
+        },
+        {
+          "id": "277383",
+          "name": "Yann Gboho",
+          "number": 34,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "4:1"
+        },
+        {
+          "id": "286967",
+          "name": "Jack Rudoni",
+          "number": 5,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "4:2"
+        },
+        {
+          "id": "302002",
+          "name": "Tatsuhiro Sakamoto",
+          "number": 7,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "4:3"
+        },
+        {
+          "id": "240495",
+          "name": "Brandon Thomas-Asante",
+          "number": 23,
+          "position": "FW",
+          "is_starter": true,
+          "grid_position": "5:1"
+        }
+      ],
+      "away_lineup": [
+        {
+          "id": "275599",
+          "name": "Caoimhín Kelleher",
+          "number": 1,
+          "position": "GK",
+          "is_starter": true,
+          "grid_position": "1:1"
+        },
+        {
+          "id": "284490",
+          "name": "Keane Lewis-Potter",
+          "number": 23,
+          "position": "DF",
+          "is_starter": true,
+          "grid_position": "2:1"
+        },
+        {
+          "id": "270507",
+          "name": "Sepp van den Berg",
+          "number": 4,
+          "position": "DF",
+          "is_starter": true,
+          "grid_position": "2:2"
+        },
+        {
+          "id": "206173",
+          "name": "Kristoffer Ajer",
+          "number": 20,
+          "position": "DF",
+          "is_starter": true,
+          "grid_position": "2:3"
+        },
+        {
+          "id": "356640",
+          "name": "Michael Kayode",
+          "number": 33,
+          "position": "DF",
+          "is_starter": true,
+          "grid_position": "2:4"
+        },
+        {
+          "id": "225564",
+          "name": "Vitaly Janelt",
+          "number": 27,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "3:1"
+        },
+        {
+          "id": "342029",
+          "name": "Yehor Yarmoliuk",
+          "number": 6,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "3:2"
+        },
+        {
+          "id": "310958",
+          "name": "Kevin Schade",
+          "number": 7,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "4:1"
+        },
+        {
+          "id": "308932",
+          "name": "Mikkel Damsgaard",
+          "number": 24,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "4:2"
+        },
+        {
+          "id": "307657",
+          "name": "Jaidon Anthony",
+          "number": 19,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "4:3"
+        },
+        {
+          "id": "301894",
+          "name": "Igor Thiago",
+          "number": 9,
+          "position": "FW",
+          "is_starter": true,
+          "grid_position": "5:1"
+        }
+      ],
+      "home_formation": "4-2-3-1",
+      "away_formation": "4-2-3-1",
+      "events": [
+        {
+          "id": "56763345",
+          "minute": 5,
+          "type": "goal",
+          "player_name": "Jaidon Anthony",
+          "team_id": "337",
+          "description_ar": "هدف • صناعة Igor Thiago"
+        },
+        {
+          "id": "56763825",
+          "minute": 10,
+          "type": "yellow_card",
+          "player_name": "Frank Onyeka",
+          "team_id": "388",
+          "description_ar": "بطاقة صفراء"
+        },
+        {
+          "id": "56764890",
+          "minute": 27,
+          "type": "goal",
+          "player_name": "Jack Rudoni",
+          "team_id": "388",
+          "description_ar": "هدف • صناعة Milan van Ewijk"
+        },
+        {
+          "id": "56766056",
+          "minute": 45,
+          "type": "goal",
+          "player_name": "Igor Thiago",
+          "team_id": "337",
+          "description_ar": "هدف"
+        },
+        {
+          "id": "56769811",
+          "minute": 66,
+          "type": "substitution",
+          "player_name": "Ellis Simms",
+          "team_id": "388",
+          "description_ar": "تبديل • خروج Yann Gboho"
+        },
+        {
+          "id": "56769923",
+          "minute": 66,
+          "type": "red_card",
+          "player_name": "Frank Onyeka",
+          "team_id": "388",
+          "description_ar": "بطاقة حمراء"
+        },
+        {
+          "id": "56770603",
+          "minute": 73,
+          "type": "substitution",
+          "player_name": "Dango Ouattara",
+          "team_id": "337",
+          "description_ar": "تبديل • خروج Jaidon Anthony"
+        },
+        {
+          "id": "56771039",
+          "minute": 76,
+          "type": "yellow_card",
+          "player_name": "Stephen Mfuni",
+          "team_id": "388",
+          "description_ar": "بطاقة صفراء"
+        },
+        {
+          "id": "56771361",
+          "minute": 81,
+          "type": "substitution",
+          "player_name": "Victor Torp",
+          "team_id": "388",
+          "description_ar": "تبديل • خروج Matt Grimes"
+        },
+        {
+          "id": "56771472",
+          "minute": 81,
+          "type": "substitution",
+          "player_name": "Ephron Mason-Clark",
+          "team_id": "388",
+          "description_ar": "تبديل • خروج Brandon Thomas-Asante"
+        },
+        {
+          "id": "56771473",
+          "minute": 81,
+          "type": "substitution",
+          "player_name": "Gustavo Hamer",
+          "team_id": "388",
+          "description_ar": "تبديل • خروج Jack Rudoni"
+        },
+        {
+          "id": "56771474",
+          "minute": 81,
+          "type": "substitution",
+          "player_name": "El Hadji Malick Diouf",
+          "team_id": "337",
+          "description_ar": "تبديل • خروج Keane Lewis-Potter"
+        },
+        {
+          "id": "56771475",
+          "minute": 81,
+          "type": "substitution",
+          "player_name": "Mamadou Sangaré",
+          "team_id": "337",
+          "description_ar": "تبديل • خروج Yehor Yarmoliuk"
+        },
+        {
+          "id": "56771561",
+          "minute": 83,
+          "type": "yellow_card",
+          "player_name": "Michael Kayode",
+          "team_id": "337",
+          "description_ar": "بطاقة صفراء"
+        },
+        {
+          "id": "56771701",
+          "minute": 85,
+          "type": "substitution",
+          "player_name": "Fábio Carvalho",
+          "team_id": "337",
+          "description_ar": "تبديل • خروج Mikkel Damsgaard"
+        },
+        {
+          "id": "56771852",
+          "minute": 87,
+          "type": "goal",
+          "player_name": "Fábio Carvalho",
+          "team_id": "337",
+          "description_ar": "هدف"
+        }
+      ],
       "stats": [
         {
-          "key": "goalAssists",
-          "label_ar": "صناعة الأهداف",
-          "home": 10.0,
+          "key": "possessionPct",
+          "label_ar": "الاستحواذ",
+          "home": 29.2,
+          "away": 70.8,
+          "unit": "%"
+        },
+        {
+          "key": "totalShots",
+          "label_ar": "التسديدات",
+          "home": 14.0,
           "away": 17.0,
+          "unit": ""
+        },
+        {
+          "key": "shotsOnTarget",
+          "label_ar": "على المرمى",
+          "home": 5.0,
+          "away": 8.0,
+          "unit": ""
+        },
+        {
+          "key": "wonCorners",
+          "label_ar": "الركنيات",
+          "home": 2.0,
+          "away": 9.0,
+          "unit": ""
+        },
+        {
+          "key": "foulsCommitted",
+          "label_ar": "الأخطاء",
+          "home": 11.0,
+          "away": 9.0,
           "unit": ""
         }
       ],
@@ -304,13 +639,13 @@
         {
           "position": 1,
           "team_name_ar": "أرسنال",
-          "played": 17,
-          "won": 11,
+          "played": 18,
+          "won": 12,
           "drawn": 5,
           "lost": 1,
-          "goals_for": 29,
-          "goals_against": 15,
-          "points": 38,
+          "goals_for": 31,
+          "goals_against": 16,
+          "points": 41,
           "is_home": false,
           "is_away": false
         },
@@ -342,6 +677,19 @@
         },
         {
           "position": 4,
+          "team_name_ar": "ليفربول",
+          "played": 18,
+          "won": 9,
+          "drawn": 6,
+          "lost": 3,
+          "goals_for": 29,
+          "goals_against": 19,
+          "points": 33,
+          "is_home": false,
+          "is_away": false
+        },
+        {
+          "position": 5,
           "team_name_ar": "ليدز يونايتد",
           "played": 18,
           "won": 8,
@@ -354,72 +702,72 @@
           "is_away": false
         },
         {
-          "position": 5,
-          "team_name_ar": "ليفربول",
-          "played": 17,
-          "won": 8,
-          "drawn": 6,
-          "lost": 3,
-          "goals_for": 24,
-          "goals_against": 17,
-          "points": 30,
-          "is_home": false,
-          "is_away": false
-        },
-        {
           "position": 6,
-          "team_name_ar": "أستون فيلا",
-          "played": 17,
-          "won": 7,
-          "drawn": 7,
-          "lost": 3,
-          "goals_for": 31,
-          "goals_against": 23,
-          "points": 28,
-          "is_home": false,
-          "is_away": false
-        },
-        {
-          "position": 7,
           "team_name_ar": "برينتفورد",
-          "played": 17,
-          "won": 6,
+          "played": 18,
+          "won": 7,
           "drawn": 8,
           "lost": 3,
-          "goals_for": 29,
-          "goals_against": 17,
-          "points": 26,
+          "goals_for": 32,
+          "goals_against": 18,
+          "points": 29,
           "is_home": false,
           "is_away": true
         },
         {
-          "position": 8,
+          "position": 7,
           "team_name_ar": "تشيلسي",
-          "played": 17,
-          "won": 8,
+          "played": 18,
+          "won": 9,
           "drawn": 2,
           "lost": 7,
-          "goals_for": 33,
+          "goals_for": 37,
           "goals_against": 30,
-          "points": 26,
+          "points": 29,
+          "is_home": false,
+          "is_away": false
+        },
+        {
+          "position": 8,
+          "team_name_ar": "أستون فيلا",
+          "played": 18,
+          "won": 7,
+          "drawn": 7,
+          "lost": 4,
+          "goals_for": 33,
+          "goals_against": 28,
+          "points": 28,
           "is_home": false,
           "is_away": false
         },
         {
           "position": 9,
           "team_name_ar": "نيوكاسل",
-          "played": 17,
+          "played": 18,
           "won": 7,
-          "drawn": 4,
+          "drawn": 5,
           "lost": 6,
-          "goals_for": 26,
-          "goals_against": 23,
-          "points": 25,
+          "goals_for": 28,
+          "goals_against": 25,
+          "points": 26,
           "is_home": false,
           "is_away": false
         },
         {
           "position": 10,
+          "team_name_ar": "بورنموث",
+          "played": 18,
+          "won": 7,
+          "drawn": 5,
+          "lost": 6,
+          "goals_for": 24,
+          "goals_against": 23,
+          "points": 26,
+          "is_home": false,
+          "is_away": false
+        },
+        {
+          "position": 11,
           "team_name_ar": "هال سيتي",
           "played": 18,
           "won": 6,
@@ -432,7 +780,7 @@
           "is_away": false
         },
         {
-          "position": 11,
+          "position": 12,
           "team_name_ar": "توتنهام",
           "played": 18,
           "won": 6,
@@ -445,20 +793,20 @@
           "is_away": false
         },
         {
-          "position": 12,
-          "team_name_ar": "بورنموث",
-          "played": 17,
-          "won": 6,
-          "drawn": 5,
-          "lost": 6,
-          "goals_for": 22,
-          "goals_against": 23,
-          "points": 23,
+          "position": 13,
+          "team_name_ar": "نوتنغهام فورست",
+          "played": 18,
+          "won": 4,
+          "drawn": 7,
+          "lost": 7,
+          "goals_for": 19,
+          "goals_against": 25,
+          "points": 19,
           "is_home": false,
           "is_away": false
         },
         {
-          "position": 13,
+          "position": 14,
           "team_name_ar": "إيفرتون",
           "played": 18,
           "won": 4,
@@ -471,66 +819,53 @@
           "is_away": false
         },
         {
-          "position": 14,
-          "team_name_ar": "نوتنغهام فورست",
-          "played": 17,
-          "won": 4,
-          "drawn": 6,
-          "lost": 7,
-          "goals_for": 17,
-          "goals_against": 23,
-          "points": 18,
-          "is_home": false,
-          "is_away": false
-        },
-        {
           "position": 15,
-          "team_name_ar": "سندرلاند",
-          "played": 17,
+          "team_name_ar": "مانشستر يونايتد",
+          "played": 18,
           "won": 4,
           "drawn": 5,
-          "lost": 8,
-          "goals_for": 16,
-          "goals_against": 25,
+          "lost": 9,
+          "goals_for": 25,
+          "goals_against": 35,
           "points": 17,
           "is_home": false,
           "is_away": false
         },
         {
           "position": 16,
+          "team_name_ar": "سندرلاند",
+          "played": 18,
+          "won": 4,
+          "drawn": 5,
+          "lost": 9,
+          "goals_for": 16,
+          "goals_against": 27,
+          "points": 17,
+          "is_home": false,
+          "is_away": false
+        },
+        {
+          "position": 17,
           "team_name_ar": "كوفنتري سيتي",
-          "played": 17,
+          "played": 18,
           "won": 5,
           "drawn": 1,
-          "lost": 11,
-          "goals_for": 18,
-          "goals_against": 37,
+          "lost": 12,
+          "goals_for": 19,
+          "goals_against": 40,
           "points": 16,
           "is_home": true,
           "is_away": false
         },
         {
-          "position": 17,
-          "team_name_ar": "مانشستر يونايتد",
-          "played": 17,
-          "won": 3,
-          "drawn": 5,
-          "lost": 9,
-          "goals_for": 23,
-          "goals_against": 35,
-          "points": 14,
-          "is_home": false,
-          "is_away": false
-        },
-        {
           "position": 18,
           "team_name_ar": "فولهام",
-          "played": 17,
+          "played": 18,
           "won": 2,
           "drawn": 7,
-          "lost": 8,
-          "goals_for": 15,
-          "goals_against": 27,
+          "lost": 9,
+          "goals_for": 16,
+          "goals_against": 29,
           "points": 13,
           "is_home": false,
           "is_away": false
@@ -538,12 +873,12 @@
         {
           "position": 19,
           "team_name_ar": "كريستال بالاس",
-          "played": 17,
+          "played": 18,
           "won": 3,
           "drawn": 4,
-          "lost": 10,
+          "lost": 11,
           "goals_for": 23,
-          "goals_against": 39,
+          "goals_against": 41,
           "points": 13,
           "is_home": false,
           "is_away": false
@@ -551,18 +886,29 @@
         {
           "position": 20,
           "team_name_ar": "إيبسويتش تاون",
-          "played": 17,
+          "played": 18,
           "won": 3,
           "drawn": 4,
-          "lost": 10,
+          "lost": 11,
           "goals_for": 18,
-          "goals_against": 35,
+          "goals_against": 39,
           "points": 13,
           "is_home": false,
           "is_away": false
         }
       ],
       "highlight_videos": [
+        {
+          "video_id": "FbIILaiMtUA",
+          "title": "ملخص مباراة كوفنتري سيتي وبرينتفورد | الدوري الإنجليزي الممتاز - الجولة 18",
+          "channel_name": "beIN SPORTS",
+          "channel_handle": "@beINSPORTS",
+          "embeddable": false,
+          "embed_url": null,
+          "watch_url": "https://www.youtube.com/watch?v=FbIILaiMtUA",
+          "thumbnail_url": "https://i3.ytimg.com/vi/FbIILaiMtUA/hqdefault.jpg",
+          "published_at": "2026-12-30T22:11:21+00:00"
+        },
         {
           "video_id": "xwWZl5yP8yw",
           "title": "HIGHLIGHTS | Everton 0-0 Man City | City end 2026 with goalless draw!",
@@ -584,17 +930,6 @@
           "watch_url": "https://www.youtube.com/watch?v=aVdqVPd4zvc",
           "thumbnail_url": "https://i2.ytimg.com/vi/aVdqVPd4zvc/hqdefault.jpg",
           "published_at": "2026-12-29T21:33:01+00:00"
-        },
-        {
-          "video_id": "u0GV4jCFkvo",
-          "title": "EXTENDED HIGHLIGHTS | Newcastle 1 - 2 Man City | Big Boxing Day three points for the Blues!",
-          "channel_name": "Manchester City",
-          "channel_handle": "@mancity",
-          "embeddable": true,
-          "embed_url": "https://www.youtube.com/embed/u0GV4jCFkvo",
-          "watch_url": "https://www.youtube.com/watch?v=u0GV4jCFkvo",
-          "thumbnail_url": "https://i2.ytimg.com/vi/u0GV4jCFkvo/hqdefault.jpg",
-          "published_at": "2026-12-28T00:00:33+00:00"
         }
       ],
       "highlight_embed_url": "https://www.youtube.com/embed/xwWZl5yP8yw",
@@ -622,16 +957,16 @@
         "round": null,
         "logo_url": "https://a.espncdn.com/i/leaguelogos/soccer/500/23.png"
       },
-      "status": "SCHEDULED",
-      "status_label_ar": "لم تبدأ",
+      "status": "FINISHED",
+      "status_label_ar": "انتهت",
       "kickoff_time_utc": "2026-12-30T19:30:00Z",
       "kickoff_time_local": "22:30",
       "kickoff_date_local": "2026-12-30",
-      "home_score": 0,
-      "away_score": 0,
+      "home_score": 2,
+      "away_score": 2,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 9173,
+      "countdown_seconds": null,
       "competition_subtitle": "الدوري الإنجليزي الممتاز",
       "is_admin_override": false,
       "channel": "beIN SPORTS 1 HD",
@@ -640,17 +975,368 @@
       "referee": null,
       "has_stream": false,
       "servers": [],
-      "home_lineup": [],
-      "away_lineup": [],
-      "home_formation": null,
-      "away_formation": null,
-      "events": [],
+      "home_lineup": [
+        {
+          "id": "319267",
+          "name": "Lukás Hornícek",
+          "number": 21,
+          "position": "GK",
+          "is_starter": true,
+          "grid_position": "1:1"
+        },
+        {
+          "id": "198138",
+          "name": "Dan Burn",
+          "number": 33,
+          "position": "DF",
+          "is_starter": true,
+          "grid_position": "2:1"
+        },
+        {
+          "id": "106139",
+          "name": "Lewis Hall",
+          "number": 3,
+          "position": "DF",
+          "is_starter": true,
+          "grid_position": "2:2"
+        },
+        {
+          "id": "349078",
+          "name": "Lewis Miley",
+          "number": 67,
+          "position": "DF",
+          "is_starter": true,
+          "grid_position": "2:3"
+        },
+        {
+          "id": "303444",
+          "name": "Malick Thiaw",
+          "number": 12,
+          "position": "DF",
+          "is_starter": true,
+          "grid_position": "2:4"
+        },
+        {
+          "id": "286090",
+          "name": "Jacob Ramsey",
+          "number": 41,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "3:1"
+        },
+        {
+          "id": "323986",
+          "name": "Nico González",
+          "number": 6,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "3:2"
+        },
+        {
+          "id": "243386",
+          "name": "Harvey Barnes",
+          "number": 11,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "4:1"
+        },
+        {
+          "id": "259517",
+          "name": "Joe Willock",
+          "number": 28,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "4:2"
+        },
+        {
+          "id": "172836",
+          "name": "Jacob Murphy",
+          "number": 23,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "4:3"
+        },
+        {
+          "id": "359651",
+          "name": "Matias Fernandez-Pardo",
+          "number": 20,
+          "position": "FW",
+          "is_starter": true,
+          "grid_position": "5:1"
+        }
+      ],
+      "away_lineup": [
+        {
+          "id": "179497",
+          "name": "Matz Sels",
+          "number": 26,
+          "position": "GK",
+          "is_starter": true,
+          "grid_position": "1:1"
+        },
+        {
+          "id": "338894",
+          "name": "Murillo",
+          "number": 5,
+          "position": "DF",
+          "is_starter": true,
+          "grid_position": "2:1"
+        },
+        {
+          "id": "238990",
+          "name": "Nikola Milenkovic",
+          "number": 31,
+          "position": "DF",
+          "is_starter": true,
+          "grid_position": "2:2"
+        },
+        {
+          "id": "338876",
+          "name": "Jair Cunha",
+          "number": 23,
+          "position": "DF",
+          "is_starter": true,
+          "grid_position": "2:3"
+        },
+        {
+          "id": "213718",
+          "name": "Ibrahim Sangaré",
+          "number": 6,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "3:1"
+        },
+        {
+          "id": "303765",
+          "name": "Luca Netz",
+          "number": 25,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "3:2"
+        },
+        {
+          "id": "298518",
+          "name": "James McAtee",
+          "number": 24,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "3:3"
+        },
+        {
+          "id": "291638",
+          "name": "Neco Williams",
+          "number": 3,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "3:4"
+        },
+        {
+          "id": "243396",
+          "name": "Morgan Gibbs-White",
+          "number": 10,
+          "position": "FW",
+          "is_starter": true,
+          "grid_position": "4:1"
+        },
+        {
+          "id": "275842",
+          "name": "Dan Ndoye",
+          "number": 14,
+          "position": "FW",
+          "is_starter": true,
+          "grid_position": "4:2"
+        },
+        {
+          "id": "307114",
+          "name": "Liam Delap",
+          "number": 19,
+          "position": "FW",
+          "is_starter": true,
+          "grid_position": "5:1"
+        }
+      ],
+      "home_formation": "4-2-3-1",
+      "away_formation": "3-4-2-1",
+      "events": [
+        {
+          "id": "56763815",
+          "minute": 10,
+          "type": "goal",
+          "player_name": "Harvey Barnes",
+          "team_id": "361",
+          "description_ar": "هدف"
+        },
+        {
+          "id": "56764362",
+          "minute": 17,
+          "type": "substitution",
+          "player_name": "Igor Jesus",
+          "team_id": "393",
+          "description_ar": "تبديل • خروج Dan Ndoye"
+        },
+        {
+          "id": "56764458",
+          "minute": 20,
+          "type": "goal",
+          "player_name": "Harvey Barnes",
+          "team_id": "361",
+          "description_ar": "هدف • صناعة Malick Thiaw"
+        },
+        {
+          "id": "56764655",
+          "minute": 23,
+          "type": "yellow_card",
+          "player_name": "Liam Delap",
+          "team_id": "393",
+          "description_ar": "بطاقة صفراء"
+        },
+        {
+          "id": "56765862",
+          "minute": 39,
+          "type": "yellow_card",
+          "player_name": "Malick Thiaw",
+          "team_id": "361",
+          "description_ar": "بطاقة صفراء"
+        },
+        {
+          "id": "56767797",
+          "minute": 49,
+          "type": "goal",
+          "player_name": "Liam Delap",
+          "team_id": "393",
+          "description_ar": "هدف"
+        },
+        {
+          "id": "56769372",
+          "minute": 62,
+          "type": "substitution",
+          "player_name": "Anthony Elanga",
+          "team_id": "361",
+          "description_ar": "تبديل • خروج Jacob Murphy"
+        },
+        {
+          "id": "56769414",
+          "minute": 62,
+          "type": "substitution",
+          "player_name": "Joelinton",
+          "team_id": "361",
+          "description_ar": "تبديل • خروج Joe Willock"
+        },
+        {
+          "id": "56769415",
+          "minute": 62,
+          "type": "substitution",
+          "player_name": "Aladji Bamba",
+          "team_id": "361",
+          "description_ar": "تبديل • خروج Jacob Ramsey"
+        },
+        {
+          "id": "56769389",
+          "minute": 62,
+          "type": "goal",
+          "player_name": "Morgan Gibbs-White",
+          "team_id": "393",
+          "description_ar": "هدف"
+        },
+        {
+          "id": "56770327",
+          "minute": 71,
+          "type": "substitution",
+          "player_name": "Xaver Schlager",
+          "team_id": "393",
+          "description_ar": "تبديل • خروج Ibrahim Sangaré"
+        },
+        {
+          "id": "56770549",
+          "minute": 72,
+          "type": "yellow_card",
+          "player_name": "Nikola Milenkovic",
+          "team_id": "393",
+          "description_ar": "بطاقة صفراء"
+        },
+        {
+          "id": "56771309",
+          "minute": 80,
+          "type": "substitution",
+          "player_name": "William Osula",
+          "team_id": "361",
+          "description_ar": "تبديل • خروج Matias Fernandez-Pardo"
+        },
+        {
+          "id": "56771310",
+          "minute": 81,
+          "type": "substitution",
+          "player_name": "Ola Aina",
+          "team_id": "393",
+          "description_ar": "تبديل • خروج Luca Netz"
+        },
+        {
+          "id": "56771476",
+          "minute": 81,
+          "type": "substitution",
+          "player_name": "Ryan Yates",
+          "team_id": "393",
+          "description_ar": "تبديل • خروج James McAtee"
+        },
+        {
+          "id": "56772256",
+          "minute": 90,
+          "type": "red_card",
+          "player_name": "Dan Burn",
+          "team_id": "361",
+          "description_ar": "بطاقة حمراء"
+        },
+        {
+          "id": "56772257",
+          "minute": 90,
+          "type": "yellow_card",
+          "player_name": "Joelinton",
+          "team_id": "361",
+          "description_ar": "بطاقة صفراء"
+        },
+        {
+          "id": "56772275",
+          "minute": 90,
+          "type": "substitution",
+          "player_name": "Sven Botman",
+          "team_id": "361",
+          "description_ar": "تبديل • خروج Harvey Barnes"
+        }
+      ],
       "stats": [
         {
-          "key": "goalAssists",
-          "label_ar": "صناعة الأهداف",
-          "home": 20.0,
-          "away": 12.0,
+          "key": "possessionPct",
+          "label_ar": "الاستحواذ",
+          "home": 50.3,
+          "away": 49.7,
+          "unit": "%"
+        },
+        {
+          "key": "totalShots",
+          "label_ar": "التسديدات",
+          "home": 12.0,
+          "away": 22.0,
+          "unit": ""
+        },
+        {
+          "key": "shotsOnTarget",
+          "label_ar": "على المرمى",
+          "home": 7.0,
+          "away": 10.0,
+          "unit": ""
+        },
+        {
+          "key": "wonCorners",
+          "label_ar": "الركنيات",
+          "home": 10.0,
+          "away": 9.0,
+          "unit": ""
+        },
+        {
+          "key": "foulsCommitted",
+          "label_ar": "الأخطاء",
+          "home": 9.0,
+          "away": 8.0,
           "unit": ""
         }
       ],
@@ -658,13 +1344,13 @@
         {
           "position": 1,
           "team_name_ar": "أرسنال",
-          "played": 17,
-          "won": 11,
+          "played": 18,
+          "won": 12,
           "drawn": 5,
           "lost": 1,
-          "goals_for": 29,
-          "goals_against": 15,
-          "points": 38,
+          "goals_for": 31,
+          "goals_against": 16,
+          "points": 41,
           "is_home": false,
           "is_away": false
         },
@@ -696,6 +1382,19 @@
         },
         {
           "position": 4,
+          "team_name_ar": "ليفربول",
+          "played": 18,
+          "won": 9,
+          "drawn": 6,
+          "lost": 3,
+          "goals_for": 29,
+          "goals_against": 19,
+          "points": 33,
+          "is_home": false,
+          "is_away": false
+        },
+        {
+          "position": 5,
           "team_name_ar": "ليدز يونايتد",
           "played": 18,
           "won": 8,
@@ -708,72 +1407,72 @@
           "is_away": false
         },
         {
-          "position": 5,
-          "team_name_ar": "ليفربول",
-          "played": 17,
-          "won": 8,
-          "drawn": 6,
-          "lost": 3,
-          "goals_for": 24,
-          "goals_against": 17,
-          "points": 30,
-          "is_home": false,
-          "is_away": false
-        },
-        {
           "position": 6,
-          "team_name_ar": "أستون فيلا",
-          "played": 17,
+          "team_name_ar": "برينتفورد",
+          "played": 18,
           "won": 7,
-          "drawn": 7,
+          "drawn": 8,
           "lost": 3,
-          "goals_for": 31,
-          "goals_against": 23,
-          "points": 28,
+          "goals_for": 32,
+          "goals_against": 18,
+          "points": 29,
           "is_home": false,
           "is_away": false
         },
         {
           "position": 7,
-          "team_name_ar": "برينتفورد",
-          "played": 17,
-          "won": 6,
-          "drawn": 8,
-          "lost": 3,
-          "goals_for": 29,
-          "goals_against": 17,
-          "points": 26,
+          "team_name_ar": "تشيلسي",
+          "played": 18,
+          "won": 9,
+          "drawn": 2,
+          "lost": 7,
+          "goals_for": 37,
+          "goals_against": 30,
+          "points": 29,
           "is_home": false,
           "is_away": false
         },
         {
           "position": 8,
-          "team_name_ar": "تشيلسي",
-          "played": 17,
-          "won": 8,
-          "drawn": 2,
-          "lost": 7,
+          "team_name_ar": "أستون فيلا",
+          "played": 18,
+          "won": 7,
+          "drawn": 7,
+          "lost": 4,
           "goals_for": 33,
-          "goals_against": 30,
-          "points": 26,
+          "goals_against": 28,
+          "points": 28,
           "is_home": false,
           "is_away": false
         },
         {
           "position": 9,
           "team_name_ar": "نيوكاسل",
-          "played": 17,
+          "played": 18,
           "won": 7,
-          "drawn": 4,
+          "drawn": 5,
           "lost": 6,
-          "goals_for": 26,
-          "goals_against": 23,
-          "points": 25,
+          "goals_for": 28,
+          "goals_against": 25,
+          "points": 26,
           "is_home": true,
           "is_away": false
         },
         {
           "position": 10,
+          "team_name_ar": "بورنموث",
+          "played": 18,
+          "won": 7,
+          "drawn": 5,
+          "lost": 6,
+          "goals_for": 24,
+          "goals_against": 23,
+          "points": 26,
+          "is_home": false,
+          "is_away": false
+        },
+        {
+          "position": 11,
           "team_name_ar": "هال سيتي",
           "played": 18,
           "won": 6,
@@ -786,7 +1485,7 @@
           "is_away": false
         },
         {
-          "position": 11,
+          "position": 12,
           "team_name_ar": "توتنهام",
           "played": 18,
           "won": 6,
@@ -799,20 +1498,20 @@
           "is_away": false
         },
         {
-          "position": 12,
-          "team_name_ar": "بورنموث",
-          "played": 17,
-          "won": 6,
-          "drawn": 5,
-          "lost": 6,
-          "goals_for": 22,
-          "goals_against": 23,
-          "points": 23,
+          "position": 13,
+          "team_name_ar": "نوتنغهام فورست",
+          "played": 18,
+          "won": 4,
+          "drawn": 7,
+          "lost": 7,
+          "goals_for": 19,
+          "goals_against": 25,
+          "points": 19,
           "is_home": false,
-          "is_away": false
+          "is_away": true
         },
         {
-          "position": 13,
+          "position": 14,
           "team_name_ar": "إيفرتون",
           "played": 18,
           "won": 4,
@@ -825,66 +1524,53 @@
           "is_away": false
         },
         {
-          "position": 14,
-          "team_name_ar": "نوتنغهام فورست",
-          "played": 17,
-          "won": 4,
-          "drawn": 6,
-          "lost": 7,
-          "goals_for": 17,
-          "goals_against": 23,
-          "points": 18,
-          "is_home": false,
-          "is_away": true
-        },
-        {
           "position": 15,
-          "team_name_ar": "سندرلاند",
-          "played": 17,
+          "team_name_ar": "مانشستر يونايتد",
+          "played": 18,
           "won": 4,
           "drawn": 5,
-          "lost": 8,
-          "goals_for": 16,
-          "goals_against": 25,
+          "lost": 9,
+          "goals_for": 25,
+          "goals_against": 35,
           "points": 17,
           "is_home": false,
           "is_away": false
         },
         {
           "position": 16,
-          "team_name_ar": "كوفنتري سيتي",
-          "played": 17,
-          "won": 5,
-          "drawn": 1,
-          "lost": 11,
-          "goals_for": 18,
-          "goals_against": 37,
-          "points": 16,
+          "team_name_ar": "سندرلاند",
+          "played": 18,
+          "won": 4,
+          "drawn": 5,
+          "lost": 9,
+          "goals_for": 16,
+          "goals_against": 27,
+          "points": 17,
           "is_home": false,
           "is_away": false
         },
         {
           "position": 17,
-          "team_name_ar": "مانشستر يونايتد",
-          "played": 17,
-          "won": 3,
-          "drawn": 5,
-          "lost": 9,
-          "goals_for": 23,
-          "goals_against": 35,
-          "points": 14,
+          "team_name_ar": "كوفنتري سيتي",
+          "played": 18,
+          "won": 5,
+          "drawn": 1,
+          "lost": 12,
+          "goals_for": 19,
+          "goals_against": 40,
+          "points": 16,
           "is_home": false,
           "is_away": false
         },
         {
           "position": 18,
           "team_name_ar": "فولهام",
-          "played": 17,
+          "played": 18,
           "won": 2,
           "drawn": 7,
-          "lost": 8,
-          "goals_for": 15,
-          "goals_against": 27,
+          "lost": 9,
+          "goals_for": 16,
+          "goals_against": 29,
           "points": 13,
           "is_home": false,
           "is_away": false
@@ -892,12 +1578,12 @@
         {
           "position": 19,
           "team_name_ar": "كريستال بالاس",
-          "played": 17,
+          "played": 18,
           "won": 3,
           "drawn": 4,
-          "lost": 10,
+          "lost": 11,
           "goals_for": 23,
-          "goals_against": 39,
+          "goals_against": 41,
           "points": 13,
           "is_home": false,
           "is_away": false
@@ -905,17 +1591,31 @@
         {
           "position": 20,
           "team_name_ar": "إيبسويتش تاون",
-          "played": 17,
+          "played": 18,
           "won": 3,
           "drawn": 4,
-          "lost": 10,
+          "lost": 11,
           "goals_for": 18,
-          "goals_against": 35,
+          "goals_against": 39,
           "points": 13,
           "is_home": false,
           "is_away": false
         }
-      ]
+      ],
+      "highlight_videos": [
+        {
+          "video_id": "sPLWl1aCPlQ",
+          "title": "ملخص مباراة نيوكاسل يونايتد ونوتنغهام فورست | الدوري الإنجليزي الممتاز - الجولة 18",
+          "channel_name": "beIN SPORTS",
+          "channel_handle": "@beINSPORTS",
+          "embeddable": false,
+          "embed_url": null,
+          "watch_url": "https://www.youtube.com/watch?v=sPLWl1aCPlQ",
+          "thumbnail_url": "https://i4.ytimg.com/vi/sPLWl1aCPlQ/hqdefault.jpg",
+          "published_at": "2026-12-30T22:14:28+00:00"
+        }
+      ],
+      "highlight_embed_url": null
     },
     {
       "id": "401879188",
@@ -938,16 +1638,16 @@
         "round": null,
         "logo_url": "https://a.espncdn.com/i/leaguelogos/soccer/500/23.png"
       },
-      "status": "SCHEDULED",
-      "status_label_ar": "لم تبدأ",
+      "status": "FINISHED",
+      "status_label_ar": "انتهت",
       "kickoff_time_utc": "2026-12-30T19:30:00Z",
       "kickoff_time_local": "22:30",
       "kickoff_date_local": "2026-12-30",
-      "home_score": 0,
+      "home_score": 2,
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 9173,
+      "countdown_seconds": null,
       "competition_subtitle": "الدوري الإنجليزي الممتاز",
       "is_admin_override": false,
       "channel": "beIN SPORTS 1 HD",
@@ -956,17 +1656,344 @@
       "referee": null,
       "has_stream": false,
       "servers": [],
-      "home_lineup": [],
-      "away_lineup": [],
-      "home_formation": null,
-      "away_formation": null,
-      "events": [],
+      "home_lineup": [
+        {
+          "id": "301425",
+          "name": "Senne Lammens",
+          "number": 1,
+          "position": "GK",
+          "is_starter": true,
+          "grid_position": "1:1"
+        },
+        {
+          "id": "167127",
+          "name": "Luke Shaw",
+          "number": 23,
+          "position": "DF",
+          "is_starter": true,
+          "grid_position": "2:1"
+        },
+        {
+          "id": "366781",
+          "name": "Patrick Dorgu",
+          "number": 13,
+          "position": "DF",
+          "is_starter": true,
+          "grid_position": "2:2"
+        },
+        {
+          "id": "157073",
+          "name": "Harry Maguire",
+          "number": 5,
+          "position": "DF",
+          "is_starter": true,
+          "grid_position": "2:3"
+        },
+        {
+          "id": "239350",
+          "name": "Noussair Mazraoui",
+          "number": 3,
+          "position": "DF",
+          "is_starter": true,
+          "grid_position": "2:4"
+        },
+        {
+          "id": "328466",
+          "name": "Kobbie Mainoo",
+          "number": 37,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "3:1"
+        },
+        {
+          "id": "314858",
+          "name": "Andrey Santos",
+          "number": 17,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "3:2"
+        },
+        {
+          "id": "124091",
+          "name": "Bruno Fernandes",
+          "number": 8,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "4:1"
+        },
+        {
+          "id": "193297",
+          "name": "Youri Tielemans",
+          "number": 18,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "4:2"
+        },
+        {
+          "id": "271170",
+          "name": "Bryan Mbeumo",
+          "number": 19,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "4:3"
+        },
+        {
+          "id": "230945",
+          "name": "Marcus Rashford",
+          "number": 9,
+          "position": "FW",
+          "is_starter": true,
+          "grid_position": "5:1"
+        }
+      ],
+      "away_lineup": [
+        {
+          "id": "301449",
+          "name": "Robin Roefs",
+          "number": 22,
+          "position": "GK",
+          "is_starter": true,
+          "grid_position": "1:1"
+        },
+        {
+          "id": "191574",
+          "name": "Luke O'Nien",
+          "number": 13,
+          "position": "DF",
+          "is_starter": true,
+          "grid_position": "2:1"
+        },
+        {
+          "id": "250543",
+          "name": "Kevin Danso",
+          "number": 4,
+          "position": "DF",
+          "is_starter": true,
+          "grid_position": "2:2"
+        },
+        {
+          "id": "214188",
+          "name": "Nordi Mukiele",
+          "number": 20,
+          "position": "DF",
+          "is_starter": true,
+          "grid_position": "2:3"
+        },
+        {
+          "id": "340240",
+          "name": "Noah Sadiki",
+          "number": 27,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "3:1"
+        },
+        {
+          "id": "230081",
+          "name": "Reinildo Mandava",
+          "number": 17,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "3:2"
+        },
+        {
+          "id": "410687",
+          "name": "Jules Ahoka",
+          "number": 29,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "3:3"
+        },
+        {
+          "id": "290207",
+          "name": "Trai Hume",
+          "number": 32,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "3:4"
+        },
+        {
+          "id": "387460",
+          "name": "Tymur Tutierov",
+          "number": 57,
+          "position": "FW",
+          "is_starter": true,
+          "grid_position": "4:1"
+        },
+        {
+          "id": "417825",
+          "name": "Jocelin Ta Bi",
+          "number": 37,
+          "position": "FW",
+          "is_starter": true,
+          "grid_position": "4:2"
+        },
+        {
+          "id": "265915",
+          "name": "Wilson Isidor",
+          "number": 18,
+          "position": "FW",
+          "is_starter": true,
+          "grid_position": "5:1"
+        }
+      ],
+      "home_formation": "4-2-3-1",
+      "away_formation": "3-4-2-1",
+      "events": [
+        {
+          "id": "56763154",
+          "minute": 2,
+          "type": "goal",
+          "player_name": "Marcus Rashford",
+          "team_id": "360",
+          "description_ar": "هدف • صناعة Bryan Mbeumo"
+        },
+        {
+          "id": "56764852",
+          "minute": 26,
+          "type": "yellow_card",
+          "player_name": "Bryan Mbeumo",
+          "team_id": "360",
+          "description_ar": "بطاقة صفراء"
+        },
+        {
+          "id": "56765358",
+          "minute": 32,
+          "type": "yellow_card",
+          "player_name": "Jocelin Ta Bi",
+          "team_id": "366",
+          "description_ar": "بطاقة صفراء"
+        },
+        {
+          "id": "56765433",
+          "minute": 34,
+          "type": "yellow_card",
+          "player_name": "Luke Shaw",
+          "team_id": "360",
+          "description_ar": "بطاقة صفراء"
+        },
+        {
+          "id": "56768825",
+          "minute": 58,
+          "type": "yellow_card",
+          "player_name": "Andrey Santos",
+          "team_id": "360",
+          "description_ar": "بطاقة صفراء"
+        },
+        {
+          "id": "56769610",
+          "minute": 64,
+          "type": "yellow_card",
+          "player_name": "Luke O'Nien",
+          "team_id": "366",
+          "description_ar": "بطاقة صفراء"
+        },
+        {
+          "id": "56769788",
+          "minute": 66,
+          "type": "substitution",
+          "player_name": "Amad Diallo",
+          "team_id": "360",
+          "description_ar": "تبديل • خروج Bryan Mbeumo"
+        },
+        {
+          "id": "56769820",
+          "minute": 67,
+          "type": "goal",
+          "player_name": "Bruno Fernandes",
+          "team_id": "360",
+          "description_ar": "هدف • صناعة Marcus Rashford"
+        },
+        {
+          "id": "56769971",
+          "minute": 67,
+          "type": "yellow_card",
+          "player_name": "Amad Diallo",
+          "team_id": "360",
+          "description_ar": "بطاقة صفراء"
+        },
+        {
+          "id": "56770310",
+          "minute": 71,
+          "type": "substitution",
+          "player_name": "Enzo Le Fée",
+          "team_id": "366",
+          "description_ar": "تبديل • خروج Wilson Isidor"
+        },
+        {
+          "id": "56770311",
+          "minute": 71,
+          "type": "substitution",
+          "player_name": "Dan Ballard",
+          "team_id": "366",
+          "description_ar": "تبديل • خروج Jocelin Ta Bi"
+        },
+        {
+          "id": "56771480",
+          "minute": 83,
+          "type": "yellow_card",
+          "player_name": "Patrick Dorgu",
+          "team_id": "360",
+          "description_ar": "بطاقة صفراء"
+        },
+        {
+          "id": "56771754",
+          "minute": 86,
+          "type": "substitution",
+          "player_name": "Diogo Dalot",
+          "team_id": "360",
+          "description_ar": "تبديل • خروج Youri Tielemans"
+        },
+        {
+          "id": "56772229",
+          "minute": 90,
+          "type": "substitution",
+          "player_name": "Joshua Zirkzee",
+          "team_id": "360",
+          "description_ar": "تبديل • خروج Marcus Rashford"
+        },
+        {
+          "id": "56772230",
+          "minute": 90,
+          "type": "substitution",
+          "player_name": "Tyler Fletcher",
+          "team_id": "360",
+          "description_ar": "تبديل • خروج Bruno Fernandes"
+        }
+      ],
       "stats": [
         {
-          "key": "goalAssists",
-          "label_ar": "صناعة الأهداف",
-          "home": 17.0,
-          "away": 11.0,
+          "key": "possessionPct",
+          "label_ar": "الاستحواذ",
+          "home": 58.9,
+          "away": 41.1,
+          "unit": "%"
+        },
+        {
+          "key": "totalShots",
+          "label_ar": "التسديدات",
+          "home": 9.0,
+          "away": 6.0,
+          "unit": ""
+        },
+        {
+          "key": "shotsOnTarget",
+          "label_ar": "على المرمى",
+          "home": 4.0,
+          "away": 0.0,
+          "unit": ""
+        },
+        {
+          "key": "wonCorners",
+          "label_ar": "الركنيات",
+          "home": 1.0,
+          "away": 5.0,
+          "unit": ""
+        },
+        {
+          "key": "foulsCommitted",
+          "label_ar": "الأخطاء",
+          "home": 16.0,
+          "away": 14.0,
           "unit": ""
         }
       ],
@@ -974,13 +2001,13 @@
         {
           "position": 1,
           "team_name_ar": "أرسنال",
-          "played": 17,
-          "won": 11,
+          "played": 18,
+          "won": 12,
           "drawn": 5,
           "lost": 1,
-          "goals_for": 29,
-          "goals_against": 15,
-          "points": 38,
+          "goals_for": 31,
+          "goals_against": 16,
+          "points": 41,
           "is_home": false,
           "is_away": false
         },
@@ -1012,6 +2039,19 @@
         },
         {
           "position": 4,
+          "team_name_ar": "ليفربول",
+          "played": 18,
+          "won": 9,
+          "drawn": 6,
+          "lost": 3,
+          "goals_for": 29,
+          "goals_against": 19,
+          "points": 33,
+          "is_home": false,
+          "is_away": false
+        },
+        {
+          "position": 5,
           "team_name_ar": "ليدز يونايتد",
           "played": 18,
           "won": 8,
@@ -1024,72 +2064,72 @@
           "is_away": false
         },
         {
-          "position": 5,
-          "team_name_ar": "ليفربول",
-          "played": 17,
-          "won": 8,
-          "drawn": 6,
-          "lost": 3,
-          "goals_for": 24,
-          "goals_against": 17,
-          "points": 30,
-          "is_home": false,
-          "is_away": false
-        },
-        {
           "position": 6,
-          "team_name_ar": "أستون فيلا",
-          "played": 17,
+          "team_name_ar": "برينتفورد",
+          "played": 18,
           "won": 7,
-          "drawn": 7,
+          "drawn": 8,
           "lost": 3,
-          "goals_for": 31,
-          "goals_against": 23,
-          "points": 28,
+          "goals_for": 32,
+          "goals_against": 18,
+          "points": 29,
           "is_home": false,
           "is_away": false
         },
         {
           "position": 7,
-          "team_name_ar": "برينتفورد",
-          "played": 17,
-          "won": 6,
-          "drawn": 8,
-          "lost": 3,
-          "goals_for": 29,
-          "goals_against": 17,
-          "points": 26,
+          "team_name_ar": "تشيلسي",
+          "played": 18,
+          "won": 9,
+          "drawn": 2,
+          "lost": 7,
+          "goals_for": 37,
+          "goals_against": 30,
+          "points": 29,
           "is_home": false,
           "is_away": false
         },
         {
           "position": 8,
-          "team_name_ar": "تشيلسي",
-          "played": 17,
-          "won": 8,
-          "drawn": 2,
-          "lost": 7,
+          "team_name_ar": "أستون فيلا",
+          "played": 18,
+          "won": 7,
+          "drawn": 7,
+          "lost": 4,
           "goals_for": 33,
-          "goals_against": 30,
-          "points": 26,
+          "goals_against": 28,
+          "points": 28,
           "is_home": false,
           "is_away": false
         },
         {
           "position": 9,
           "team_name_ar": "نيوكاسل",
-          "played": 17,
+          "played": 18,
           "won": 7,
-          "drawn": 4,
+          "drawn": 5,
           "lost": 6,
-          "goals_for": 26,
-          "goals_against": 23,
-          "points": 25,
+          "goals_for": 28,
+          "goals_against": 25,
+          "points": 26,
           "is_home": false,
           "is_away": false
         },
         {
           "position": 10,
+          "team_name_ar": "بورنموث",
+          "played": 18,
+          "won": 7,
+          "drawn": 5,
+          "lost": 6,
+          "goals_for": 24,
+          "goals_against": 23,
+          "points": 26,
+          "is_home": false,
+          "is_away": false
+        },
+        {
+          "position": 11,
           "team_name_ar": "هال سيتي",
           "played": 18,
           "won": 6,
@@ -1102,7 +2142,7 @@
           "is_away": false
         },
         {
-          "position": 11,
+          "position": 12,
           "team_name_ar": "توتنهام",
           "played": 18,
           "won": 6,
@@ -1115,20 +2155,20 @@
           "is_away": false
         },
         {
-          "position": 12,
-          "team_name_ar": "بورنموث",
-          "played": 17,
-          "won": 6,
-          "drawn": 5,
-          "lost": 6,
-          "goals_for": 22,
-          "goals_against": 23,
-          "points": 23,
+          "position": 13,
+          "team_name_ar": "نوتنغهام فورست",
+          "played": 18,
+          "won": 4,
+          "drawn": 7,
+          "lost": 7,
+          "goals_for": 19,
+          "goals_against": 25,
+          "points": 19,
           "is_home": false,
           "is_away": false
         },
         {
-          "position": 13,
+          "position": 14,
           "team_name_ar": "إيفرتون",
           "played": 18,
           "won": 4,
@@ -1141,66 +2181,53 @@
           "is_away": false
         },
         {
-          "position": 14,
-          "team_name_ar": "نوتنغهام فورست",
-          "played": 17,
+          "position": 15,
+          "team_name_ar": "مانشستر يونايتد",
+          "played": 18,
           "won": 4,
-          "drawn": 6,
-          "lost": 7,
-          "goals_for": 17,
-          "goals_against": 23,
-          "points": 18,
-          "is_home": false,
+          "drawn": 5,
+          "lost": 9,
+          "goals_for": 25,
+          "goals_against": 35,
+          "points": 17,
+          "is_home": true,
           "is_away": false
         },
         {
-          "position": 15,
+          "position": 16,
           "team_name_ar": "سندرلاند",
-          "played": 17,
+          "played": 18,
           "won": 4,
           "drawn": 5,
-          "lost": 8,
+          "lost": 9,
           "goals_for": 16,
-          "goals_against": 25,
+          "goals_against": 27,
           "points": 17,
           "is_home": false,
           "is_away": true
         },
         {
-          "position": 16,
+          "position": 17,
           "team_name_ar": "كوفنتري سيتي",
-          "played": 17,
+          "played": 18,
           "won": 5,
           "drawn": 1,
-          "lost": 11,
-          "goals_for": 18,
-          "goals_against": 37,
+          "lost": 12,
+          "goals_for": 19,
+          "goals_against": 40,
           "points": 16,
           "is_home": false,
           "is_away": false
         },
         {
-          "position": 17,
-          "team_name_ar": "مانشستر يونايتد",
-          "played": 17,
-          "won": 3,
-          "drawn": 5,
-          "lost": 9,
-          "goals_for": 23,
-          "goals_against": 35,
-          "points": 14,
-          "is_home": true,
-          "is_away": false
-        },
-        {
           "position": 18,
           "team_name_ar": "فولهام",
-          "played": 17,
+          "played": 18,
           "won": 2,
           "drawn": 7,
-          "lost": 8,
-          "goals_for": 15,
-          "goals_against": 27,
+          "lost": 9,
+          "goals_for": 16,
+          "goals_against": 29,
           "points": 13,
           "is_home": false,
           "is_away": false
@@ -1208,12 +2235,12 @@
         {
           "position": 19,
           "team_name_ar": "كريستال بالاس",
-          "played": 17,
+          "played": 18,
           "won": 3,
           "drawn": 4,
-          "lost": 10,
+          "lost": 11,
           "goals_for": 23,
-          "goals_against": 39,
+          "goals_against": 41,
           "points": 13,
           "is_home": false,
           "is_away": false
@@ -1221,17 +2248,31 @@
         {
           "position": 20,
           "team_name_ar": "إيبسويتش تاون",
-          "played": 17,
+          "played": 18,
           "won": 3,
           "drawn": 4,
-          "lost": 10,
+          "lost": 11,
           "goals_for": 18,
-          "goals_against": 35,
+          "goals_against": 39,
           "points": 13,
           "is_home": false,
           "is_away": false
         }
-      ]
+      ],
+      "highlight_videos": [
+        {
+          "video_id": "UUlq4qWYxIk",
+          "title": "ملخص مباراة مانشستر يونايتد وسندرلاند | الدوري الإنجليزي الممتاز - الجولة 18",
+          "channel_name": "beIN SPORTS",
+          "channel_handle": "@beINSPORTS",
+          "embeddable": false,
+          "embed_url": null,
+          "watch_url": "https://www.youtube.com/watch?v=UUlq4qWYxIk",
+          "thumbnail_url": "https://i2.ytimg.com/vi/UUlq4qWYxIk/hqdefault.jpg",
+          "published_at": "2026-12-30T21:54:25+00:00"
+        }
+      ],
+      "highlight_embed_url": null
     },
     {
       "id": "401879191",
@@ -1254,16 +2295,16 @@
         "round": null,
         "logo_url": "https://a.espncdn.com/i/leaguelogos/soccer/500/23.png"
       },
-      "status": "SCHEDULED",
-      "status_label_ar": "لم تبدأ",
+      "status": "FINISHED",
+      "status_label_ar": "انتهت",
       "kickoff_time_utc": "2026-12-30T19:30:00Z",
       "kickoff_time_local": "22:30",
       "kickoff_date_local": "2026-12-30",
-      "home_score": 0,
-      "away_score": 0,
+      "home_score": 1,
+      "away_score": 2,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 9173,
+      "countdown_seconds": null,
       "competition_subtitle": "الدوري الإنجليزي الممتاز",
       "is_admin_override": false,
       "channel": "beIN SPORTS 1 HD",
@@ -1272,17 +2313,336 @@
       "referee": null,
       "has_stream": false,
       "servers": [],
-      "home_lineup": [],
-      "away_lineup": [],
-      "home_formation": null,
-      "away_formation": null,
-      "events": [],
+      "home_lineup": [
+        {
+          "id": "153765",
+          "name": "Bernd Leno",
+          "number": 1,
+          "position": "GK",
+          "is_starter": true,
+          "grid_position": "1:1"
+        },
+        {
+          "id": "222396",
+          "name": "Antonee Robinson",
+          "number": 33,
+          "position": "DF",
+          "is_starter": true,
+          "grid_position": "2:1"
+        },
+        {
+          "id": "263110",
+          "name": "Calvin Bassey",
+          "number": 3,
+          "position": "DF",
+          "is_starter": true,
+          "grid_position": "2:2"
+        },
+        {
+          "id": "313230",
+          "name": "David Affengruber",
+          "number": 22,
+          "position": "DF",
+          "is_starter": true,
+          "grid_position": "2:3"
+        },
+        {
+          "id": "190974",
+          "name": "Kenny Tete",
+          "number": 2,
+          "position": "DF",
+          "is_starter": true,
+          "grid_position": "2:4"
+        },
+        {
+          "id": "324164",
+          "name": "Shea Charles",
+          "number": 19,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "3:1"
+        },
+        {
+          "id": "218998",
+          "name": "Sander Berge",
+          "number": 16,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "3:2"
+        },
+        {
+          "id": "175063",
+          "name": "Alex Iwobi",
+          "number": 17,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "4:1"
+        },
+        {
+          "id": "140033",
+          "name": "Tom Cairney",
+          "number": 10,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "4:2"
+        },
+        {
+          "id": "197163",
+          "name": "Timothy Castagne",
+          "number": 21,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "4:3"
+        },
+        {
+          "id": "301525",
+          "name": "Rodrigo Muniz",
+          "number": 9,
+          "position": "FW",
+          "is_starter": true,
+          "grid_position": "5:1"
+        }
+      ],
+      "away_lineup": [
+        {
+          "id": "196176",
+          "name": "David Raya",
+          "number": 1,
+          "position": "GK",
+          "is_starter": true,
+          "grid_position": "1:1"
+        },
+        {
+          "id": "236322",
+          "name": "Gabriel Magalhães",
+          "number": 6,
+          "position": "DF",
+          "is_starter": true,
+          "grid_position": "2:1"
+        },
+        {
+          "id": "292062",
+          "name": "Piero Hincapié",
+          "number": 5,
+          "position": "DF",
+          "is_starter": true,
+          "grid_position": "2:2"
+        },
+        {
+          "id": "282716",
+          "name": "Jurriën Timber",
+          "number": 12,
+          "position": "DF",
+          "is_starter": true,
+          "grid_position": "2:3"
+        },
+        {
+          "id": "277385",
+          "name": "William Saliba",
+          "number": 2,
+          "position": "DF",
+          "is_starter": true,
+          "grid_position": "2:4"
+        },
+        {
+          "id": "218522",
+          "name": "Bruno Guimarães",
+          "number": 39,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "3:1"
+        },
+        {
+          "id": "238262",
+          "name": "Declan Rice",
+          "number": 41,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "3:2"
+        },
+        {
+          "id": "303793",
+          "name": "Christos Tzolis",
+          "number": 17,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "4:1"
+        },
+        {
+          "id": "203669",
+          "name": "Martin Ødegaard",
+          "number": 8,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "4:2"
+        },
+        {
+          "id": "293236",
+          "name": "Noni Madueke",
+          "number": 20,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "4:3"
+        },
+        {
+          "id": "231182",
+          "name": "Kai Havertz",
+          "number": 29,
+          "position": "FW",
+          "is_starter": true,
+          "grid_position": "5:1"
+        }
+      ],
+      "home_formation": "4-2-3-1",
+      "away_formation": "4-2-3-1",
+      "events": [
+        {
+          "id": "56763918",
+          "minute": 12,
+          "type": "goal",
+          "player_name": "Calvin Bassey",
+          "team_id": "370",
+          "description_ar": "هدف"
+        },
+        {
+          "id": "56764413",
+          "minute": 20,
+          "type": "goal",
+          "player_name": "Piero Hincapié",
+          "team_id": "359",
+          "description_ar": "هدف • صناعة Noni Madueke"
+        },
+        {
+          "id": "56765887",
+          "minute": 41,
+          "type": "goal",
+          "player_name": "Christos Tzolis",
+          "team_id": "359",
+          "description_ar": "هدف • صناعة Kai Havertz"
+        },
+        {
+          "id": "56769737",
+          "minute": 66,
+          "type": "substitution",
+          "player_name": "Kevin",
+          "team_id": "370",
+          "description_ar": "تبديل • خروج Kenny Tete"
+        },
+        {
+          "id": "56770742",
+          "minute": 77,
+          "type": "substitution",
+          "player_name": "Viktor Gyökeres",
+          "team_id": "359",
+          "description_ar": "تبديل • خروج Kai Havertz"
+        },
+        {
+          "id": "56770960",
+          "minute": 77,
+          "type": "substitution",
+          "player_name": "Max Dowman",
+          "team_id": "359",
+          "description_ar": "تبديل • خروج Noni Madueke"
+        },
+        {
+          "id": "56771183",
+          "minute": 79,
+          "type": "substitution",
+          "player_name": "Gonzalo García",
+          "team_id": "370",
+          "description_ar": "تبديل • خروج Tom Cairney"
+        },
+        {
+          "id": "56771364",
+          "minute": 83,
+          "type": "yellow_card",
+          "player_name": "Antonee Robinson",
+          "team_id": "370",
+          "description_ar": "بطاقة صفراء"
+        },
+        {
+          "id": "56771365",
+          "minute": 83,
+          "type": "substitution",
+          "player_name": "Hugo Larsson",
+          "team_id": "370",
+          "description_ar": "تبديل • خروج Shea Charles"
+        },
+        {
+          "id": "56771366",
+          "minute": 83,
+          "type": "substitution",
+          "player_name": "Emile Smith Rowe",
+          "team_id": "370",
+          "description_ar": "تبديل • خروج Alex Iwobi"
+        },
+        {
+          "id": "56771523",
+          "minute": 84,
+          "type": "substitution",
+          "player_name": "Eberechi Eze",
+          "team_id": "359",
+          "description_ar": "تبديل • خروج Christos Tzolis"
+        },
+        {
+          "id": "56771524",
+          "minute": 84,
+          "type": "substitution",
+          "player_name": "Martín Zubimendi",
+          "team_id": "359",
+          "description_ar": "تبديل • خروج Declan Rice"
+        },
+        {
+          "id": "56771594",
+          "minute": 86,
+          "type": "yellow_card",
+          "player_name": "Jurriën Timber",
+          "team_id": "359",
+          "description_ar": "بطاقة صفراء"
+        },
+        {
+          "id": "56772227",
+          "minute": 90,
+          "type": "substitution",
+          "player_name": "Ezri Konsa",
+          "team_id": "359",
+          "description_ar": "تبديل • خروج Martin Ødegaard"
+        }
+      ],
       "stats": [
         {
-          "key": "goalAssists",
-          "label_ar": "صناعة الأهداف",
-          "home": 7.0,
-          "away": 21.0,
+          "key": "possessionPct",
+          "label_ar": "الاستحواذ",
+          "home": 44.7,
+          "away": 55.3,
+          "unit": "%"
+        },
+        {
+          "key": "totalShots",
+          "label_ar": "التسديدات",
+          "home": 8.0,
+          "away": 15.0,
+          "unit": ""
+        },
+        {
+          "key": "shotsOnTarget",
+          "label_ar": "على المرمى",
+          "home": 1.0,
+          "away": 8.0,
+          "unit": ""
+        },
+        {
+          "key": "wonCorners",
+          "label_ar": "الركنيات",
+          "home": 1.0,
+          "away": 5.0,
+          "unit": ""
+        },
+        {
+          "key": "foulsCommitted",
+          "label_ar": "الأخطاء",
+          "home": 10.0,
+          "away": 11.0,
           "unit": ""
         }
       ],
@@ -1290,13 +2650,13 @@
         {
           "position": 1,
           "team_name_ar": "أرسنال",
-          "played": 17,
-          "won": 11,
+          "played": 18,
+          "won": 12,
           "drawn": 5,
           "lost": 1,
-          "goals_for": 29,
-          "goals_against": 15,
-          "points": 38,
+          "goals_for": 31,
+          "goals_against": 16,
+          "points": 41,
           "is_home": false,
           "is_away": true
         },
@@ -1328,6 +2688,19 @@
         },
         {
           "position": 4,
+          "team_name_ar": "ليفربول",
+          "played": 18,
+          "won": 9,
+          "drawn": 6,
+          "lost": 3,
+          "goals_for": 29,
+          "goals_against": 19,
+          "points": 33,
+          "is_home": false,
+          "is_away": false
+        },
+        {
+          "position": 5,
           "team_name_ar": "ليدز يونايتد",
           "played": 18,
           "won": 8,
@@ -1340,72 +2713,72 @@
           "is_away": false
         },
         {
-          "position": 5,
-          "team_name_ar": "ليفربول",
-          "played": 17,
-          "won": 8,
-          "drawn": 6,
-          "lost": 3,
-          "goals_for": 24,
-          "goals_against": 17,
-          "points": 30,
-          "is_home": false,
-          "is_away": false
-        },
-        {
           "position": 6,
-          "team_name_ar": "أستون فيلا",
-          "played": 17,
+          "team_name_ar": "برينتفورد",
+          "played": 18,
           "won": 7,
-          "drawn": 7,
+          "drawn": 8,
           "lost": 3,
-          "goals_for": 31,
-          "goals_against": 23,
-          "points": 28,
+          "goals_for": 32,
+          "goals_against": 18,
+          "points": 29,
           "is_home": false,
           "is_away": false
         },
         {
           "position": 7,
-          "team_name_ar": "برينتفورد",
-          "played": 17,
-          "won": 6,
-          "drawn": 8,
-          "lost": 3,
-          "goals_for": 29,
-          "goals_against": 17,
-          "points": 26,
+          "team_name_ar": "تشيلسي",
+          "played": 18,
+          "won": 9,
+          "drawn": 2,
+          "lost": 7,
+          "goals_for": 37,
+          "goals_against": 30,
+          "points": 29,
           "is_home": false,
           "is_away": false
         },
         {
           "position": 8,
-          "team_name_ar": "تشيلسي",
-          "played": 17,
-          "won": 8,
-          "drawn": 2,
-          "lost": 7,
+          "team_name_ar": "أستون فيلا",
+          "played": 18,
+          "won": 7,
+          "drawn": 7,
+          "lost": 4,
           "goals_for": 33,
-          "goals_against": 30,
-          "points": 26,
+          "goals_against": 28,
+          "points": 28,
           "is_home": false,
           "is_away": false
         },
         {
           "position": 9,
           "team_name_ar": "نيوكاسل",
-          "played": 17,
+          "played": 18,
           "won": 7,
-          "drawn": 4,
+          "drawn": 5,
           "lost": 6,
-          "goals_for": 26,
-          "goals_against": 23,
-          "points": 25,
+          "goals_for": 28,
+          "goals_against": 25,
+          "points": 26,
           "is_home": false,
           "is_away": false
         },
         {
           "position": 10,
+          "team_name_ar": "بورنموث",
+          "played": 18,
+          "won": 7,
+          "drawn": 5,
+          "lost": 6,
+          "goals_for": 24,
+          "goals_against": 23,
+          "points": 26,
+          "is_home": false,
+          "is_away": false
+        },
+        {
+          "position": 11,
           "team_name_ar": "هال سيتي",
           "played": 18,
           "won": 6,
@@ -1418,7 +2791,7 @@
           "is_away": false
         },
         {
-          "position": 11,
+          "position": 12,
           "team_name_ar": "توتنهام",
           "played": 18,
           "won": 6,
@@ -1431,20 +2804,20 @@
           "is_away": false
         },
         {
-          "position": 12,
-          "team_name_ar": "بورنموث",
-          "played": 17,
-          "won": 6,
-          "drawn": 5,
-          "lost": 6,
-          "goals_for": 22,
-          "goals_against": 23,
-          "points": 23,
+          "position": 13,
+          "team_name_ar": "نوتنغهام فورست",
+          "played": 18,
+          "won": 4,
+          "drawn": 7,
+          "lost": 7,
+          "goals_for": 19,
+          "goals_against": 25,
+          "points": 19,
           "is_home": false,
           "is_away": false
         },
         {
-          "position": 13,
+          "position": 14,
           "team_name_ar": "إيفرتون",
           "played": 18,
           "won": 4,
@@ -1457,66 +2830,53 @@
           "is_away": false
         },
         {
-          "position": 14,
-          "team_name_ar": "نوتنغهام فورست",
-          "played": 17,
-          "won": 4,
-          "drawn": 6,
-          "lost": 7,
-          "goals_for": 17,
-          "goals_against": 23,
-          "points": 18,
-          "is_home": false,
-          "is_away": false
-        },
-        {
           "position": 15,
-          "team_name_ar": "سندرلاند",
-          "played": 17,
+          "team_name_ar": "مانشستر يونايتد",
+          "played": 18,
           "won": 4,
           "drawn": 5,
-          "lost": 8,
-          "goals_for": 16,
-          "goals_against": 25,
+          "lost": 9,
+          "goals_for": 25,
+          "goals_against": 35,
           "points": 17,
           "is_home": false,
           "is_away": false
         },
         {
           "position": 16,
-          "team_name_ar": "كوفنتري سيتي",
-          "played": 17,
-          "won": 5,
-          "drawn": 1,
-          "lost": 11,
-          "goals_for": 18,
-          "goals_against": 37,
-          "points": 16,
+          "team_name_ar": "سندرلاند",
+          "played": 18,
+          "won": 4,
+          "drawn": 5,
+          "lost": 9,
+          "goals_for": 16,
+          "goals_against": 27,
+          "points": 17,
           "is_home": false,
           "is_away": false
         },
         {
           "position": 17,
-          "team_name_ar": "مانشستر يونايتد",
-          "played": 17,
-          "won": 3,
-          "drawn": 5,
-          "lost": 9,
-          "goals_for": 23,
-          "goals_against": 35,
-          "points": 14,
+          "team_name_ar": "كوفنتري سيتي",
+          "played": 18,
+          "won": 5,
+          "drawn": 1,
+          "lost": 12,
+          "goals_for": 19,
+          "goals_against": 40,
+          "points": 16,
           "is_home": false,
           "is_away": false
         },
         {
           "position": 18,
           "team_name_ar": "فولهام",
-          "played": 17,
+          "played": 18,
           "won": 2,
           "drawn": 7,
-          "lost": 8,
-          "goals_for": 15,
-          "goals_against": 27,
+          "lost": 9,
+          "goals_for": 16,
+          "goals_against": 29,
           "points": 13,
           "is_home": true,
           "is_away": false
@@ -1524,12 +2884,12 @@
         {
           "position": 19,
           "team_name_ar": "كريستال بالاس",
-          "played": 17,
+          "played": 18,
           "won": 3,
           "drawn": 4,
-          "lost": 10,
+          "lost": 11,
           "goals_for": 23,
-          "goals_against": 39,
+          "goals_against": 41,
           "points": 13,
           "is_home": false,
           "is_away": false
@@ -1537,18 +2897,29 @@
         {
           "position": 20,
           "team_name_ar": "إيبسويتش تاون",
-          "played": 17,
+          "played": 18,
           "won": 3,
           "drawn": 4,
-          "lost": 10,
+          "lost": 11,
           "goals_for": 18,
-          "goals_against": 35,
+          "goals_against": 39,
           "points": 13,
           "is_home": false,
           "is_away": false
         }
       ],
       "highlight_videos": [
+        {
+          "video_id": "ItgXKGT4RoE",
+          "title": "ملخص مباراة فولهام وأرسنال | الدوري الانجليزي الممتاز - الجولة 18",
+          "channel_name": "beIN SPORTS",
+          "channel_handle": "@beINSPORTS",
+          "embeddable": false,
+          "embed_url": null,
+          "watch_url": "https://www.youtube.com/watch?v=ItgXKGT4RoE",
+          "thumbnail_url": "https://i2.ytimg.com/vi/ItgXKGT4RoE/hqdefault.jpg",
+          "published_at": "2026-12-30T21:51:58+00:00"
+        },
         {
           "video_id": "tlY_O_Y9Z7Y",
           "title": "Extended Highlights l Crystal Palace 1-1 Arsenal l Premier League",
@@ -1570,17 +2941,6 @@
           "watch_url": "https://www.youtube.com/watch?v=aiE04YBn27Y",
           "thumbnail_url": "https://i2.ytimg.com/vi/aiE04YBn27Y/hqdefault.jpg",
           "published_at": "2026-12-28T00:00:17+00:00"
-        },
-        {
-          "video_id": "qAsppX1uQZc",
-          "title": "EVERY Arsenal Goal Scored On December 27th Ft. Martin Odegaard & Kai Havertz | Premier League",
-          "channel_name": "Arsenal",
-          "channel_handle": "@Arsenal",
-          "embeddable": true,
-          "embed_url": "https://www.youtube.com/embed/qAsppX1uQZc",
-          "watch_url": "https://www.youtube.com/watch?v=qAsppX1uQZc",
-          "thumbnail_url": "https://i2.ytimg.com/vi/qAsppX1uQZc/hqdefault.jpg",
-          "published_at": "2026-12-27T10:01:20+00:00"
         }
       ],
       "highlight_embed_url": "https://www.youtube.com/embed/tlY_O_Y9Z7Y",
@@ -1608,16 +2968,16 @@
         "round": null,
         "logo_url": "https://a.espncdn.com/i/leaguelogos/soccer/500/23.png"
       },
-      "status": "SCHEDULED",
-      "status_label_ar": "لم تبدأ",
+      "status": "FINISHED",
+      "status_label_ar": "انتهت",
       "kickoff_time_utc": "2026-12-30T19:30:00Z",
       "kickoff_time_local": "22:30",
       "kickoff_date_local": "2026-12-30",
       "home_score": 0,
-      "away_score": 0,
+      "away_score": 2,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 9173,
+      "countdown_seconds": null,
       "competition_subtitle": "الدوري الإنجليزي الممتاز",
       "is_admin_override": false,
       "channel": "beIN SPORTS 1 HD",
@@ -1626,17 +2986,368 @@
       "referee": null,
       "has_stream": false,
       "servers": [],
-      "home_lineup": [],
-      "away_lineup": [],
-      "home_formation": null,
-      "away_formation": null,
-      "events": [],
+      "home_lineup": [
+        {
+          "id": "234172",
+          "name": "Dean Henderson",
+          "number": 1,
+          "position": "GK",
+          "is_starter": true,
+          "grid_position": "1:1"
+        },
+        {
+          "id": "386252",
+          "name": "Jaydee Canvot",
+          "number": 6,
+          "position": "DF",
+          "is_starter": true,
+          "grid_position": "2:1"
+        },
+        {
+          "id": "231718",
+          "name": "Axel Disasi",
+          "number": 5,
+          "position": "DF",
+          "is_starter": true,
+          "grid_position": "2:2"
+        },
+        {
+          "id": "272585",
+          "name": "Chris Richards",
+          "number": 26,
+          "position": "DF",
+          "is_starter": true,
+          "grid_position": "2:3"
+        },
+        {
+          "id": "333419",
+          "name": "Adam Wharton",
+          "number": 20,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "3:1"
+        },
+        {
+          "id": "273495",
+          "name": "Dwight McNeil",
+          "number": 11,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "3:2"
+        },
+        {
+          "id": "332648",
+          "name": "Anan Khalaili",
+          "number": 25,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "3:3"
+        },
+        {
+          "id": "219362",
+          "name": "Daichi Kamada",
+          "number": 18,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "3:4"
+        },
+        {
+          "id": "297370",
+          "name": "Yéremy Pino",
+          "number": 10,
+          "position": "FW",
+          "is_starter": true,
+          "grid_position": "4:1"
+        },
+        {
+          "id": "315668",
+          "name": "Darío Osorio",
+          "number": 24,
+          "position": "FW",
+          "is_starter": true,
+          "grid_position": "4:2"
+        },
+        {
+          "id": "252747",
+          "name": "Jørgen Strand Larsen",
+          "number": 22,
+          "position": "FW",
+          "is_starter": true,
+          "grid_position": "5:1"
+        }
+      ],
+      "away_lineup": [
+        {
+          "id": "289824",
+          "name": "Djordje Petrovic",
+          "number": 1,
+          "position": "GK",
+          "is_starter": true,
+          "grid_position": "1:1"
+        },
+        {
+          "id": "346588",
+          "name": "António Silva",
+          "number": 14,
+          "position": "DF",
+          "is_starter": true,
+          "grid_position": "2:1"
+        },
+        {
+          "id": "339797",
+          "name": "Julio Soler",
+          "number": 6,
+          "position": "DF",
+          "is_starter": true,
+          "grid_position": "2:2"
+        },
+        {
+          "id": "279155",
+          "name": "James Hill",
+          "number": 5,
+          "position": "DF",
+          "is_starter": true,
+          "grid_position": "2:3"
+        },
+        {
+          "id": "223452",
+          "name": "Lewis Cook",
+          "number": 4,
+          "position": "DF",
+          "is_starter": true,
+          "grid_position": "2:4"
+        },
+        {
+          "id": "93435",
+          "name": "Ryan Christie",
+          "number": 10,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "3:1"
+        },
+        {
+          "id": "222776",
+          "name": "Tyler Adams",
+          "number": 12,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "3:2"
+        },
+        {
+          "id": "245916",
+          "name": "Justin Kluivert",
+          "number": 19,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "4:1"
+        },
+        {
+          "id": "361809",
+          "name": "Junior Kroupi",
+          "number": 22,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "4:2"
+        },
+        {
+          "id": "357719",
+          "name": "Rayan",
+          "number": 37,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "4:3"
+        },
+        {
+          "id": "102368",
+          "name": "Evanilson",
+          "number": 9,
+          "position": "FW",
+          "is_starter": true,
+          "grid_position": "5:1"
+        }
+      ],
+      "home_formation": "3-4-2-1",
+      "away_formation": "4-2-3-1",
+      "events": [
+        {
+          "id": "56763334",
+          "minute": 5,
+          "type": "yellow_card",
+          "player_name": "James Hill",
+          "team_id": "349",
+          "description_ar": "بطاقة صفراء"
+        },
+        {
+          "id": "56764014",
+          "minute": 13,
+          "type": "yellow_card",
+          "player_name": "Axel Disasi",
+          "team_id": "384",
+          "description_ar": "بطاقة صفراء"
+        },
+        {
+          "id": "56764871",
+          "minute": 26,
+          "type": "yellow_card",
+          "player_name": "Daichi Kamada",
+          "team_id": "384",
+          "description_ar": "بطاقة صفراء"
+        },
+        {
+          "id": "56766124",
+          "minute": 45,
+          "type": "substitution",
+          "player_name": "Bafodé Diakité",
+          "team_id": "349",
+          "description_ar": "تبديل • خروج James Hill"
+        },
+        {
+          "id": "56766623",
+          "minute": 45,
+          "type": "yellow_card",
+          "player_name": "Ryan Christie",
+          "team_id": "349",
+          "description_ar": "بطاقة صفراء"
+        },
+        {
+          "id": "56769809",
+          "minute": 62,
+          "type": "substitution",
+          "player_name": "David Brooks",
+          "team_id": "349",
+          "description_ar": "تبديل • خروج Rayan"
+        },
+        {
+          "id": "56769810",
+          "minute": 62,
+          "type": "substitution",
+          "player_name": "Alex Scott",
+          "team_id": "349",
+          "description_ar": "تبديل • خروج Ryan Christie"
+        },
+        {
+          "id": "56769968",
+          "minute": 63,
+          "type": "substitution",
+          "player_name": "Marcus Tavernier",
+          "team_id": "349",
+          "description_ar": "تبديل • خروج Junior Kroupi"
+        },
+        {
+          "id": "56769969",
+          "minute": 63,
+          "type": "substitution",
+          "player_name": "Tyrick Mitchell",
+          "team_id": "384",
+          "description_ar": "تبديل • خروج Dwight McNeil"
+        },
+        {
+          "id": "56769970",
+          "minute": 63,
+          "type": "substitution",
+          "player_name": "Eddie Nketiah",
+          "team_id": "384",
+          "description_ar": "تبديل • خروج Jørgen Strand Larsen"
+        },
+        {
+          "id": "56770684",
+          "minute": 70,
+          "type": "substitution",
+          "player_name": "Will Hughes",
+          "team_id": "384",
+          "description_ar": "تبديل • خروج Adam Wharton"
+        },
+        {
+          "id": "56770902",
+          "minute": 71,
+          "type": "substitution",
+          "player_name": "Evann Guessand",
+          "team_id": "384",
+          "description_ar": "تبديل • خروج Darío Osorio"
+        },
+        {
+          "id": "56770959",
+          "minute": 72,
+          "type": "goal",
+          "player_name": "David Brooks",
+          "team_id": "349",
+          "description_ar": "هدف"
+        },
+        {
+          "id": "56771357",
+          "minute": 77,
+          "type": "substitution",
+          "player_name": "Álvaro Rodríguez",
+          "team_id": "349",
+          "description_ar": "تبديل • خروج Evanilson"
+        },
+        {
+          "id": "56771595",
+          "minute": 79,
+          "type": "substitution",
+          "player_name": "Zavier Gozo",
+          "team_id": "384",
+          "description_ar": "تبديل • خروج Anan Khalaili"
+        },
+        {
+          "id": "56772551",
+          "minute": 90,
+          "type": "goal",
+          "player_name": "Justin Kluivert",
+          "team_id": "349",
+          "description_ar": "هدف"
+        },
+        {
+          "id": "56772632",
+          "minute": 90,
+          "type": "yellow_card",
+          "player_name": "Dean Henderson",
+          "team_id": "384",
+          "description_ar": "بطاقة صفراء"
+        },
+        {
+          "id": "56772737",
+          "minute": 90,
+          "type": "yellow_card",
+          "player_name": "Chris Richards",
+          "team_id": "384",
+          "description_ar": "بطاقة صفراء"
+        }
+      ],
       "stats": [
         {
-          "key": "goalAssists",
-          "label_ar": "صناعة الأهداف",
-          "home": 17.0,
-          "away": 15.0,
+          "key": "possessionPct",
+          "label_ar": "الاستحواذ",
+          "home": 43.7,
+          "away": 56.3,
+          "unit": "%"
+        },
+        {
+          "key": "totalShots",
+          "label_ar": "التسديدات",
+          "home": 8.0,
+          "away": 20.0,
+          "unit": ""
+        },
+        {
+          "key": "shotsOnTarget",
+          "label_ar": "على المرمى",
+          "home": 1.0,
+          "away": 6.0,
+          "unit": ""
+        },
+        {
+          "key": "wonCorners",
+          "label_ar": "الركنيات",
+          "home": 3.0,
+          "away": 7.0,
+          "unit": ""
+        },
+        {
+          "key": "foulsCommitted",
+          "label_ar": "الأخطاء",
+          "home": 14.0,
+          "away": 11.0,
           "unit": ""
         }
       ],
@@ -1644,13 +3355,13 @@
         {
           "position": 1,
           "team_name_ar": "أرسنال",
-          "played": 17,
-          "won": 11,
+          "played": 18,
+          "won": 12,
           "drawn": 5,
           "lost": 1,
-          "goals_for": 29,
-          "goals_against": 15,
-          "points": 38,
+          "goals_for": 31,
+          "goals_against": 16,
+          "points": 41,
           "is_home": false,
           "is_away": false
         },
@@ -1682,6 +3393,19 @@
         },
         {
           "position": 4,
+          "team_name_ar": "ليفربول",
+          "played": 18,
+          "won": 9,
+          "drawn": 6,
+          "lost": 3,
+          "goals_for": 29,
+          "goals_against": 19,
+          "points": 33,
+          "is_home": false,
+          "is_away": false
+        },
+        {
+          "position": 5,
           "team_name_ar": "ليدز يونايتد",
           "played": 18,
           "won": 8,
@@ -1694,72 +3418,72 @@
           "is_away": false
         },
         {
-          "position": 5,
-          "team_name_ar": "ليفربول",
-          "played": 17,
-          "won": 8,
-          "drawn": 6,
-          "lost": 3,
-          "goals_for": 24,
-          "goals_against": 17,
-          "points": 30,
-          "is_home": false,
-          "is_away": false
-        },
-        {
           "position": 6,
-          "team_name_ar": "أستون فيلا",
-          "played": 17,
+          "team_name_ar": "برينتفورد",
+          "played": 18,
           "won": 7,
-          "drawn": 7,
+          "drawn": 8,
           "lost": 3,
-          "goals_for": 31,
-          "goals_against": 23,
-          "points": 28,
+          "goals_for": 32,
+          "goals_against": 18,
+          "points": 29,
           "is_home": false,
           "is_away": false
         },
         {
           "position": 7,
-          "team_name_ar": "برينتفورد",
-          "played": 17,
-          "won": 6,
-          "drawn": 8,
-          "lost": 3,
-          "goals_for": 29,
-          "goals_against": 17,
-          "points": 26,
+          "team_name_ar": "تشيلسي",
+          "played": 18,
+          "won": 9,
+          "drawn": 2,
+          "lost": 7,
+          "goals_for": 37,
+          "goals_against": 30,
+          "points": 29,
           "is_home": false,
           "is_away": false
         },
         {
           "position": 8,
-          "team_name_ar": "تشيلسي",
-          "played": 17,
-          "won": 8,
-          "drawn": 2,
-          "lost": 7,
+          "team_name_ar": "أستون فيلا",
+          "played": 18,
+          "won": 7,
+          "drawn": 7,
+          "lost": 4,
           "goals_for": 33,
-          "goals_against": 30,
-          "points": 26,
+          "goals_against": 28,
+          "points": 28,
           "is_home": false,
           "is_away": false
         },
         {
           "position": 9,
           "team_name_ar": "نيوكاسل",
-          "played": 17,
+          "played": 18,
           "won": 7,
-          "drawn": 4,
+          "drawn": 5,
           "lost": 6,
-          "goals_for": 26,
-          "goals_against": 23,
-          "points": 25,
+          "goals_for": 28,
+          "goals_against": 25,
+          "points": 26,
           "is_home": false,
           "is_away": false
         },
         {
           "position": 10,
+          "team_name_ar": "بورنموث",
+          "played": 18,
+          "won": 7,
+          "drawn": 5,
+          "lost": 6,
+          "goals_for": 24,
+          "goals_against": 23,
+          "points": 26,
+          "is_home": false,
+          "is_away": true
+        },
+        {
+          "position": 11,
           "team_name_ar": "هال سيتي",
           "played": 18,
           "won": 6,
@@ -1772,7 +3496,7 @@
           "is_away": false
         },
         {
-          "position": 11,
+          "position": 12,
           "team_name_ar": "توتنهام",
           "played": 18,
           "won": 6,
@@ -1785,20 +3509,20 @@
           "is_away": false
         },
         {
-          "position": 12,
-          "team_name_ar": "بورنموث",
-          "played": 17,
-          "won": 6,
-          "drawn": 5,
-          "lost": 6,
-          "goals_for": 22,
-          "goals_against": 23,
-          "points": 23,
+          "position": 13,
+          "team_name_ar": "نوتنغهام فورست",
+          "played": 18,
+          "won": 4,
+          "drawn": 7,
+          "lost": 7,
+          "goals_for": 19,
+          "goals_against": 25,
+          "points": 19,
           "is_home": false,
-          "is_away": true
+          "is_away": false
         },
         {
-          "position": 13,
+          "position": 14,
           "team_name_ar": "إيفرتون",
           "played": 18,
           "won": 4,
@@ -1811,66 +3535,53 @@
           "is_away": false
         },
         {
-          "position": 14,
-          "team_name_ar": "نوتنغهام فورست",
-          "played": 17,
-          "won": 4,
-          "drawn": 6,
-          "lost": 7,
-          "goals_for": 17,
-          "goals_against": 23,
-          "points": 18,
-          "is_home": false,
-          "is_away": false
-        },
-        {
           "position": 15,
-          "team_name_ar": "سندرلاند",
-          "played": 17,
+          "team_name_ar": "مانشستر يونايتد",
+          "played": 18,
           "won": 4,
           "drawn": 5,
-          "lost": 8,
-          "goals_for": 16,
-          "goals_against": 25,
+          "lost": 9,
+          "goals_for": 25,
+          "goals_against": 35,
           "points": 17,
           "is_home": false,
           "is_away": false
         },
         {
           "position": 16,
-          "team_name_ar": "كوفنتري سيتي",
-          "played": 17,
-          "won": 5,
-          "drawn": 1,
-          "lost": 11,
-          "goals_for": 18,
-          "goals_against": 37,
-          "points": 16,
+          "team_name_ar": "سندرلاند",
+          "played": 18,
+          "won": 4,
+          "drawn": 5,
+          "lost": 9,
+          "goals_for": 16,
+          "goals_against": 27,
+          "points": 17,
           "is_home": false,
           "is_away": false
         },
         {
           "position": 17,
-          "team_name_ar": "مانشستر يونايتد",
-          "played": 17,
-          "won": 3,
-          "drawn": 5,
-          "lost": 9,
-          "goals_for": 23,
-          "goals_against": 35,
-          "points": 14,
+          "team_name_ar": "كوفنتري سيتي",
+          "played": 18,
+          "won": 5,
+          "drawn": 1,
+          "lost": 12,
+          "goals_for": 19,
+          "goals_against": 40,
+          "points": 16,
           "is_home": false,
           "is_away": false
         },
         {
           "position": 18,
           "team_name_ar": "فولهام",
-          "played": 17,
+          "played": 18,
           "won": 2,
           "drawn": 7,
-          "lost": 8,
-          "goals_for": 15,
-          "goals_against": 27,
+          "lost": 9,
+          "goals_for": 16,
+          "goals_against": 29,
           "points": 13,
           "is_home": false,
           "is_away": false
@@ -1878,12 +3589,12 @@
         {
           "position": 19,
           "team_name_ar": "كريستال بالاس",
-          "played": 17,
+          "played": 18,
           "won": 3,
           "drawn": 4,
-          "lost": 10,
+          "lost": 11,
           "goals_for": 23,
-          "goals_against": 39,
+          "goals_against": 41,
           "points": 13,
           "is_home": true,
           "is_away": false
@@ -1891,17 +3602,31 @@
         {
           "position": 20,
           "team_name_ar": "إيبسويتش تاون",
-          "played": 17,
+          "played": 18,
           "won": 3,
           "drawn": 4,
-          "lost": 10,
+          "lost": 11,
           "goals_for": 18,
-          "goals_against": 35,
+          "goals_against": 39,
           "points": 13,
           "is_home": false,
           "is_away": false
         }
-      ]
+      ],
+      "highlight_videos": [
+        {
+          "video_id": "1wzB4n54qhQ",
+          "title": "ملخص مباراة كريستال بالاس وبورنموث | الدوري الإنجليزي الممتاز - الجولة 18",
+          "channel_name": "beIN SPORTS",
+          "channel_handle": "@beINSPORTS",
+          "embeddable": false,
+          "embed_url": null,
+          "watch_url": "https://www.youtube.com/watch?v=1wzB4n54qhQ",
+          "thumbnail_url": "https://i2.ytimg.com/vi/1wzB4n54qhQ/hqdefault.jpg",
+          "published_at": "2026-12-30T22:16:29+00:00"
+        }
+      ],
+      "highlight_embed_url": null
     },
     {
       "id": "401879189",
@@ -1924,16 +3649,16 @@
         "round": null,
         "logo_url": "https://a.espncdn.com/i/leaguelogos/soccer/500/23.png"
       },
-      "status": "SCHEDULED",
-      "status_label_ar": "لم تبدأ",
+      "status": "FINISHED",
+      "status_label_ar": "انتهت",
       "kickoff_time_utc": "2026-12-30T20:15:00Z",
       "kickoff_time_local": "23:15",
       "kickoff_date_local": "2026-12-30",
       "home_score": 0,
-      "away_score": 0,
+      "away_score": 4,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 11873,
+      "countdown_seconds": null,
       "competition_subtitle": "الدوري الإنجليزي الممتاز",
       "is_admin_override": false,
       "channel": "beIN SPORTS Xtra 1",
@@ -1942,17 +3667,368 @@
       "referee": null,
       "has_stream": false,
       "servers": [],
-      "home_lineup": [],
-      "away_lineup": [],
-      "home_formation": null,
-      "away_formation": null,
-      "events": [],
+      "home_lineup": [
+        {
+          "id": "168746",
+          "name": "Christian Walton",
+          "number": 28,
+          "position": "GK",
+          "is_starter": true,
+          "grid_position": "1:1"
+        },
+        {
+          "id": "243440",
+          "name": "Dara O'Shea",
+          "number": 26,
+          "position": "DF",
+          "is_starter": true,
+          "grid_position": "2:1"
+        },
+        {
+          "id": "283086",
+          "name": "Leif Davis",
+          "number": 3,
+          "position": "DF",
+          "is_starter": true,
+          "grid_position": "2:2"
+        },
+        {
+          "id": "336794",
+          "name": "Abdoul Ouattara",
+          "number": 42,
+          "position": "DF",
+          "is_starter": true,
+          "grid_position": "2:3"
+        },
+        {
+          "id": "230963",
+          "name": "Issa Diop",
+          "number": 6,
+          "position": "DF",
+          "is_starter": true,
+          "grid_position": "2:4"
+        },
+        {
+          "id": "222300",
+          "name": "Sasa Lukic",
+          "number": 23,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "3:1"
+        },
+        {
+          "id": "246825",
+          "name": "Azor Matusiwa",
+          "number": 5,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "3:2"
+        },
+        {
+          "id": "269343",
+          "name": "Jack Clarke",
+          "number": 47,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "4:1"
+        },
+        {
+          "id": "20975",
+          "name": "Julio Enciso",
+          "number": 10,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "4:2"
+        },
+        {
+          "id": "286347",
+          "name": "Daizen Maeda",
+          "number": 38,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "4:3"
+        },
+        {
+          "id": "181092",
+          "name": "Chuba Akpom",
+          "number": 29,
+          "position": "FW",
+          "is_starter": true,
+          "grid_position": "5:1"
+        }
+      ],
+      "away_lineup": [
+        {
+          "id": "158626",
+          "name": "Emiliano Martínez",
+          "number": 1,
+          "position": "GK",
+          "is_starter": true,
+          "grid_position": "1:1"
+        },
+        {
+          "id": "296410",
+          "name": "Levi Colwill",
+          "number": 6,
+          "position": "DF",
+          "is_starter": true,
+          "grid_position": "2:1"
+        },
+        {
+          "id": "300331",
+          "name": "Pep Chavarría",
+          "number": 29,
+          "position": "DF",
+          "is_starter": true,
+          "grid_position": "2:2"
+        },
+        {
+          "id": "308947",
+          "name": "Malo Gusto",
+          "number": 27,
+          "position": "DF",
+          "is_starter": true,
+          "grid_position": "2:3"
+        },
+        {
+          "id": "265918",
+          "name": "Maxence Lacroix",
+          "number": 5,
+          "position": "DF",
+          "is_starter": true,
+          "grid_position": "2:4"
+        },
+        {
+          "id": "308217",
+          "name": "Romeo Lavia",
+          "number": 45,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "3:1"
+        },
+        {
+          "id": "289877",
+          "name": "Moisés Caicedo",
+          "number": 25,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "3:2"
+        },
+        {
+          "id": "256115",
+          "name": "Pedro Neto",
+          "number": 7,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "4:1"
+        },
+        {
+          "id": "265653",
+          "name": "Morgan Rogers",
+          "number": 17,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "4:2"
+        },
+        {
+          "id": "296395",
+          "name": "Cole Palmer",
+          "number": 10,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "4:3"
+        },
+        {
+          "id": "401213",
+          "name": "Chizaram Ezenwata",
+          "number": 62,
+          "position": "FW",
+          "is_starter": true,
+          "grid_position": "5:1"
+        }
+      ],
+      "home_formation": "4-2-3-1",
+      "away_formation": "4-2-3-1",
+      "events": [
+        {
+          "id": "56768879",
+          "minute": 31,
+          "type": "yellow_card",
+          "player_name": "Pep Chavarría",
+          "team_id": "363",
+          "description_ar": "بطاقة صفراء"
+        },
+        {
+          "id": "56769476",
+          "minute": 37,
+          "type": "goal",
+          "player_name": "Moisés Caicedo",
+          "team_id": "363",
+          "description_ar": "هدف • صناعة Malo Gusto"
+        },
+        {
+          "id": "56772297",
+          "minute": 50,
+          "type": "goal",
+          "player_name": "Moisés Caicedo",
+          "team_id": "363",
+          "description_ar": "هدف • صناعة Morgan Rogers"
+        },
+        {
+          "id": "56772583",
+          "minute": 53,
+          "type": "yellow_card",
+          "player_name": "Moisés Caicedo",
+          "team_id": "363",
+          "description_ar": "بطاقة صفراء"
+        },
+        {
+          "id": "56772720",
+          "minute": 56,
+          "type": "substitution",
+          "player_name": "Abdul Fatawu Issahaku",
+          "team_id": "373",
+          "description_ar": "تبديل • خروج Daizen Maeda"
+        },
+        {
+          "id": "56772754",
+          "minute": 56,
+          "type": "substitution",
+          "player_name": "Emersonn",
+          "team_id": "373",
+          "description_ar": "تبديل • خروج Chuba Akpom"
+        },
+        {
+          "id": "56773383",
+          "minute": 71,
+          "type": "substitution",
+          "player_name": "Marcelino Núñez",
+          "team_id": "373",
+          "description_ar": "تبديل • خروج Julio Enciso"
+        },
+        {
+          "id": "56773384",
+          "minute": 71,
+          "type": "substitution",
+          "player_name": "Jaden Philogene",
+          "team_id": "373",
+          "description_ar": "تبديل • خروج Jack Clarke"
+        },
+        {
+          "id": "56773385",
+          "minute": 71,
+          "type": "substitution",
+          "player_name": "Josh Acheampong",
+          "team_id": "363",
+          "description_ar": "تبديل • خروج Malo Gusto"
+        },
+        {
+          "id": "56773538",
+          "minute": 74,
+          "type": "substitution",
+          "player_name": "Florentino",
+          "team_id": "373",
+          "description_ar": "تبديل • خروج Sasa Lukic"
+        },
+        {
+          "id": "56773691",
+          "minute": 78,
+          "type": "goal",
+          "player_name": "Morgan Rogers",
+          "team_id": "363",
+          "description_ar": "هدف • صناعة Romeo Lavia"
+        },
+        {
+          "id": "56773752",
+          "minute": 80,
+          "type": "substitution",
+          "player_name": "João Pedro",
+          "team_id": "363",
+          "description_ar": "تبديل • خروج Chizaram Ezenwata"
+        },
+        {
+          "id": "56773753",
+          "minute": 80,
+          "type": "substitution",
+          "player_name": "Geovany Quenda",
+          "team_id": "363",
+          "description_ar": "تبديل • خروج Cole Palmer"
+        },
+        {
+          "id": "56773818",
+          "minute": 82,
+          "type": "yellow_card",
+          "player_name": "Fatawu Issahaku",
+          "team_id": "373",
+          "description_ar": "بطاقة صفراء"
+        },
+        {
+          "id": "56773858",
+          "minute": 83,
+          "type": "goal",
+          "player_name": "João Pedro",
+          "team_id": "363",
+          "description_ar": "هدف"
+        },
+        {
+          "id": "56773888",
+          "minute": 84,
+          "type": "substitution",
+          "player_name": "Jordan Henderson",
+          "team_id": "363",
+          "description_ar": "تبديل • خروج Moisés Caicedo"
+        },
+        {
+          "id": "56773889",
+          "minute": 84,
+          "type": "substitution",
+          "player_name": "Jamie Gittens",
+          "team_id": "363",
+          "description_ar": "تبديل • خروج Pedro Neto"
+        },
+        {
+          "id": "56774218",
+          "minute": 90,
+          "type": "yellow_card",
+          "player_name": "Marcelino Núñez",
+          "team_id": "373",
+          "description_ar": "بطاقة صفراء"
+        }
+      ],
       "stats": [
         {
-          "key": "goalAssists",
-          "label_ar": "صناعة الأهداف",
-          "home": 12.0,
-          "away": 25.0,
+          "key": "possessionPct",
+          "label_ar": "الاستحواذ",
+          "home": 34.3,
+          "away": 65.7,
+          "unit": "%"
+        },
+        {
+          "key": "totalShots",
+          "label_ar": "التسديدات",
+          "home": 4.0,
+          "away": 22.0,
+          "unit": ""
+        },
+        {
+          "key": "shotsOnTarget",
+          "label_ar": "على المرمى",
+          "home": 1.0,
+          "away": 13.0,
+          "unit": ""
+        },
+        {
+          "key": "wonCorners",
+          "label_ar": "الركنيات",
+          "home": 1.0,
+          "away": 8.0,
+          "unit": ""
+        },
+        {
+          "key": "foulsCommitted",
+          "label_ar": "الأخطاء",
+          "home": 10.0,
+          "away": 8.0,
           "unit": ""
         }
       ],
@@ -1960,13 +4036,13 @@
         {
           "position": 1,
           "team_name_ar": "أرسنال",
-          "played": 17,
-          "won": 11,
+          "played": 18,
+          "won": 12,
           "drawn": 5,
           "lost": 1,
-          "goals_for": 29,
-          "goals_against": 15,
-          "points": 38,
+          "goals_for": 31,
+          "goals_against": 16,
+          "points": 41,
           "is_home": false,
           "is_away": false
         },
@@ -1998,6 +4074,19 @@
         },
         {
           "position": 4,
+          "team_name_ar": "ليفربول",
+          "played": 18,
+          "won": 9,
+          "drawn": 6,
+          "lost": 3,
+          "goals_for": 29,
+          "goals_against": 19,
+          "points": 33,
+          "is_home": false,
+          "is_away": false
+        },
+        {
+          "position": 5,
           "team_name_ar": "ليدز يونايتد",
           "played": 18,
           "won": 8,
@@ -2010,72 +4099,72 @@
           "is_away": false
         },
         {
-          "position": 5,
-          "team_name_ar": "ليفربول",
-          "played": 17,
-          "won": 8,
-          "drawn": 6,
-          "lost": 3,
-          "goals_for": 24,
-          "goals_against": 17,
-          "points": 30,
-          "is_home": false,
-          "is_away": false
-        },
-        {
           "position": 6,
-          "team_name_ar": "أستون فيلا",
-          "played": 17,
+          "team_name_ar": "برينتفورد",
+          "played": 18,
           "won": 7,
-          "drawn": 7,
+          "drawn": 8,
           "lost": 3,
-          "goals_for": 31,
-          "goals_against": 23,
-          "points": 28,
+          "goals_for": 32,
+          "goals_against": 18,
+          "points": 29,
           "is_home": false,
           "is_away": false
         },
         {
           "position": 7,
-          "team_name_ar": "برينتفورد",
-          "played": 17,
-          "won": 6,
-          "drawn": 8,
-          "lost": 3,
-          "goals_for": 29,
-          "goals_against": 17,
-          "points": 26,
-          "is_home": false,
-          "is_away": false
-        },
-        {
-          "position": 8,
           "team_name_ar": "تشيلسي",
-          "played": 17,
-          "won": 8,
+          "played": 18,
+          "won": 9,
           "drawn": 2,
           "lost": 7,
-          "goals_for": 33,
+          "goals_for": 37,
           "goals_against": 30,
-          "points": 26,
+          "points": 29,
           "is_home": false,
           "is_away": true
         },
         {
+          "position": 8,
+          "team_name_ar": "أستون فيلا",
+          "played": 18,
+          "won": 7,
+          "drawn": 7,
+          "lost": 4,
+          "goals_for": 33,
+          "goals_against": 28,
+          "points": 28,
+          "is_home": false,
+          "is_away": false
+        },
+        {
           "position": 9,
           "team_name_ar": "نيوكاسل",
-          "played": 17,
+          "played": 18,
           "won": 7,
-          "drawn": 4,
+          "drawn": 5,
           "lost": 6,
-          "goals_for": 26,
-          "goals_against": 23,
-          "points": 25,
+          "goals_for": 28,
+          "goals_against": 25,
+          "points": 26,
           "is_home": false,
           "is_away": false
         },
         {
           "position": 10,
+          "team_name_ar": "بورنموث",
+          "played": 18,
+          "won": 7,
+          "drawn": 5,
+          "lost": 6,
+          "goals_for": 24,
+          "goals_against": 23,
+          "points": 26,
+          "is_home": false,
+          "is_away": false
+        },
+        {
+          "position": 11,
           "team_name_ar": "هال سيتي",
           "played": 18,
           "won": 6,
@@ -2088,7 +4177,7 @@
           "is_away": false
         },
         {
-          "position": 11,
+          "position": 12,
           "team_name_ar": "توتنهام",
           "played": 18,
           "won": 6,
@@ -2101,20 +4190,20 @@
           "is_away": false
         },
         {
-          "position": 12,
-          "team_name_ar": "بورنموث",
-          "played": 17,
-          "won": 6,
-          "drawn": 5,
-          "lost": 6,
-          "goals_for": 22,
-          "goals_against": 23,
-          "points": 23,
+          "position": 13,
+          "team_name_ar": "نوتنغهام فورست",
+          "played": 18,
+          "won": 4,
+          "drawn": 7,
+          "lost": 7,
+          "goals_for": 19,
+          "goals_against": 25,
+          "points": 19,
           "is_home": false,
           "is_away": false
         },
         {
-          "position": 13,
+          "position": 14,
           "team_name_ar": "إيفرتون",
           "played": 18,
           "won": 4,
@@ -2127,66 +4216,53 @@
           "is_away": false
         },
         {
-          "position": 14,
-          "team_name_ar": "نوتنغهام فورست",
-          "played": 17,
-          "won": 4,
-          "drawn": 6,
-          "lost": 7,
-          "goals_for": 17,
-          "goals_against": 23,
-          "points": 18,
-          "is_home": false,
-          "is_away": false
-        },
-        {
           "position": 15,
-          "team_name_ar": "سندرلاند",
-          "played": 17,
+          "team_name_ar": "مانشستر يونايتد",
+          "played": 18,
           "won": 4,
           "drawn": 5,
-          "lost": 8,
-          "goals_for": 16,
-          "goals_against": 25,
+          "lost": 9,
+          "goals_for": 25,
+          "goals_against": 35,
           "points": 17,
           "is_home": false,
           "is_away": false
         },
         {
           "position": 16,
-          "team_name_ar": "كوفنتري سيتي",
-          "played": 17,
-          "won": 5,
-          "drawn": 1,
-          "lost": 11,
-          "goals_for": 18,
-          "goals_against": 37,
-          "points": 16,
+          "team_name_ar": "سندرلاند",
+          "played": 18,
+          "won": 4,
+          "drawn": 5,
+          "lost": 9,
+          "goals_for": 16,
+          "goals_against": 27,
+          "points": 17,
           "is_home": false,
           "is_away": false
         },
         {
           "position": 17,
-          "team_name_ar": "مانشستر يونايتد",
-          "played": 17,
-          "won": 3,
-          "drawn": 5,
-          "lost": 9,
-          "goals_for": 23,
-          "goals_against": 35,
-          "points": 14,
+          "team_name_ar": "كوفنتري سيتي",
+          "played": 18,
+          "won": 5,
+          "drawn": 1,
+          "lost": 12,
+          "goals_for": 19,
+          "goals_against": 40,
+          "points": 16,
           "is_home": false,
           "is_away": false
         },
         {
           "position": 18,
           "team_name_ar": "فولهام",
-          "played": 17,
+          "played": 18,
           "won": 2,
           "drawn": 7,
-          "lost": 8,
-          "goals_for": 15,
-          "goals_against": 27,
+          "lost": 9,
+          "goals_for": 16,
+          "goals_against": 29,
           "points": 13,
           "is_home": false,
           "is_away": false
@@ -2194,12 +4270,12 @@
         {
           "position": 19,
           "team_name_ar": "كريستال بالاس",
-          "played": 17,
+          "played": 18,
           "won": 3,
           "drawn": 4,
-          "lost": 10,
+          "lost": 11,
           "goals_for": 23,
-          "goals_against": 39,
+          "goals_against": 41,
           "points": 13,
           "is_home": false,
           "is_away": false
@@ -2207,12 +4283,12 @@
         {
           "position": 20,
           "team_name_ar": "إيبسويتش تاون",
-          "played": 17,
+          "played": 18,
           "won": 3,
           "drawn": 4,
-          "lost": 10,
+          "lost": 11,
           "goals_for": 18,
-          "goals_against": 35,
+          "goals_against": 39,
           "points": 13,
           "is_home": true,
           "is_away": false
@@ -2240,16 +4316,16 @@
         "round": null,
         "logo_url": "https://a.espncdn.com/i/leaguelogos/soccer/500/23.png"
       },
-      "status": "SCHEDULED",
-      "status_label_ar": "لم تبدأ",
+      "status": "FINISHED",
+      "status_label_ar": "انتهت",
       "kickoff_time_utc": "2026-12-30T20:15:00Z",
       "kickoff_time_local": "23:15",
       "kickoff_date_local": "2026-12-30",
-      "home_score": 0,
-      "away_score": 0,
+      "home_score": 2,
+      "away_score": 5,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 11873,
+      "countdown_seconds": null,
       "competition_subtitle": "الدوري الإنجليزي الممتاز",
       "is_admin_override": false,
       "channel": "beIN SPORTS 1 HD",
@@ -2258,17 +4334,400 @@
       "referee": null,
       "has_stream": false,
       "servers": [],
-      "home_lineup": [],
-      "away_lineup": [],
-      "home_formation": null,
-      "away_formation": null,
-      "events": [],
+      "home_lineup": [
+        {
+          "id": "265958",
+          "name": "Zion Suzuki",
+          "number": 1,
+          "position": "GK",
+          "is_starter": true,
+          "grid_position": "1:1"
+        },
+        {
+          "id": "281125",
+          "name": "Ian Maatsen",
+          "number": 22,
+          "position": "DF",
+          "is_starter": true,
+          "grid_position": "2:1"
+        },
+        {
+          "id": "251100",
+          "name": "Pau Torres",
+          "number": 14,
+          "position": "DF",
+          "is_starter": true,
+          "grid_position": "2:2"
+        },
+        {
+          "id": "281121",
+          "name": "Taylor Harwood-Bellis",
+          "number": 4,
+          "position": "DF",
+          "is_starter": true,
+          "grid_position": "2:3"
+        },
+        {
+          "id": "181312",
+          "name": "Tyrone Mings",
+          "number": 5,
+          "position": "DF",
+          "is_starter": true,
+          "grid_position": "2:4"
+        },
+        {
+          "id": "250936",
+          "name": "Boubacar Kamara",
+          "number": 8,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "3:1"
+        },
+        {
+          "id": "162843",
+          "name": "John McGinn",
+          "number": 7,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "3:2"
+        },
+        {
+          "id": "388522",
+          "name": "Ibrahim Mbaye",
+          "number": 19,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "4:1"
+        },
+        {
+          "id": "386992",
+          "name": "Johan Manzambi",
+          "number": 44,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "4:2"
+        },
+        {
+          "id": "234698",
+          "name": "Matty Cash",
+          "number": 2,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "4:3"
+        },
+        {
+          "id": "308524",
+          "name": "Nicolas Jackson",
+          "number": 11,
+          "position": "FW",
+          "is_starter": true,
+          "grid_position": "5:1"
+        }
+      ],
+      "away_lineup": [
+        {
+          "id": "196876",
+          "name": "Alisson Becker",
+          "number": 1,
+          "position": "GK",
+          "is_starter": true,
+          "grid_position": "1:1"
+        },
+        {
+          "id": "355980",
+          "name": "Jérémy Jacquet",
+          "number": 5,
+          "position": "DF",
+          "is_starter": true,
+          "grid_position": "2:1"
+        },
+        {
+          "id": "226177",
+          "name": "Kostas Tsimikas",
+          "number": 21,
+          "position": "DF",
+          "is_starter": true,
+          "grid_position": "2:2"
+        },
+        {
+          "id": "257206",
+          "name": "Dominik Szoboszlai",
+          "number": 8,
+          "position": "DF",
+          "is_starter": true,
+          "grid_position": "2:3"
+        },
+        {
+          "id": "270821",
+          "name": "Ronald Araujo",
+          "number": 33,
+          "position": "DF",
+          "is_starter": true,
+          "grid_position": "2:4"
+        },
+        {
+          "id": "249299",
+          "name": "Alexis Mac Allister",
+          "number": 10,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "3:1"
+        },
+        {
+          "id": "356075",
+          "name": "Trey Nyoni",
+          "number": 42,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "3:2"
+        },
+        {
+          "id": "328238",
+          "name": "Bradley Barcola",
+          "number": 29,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "4:1"
+        },
+        {
+          "id": "303748",
+          "name": "Florian Wirtz",
+          "number": 7,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "4:2"
+        },
+        {
+          "id": "281119",
+          "name": "Jeremie Frimpong",
+          "number": 30,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "4:3"
+        },
+        {
+          "id": "235662",
+          "name": "Alexander Isak",
+          "number": 9,
+          "position": "FW",
+          "is_starter": true,
+          "grid_position": "5:1"
+        }
+      ],
+      "home_formation": "4-2-3-1",
+      "away_formation": "4-2-3-1",
+      "events": [
+        {
+          "id": "56767782",
+          "minute": 21,
+          "type": "goal",
+          "player_name": "Pau Torres",
+          "team_id": "362",
+          "description_ar": "هدف"
+        },
+        {
+          "id": "56768209",
+          "minute": 26,
+          "type": "goal",
+          "player_name": "John McGinn",
+          "team_id": "362",
+          "description_ar": "هدف"
+        },
+        {
+          "id": "56769878",
+          "minute": 40,
+          "type": "red_card",
+          "player_name": "Tyrone Mings",
+          "team_id": "362",
+          "description_ar": "بطاقة حمراء"
+        },
+        {
+          "id": "56770990",
+          "minute": 45,
+          "type": "yellow_card",
+          "player_name": "Johan Manzambi",
+          "team_id": "362",
+          "description_ar": "بطاقة صفراء"
+        },
+        {
+          "id": "56771267",
+          "minute": 45,
+          "type": "goal",
+          "player_name": "Trey Nyoni",
+          "team_id": "364",
+          "description_ar": "هدف • صناعة Florian Wirtz"
+        },
+        {
+          "id": "56772554",
+          "minute": 45,
+          "type": "substitution",
+          "player_name": "Rio Ngumoha",
+          "team_id": "364",
+          "description_ar": "تبديل • خروج Jeremie Frimpong"
+        },
+        {
+          "id": "56773149",
+          "minute": 56,
+          "type": "yellow_card",
+          "player_name": "Ronald Araujo",
+          "team_id": "364",
+          "description_ar": "بطاقة صفراء"
+        },
+        {
+          "id": "56773301",
+          "minute": 61,
+          "type": "substitution",
+          "player_name": "Alysson",
+          "team_id": "362",
+          "description_ar": "تبديل • خروج Ibrahim Mbaye"
+        },
+        {
+          "id": "56773376",
+          "minute": 62,
+          "type": "goal",
+          "player_name": "Alexis Mac Allister",
+          "team_id": "364",
+          "description_ar": "هدف • صناعة Dominik Szoboszlai"
+        },
+        {
+          "id": "56773638",
+          "minute": 69,
+          "type": "substitution",
+          "player_name": "Joe Gomez",
+          "team_id": "364",
+          "description_ar": "تبديل • خروج Kostas Tsimikas"
+        },
+        {
+          "id": "56773637",
+          "minute": 69,
+          "type": "substitution",
+          "player_name": "Federico Chiesa",
+          "team_id": "364",
+          "description_ar": "تبديل • خروج Bradley Barcola"
+        },
+        {
+          "id": "56773732",
+          "minute": 71,
+          "type": "goal",
+          "player_name": "Federico Chiesa",
+          "team_id": "364",
+          "description_ar": "هدف"
+        },
+        {
+          "id": "56773754",
+          "minute": 71,
+          "type": "yellow_card",
+          "player_name": "Alexis Mac Allister",
+          "team_id": "364",
+          "description_ar": "بطاقة صفراء"
+        },
+        {
+          "id": "56774152",
+          "minute": 81,
+          "type": "substitution",
+          "player_name": "Brian Madjo",
+          "team_id": "362",
+          "description_ar": "تبديل • خروج Nicolas Jackson"
+        },
+        {
+          "id": "56774153",
+          "minute": 81,
+          "type": "substitution",
+          "player_name": "Ross Barkley",
+          "team_id": "362",
+          "description_ar": "تبديل • خروج Boubacar Kamara"
+        },
+        {
+          "id": "56774204",
+          "minute": 81,
+          "type": "substitution",
+          "player_name": "Matteo Ruggeri",
+          "team_id": "362",
+          "description_ar": "تبديل • خروج Ian Maatsen"
+        },
+        {
+          "id": "56774154",
+          "minute": 81,
+          "type": "substitution",
+          "player_name": "Emiliano Buendía",
+          "team_id": "362",
+          "description_ar": "تبديل • خروج Johan Manzambi"
+        },
+        {
+          "id": "56774294",
+          "minute": 85,
+          "type": "substitution",
+          "player_name": "Lewis Koumas",
+          "team_id": "364",
+          "description_ar": "تبديل • خروج Alexander Isak"
+        },
+        {
+          "id": "56774367",
+          "minute": 85,
+          "type": "yellow_card",
+          "player_name": "Taylor Harwood-Bellis",
+          "team_id": "362",
+          "description_ar": "بطاقة صفراء"
+        },
+        {
+          "id": "56774465",
+          "minute": 87,
+          "type": "goal",
+          "player_name": "Lewis Koumas",
+          "team_id": "364",
+          "description_ar": "هدف • صناعة Florian Wirtz"
+        },
+        {
+          "id": "56774502",
+          "minute": 89,
+          "type": "goal",
+          "player_name": "Florian Wirtz",
+          "team_id": "364",
+          "description_ar": "هدف • صناعة Dominik Szoboszlai"
+        },
+        {
+          "id": "56774533",
+          "minute": 90,
+          "type": "substitution",
+          "player_name": "Giovanni Leoni",
+          "team_id": "364",
+          "description_ar": "تبديل • خروج Ronald Araujo"
+        }
+      ],
       "stats": [
         {
-          "key": "goalAssists",
-          "label_ar": "صناعة الأهداف",
-          "home": 21.0,
-          "away": 19.0,
+          "key": "possessionPct",
+          "label_ar": "الاستحواذ",
+          "home": 39.7,
+          "away": 60.3,
+          "unit": "%"
+        },
+        {
+          "key": "totalShots",
+          "label_ar": "التسديدات",
+          "home": 18.0,
+          "away": 22.0,
+          "unit": ""
+        },
+        {
+          "key": "shotsOnTarget",
+          "label_ar": "على المرمى",
+          "home": 7.0,
+          "away": 10.0,
+          "unit": ""
+        },
+        {
+          "key": "wonCorners",
+          "label_ar": "الركنيات",
+          "home": 9.0,
+          "away": 5.0,
+          "unit": ""
+        },
+        {
+          "key": "foulsCommitted",
+          "label_ar": "الأخطاء",
+          "home": 9.0,
+          "away": 12.0,
           "unit": ""
         }
       ],
@@ -2276,13 +4735,13 @@
         {
           "position": 1,
           "team_name_ar": "أرسنال",
-          "played": 17,
-          "won": 11,
+          "played": 18,
+          "won": 12,
           "drawn": 5,
           "lost": 1,
-          "goals_for": 29,
-          "goals_against": 15,
-          "points": 38,
+          "goals_for": 31,
+          "goals_against": 16,
+          "points": 41,
           "is_home": false,
           "is_away": false
         },
@@ -2314,6 +4773,19 @@
         },
         {
           "position": 4,
+          "team_name_ar": "ليفربول",
+          "played": 18,
+          "won": 9,
+          "drawn": 6,
+          "lost": 3,
+          "goals_for": 29,
+          "goals_against": 19,
+          "points": 33,
+          "is_home": false,
+          "is_away": true
+        },
+        {
+          "position": 5,
           "team_name_ar": "ليدز يونايتد",
           "played": 18,
           "won": 8,
@@ -2326,72 +4798,72 @@
           "is_away": false
         },
         {
-          "position": 5,
-          "team_name_ar": "ليفربول",
-          "played": 17,
-          "won": 8,
-          "drawn": 6,
-          "lost": 3,
-          "goals_for": 24,
-          "goals_against": 17,
-          "points": 30,
-          "is_home": false,
-          "is_away": true
-        },
-        {
           "position": 6,
-          "team_name_ar": "أستون فيلا",
-          "played": 17,
+          "team_name_ar": "برينتفورد",
+          "played": 18,
           "won": 7,
-          "drawn": 7,
+          "drawn": 8,
           "lost": 3,
-          "goals_for": 31,
-          "goals_against": 23,
-          "points": 28,
-          "is_home": true,
+          "goals_for": 32,
+          "goals_against": 18,
+          "points": 29,
+          "is_home": false,
           "is_away": false
         },
         {
           "position": 7,
-          "team_name_ar": "برينتفورد",
-          "played": 17,
-          "won": 6,
-          "drawn": 8,
-          "lost": 3,
-          "goals_for": 29,
-          "goals_against": 17,
-          "points": 26,
+          "team_name_ar": "تشيلسي",
+          "played": 18,
+          "won": 9,
+          "drawn": 2,
+          "lost": 7,
+          "goals_for": 37,
+          "goals_against": 30,
+          "points": 29,
           "is_home": false,
           "is_away": false
         },
         {
           "position": 8,
-          "team_name_ar": "تشيلسي",
-          "played": 17,
-          "won": 8,
-          "drawn": 2,
-          "lost": 7,
+          "team_name_ar": "أستون فيلا",
+          "played": 18,
+          "won": 7,
+          "drawn": 7,
+          "lost": 4,
           "goals_for": 33,
-          "goals_against": 30,
-          "points": 26,
-          "is_home": false,
+          "goals_against": 28,
+          "points": 28,
+          "is_home": true,
           "is_away": false
         },
         {
           "position": 9,
           "team_name_ar": "نيوكاسل",
-          "played": 17,
+          "played": 18,
           "won": 7,
-          "drawn": 4,
+          "drawn": 5,
           "lost": 6,
-          "goals_for": 26,
-          "goals_against": 23,
-          "points": 25,
+          "goals_for": 28,
+          "goals_against": 25,
+          "points": 26,
           "is_home": false,
           "is_away": false
         },
         {
           "position": 10,
+          "team_name_ar": "بورنموث",
+          "played": 18,
+          "won": 7,
+          "drawn": 5,
+          "lost": 6,
+          "goals_for": 24,
+          "goals_against": 23,
+          "points": 26,
+          "is_home": false,
+          "is_away": false
+        },
+        {
+          "position": 11,
           "team_name_ar": "هال سيتي",
           "played": 18,
           "won": 6,
@@ -2404,7 +4876,7 @@
           "is_away": false
         },
         {
-          "position": 11,
+          "position": 12,
           "team_name_ar": "توتنهام",
           "played": 18,
           "won": 6,
@@ -2417,20 +4889,20 @@
           "is_away": false
         },
         {
-          "position": 12,
-          "team_name_ar": "بورنموث",
-          "played": 17,
-          "won": 6,
-          "drawn": 5,
-          "lost": 6,
-          "goals_for": 22,
-          "goals_against": 23,
-          "points": 23,
+          "position": 13,
+          "team_name_ar": "نوتنغهام فورست",
+          "played": 18,
+          "won": 4,
+          "drawn": 7,
+          "lost": 7,
+          "goals_for": 19,
+          "goals_against": 25,
+          "points": 19,
           "is_home": false,
           "is_away": false
         },
         {
-          "position": 13,
+          "position": 14,
           "team_name_ar": "إيفرتون",
           "played": 18,
           "won": 4,
@@ -2443,66 +4915,53 @@
           "is_away": false
         },
         {
-          "position": 14,
-          "team_name_ar": "نوتنغهام فورست",
-          "played": 17,
-          "won": 4,
-          "drawn": 6,
-          "lost": 7,
-          "goals_for": 17,
-          "goals_against": 23,
-          "points": 18,
-          "is_home": false,
-          "is_away": false
-        },
-        {
           "position": 15,
-          "team_name_ar": "سندرلاند",
-          "played": 17,
+          "team_name_ar": "مانشستر يونايتد",
+          "played": 18,
           "won": 4,
           "drawn": 5,
-          "lost": 8,
-          "goals_for": 16,
-          "goals_against": 25,
+          "lost": 9,
+          "goals_for": 25,
+          "goals_against": 35,
           "points": 17,
           "is_home": false,
           "is_away": false
         },
         {
           "position": 16,
-          "team_name_ar": "كوفنتري سيتي",
-          "played": 17,
-          "won": 5,
-          "drawn": 1,
-          "lost": 11,
-          "goals_for": 18,
-          "goals_against": 37,
-          "points": 16,
+          "team_name_ar": "سندرلاند",
+          "played": 18,
+          "won": 4,
+          "drawn": 5,
+          "lost": 9,
+          "goals_for": 16,
+          "goals_against": 27,
+          "points": 17,
           "is_home": false,
           "is_away": false
         },
         {
           "position": 17,
-          "team_name_ar": "مانشستر يونايتد",
-          "played": 17,
-          "won": 3,
-          "drawn": 5,
-          "lost": 9,
-          "goals_for": 23,
-          "goals_against": 35,
-          "points": 14,
+          "team_name_ar": "كوفنتري سيتي",
+          "played": 18,
+          "won": 5,
+          "drawn": 1,
+          "lost": 12,
+          "goals_for": 19,
+          "goals_against": 40,
+          "points": 16,
           "is_home": false,
           "is_away": false
         },
         {
           "position": 18,
           "team_name_ar": "فولهام",
-          "played": 17,
+          "played": 18,
           "won": 2,
           "drawn": 7,
-          "lost": 8,
-          "goals_for": 15,
-          "goals_against": 27,
+          "lost": 9,
+          "goals_for": 16,
+          "goals_against": 29,
           "points": 13,
           "is_home": false,
           "is_away": false
@@ -2510,12 +4969,12 @@
         {
           "position": 19,
           "team_name_ar": "كريستال بالاس",
-          "played": 17,
+          "played": 18,
           "won": 3,
           "drawn": 4,
-          "lost": 10,
+          "lost": 11,
           "goals_for": 23,
-          "goals_against": 39,
+          "goals_against": 41,
           "points": 13,
           "is_home": false,
           "is_away": false
@@ -2523,18 +4982,29 @@
         {
           "position": 20,
           "team_name_ar": "إيبسويتش تاون",
-          "played": 17,
+          "played": 18,
           "won": 3,
           "drawn": 4,
-          "lost": 10,
+          "lost": 11,
           "goals_for": 18,
-          "goals_against": 35,
+          "goals_against": 39,
           "points": 13,
           "is_home": false,
           "is_away": false
         }
       ],
       "highlight_videos": [
+        {
+          "video_id": "ARZjoRZLD4A",
+          "title": "Matchday Live: Aston Villa vs Liverpool | Premier League build-up from Villa Park",
+          "channel_name": "Liverpool FC",
+          "channel_handle": "@LiverpoolFC",
+          "embeddable": true,
+          "embed_url": "https://www.youtube.com/embed/ARZjoRZLD4A",
+          "watch_url": "https://www.youtube.com/watch?v=ARZjoRZLD4A",
+          "thumbnail_url": "https://i2.ytimg.com/vi/ARZjoRZLD4A/hqdefault.jpg",
+          "published_at": "2026-12-30T19:33:12+00:00"
+        },
         {
           "video_id": "iGPCB-FL30M",
           "title": "Andoni Iraola's press conference | Aston Villa vs Liverpool",
@@ -2556,22 +5026,11 @@
           "watch_url": "https://www.youtube.com/watch?v=kkq85tXImbo",
           "thumbnail_url": "https://i4.ytimg.com/vi/kkq85tXImbo/hqdefault.jpg",
           "published_at": "2026-12-28T00:00:36+00:00"
-        },
-        {
-          "video_id": "spwMHaWnePI",
-          "title": "Highlights: Liverpool 1-1 Hull | Mac Allister scores in Premier League draw",
-          "channel_name": "Liverpool FC",
-          "channel_handle": "@LiverpoolFC",
-          "embeddable": true,
-          "embed_url": "https://www.youtube.com/embed/spwMHaWnePI",
-          "watch_url": "https://www.youtube.com/watch?v=spwMHaWnePI",
-          "thumbnail_url": "https://i4.ytimg.com/vi/spwMHaWnePI/hqdefault.jpg",
-          "published_at": "2026-12-26T22:00:15+00:00"
         }
       ],
-      "highlight_embed_url": "https://www.youtube.com/embed/iGPCB-FL30M",
-      "highlight_thumbnail_url": "https://i2.ytimg.com/vi/iGPCB-FL30M/hqdefault.jpg",
-      "highlight_published_at": "2026-12-29T13:30:14+00:00"
+      "highlight_embed_url": "https://www.youtube.com/embed/ARZjoRZLD4A",
+      "highlight_thumbnail_url": "https://i2.ytimg.com/vi/ARZjoRZLD4A/hqdefault.jpg",
+      "highlight_published_at": "2026-12-30T19:33:12+00:00"
     },
     {
       "id": "401900844",
@@ -2603,7 +5062,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 72773,
+      "countdown_seconds": 51912,
       "competition_subtitle": "دوري روشن السعودي",
       "is_admin_override": false,
       "channel": "SSC 1 HD",
@@ -2893,7 +5352,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 79973,
+      "countdown_seconds": 59112,
       "competition_subtitle": "دوري روشن السعودي",
       "is_admin_override": false,
       "channel": "SSC EXTRA 1 HD",
@@ -3183,7 +5642,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 86573,
+      "countdown_seconds": 65712,
       "competition_subtitle": "دوري روشن السعودي",
       "is_admin_override": false,
       "channel": "SSC 1 HD",
@@ -3197,8 +5656,251 @@
       "home_formation": null,
       "away_formation": null,
       "events": [],
-      "stats": [],
-      "standings": []
+      "stats": [
+        {
+          "key": "goalAssists",
+          "label_ar": "صناعة الأهداف",
+          "home": 21.0,
+          "away": 5.0,
+          "unit": ""
+        }
+      ],
+      "standings": [
+        {
+          "position": 1,
+          "team_name_ar": "الهلال",
+          "played": 16,
+          "won": 14,
+          "drawn": 1,
+          "lost": 1,
+          "goals_for": 45,
+          "goals_against": 12,
+          "points": 43,
+          "is_home": false,
+          "is_away": false
+        },
+        {
+          "position": 2,
+          "team_name_ar": "النصر",
+          "played": 16,
+          "won": 13,
+          "drawn": 1,
+          "lost": 2,
+          "goals_for": 37,
+          "goals_against": 17,
+          "points": 40,
+          "is_home": false,
+          "is_away": false
+        },
+        {
+          "position": 3,
+          "team_name_ar": "القادسية",
+          "played": 16,
+          "won": 12,
+          "drawn": 1,
+          "lost": 3,
+          "goals_for": 42,
+          "goals_against": 15,
+          "points": 37,
+          "is_home": false,
+          "is_away": false
+        },
+        {
+          "position": 4,
+          "team_name_ar": "الأهلي السعودي",
+          "played": 16,
+          "won": 11,
+          "drawn": 1,
+          "lost": 4,
+          "goals_for": 40,
+          "goals_against": 24,
+          "points": 34,
+          "is_home": false,
+          "is_away": false
+        },
+        {
+          "position": 5,
+          "team_name_ar": "الاتحاد",
+          "played": 16,
+          "won": 9,
+          "drawn": 6,
+          "lost": 1,
+          "goals_for": 31,
+          "goals_against": 18,
+          "points": 33,
+          "is_home": true,
+          "is_away": false
+        },
+        {
+          "position": 6,
+          "team_name_ar": "الشباب",
+          "played": 16,
+          "won": 6,
+          "drawn": 6,
+          "lost": 4,
+          "goals_for": 31,
+          "goals_against": 23,
+          "points": 24,
+          "is_home": false,
+          "is_away": false
+        },
+        {
+          "position": 7,
+          "team_name_ar": "Neom SC",
+          "played": 16,
+          "won": 7,
+          "drawn": 2,
+          "lost": 7,
+          "goals_for": 21,
+          "goals_against": 18,
+          "points": 23,
+          "is_home": false,
+          "is_away": false
+        },
+        {
+          "position": 8,
+          "team_name_ar": "الخلود",
+          "played": 16,
+          "won": 6,
+          "drawn": 5,
+          "lost": 5,
+          "goals_for": 27,
+          "goals_against": 32,
+          "points": 23,
+          "is_home": false,
+          "is_away": false
+        },
+        {
+          "position": 9,
+          "team_name_ar": "الاتفاق",
+          "played": 16,
+          "won": 6,
+          "drawn": 4,
+          "lost": 6,
+          "goals_for": 22,
+          "goals_against": 25,
+          "points": 22,
+          "is_home": false,
+          "is_away": false
+        },
+        {
+          "position": 10,
+          "team_name_ar": "الدرعية",
+          "played": 16,
+          "won": 5,
+          "drawn": 5,
+          "lost": 6,
+          "goals_for": 18,
+          "goals_against": 20,
+          "points": 20,
+          "is_home": false,
+          "is_away": false
+        },
+        {
+          "position": 11,
+          "team_name_ar": "الخليج",
+          "played": 16,
+          "won": 3,
+          "drawn": 7,
+          "lost": 6,
+          "goals_for": 19,
+          "goals_against": 31,
+          "points": 16,
+          "is_home": false,
+          "is_away": false
+        },
+        {
+          "position": 12,
+          "team_name_ar": "الفيحاء",
+          "played": 16,
+          "won": 3,
+          "drawn": 6,
+          "lost": 7,
+          "goals_for": 22,
+          "goals_against": 28,
+          "points": 15,
+          "is_home": false,
+          "is_away": false
+        },
+        {
+          "position": 13,
+          "team_name_ar": "الفيصلي",
+          "played": 16,
+          "won": 3,
+          "drawn": 5,
+          "lost": 8,
+          "goals_for": 19,
+          "goals_against": 31,
+          "points": 14,
+          "is_home": false,
+          "is_away": false
+        },
+        {
+          "position": 14,
+          "team_name_ar": "الحزم",
+          "played": 16,
+          "won": 3,
+          "drawn": 4,
+          "lost": 9,
+          "goals_for": 22,
+          "goals_against": 31,
+          "points": 13,
+          "is_home": false,
+          "is_away": false
+        },
+        {
+          "position": 15,
+          "team_name_ar": "الرياض",
+          "played": 16,
+          "won": 3,
+          "drawn": 4,
+          "lost": 9,
+          "goals_for": 13,
+          "goals_against": 38,
+          "points": 13,
+          "is_home": false,
+          "is_away": false
+        },
+        {
+          "position": 16,
+          "team_name_ar": "التعاون",
+          "played": 16,
+          "won": 2,
+          "drawn": 6,
+          "lost": 8,
+          "goals_for": 11,
+          "goals_against": 24,
+          "points": 12,
+          "is_home": false,
+          "is_away": true
+        },
+        {
+          "position": 17,
+          "team_name_ar": "الفتح",
+          "played": 16,
+          "won": 2,
+          "drawn": 3,
+          "lost": 11,
+          "goals_for": 14,
+          "goals_against": 32,
+          "points": 9,
+          "is_home": false,
+          "is_away": false
+        },
+        {
+          "position": 18,
+          "team_name_ar": "أبها",
+          "played": 16,
+          "won": 0,
+          "drawn": 5,
+          "lost": 11,
+          "goals_for": 9,
+          "goals_against": 24,
+          "points": 5,
+          "is_home": false,
+          "is_away": false
+        }
+      ]
     },
     {
       "id": "401900845",
@@ -3230,7 +5932,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 157973,
+      "countdown_seconds": 137112,
       "competition_subtitle": "دوري روشن السعودي",
       "is_admin_override": false,
       "channel": "SSC EXTRA 1 HD",
@@ -3277,7 +5979,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 162173,
+      "countdown_seconds": 141312,
       "competition_subtitle": "دوري روشن السعودي",
       "is_admin_override": false,
       "channel": "SSC 1 HD",
@@ -3324,7 +6026,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 171173,
+      "countdown_seconds": 150312,
       "competition_subtitle": "دوري روشن السعودي",
       "is_admin_override": false,
       "channel": "SSC 1 HD",
@@ -3387,7 +6089,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 183773,
+      "countdown_seconds": 162912,
       "competition_subtitle": "الدوري الإنجليزي الممتاز",
       "is_admin_override": false,
       "channel": "beIN SPORTS 2 HD",

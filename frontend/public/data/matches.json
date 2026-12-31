@@ -1,8 +1,8 @@
 {
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "timezone": "Asia/Riyadh",
   "timezone_label_ar": "بتوقيت مكة المكرمة",
-  "updated_at": "2026-12-31T17:07:21.975503Z",
+  "updated_at": "2026-12-31T22:37:50.135150Z",
   "count": 41,
   "matches": [
     {
@@ -52,17 +52,6 @@
       "stats": [],
       "standings": [],
       "highlight_videos": [
-        {
-          "video_id": "5IxDFQWqCqk",
-          "title": "ملخص مباراة توتنهام هوتسبير وبرايتون  | الدوري الإنجليزي الممتاز - الجولة 18",
-          "channel_name": "beIN SPORTS",
-          "channel_handle": "@beINSPORTS",
-          "embeddable": false,
-          "embed_url": null,
-          "watch_url": "https://www.youtube.com/watch?v=5IxDFQWqCqk",
-          "thumbnail_url": "https://i2.ytimg.com/vi/5IxDFQWqCqk/hqdefault.jpg",
-          "published_at": "2026-12-29T21:37:28+00:00"
-        },
         {
           "video_id": "7IkbqMwd420",
           "title": "الحصاد | إيفرتون يوقف صحوة مانشستر سيتي وتوتنهام بقيادة مرموش يتعادل مع برايتون",
@@ -1109,8 +1098,8 @@
         {
           "key": "possessionPct",
           "label_ar": "الاستحواذ",
-          "home": 53.1,
-          "away": 46.9,
+          "home": 53.3,
+          "away": 46.7,
           "unit": "%"
         },
         {
@@ -1198,13 +1187,13 @@
         {
           "position": 5,
           "team_name_ar": "الاتحاد",
-          "played": 16,
+          "played": 17,
           "won": 9,
-          "drawn": 6,
+          "drawn": 7,
           "lost": 1,
-          "goals_for": 31,
-          "goals_against": 18,
-          "points": 33,
+          "goals_for": 33,
+          "goals_against": 20,
+          "points": 34,
           "is_home": false,
           "is_away": false
         },
@@ -1250,12 +1239,12 @@
         {
           "position": 9,
           "team_name_ar": "الخلود",
-          "played": 16,
+          "played": 17,
           "won": 6,
           "drawn": 5,
-          "lost": 5,
-          "goals_for": 27,
-          "goals_against": 32,
+          "lost": 6,
+          "goals_for": 28,
+          "goals_against": 35,
           "points": 23,
           "is_home": false,
           "is_away": false
@@ -1275,6 +1264,19 @@
         },
         {
           "position": 11,
+          "team_name_ar": "الحزم",
+          "played": 17,
+          "won": 4,
+          "drawn": 4,
+          "lost": 9,
+          "goals_for": 25,
+          "goals_against": 32,
+          "points": 16,
+          "is_home": false,
+          "is_away": false
+        },
+        {
+          "position": 12,
           "team_name_ar": "الخليج",
           "played": 16,
           "won": 3,
@@ -1287,7 +1289,7 @@
           "is_away": false
         },
         {
-          "position": 12,
+          "position": 13,
           "team_name_ar": "الفيحاء",
           "played": 17,
           "won": 3,
@@ -1300,7 +1302,7 @@
           "is_away": true
         },
         {
-          "position": 13,
+          "position": 14,
           "team_name_ar": "الفيصلي",
           "played": 16,
           "won": 3,
@@ -1313,20 +1315,20 @@
           "is_away": false
         },
         {
-          "position": 14,
-          "team_name_ar": "الحزم",
-          "played": 16,
-          "won": 3,
-          "drawn": 4,
-          "lost": 9,
-          "goals_for": 22,
-          "goals_against": 31,
+          "position": 15,
+          "team_name_ar": "التعاون",
+          "played": 17,
+          "won": 2,
+          "drawn": 7,
+          "lost": 8,
+          "goals_for": 13,
+          "goals_against": 26,
           "points": 13,
           "is_home": false,
           "is_away": false
         },
         {
-          "position": 15,
+          "position": 16,
           "team_name_ar": "الرياض",
           "played": 16,
           "won": 3,
@@ -1335,19 +1337,6 @@
           "goals_for": 13,
           "goals_against": 38,
           "points": 13,
-          "is_home": false,
-          "is_away": false
-        },
-        {
-          "position": 16,
-          "team_name_ar": "التعاون",
-          "played": 16,
-          "won": 2,
-          "drawn": 6,
-          "lost": 8,
-          "goals_for": 11,
-          "goals_against": 24,
-          "points": 12,
           "is_home": false,
           "is_away": false
         },
@@ -1427,15 +1416,15 @@
         "round": null,
         "logo_url": "https://a.espncdn.com/i/leaguelogos/soccer/500/2488.png"
       },
-      "status": "IN_PLAY",
-      "status_label_ar": "مباشر الآن",
+      "status": "FINISHED",
+      "status_label_ar": "انتهت",
       "kickoff_time_utc": "2026-12-31T15:10:00Z",
       "kickoff_time_local": "18:10",
       "kickoff_date_local": "2026-12-31",
       "home_score": 1,
       "away_score": 3,
-      "elapsed_time": 90,
-      "live_minute_label": "90'",
+      "elapsed_time": null,
+      "live_minute_label": null,
       "countdown_seconds": null,
       "competition_subtitle": "دوري روشن السعودي",
       "is_admin_override": false,
@@ -1443,27 +1432,8 @@
       "commentator": null,
       "stadium": "Al-Hazm Club Stadium",
       "referee": null,
-      "has_stream": true,
-      "servers": [
-        {
-          "id": "alba_bein-sports-xtra-1_0",
-          "server_name": "سيرفر 1 - مشغل AlbaPlayer البديل",
-          "url": "https://27.shootinggames1.com/albaplayer/bein-sports-xtra-1/",
-          "type": "iframe",
-          "is_active": true,
-          "quality": "multi",
-          "sandbox": "allow-forms allow-same-origin allow-scripts allow-presentation"
-        },
-        {
-          "id": "alba_bein-sports-xtra-1_1",
-          "server_name": "سيرفر 2 - مشغل AlbaPlayer (احتياطي)",
-          "url": "https://26.shootinggames1.com/albaplayer/bein-sports-xtra-1/",
-          "type": "iframe",
-          "is_active": true,
-          "quality": "multi",
-          "sandbox": "allow-forms allow-same-origin allow-scripts allow-presentation"
-        }
-      ],
+      "has_stream": false,
+      "servers": [],
       "home_lineup": [
         {
           "id": "341472",
@@ -1774,21 +1744,53 @@
           "player_name": "Jaser Muneer Shleaah Ateeq",
           "team_id": "21964",
           "description_ar": "بطاقة صفراء"
+        },
+        {
+          "id": "56777618",
+          "minute": 90,
+          "type": "substitution",
+          "player_name": "Mohammed Al Rashdi",
+          "team_id": "22028",
+          "description_ar": "تبديل • خروج Ramzi Solan"
+        },
+        {
+          "id": "56777619",
+          "minute": 90,
+          "type": "substitution",
+          "player_name": "Rakan Jaman",
+          "team_id": "22028",
+          "description_ar": "تبديل • خروج Coba da Costa"
+        },
+        {
+          "id": "56777620",
+          "minute": 90,
+          "type": "substitution",
+          "player_name": "Abdullah Al-Shanqiti",
+          "team_id": "21964",
+          "description_ar": "تبديل • خروج Amir Sayoud"
+        },
+        {
+          "id": "56777621",
+          "minute": 90,
+          "type": "yellow_card",
+          "player_name": "Mory Konaté",
+          "team_id": "21964",
+          "description_ar": "بطاقة صفراء"
         }
       ],
       "stats": [
         {
           "key": "possessionPct",
           "label_ar": "الاستحواذ",
-          "home": 64.4,
-          "away": 35.6,
+          "home": 64.9,
+          "away": 35.1,
           "unit": "%"
         },
         {
           "key": "totalShots",
           "label_ar": "التسديدات",
-          "home": 10.0,
-          "away": 11.0,
+          "home": 11.0,
+          "away": 12.0,
           "unit": ""
         },
         {
@@ -1802,14 +1804,14 @@
           "key": "wonCorners",
           "label_ar": "الركنيات",
           "home": 6.0,
-          "away": 1.0,
+          "away": 2.0,
           "unit": ""
         },
         {
           "key": "foulsCommitted",
           "label_ar": "الأخطاء",
           "home": 12.0,
-          "away": 15.0,
+          "away": 18.0,
           "unit": ""
         }
       ],
@@ -1869,13 +1871,13 @@
         {
           "position": 5,
           "team_name_ar": "الاتحاد",
-          "played": 16,
+          "played": 17,
           "won": 9,
-          "drawn": 6,
+          "drawn": 7,
           "lost": 1,
-          "goals_for": 31,
-          "goals_against": 18,
-          "points": 33,
+          "goals_for": 33,
+          "goals_against": 20,
+          "points": 34,
           "is_home": false,
           "is_away": false
         },
@@ -1921,12 +1923,12 @@
         {
           "position": 9,
           "team_name_ar": "الخلود",
-          "played": 16,
+          "played": 17,
           "won": 6,
           "drawn": 5,
-          "lost": 5,
-          "goals_for": 27,
-          "goals_against": 32,
+          "lost": 6,
+          "goals_for": 28,
+          "goals_against": 35,
           "points": 23,
           "is_home": true,
           "is_away": false
@@ -1946,6 +1948,19 @@
         },
         {
           "position": 11,
+          "team_name_ar": "الحزم",
+          "played": 17,
+          "won": 4,
+          "drawn": 4,
+          "lost": 9,
+          "goals_for": 25,
+          "goals_against": 32,
+          "points": 16,
+          "is_home": false,
+          "is_away": true
+        },
+        {
+          "position": 12,
           "team_name_ar": "الخليج",
           "played": 16,
           "won": 3,
@@ -1958,7 +1973,7 @@
           "is_away": false
         },
         {
-          "position": 12,
+          "position": 13,
           "team_name_ar": "الفيحاء",
           "played": 17,
           "won": 3,
@@ -1971,7 +1986,7 @@
           "is_away": false
         },
         {
-          "position": 13,
+          "position": 14,
           "team_name_ar": "الفيصلي",
           "played": 16,
           "won": 3,
@@ -1984,20 +1999,20 @@
           "is_away": false
         },
         {
-          "position": 14,
-          "team_name_ar": "الحزم",
-          "played": 16,
-          "won": 3,
-          "drawn": 4,
-          "lost": 9,
-          "goals_for": 22,
-          "goals_against": 31,
+          "position": 15,
+          "team_name_ar": "التعاون",
+          "played": 17,
+          "won": 2,
+          "drawn": 7,
+          "lost": 8,
+          "goals_for": 13,
+          "goals_against": 26,
           "points": 13,
           "is_home": false,
-          "is_away": true
+          "is_away": false
         },
         {
-          "position": 15,
+          "position": 16,
           "team_name_ar": "الرياض",
           "played": 16,
           "won": 3,
@@ -2006,19 +2021,6 @@
           "goals_for": 13,
           "goals_against": 38,
           "points": 13,
-          "is_home": false,
-          "is_away": false
-        },
-        {
-          "position": 16,
-          "team_name_ar": "التعاون",
-          "played": 16,
-          "won": 2,
-          "drawn": 6,
-          "lost": 8,
-          "goals_for": 11,
-          "goals_against": 24,
-          "points": 12,
           "is_home": false,
           "is_away": false
         },
@@ -2048,7 +2050,34 @@
           "is_home": false,
           "is_away": false
         }
-      ]
+      ],
+      "highlight_videos": [
+        {
+          "video_id": "aaubr2Oo61M",
+          "title": "ملخص المباراة: الخلود ضد الحزم 1-3 | الجولة 17 من دوري روشن السعودي",
+          "channel_name": "رياضة ثمانية",
+          "channel_handle": "@thmanyahsports",
+          "embeddable": true,
+          "embed_url": "https://www.youtube.com/embed/aaubr2Oo61M",
+          "watch_url": "https://www.youtube.com/watch?v=aaubr2Oo61M",
+          "thumbnail_url": "https://i2.ytimg.com/vi/aaubr2Oo61M/hqdefault.jpg",
+          "published_at": "2026-12-31T17:40:31+00:00"
+        },
+        {
+          "video_id": "HWA2JPHAOTU",
+          "title": "أهداف المباراة: الخلود ضد الحزم 1-3 | الجولة 17 من دوري روشن السعودي",
+          "channel_name": "رياضة ثمانية",
+          "channel_handle": "@thmanyahsports",
+          "embeddable": true,
+          "embed_url": "https://www.youtube.com/embed/HWA2JPHAOTU",
+          "watch_url": "https://www.youtube.com/watch?v=HWA2JPHAOTU",
+          "thumbnail_url": "https://i1.ytimg.com/vi/HWA2JPHAOTU/hqdefault.jpg",
+          "published_at": "2026-12-31T17:27:46+00:00"
+        }
+      ],
+      "highlight_embed_url": "https://www.youtube.com/embed/aaubr2Oo61M",
+      "highlight_thumbnail_url": "https://i2.ytimg.com/vi/aaubr2Oo61M/hqdefault.jpg",
+      "highlight_published_at": "2026-12-31T17:40:31+00:00"
     },
     {
       "id": "401900843",
@@ -2071,52 +2100,24 @@
         "round": null,
         "logo_url": "https://a.espncdn.com/i/leaguelogos/soccer/500/2488.png"
       },
-      "status": "IN_PLAY",
-      "status_label_ar": "مباشر الآن",
+      "status": "FINISHED",
+      "status_label_ar": "انتهت",
       "kickoff_time_utc": "2026-12-31T17:00:00Z",
       "kickoff_time_local": "20:00",
       "kickoff_date_local": "2026-12-31",
-      "home_score": 0,
-      "away_score": 0,
-      "elapsed_time": 5,
-      "live_minute_label": "5'",
+      "home_score": 2,
+      "away_score": 2,
+      "elapsed_time": null,
+      "live_minute_label": null,
       "countdown_seconds": null,
       "competition_subtitle": "دوري روشن السعودي",
       "is_admin_override": false,
-      "channel": "ثمانية 1",
+      "channel": "SSC 1 HD",
       "commentator": null,
       "stadium": "Prince Abdullah Al-Faisal Stadium",
       "referee": null,
-      "has_stream": true,
-      "servers": [
-        {
-          "id": "alba_live_bein-sports-hd-3_1",
-          "server_name": "سيرفر 1 - مشغل AlbaPlayer (الأساسي)",
-          "url": "https://37.shootinggames1.com/albaplayer/bein-sports-hd-3/",
-          "type": "iframe",
-          "is_active": true,
-          "quality": "multi",
-          "sandbox": "allow-forms allow-same-origin allow-scripts allow-presentation"
-        },
-        {
-          "id": "alba_bein-sports-hd-3_0",
-          "server_name": "سيرفر 1 - مشغل AlbaPlayer البديل",
-          "url": "https://27.shootinggames1.com/albaplayer/bein-sports-hd-3/",
-          "type": "iframe",
-          "is_active": true,
-          "quality": "multi",
-          "sandbox": "allow-forms allow-same-origin allow-scripts allow-presentation"
-        },
-        {
-          "id": "alba_bein-sports-hd-3_1",
-          "server_name": "سيرفر 2 - مشغل AlbaPlayer (احتياطي)",
-          "url": "https://26.shootinggames1.com/albaplayer/bein-sports-hd-3/",
-          "type": "iframe",
-          "is_active": true,
-          "quality": "multi",
-          "sandbox": "allow-forms allow-same-origin allow-scripts allow-presentation"
-        }
-      ],
+      "has_stream": false,
+      "servers": [],
       "home_lineup": [
         {
           "id": "192126",
@@ -2249,33 +2250,33 @@
           "grid_position": "2:4"
         },
         {
-          "id": "248263",
-          "name": "Oscar Dorley",
-          "number": 19,
-          "position": "MF",
-          "is_starter": true,
-          "grid_position": "3:1"
-        },
-        {
           "id": "224789",
           "name": "Aschraf El Mahdioui",
           "number": 18,
           "position": "MF",
           "is_starter": true,
-          "grid_position": "3:2"
+          "grid_position": "3:1"
         },
         {
-          "id": "257055",
-          "name": "Parfait Guiagon",
-          "number": 8,
+          "id": "248263",
+          "name": "Oscar Dorley",
+          "number": 19,
           "position": "MF",
           "is_starter": true,
-          "grid_position": "4:1"
+          "grid_position": "3:2"
         },
         {
           "id": "252559",
           "name": "Nedim Bajrami",
           "number": 10,
+          "position": "MF",
+          "is_starter": true,
+          "grid_position": "4:1"
+        },
+        {
+          "id": "257055",
+          "name": "Parfait Guiagon",
+          "number": 8,
           "position": "MF",
           "is_starter": true,
           "grid_position": "4:2"
@@ -2299,41 +2300,162 @@
       ],
       "home_formation": "4-2-3-1",
       "away_formation": "4-2-3-1",
-      "events": [],
+      "events": [
+        {
+          "id": "56777622",
+          "minute": 29,
+          "type": "goal",
+          "player_name": "Youssef En-Nesyri",
+          "team_id": "2276",
+          "description_ar": "هدف"
+        },
+        {
+          "id": "56777623",
+          "minute": 43,
+          "type": "yellow_card",
+          "player_name": "Abdi Faris",
+          "team_id": "2276",
+          "description_ar": "بطاقة صفراء"
+        },
+        {
+          "id": "56777625",
+          "minute": 45,
+          "type": "substitution",
+          "player_name": "Mohammed Al Saedi",
+          "team_id": "18459",
+          "description_ar": "تبديل • خروج Oscar Dorley"
+        },
+        {
+          "id": "56777624",
+          "minute": 45,
+          "type": "substitution",
+          "player_name": "Mohammed Al Kuwaykibi",
+          "team_id": "18459",
+          "description_ar": "تبديل • خروج Parfait Guiagon"
+        },
+        {
+          "id": "56777626",
+          "minute": 54,
+          "type": "substitution",
+          "player_name": "Muath",
+          "team_id": "2276",
+          "description_ar": "تبديل • خروج Abdi Faris"
+        },
+        {
+          "id": "56777627",
+          "minute": 57,
+          "type": "goal",
+          "player_name": "Abderrazak Hamdallah",
+          "team_id": "18459",
+          "description_ar": "هدف"
+        },
+        {
+          "id": "56777628",
+          "minute": 69,
+          "type": "substitution",
+          "player_name": "Muhannad Al-Shanqiti",
+          "team_id": "2276",
+          "description_ar": "تبديل • خروج Ahmed Al-Julaydan"
+        },
+        {
+          "id": "56777629",
+          "minute": 69,
+          "type": "substitution",
+          "player_name": "George Ilenikhena",
+          "team_id": "2276",
+          "description_ar": "تبديل • خروج Marwan Al-Sahafi"
+        },
+        {
+          "id": "56777630",
+          "minute": 75,
+          "type": "substitution",
+          "player_name": "Rakan Altulayhi",
+          "team_id": "18459",
+          "description_ar": "تبديل • خروج Nasser Al Haleel"
+        },
+        {
+          "id": "56777631",
+          "minute": 84,
+          "type": "substitution",
+          "player_name": "Saleh Al-Shehri",
+          "team_id": "2276",
+          "description_ar": "تبديل • خروج Houssem Aouar"
+        },
+        {
+          "id": "56777632",
+          "minute": 84,
+          "type": "substitution",
+          "player_name": "Ahmed Al Ghamdi",
+          "team_id": "2276",
+          "description_ar": "تبديل • خروج Dion Lopy"
+        },
+        {
+          "id": "56777633",
+          "minute": 85,
+          "type": "substitution",
+          "player_name": "Mohammed Al Aqel",
+          "team_id": "18459",
+          "description_ar": "تبديل • خروج Nedim Bajrami"
+        },
+        {
+          "id": "56777634",
+          "minute": 88,
+          "type": "goal",
+          "player_name": "Ahmed Sharahili",
+          "team_id": "2276",
+          "description_ar": "هدف"
+        },
+        {
+          "id": "56777635",
+          "minute": 90,
+          "type": "goal",
+          "player_name": "Mohammed Al Aqel",
+          "team_id": "18459",
+          "description_ar": "هدف"
+        },
+        {
+          "id": "56777637",
+          "minute": 90,
+          "type": "yellow_card",
+          "player_name": "George Ilenikhena",
+          "team_id": "2276",
+          "description_ar": "بطاقة صفراء"
+        }
+      ],
       "stats": [
         {
           "key": "possessionPct",
           "label_ar": "الاستحواذ",
-          "home": 55.1,
-          "away": 44.9,
+          "home": 51.8,
+          "away": 48.2,
           "unit": "%"
         },
         {
           "key": "totalShots",
           "label_ar": "التسديدات",
-          "home": 1.0,
-          "away": 0.0,
+          "home": 14.0,
+          "away": 12.0,
           "unit": ""
         },
         {
           "key": "shotsOnTarget",
           "label_ar": "على المرمى",
-          "home": 0.0,
-          "away": 0.0,
+          "home": 4.0,
+          "away": 4.0,
           "unit": ""
         },
         {
           "key": "wonCorners",
           "label_ar": "الركنيات",
-          "home": 0.0,
-          "away": 0.0,
+          "home": 4.0,
+          "away": 2.0,
           "unit": ""
         },
         {
           "key": "foulsCommitted",
           "label_ar": "الأخطاء",
-          "home": 1.0,
-          "away": 0.0,
+          "home": 12.0,
+          "away": 6.0,
           "unit": ""
         }
       ],
@@ -2393,13 +2515,13 @@
         {
           "position": 5,
           "team_name_ar": "الاتحاد",
-          "played": 16,
+          "played": 17,
           "won": 9,
-          "drawn": 6,
+          "drawn": 7,
           "lost": 1,
-          "goals_for": 31,
-          "goals_against": 18,
-          "points": 33,
+          "goals_for": 33,
+          "goals_against": 20,
+          "points": 34,
           "is_home": true,
           "is_away": false
         },
@@ -2445,12 +2567,12 @@
         {
           "position": 9,
           "team_name_ar": "الخلود",
-          "played": 16,
+          "played": 17,
           "won": 6,
           "drawn": 5,
-          "lost": 5,
-          "goals_for": 27,
-          "goals_against": 32,
+          "lost": 6,
+          "goals_for": 28,
+          "goals_against": 35,
           "points": 23,
           "is_home": false,
           "is_away": false
@@ -2470,6 +2592,19 @@
         },
         {
           "position": 11,
+          "team_name_ar": "الحزم",
+          "played": 17,
+          "won": 4,
+          "drawn": 4,
+          "lost": 9,
+          "goals_for": 25,
+          "goals_against": 32,
+          "points": 16,
+          "is_home": false,
+          "is_away": false
+        },
+        {
+          "position": 12,
           "team_name_ar": "الخليج",
           "played": 16,
           "won": 3,
@@ -2482,7 +2617,7 @@
           "is_away": false
         },
         {
-          "position": 12,
+          "position": 13,
           "team_name_ar": "الفيحاء",
           "played": 17,
           "won": 3,
@@ -2495,7 +2630,7 @@
           "is_away": false
         },
         {
-          "position": 13,
+          "position": 14,
           "team_name_ar": "الفيصلي",
           "played": 16,
           "won": 3,
@@ -2508,20 +2643,20 @@
           "is_away": false
         },
         {
-          "position": 14,
-          "team_name_ar": "الحزم",
-          "played": 16,
-          "won": 3,
-          "drawn": 4,
-          "lost": 9,
-          "goals_for": 22,
-          "goals_against": 31,
+          "position": 15,
+          "team_name_ar": "التعاون",
+          "played": 17,
+          "won": 2,
+          "drawn": 7,
+          "lost": 8,
+          "goals_for": 13,
+          "goals_against": 26,
           "points": 13,
           "is_home": false,
-          "is_away": false
+          "is_away": true
         },
         {
-          "position": 15,
+          "position": 16,
           "team_name_ar": "الرياض",
           "played": 16,
           "won": 3,
@@ -2532,19 +2667,6 @@
           "points": 13,
           "is_home": false,
           "is_away": false
-        },
-        {
-          "position": 16,
-          "team_name_ar": "التعاون",
-          "played": 16,
-          "won": 2,
-          "drawn": 6,
-          "lost": 8,
-          "goals_for": 11,
-          "goals_against": 24,
-          "points": 12,
-          "is_home": false,
-          "is_away": true
         },
         {
           "position": 17,
@@ -2572,7 +2694,34 @@
           "is_home": false,
           "is_away": false
         }
-      ]
+      ],
+      "highlight_videos": [
+        {
+          "video_id": "1vNEjdS_l_0",
+          "title": "ملخص المباراة: الاتحاد ضد التعاون 2-2 | الجولة 17 من دوري روشن السعودي",
+          "channel_name": "رياضة ثمانية",
+          "channel_handle": "@thmanyahsports",
+          "embeddable": true,
+          "embed_url": "https://www.youtube.com/embed/1vNEjdS_l_0",
+          "watch_url": "https://www.youtube.com/watch?v=1vNEjdS_l_0",
+          "thumbnail_url": "https://i2.ytimg.com/vi/1vNEjdS_l_0/hqdefault.jpg",
+          "published_at": "2026-12-31T20:42:45+00:00"
+        },
+        {
+          "video_id": "j4cdxzjwy00",
+          "title": "أهداف المباراة: الاتحاد ضد التعاون 2-2 | الجولة 17 من دوري روشن السعودي",
+          "channel_name": "رياضة ثمانية",
+          "channel_handle": "@thmanyahsports",
+          "embeddable": true,
+          "embed_url": "https://www.youtube.com/embed/j4cdxzjwy00",
+          "watch_url": "https://www.youtube.com/watch?v=j4cdxzjwy00",
+          "thumbnail_url": "https://i3.ytimg.com/vi/j4cdxzjwy00/hqdefault.jpg",
+          "published_at": "2026-12-31T19:57:58+00:00"
+        }
+      ],
+      "highlight_embed_url": "https://www.youtube.com/embed/1vNEjdS_l_0",
+      "highlight_thumbnail_url": "https://i2.ytimg.com/vi/1vNEjdS_l_0/hqdefault.jpg",
+      "highlight_published_at": "2026-12-31T20:42:45+00:00"
     },
     {
       "id": "401900845",
@@ -2604,7 +2753,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 70958,
+      "countdown_seconds": 51129,
       "competition_subtitle": "دوري روشن السعودي",
       "is_admin_override": false,
       "channel": "SSC EXTRA 1 HD",
@@ -2683,13 +2832,13 @@
         {
           "position": 5,
           "team_name_ar": "الاتحاد",
-          "played": 16,
+          "played": 17,
           "won": 9,
-          "drawn": 6,
+          "drawn": 7,
           "lost": 1,
-          "goals_for": 31,
-          "goals_against": 18,
-          "points": 33,
+          "goals_for": 33,
+          "goals_against": 20,
+          "points": 34,
           "is_home": false,
           "is_away": false
         },
@@ -2735,12 +2884,12 @@
         {
           "position": 9,
           "team_name_ar": "الخلود",
-          "played": 16,
+          "played": 17,
           "won": 6,
           "drawn": 5,
-          "lost": 5,
-          "goals_for": 27,
-          "goals_against": 32,
+          "lost": 6,
+          "goals_for": 28,
+          "goals_against": 35,
           "points": 23,
           "is_home": false,
           "is_away": false
@@ -2760,6 +2909,19 @@
         },
         {
           "position": 11,
+          "team_name_ar": "الحزم",
+          "played": 17,
+          "won": 4,
+          "drawn": 4,
+          "lost": 9,
+          "goals_for": 25,
+          "goals_against": 32,
+          "points": 16,
+          "is_home": false,
+          "is_away": false
+        },
+        {
+          "position": 12,
           "team_name_ar": "الخليج",
           "played": 16,
           "won": 3,
@@ -2772,7 +2934,7 @@
           "is_away": false
         },
         {
-          "position": 12,
+          "position": 13,
           "team_name_ar": "الفيحاء",
           "played": 17,
           "won": 3,
@@ -2785,7 +2947,7 @@
           "is_away": false
         },
         {
-          "position": 13,
+          "position": 14,
           "team_name_ar": "الفيصلي",
           "played": 16,
           "won": 3,
@@ -2798,20 +2960,20 @@
           "is_away": false
         },
         {
-          "position": 14,
-          "team_name_ar": "الحزم",
-          "played": 16,
-          "won": 3,
-          "drawn": 4,
-          "lost": 9,
-          "goals_for": 22,
-          "goals_against": 31,
+          "position": 15,
+          "team_name_ar": "التعاون",
+          "played": 17,
+          "won": 2,
+          "drawn": 7,
+          "lost": 8,
+          "goals_for": 13,
+          "goals_against": 26,
           "points": 13,
           "is_home": false,
           "is_away": false
         },
         {
-          "position": 15,
+          "position": 16,
           "team_name_ar": "الرياض",
           "played": 16,
           "won": 3,
@@ -2820,19 +2982,6 @@
           "goals_for": 13,
           "goals_against": 38,
           "points": 13,
-          "is_home": false,
-          "is_away": false
-        },
-        {
-          "position": 16,
-          "team_name_ar": "التعاون",
-          "played": 16,
-          "won": 2,
-          "drawn": 6,
-          "lost": 8,
-          "goals_for": 11,
-          "goals_against": 24,
-          "points": 12,
           "is_home": false,
           "is_away": false
         },
@@ -2894,7 +3043,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 75158,
+      "countdown_seconds": 55329,
       "competition_subtitle": "دوري روشن السعودي",
       "is_admin_override": false,
       "channel": "SSC 1 HD",
@@ -2973,13 +3122,13 @@
         {
           "position": 5,
           "team_name_ar": "الاتحاد",
-          "played": 16,
+          "played": 17,
           "won": 9,
-          "drawn": 6,
+          "drawn": 7,
           "lost": 1,
-          "goals_for": 31,
-          "goals_against": 18,
-          "points": 33,
+          "goals_for": 33,
+          "goals_against": 20,
+          "points": 34,
           "is_home": false,
           "is_away": false
         },
@@ -3025,12 +3174,12 @@
         {
           "position": 9,
           "team_name_ar": "الخلود",
-          "played": 16,
+          "played": 17,
           "won": 6,
           "drawn": 5,
-          "lost": 5,
-          "goals_for": 27,
-          "goals_against": 32,
+          "lost": 6,
+          "goals_for": 28,
+          "goals_against": 35,
           "points": 23,
           "is_home": false,
           "is_away": false
@@ -3050,6 +3199,19 @@
         },
         {
           "position": 11,
+          "team_name_ar": "الحزم",
+          "played": 17,
+          "won": 4,
+          "drawn": 4,
+          "lost": 9,
+          "goals_for": 25,
+          "goals_against": 32,
+          "points": 16,
+          "is_home": false,
+          "is_away": false
+        },
+        {
+          "position": 12,
           "team_name_ar": "الخليج",
           "played": 16,
           "won": 3,
@@ -3062,7 +3224,7 @@
           "is_away": false
         },
         {
-          "position": 12,
+          "position": 13,
           "team_name_ar": "الفيحاء",
           "played": 17,
           "won": 3,
@@ -3075,7 +3237,7 @@
           "is_away": false
         },
         {
-          "position": 13,
+          "position": 14,
           "team_name_ar": "الفيصلي",
           "played": 16,
           "won": 3,
@@ -3088,20 +3250,20 @@
           "is_away": false
         },
         {
-          "position": 14,
-          "team_name_ar": "الحزم",
-          "played": 16,
-          "won": 3,
-          "drawn": 4,
-          "lost": 9,
-          "goals_for": 22,
-          "goals_against": 31,
+          "position": 15,
+          "team_name_ar": "التعاون",
+          "played": 17,
+          "won": 2,
+          "drawn": 7,
+          "lost": 8,
+          "goals_for": 13,
+          "goals_against": 26,
           "points": 13,
           "is_home": false,
           "is_away": false
         },
         {
-          "position": 15,
+          "position": 16,
           "team_name_ar": "الرياض",
           "played": 16,
           "won": 3,
@@ -3110,19 +3272,6 @@
           "goals_for": 13,
           "goals_against": 38,
           "points": 13,
-          "is_home": false,
-          "is_away": false
-        },
-        {
-          "position": 16,
-          "team_name_ar": "التعاون",
-          "played": 16,
-          "won": 2,
-          "drawn": 6,
-          "lost": 8,
-          "goals_for": 11,
-          "goals_against": 24,
-          "points": 12,
           "is_home": false,
           "is_away": false
         },
@@ -3184,10 +3333,10 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 84158,
+      "countdown_seconds": 64329,
       "competition_subtitle": "دوري روشن السعودي",
       "is_admin_override": false,
-      "channel": "SSC 1 HD",
+      "channel": "ثمانية 1",
       "commentator": null,
       "stadium": "Al-Awwal Park",
       "referee": null,
@@ -3263,13 +3412,13 @@
         {
           "position": 5,
           "team_name_ar": "الاتحاد",
-          "played": 16,
+          "played": 17,
           "won": 9,
-          "drawn": 6,
+          "drawn": 7,
           "lost": 1,
-          "goals_for": 31,
-          "goals_against": 18,
-          "points": 33,
+          "goals_for": 33,
+          "goals_against": 20,
+          "points": 34,
           "is_home": false,
           "is_away": false
         },
@@ -3315,12 +3464,12 @@
         {
           "position": 9,
           "team_name_ar": "الخلود",
-          "played": 16,
+          "played": 17,
           "won": 6,
           "drawn": 5,
-          "lost": 5,
-          "goals_for": 27,
-          "goals_against": 32,
+          "lost": 6,
+          "goals_for": 28,
+          "goals_against": 35,
           "points": 23,
           "is_home": false,
           "is_away": false
@@ -3340,6 +3489,19 @@
         },
         {
           "position": 11,
+          "team_name_ar": "الحزم",
+          "played": 17,
+          "won": 4,
+          "drawn": 4,
+          "lost": 9,
+          "goals_for": 25,
+          "goals_against": 32,
+          "points": 16,
+          "is_home": false,
+          "is_away": false
+        },
+        {
+          "position": 12,
           "team_name_ar": "الخليج",
           "played": 16,
           "won": 3,
@@ -3352,7 +3514,7 @@
           "is_away": false
         },
         {
-          "position": 12,
+          "position": 13,
           "team_name_ar": "الفيحاء",
           "played": 17,
           "won": 3,
@@ -3365,7 +3527,7 @@
           "is_away": false
         },
         {
-          "position": 13,
+          "position": 14,
           "team_name_ar": "الفيصلي",
           "played": 16,
           "won": 3,
@@ -3378,20 +3540,20 @@
           "is_away": false
         },
         {
-          "position": 14,
-          "team_name_ar": "الحزم",
-          "played": 16,
-          "won": 3,
-          "drawn": 4,
-          "lost": 9,
-          "goals_for": 22,
-          "goals_against": 31,
+          "position": 15,
+          "team_name_ar": "التعاون",
+          "played": 17,
+          "won": 2,
+          "drawn": 7,
+          "lost": 8,
+          "goals_for": 13,
+          "goals_against": 26,
           "points": 13,
           "is_home": false,
           "is_away": false
         },
         {
-          "position": 15,
+          "position": 16,
           "team_name_ar": "الرياض",
           "played": 16,
           "won": 3,
@@ -3400,19 +3562,6 @@
           "goals_for": 13,
           "goals_against": 38,
           "points": 13,
-          "is_home": false,
-          "is_away": false
-        },
-        {
-          "position": 16,
-          "team_name_ar": "التعاون",
-          "played": 16,
-          "won": 2,
-          "drawn": 6,
-          "lost": 8,
-          "goals_for": 11,
-          "goals_against": 24,
-          "points": 12,
           "is_home": false,
           "is_away": false
         },
@@ -3442,7 +3591,23 @@
           "is_home": false,
           "is_away": false
         }
-      ]
+      ],
+      "highlight_videos": [
+        {
+          "video_id": "hdMJc_Zv1Tw",
+          "title": "عبدالله العنزي يتحدث عن تأثير تتويج النصر بالسوبر على مواجهة الديربي أمام الهلال 🎙️",
+          "channel_name": "رياضة ثمانية",
+          "channel_handle": "@thmanyahsports",
+          "embeddable": true,
+          "embed_url": "https://www.youtube.com/embed/hdMJc_Zv1Tw",
+          "watch_url": "https://www.youtube.com/watch?v=hdMJc_Zv1Tw",
+          "thumbnail_url": "https://i1.ytimg.com/vi/hdMJc_Zv1Tw/hqdefault.jpg",
+          "published_at": "2026-12-31T19:54:02+00:00"
+        }
+      ],
+      "highlight_embed_url": "https://www.youtube.com/embed/hdMJc_Zv1Tw",
+      "highlight_thumbnail_url": "https://i1.ytimg.com/vi/hdMJc_Zv1Tw/hqdefault.jpg",
+      "highlight_published_at": "2026-12-31T19:54:02+00:00"
     },
     {
       "id": "401879182",
@@ -3474,10 +3639,10 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 96758,
+      "countdown_seconds": 76929,
       "competition_subtitle": "الدوري الإنجليزي الممتاز",
       "is_admin_override": false,
-      "channel": "beIN SPORTS 2 HD",
+      "channel": "beIN SPORTS HD 1",
       "commentator": null,
       "stadium": "Elland Road",
       "referee": null,
@@ -3488,8 +3653,277 @@
       "home_formation": null,
       "away_formation": null,
       "events": [],
-      "stats": [],
-      "standings": []
+      "stats": [
+        {
+          "key": "goalAssists",
+          "label_ar": "صناعة الأهداف",
+          "home": 18.0,
+          "away": 11.0,
+          "unit": ""
+        }
+      ],
+      "standings": [
+        {
+          "position": 1,
+          "team_name_ar": "أرسنال",
+          "played": 18,
+          "won": 12,
+          "drawn": 5,
+          "lost": 1,
+          "goals_for": 31,
+          "goals_against": 16,
+          "points": 41,
+          "is_home": false,
+          "is_away": false
+        },
+        {
+          "position": 2,
+          "team_name_ar": "مانشستر سيتي",
+          "played": 18,
+          "won": 10,
+          "drawn": 5,
+          "lost": 3,
+          "goals_for": 34,
+          "goals_against": 22,
+          "points": 35,
+          "is_home": false,
+          "is_away": false
+        },
+        {
+          "position": 3,
+          "team_name_ar": "برايتون",
+          "played": 18,
+          "won": 10,
+          "drawn": 4,
+          "lost": 4,
+          "goals_for": 37,
+          "goals_against": 12,
+          "points": 34,
+          "is_home": false,
+          "is_away": false
+        },
+        {
+          "position": 4,
+          "team_name_ar": "ليفربول",
+          "played": 18,
+          "won": 9,
+          "drawn": 6,
+          "lost": 3,
+          "goals_for": 29,
+          "goals_against": 19,
+          "points": 33,
+          "is_home": false,
+          "is_away": false
+        },
+        {
+          "position": 5,
+          "team_name_ar": "ليدز يونايتد",
+          "played": 18,
+          "won": 8,
+          "drawn": 6,
+          "lost": 4,
+          "goals_for": 27,
+          "goals_against": 14,
+          "points": 30,
+          "is_home": true,
+          "is_away": false
+        },
+        {
+          "position": 6,
+          "team_name_ar": "برينتفورد",
+          "played": 18,
+          "won": 7,
+          "drawn": 8,
+          "lost": 3,
+          "goals_for": 32,
+          "goals_against": 18,
+          "points": 29,
+          "is_home": false,
+          "is_away": false
+        },
+        {
+          "position": 7,
+          "team_name_ar": "تشيلسي",
+          "played": 18,
+          "won": 9,
+          "drawn": 2,
+          "lost": 7,
+          "goals_for": 37,
+          "goals_against": 30,
+          "points": 29,
+          "is_home": false,
+          "is_away": false
+        },
+        {
+          "position": 8,
+          "team_name_ar": "أستون فيلا",
+          "played": 18,
+          "won": 7,
+          "drawn": 7,
+          "lost": 4,
+          "goals_for": 33,
+          "goals_against": 28,
+          "points": 28,
+          "is_home": false,
+          "is_away": false
+        },
+        {
+          "position": 9,
+          "team_name_ar": "نيوكاسل",
+          "played": 18,
+          "won": 7,
+          "drawn": 5,
+          "lost": 6,
+          "goals_for": 28,
+          "goals_against": 25,
+          "points": 26,
+          "is_home": false,
+          "is_away": false
+        },
+        {
+          "position": 10,
+          "team_name_ar": "بورنموث",
+          "played": 18,
+          "won": 7,
+          "drawn": 5,
+          "lost": 6,
+          "goals_for": 24,
+          "goals_against": 23,
+          "points": 26,
+          "is_home": false,
+          "is_away": false
+        },
+        {
+          "position": 11,
+          "team_name_ar": "هال سيتي",
+          "played": 18,
+          "won": 6,
+          "drawn": 7,
+          "lost": 5,
+          "goals_for": 23,
+          "goals_against": 22,
+          "points": 25,
+          "is_home": false,
+          "is_away": false
+        },
+        {
+          "position": 12,
+          "team_name_ar": "توتنهام",
+          "played": 18,
+          "won": 6,
+          "drawn": 6,
+          "lost": 6,
+          "goals_for": 19,
+          "goals_against": 18,
+          "points": 24,
+          "is_home": false,
+          "is_away": false
+        },
+        {
+          "position": 13,
+          "team_name_ar": "نوتنغهام فورست",
+          "played": 18,
+          "won": 4,
+          "drawn": 7,
+          "lost": 7,
+          "goals_for": 19,
+          "goals_against": 25,
+          "points": 19,
+          "is_home": false,
+          "is_away": false
+        },
+        {
+          "position": 14,
+          "team_name_ar": "إيفرتون",
+          "played": 18,
+          "won": 4,
+          "drawn": 7,
+          "lost": 7,
+          "goals_for": 18,
+          "goals_against": 25,
+          "points": 19,
+          "is_home": false,
+          "is_away": true
+        },
+        {
+          "position": 15,
+          "team_name_ar": "مانشستر يونايتد",
+          "played": 18,
+          "won": 4,
+          "drawn": 5,
+          "lost": 9,
+          "goals_for": 25,
+          "goals_against": 35,
+          "points": 17,
+          "is_home": false,
+          "is_away": false
+        },
+        {
+          "position": 16,
+          "team_name_ar": "سندرلاند",
+          "played": 18,
+          "won": 4,
+          "drawn": 5,
+          "lost": 9,
+          "goals_for": 16,
+          "goals_against": 27,
+          "points": 17,
+          "is_home": false,
+          "is_away": false
+        },
+        {
+          "position": 17,
+          "team_name_ar": "كوفنتري سيتي",
+          "played": 18,
+          "won": 5,
+          "drawn": 1,
+          "lost": 12,
+          "goals_for": 19,
+          "goals_against": 40,
+          "points": 16,
+          "is_home": false,
+          "is_away": false
+        },
+        {
+          "position": 18,
+          "team_name_ar": "فولهام",
+          "played": 18,
+          "won": 2,
+          "drawn": 7,
+          "lost": 9,
+          "goals_for": 16,
+          "goals_against": 29,
+          "points": 13,
+          "is_home": false,
+          "is_away": false
+        },
+        {
+          "position": 19,
+          "team_name_ar": "كريستال بالاس",
+          "played": 18,
+          "won": 3,
+          "drawn": 4,
+          "lost": 11,
+          "goals_for": 23,
+          "goals_against": 41,
+          "points": 13,
+          "is_home": false,
+          "is_away": false
+        },
+        {
+          "position": 20,
+          "team_name_ar": "إيبسويتش تاون",
+          "played": 18,
+          "won": 3,
+          "drawn": 4,
+          "lost": 11,
+          "goals_for": 18,
+          "goals_against": 39,
+          "points": 13,
+          "is_home": false,
+          "is_away": false
+        }
+      ]
     },
     {
       "id": "401875057",
@@ -3521,7 +3955,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 152558,
+      "countdown_seconds": 132729,
       "competition_subtitle": "الدوري الإيطالي",
       "is_admin_override": false,
       "channel": "AD SPORTS Premium 2",
@@ -3568,7 +4002,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 156158,
+      "countdown_seconds": 136329,
       "competition_subtitle": "الدوري الإنجليزي الممتاز",
       "is_admin_override": false,
       "channel": "beIN SPORTS 1 HD",
@@ -3615,7 +4049,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 157958,
+      "countdown_seconds": 138129,
       "competition_subtitle": "الدوري الإسباني",
       "is_admin_override": false,
       "channel": "beIN SPORTS 2 HD",
@@ -3653,17 +4087,6 @@
           "watch_url": "https://www.youtube.com/watch?v=sFTeUIDV9lc",
           "thumbnail_url": "https://i4.ytimg.com/vi/sFTeUIDV9lc/hqdefault.jpg",
           "published_at": "2026-12-29T18:05:45+00:00"
-        },
-        {
-          "video_id": "D1sPqqvnrvQ",
-          "title": "Yan Diomande 2026 | Every GOAL & ASSIST for Real Madrid",
-          "channel_name": "Real Madrid",
-          "channel_handle": "@realmadrid",
-          "embeddable": true,
-          "embed_url": "https://www.youtube.com/embed/D1sPqqvnrvQ",
-          "watch_url": "https://www.youtube.com/watch?v=D1sPqqvnrvQ",
-          "thumbnail_url": "https://i1.ytimg.com/vi/D1sPqqvnrvQ/hqdefault.jpg",
-          "published_at": "2026-12-29T11:53:13+00:00"
         }
       ],
       "highlight_embed_url": "https://www.youtube.com/embed/hIsT0JCTX6s",
@@ -3700,7 +4123,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 159758,
+      "countdown_seconds": 139929,
       "competition_subtitle": "دوري روشن السعودي",
       "is_admin_override": false,
       "channel": "SSC 1 HD",
@@ -3747,7 +4170,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 161558,
+      "countdown_seconds": 141729,
       "competition_subtitle": "الدوري الإيطالي",
       "is_admin_override": false,
       "channel": "AD SPORTS Premium 1",
@@ -3794,7 +4217,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 161558,
+      "countdown_seconds": 141729,
       "competition_subtitle": "الدوري الإيطالي",
       "is_admin_override": false,
       "channel": "AD SPORTS Premium 2",
@@ -3841,7 +4264,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 164858,
+      "countdown_seconds": 145029,
       "competition_subtitle": "دوري روشن السعودي",
       "is_admin_override": false,
       "channel": "SSC 2 HD",
@@ -3888,7 +4311,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 165158,
+      "countdown_seconds": 145329,
       "competition_subtitle": "الدوري الإنجليزي الممتاز",
       "is_admin_override": false,
       "channel": "beIN SPORTS 1 HD",
@@ -3973,7 +4396,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 165158,
+      "countdown_seconds": 145329,
       "competition_subtitle": "الدوري الإنجليزي الممتاز",
       "is_admin_override": false,
       "channel": "beIN SPORTS 2 HD",
@@ -4020,7 +4443,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 165158,
+      "countdown_seconds": 145329,
       "competition_subtitle": "الدوري الإنجليزي الممتاز",
       "is_admin_override": false,
       "channel": "beIN SPORTS 1 HD",
@@ -4038,42 +4461,42 @@
       "standings": [],
       "highlight_videos": [
         {
-          "video_id": "HusKiIGRLXc",
-          "title": "EXTENDED HIGHLIGHTS | Everton 0-0 Man City | 2026 rounded off with a point!",
-          "channel_name": "Manchester City",
-          "channel_handle": "@mancity",
+          "video_id": "IzKZrk2amxk",
+          "title": "Every Liverpool Goal 2026",
+          "channel_name": "Liverpool FC",
+          "channel_handle": "@LiverpoolFC",
           "embeddable": true,
-          "embed_url": "https://www.youtube.com/embed/HusKiIGRLXc",
-          "watch_url": "https://www.youtube.com/watch?v=HusKiIGRLXc",
-          "thumbnail_url": "https://i1.ytimg.com/vi/HusKiIGRLXc/hqdefault.jpg",
-          "published_at": "2026-12-31T00:00:10+00:00"
+          "embed_url": "https://www.youtube.com/embed/IzKZrk2amxk",
+          "watch_url": "https://www.youtube.com/watch?v=IzKZrk2amxk",
+          "thumbnail_url": "https://i2.ytimg.com/vi/IzKZrk2amxk/hqdefault.jpg",
+          "published_at": "2026-12-31T15:30:18+00:00"
         },
         {
-          "video_id": "xwWZl5yP8yw",
-          "title": "HIGHLIGHTS | Everton 0-0 Man City | City end 2026 with goalless draw!",
-          "channel_name": "Manchester City",
-          "channel_handle": "@mancity",
+          "video_id": "-b6klaBCdcc",
+          "title": "Highlights: Aston Villa 2-5 Liverpool",
+          "channel_name": "Liverpool FC",
+          "channel_handle": "@LiverpoolFC",
           "embeddable": true,
-          "embed_url": "https://www.youtube.com/embed/xwWZl5yP8yw",
-          "watch_url": "https://www.youtube.com/watch?v=xwWZl5yP8yw",
-          "thumbnail_url": "https://i1.ytimg.com/vi/xwWZl5yP8yw/hqdefault.jpg",
-          "published_at": "2026-12-30T00:00:06+00:00"
+          "embed_url": "https://www.youtube.com/embed/-b6klaBCdcc",
+          "watch_url": "https://www.youtube.com/watch?v=-b6klaBCdcc",
+          "thumbnail_url": "https://i2.ytimg.com/vi/-b6klaBCdcc/hqdefault.jpg",
+          "published_at": "2026-12-31T00:14:33+00:00"
         },
         {
-          "video_id": "aVdqVPd4zvc",
-          "title": "HALF TIME! Goalless at the Hill Dickinson Stadium! Everton 0-0 Man City | Premier League",
-          "channel_name": "Manchester City",
-          "channel_handle": "@mancity",
+          "video_id": "nfcBrkgIvKw",
+          "title": "Highlights: Aston Villa 2-5 Liverpool | FIVE goals in Reds' comeback vs 10-men Villa!",
+          "channel_name": "Liverpool FC",
+          "channel_handle": "@LiverpoolFC",
           "embeddable": true,
-          "embed_url": "https://www.youtube.com/embed/aVdqVPd4zvc",
-          "watch_url": "https://www.youtube.com/watch?v=aVdqVPd4zvc",
-          "thumbnail_url": "https://i2.ytimg.com/vi/aVdqVPd4zvc/hqdefault.jpg",
-          "published_at": "2026-12-29T21:33:01+00:00"
+          "embed_url": "https://www.youtube.com/embed/nfcBrkgIvKw",
+          "watch_url": "https://www.youtube.com/watch?v=nfcBrkgIvKw",
+          "thumbnail_url": "https://i3.ytimg.com/vi/nfcBrkgIvKw/hqdefault.jpg",
+          "published_at": "2026-12-31T00:00:28+00:00"
         }
       ],
-      "highlight_embed_url": "https://www.youtube.com/embed/HusKiIGRLXc",
-      "highlight_thumbnail_url": "https://i1.ytimg.com/vi/HusKiIGRLXc/hqdefault.jpg",
-      "highlight_published_at": "2026-12-31T00:00:10+00:00"
+      "highlight_embed_url": "https://www.youtube.com/embed/IzKZrk2amxk",
+      "highlight_thumbnail_url": "https://i2.ytimg.com/vi/IzKZrk2amxk/hqdefault.jpg",
+      "highlight_published_at": "2026-12-31T15:30:18+00:00"
     },
     {
       "id": "401879184",
@@ -4105,7 +4528,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 165158,
+      "countdown_seconds": 145329,
       "competition_subtitle": "الدوري الإنجليزي الممتاز",
       "is_admin_override": false,
       "channel": "beIN SPORTS 1 HD",
@@ -4152,7 +4575,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 165158,
+      "countdown_seconds": 145329,
       "competition_subtitle": "الدوري الإنجليزي الممتاز",
       "is_admin_override": false,
       "channel": "beIN SPORTS 1 HD",
@@ -4237,7 +4660,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 166058,
+      "countdown_seconds": 146229,
       "competition_subtitle": "الدوري الإسباني",
       "is_admin_override": false,
       "channel": "beIN SPORTS 2 HD",
@@ -4284,7 +4707,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 168758,
+      "countdown_seconds": 148929,
       "competition_subtitle": "الدوري الفرنسي",
       "is_admin_override": false,
       "channel": "beIN SPORTS 4 HD",
@@ -4331,7 +4754,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 170558,
+      "countdown_seconds": 150729,
       "competition_subtitle": "دوري روشن السعودي",
       "is_admin_override": false,
       "channel": "SSC EXTRA 1 HD",
@@ -4378,7 +4801,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 172358,
+      "countdown_seconds": 152529,
       "competition_subtitle": "الدوري الإيطالي",
       "is_admin_override": false,
       "channel": "StarzPlay",
@@ -4425,7 +4848,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 174158,
+      "countdown_seconds": 154329,
       "competition_subtitle": "الدوري الإنجليزي الممتاز",
       "is_admin_override": false,
       "channel": "beIN SPORTS 2 HD",
@@ -4472,7 +4895,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 174158,
+      "countdown_seconds": 154329,
       "competition_subtitle": "الدوري الإسباني",
       "is_admin_override": false,
       "channel": "beIN SPORTS 3 HD",
@@ -4519,7 +4942,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 182258,
+      "countdown_seconds": 162429,
       "competition_subtitle": "الدوري الإيطالي",
       "is_admin_override": false,
       "channel": "StarzPlay",
@@ -4566,7 +4989,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 183158,
+      "countdown_seconds": 163329,
       "competition_subtitle": "الدوري الفرنسي",
       "is_admin_override": false,
       "channel": "beIN SPORTS 2 HD",
@@ -4613,7 +5036,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 183158,
+      "countdown_seconds": 163329,
       "competition_subtitle": "الدوري الفرنسي",
       "is_admin_override": false,
       "channel": "beIN SPORTS 4 HD",
@@ -4660,7 +5083,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 183158,
+      "countdown_seconds": 163329,
       "competition_subtitle": "الدوري الفرنسي",
       "is_admin_override": false,
       "channel": "beIN SPORTS 4 HD",
@@ -4707,7 +5130,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 183158,
+      "countdown_seconds": 163329,
       "competition_subtitle": "الدوري الفرنسي",
       "is_admin_override": false,
       "channel": "beIN SPORTS 2 HD",
@@ -4754,7 +5177,7 @@
       "away_score": 0,
       "elapsed_time": null,
       "live_minute_label": null,
-      "countdown_seconds": 183158,
+      "countdown_seconds": 163329,
       "competition_subtitle": "الدوري الإسباني",
       "is_admin_override": false,
       "channel": "beIN SPORTS 3 HD",
